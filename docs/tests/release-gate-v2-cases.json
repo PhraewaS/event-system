@@ -1,0 +1,178 @@
+{
+  "contract": "RG-v2",
+  "envelope_schema_version": "CP_RELEASE_V2",
+  "method": "CLOUDSQL_CREDENTIAL_RETIREMENT_V1",
+  "status": "proposed_design_not_accepted_or_implemented",
+  "base_sha": "3e48a9ee89b54b41ca293f04745446527921f320",
+  "production_operations_allowed": false,
+  "activation_allowed": false,
+  "automated_execution_claimed": false,
+  "clock_limits_seconds": {
+    "current_proof": 900,
+    "post_review_readback": 300,
+    "live_cloud": 60
+  },
+  "fixtures": "Synthetic bodies/metadata/clocks only; calculate canonical hashes in future test builders. This is not a passing proof envelope.",
+  "cases": [
+    {
+      "id": "RG-01",
+      "ac": "RG-AC-01",
+      "level": "Metadata unit",
+      "inputs_and_action": "Resource Manager and full revision/service bindings valid; `revision.service` equals exact short expected service ID",
+      "expected": "Identity comparison passes; all other checks still run; valid complete fixture returns cloudFieldsMatch=true, releaseActivationAllowed=false",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-02",
+      "ac": "RG-AC-01",
+      "level": "Metadata unit",
+      "inputs_and_action": "Full revision.service using expected project ID or verified project number",
+      "expected": "Both canonicalize to the same complete expected resource; never canonicalize an unverified project number",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-03",
+      "ac": "RG-AC-01",
+      "level": "Metadata unit",
+      "inputs_and_action": "Wrong short ID; foreign project ID/number; wrong location/service; prefix/suffix lookalike; null/empty/non-string/whitespace/malformed full name",
+      "expected": "Each fails identity validation, no success/config hash; no mutation; do not confuse a valid short ID with CROSS_PROJECT_RESOURCE",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-04",
+      "ac": "RG-AC-01",
+      "level": "Metadata + transport regression",
+      "inputs_and_action": "Valid short ID but wrong revision parent, missing project binding, bad image/identity/SQL mount/secret, active job, drift, API failure or time budget exceeded",
+      "expected": "Existing failure remains; GET-only/no payload access; literals/token/raw response absent from report",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-05",
+      "ac": "RG-AC-02",
+      "level": "Proof unit",
+      "inputs_and_action": "Historical fence/window older than 900s; real event chronology; later workflow same target; valid fresh reviewed current proof/window",
+      "expected": "V2 time policy passes despite history age; current facts still checked; check-only has no cloud mutation",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-06",
+      "ac": "RG-AC-02",
+      "level": "Schema/hash unit",
+      "inputs_and_action": "Unsupported/missing schema version; old V1 bundle presented as V2; unknown keys, malformed supported history bodies, duplicate keys or nonfinite numbers",
+      "expected": "Reject before activation; explicit V1 dispatch retains its original policy; no silent schema/time fallback",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-07",
+      "ac": "RG-AC-02",
+      "level": "Hash/review unit",
+      "inputs_and_action": "Change history/current body, evidence hash, inventory/continuity content or config hash without matching independent re-review; claimed trusted pins only inside bundle; locator resolves to different/unverifiable body",
+      "expected": "Reject tamper/untrusted pins/content mismatch; canonical hash binds full body; a locator alone is not approval. An alternate locator for identical trusted content does not renew or expand approval",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-08",
+      "ac": "RG-AC-02",
+      "level": "Review unit",
+      "inputs_and_action": "Missing/unapproved/unauthorized reviewer; reviewer equals current author/operator; different reviewed history/current/config hashes; history future-dated or workflow before fence/different candidate",
+      "expected": "Reject; no fabricated approval or claim that implementation PR review approves actual facts",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-09",
+      "ac": "RG-AC-03",
+      "level": "Clock unit",
+      "inputs_and_action": "Current proof age exactly 900s vs 900s+1ms; keep review/readback/live/window otherwise valid",
+      "expected": "Equality passes; older fails. Repeat expiry at later observation/pre-send; zero PATCH on pre-send rejection",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-10",
+      "ac": "RG-AC-03",
+      "level": "Clock unit",
+      "inputs_and_action": "Readback age exactly 300s vs +1ms; readback before review/future/true writesEnabled",
+      "expected": "Equality passes only with ordered current times and false flag; invalid cases reject",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-11",
+      "ac": "RG-AC-03",
+      "level": "Coordinator clock",
+      "inputs_and_action": "Live cloud age exactly 60s vs +1ms, observation before review/future, reader collection-budget exhaustion",
+      "expected": "Equality allowed for live age only; other invalid constraints reject; no replay of saved report",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-12",
+      "ac": "RG-AC-03",
+      "level": "Window unit",
+      "inputs_and_action": "Current proof→review→readback order; now exactly current window end vs +1ms; missing timezone/end<=start; reuse expired historical window as current",
+      "expected": "End equality allowed if all ages valid; invalid/expired window rejects; no extension or timestamp rewriting",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-13",
+      "ac": "RG-AC-04",
+      "level": "Attestation + live SQL unit",
+      "inputs_and_action": "Current inventory/continuity missing, unknown audit interval, unreviewed password reset/legacy access, replacement-secret exposure or uncontrolled privileged path",
+      "expected": "Reject even with valid historical 28P01/zero-session result; no auto reset/revoke/terminate; report actual flags, not NOLOGIN",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-14",
+      "ac": "RG-AC-04",
+      "level": "Live SQL unit",
+      "inputs_and_action": "Nonzero old sessions in second DB; wrong role OID/instance/database; runtime owner access; migration SET/admin/schema profile differs",
+      "expected": "Reject from live observation; no terminating sessions, grants or running migrations to make fixture pass",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-15",
+      "ac": "RG-AC-04",
+      "level": "Coordinator binding",
+      "inputs_and_action": "Change any target role/service/job/revision/image/SHA/secret numeric version; latest alias; full config differs; dirty/unaccepted source; tag digest mismatch",
+      "expected": "Reject before mutation; target/config approvals invalidated; never rewrite expected target from live drift",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-16",
+      "ac": "RG-AC-04",
+      "level": "Current/historical evidence unit",
+      "inputs_and_action": "Legitimate own registrations after frozen baseline vs unexplained dropped IDs/schema/owner/ledger/behavior drift; changed current scope not covered by old journey",
+      "expected": "Later valid writes do not fail merely for differing old row hash; unexplained drift/coverage gaps reject, require targeted verification; historical baseline equality remains historical only",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-17",
+      "ac": "RG-AC-04",
+      "level": "Evidence/recovery unit",
+      "inputs_and_action": "Available applicable reviewed backup vs missing/expired backup or unaccepted data-loss exposure after later writes; failed/missing false current check",
+      "expected": "Only supported scope passes; otherwise block/request separately approved preparation; no backup or maintenance mutation by check-only",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-18",
+      "ac": "RG-AC-05",
+      "level": "Coordinator/adapter unit",
+      "inputs_and_action": "Fully valid V2 trusted proof with decision-only approval and check-only defaults; also omit decision approval",
+      "expected": "Valid returns non-mutating preflight only; missing decision approval rejects. Assert zero PATCH/job/SQL writes/maintenance/locks and no execution approval receipt",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-19",
+      "ac": "RG-AC-05",
+      "level": "Ordering/concurrency unit",
+      "inputs_and_action": "Explicit execute approval absent; contradictory flags; change source/config/time/SQL between initial and final observation or pre-send",
+      "expected": "Reject before PATCH; pre-mutation locks release as accepted; no automatic deploy or elevation from check-only result",
+      "status": "planned_not_executed"
+    },
+    {
+      "id": "RG-20",
+      "ac": "RG-AC-05",
+      "level": "Mocked lifecycle transport + existing local barrier integration",
+      "inputs_and_action": "Separately approved execute on exact target; six locks before send/after success; etag conflict, lost receipt, pending/malformed/wrong operation, interrupt, expiry after send or lost SQL connection",
+      "expected": "One conditional lifecycle-only PATCH at most; preserve image/secrets/identity; verify new revision. Existing exact-operation/barrier/external-maintenance recovery remains; no retry PATCH/automatic unlock on unknown outcome/legacy restoration. Expiry after possible send is not settlement",
+      "status": "planned_not_executed"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # CP-v1 implementation — operator preparation, not Cloud acceptance
 
+> **29 November 2026 — proposed RG-v2 only:** [contract/STS](../docs/features/F-05A-release-gate-v2.md) and [operator sequence](release-gate-v2.md) separate immutable historical events from fresh current proof and correct exact short Revision service binding. V1's 15-minute proof/5-minute readback rule below is still the implemented rule; no timestamp renewal, bypass or activation is authorized by this document amendment. V2 requires independent review before implementation.
+
 > **Proposed live integration (28/11/2026, independent review pending):** this branch routes CP requests to `live_release_gate.py`. Default is check-only. The reviewed offline validator and #95 metadata collector retain their restricted scope; the coordinator additionally requires live SQL/catalog checks, an approved full-config hash and an accepted clean execution SHA. Actual Cloud acceptance/deployment remains pending. See [current runbook and limitations](../docs/sprints/live-release-gate-implementation.md). The description of unconditional blocking below is retained as the historical #94 boundary, superseded only after independent acceptance of this implementation.
 
 Issue #8 · accepted contract [PR #93](https://github.com/PhraewaS/event-system/pull/93), head94e99a3, merge1407833 (27/11/2026 19:21:06 UTC+7)
