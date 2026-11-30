@@ -123,6 +123,19 @@ class Review98(unittest.TestCase):
                 self.assertEqual(sum(r.method=='PATCH' for r in calls),int(allowed))
                 self.assertEqual(real.mutation_may_have_started,allowed)
 
+    def test_R9802_window_expiry_during_last_lock_inspection_stops_before_patch(self):
+        from test_live_release_v2 import repin,approve,stamp,canonical_hash
+        b,t,c=setup();b['currentProof']['windowEnd']=stamp(30);repin(b,t)
+        c.authorization=approve(b,t);t['approved_execution_hash']=canonical_hash(c.authorization)
+        timer=[NOW]
+        def barrier():
+            c.calls.append('barrier-checked')
+            if c.calls.count('barrier-checked')==2:timer[0]=NOW+timedelta(seconds=31)
+        c.assert_write_barrier=barrier
+        with self.assertRaisesRegex(ValueError,'[Ee]xpired|window'):
+            evaluate_live_release(b,t,c,execute=True,clock=lambda:timer[0])
+        self.assertNotIn('activate',c.calls)
+
     def test_R9803_success_rechecks_lock_after_last_maintenance_read(self):
         b,t,c=setup();held=[True];maintenance=c.external_maintenance
         def read(target,policy):

@@ -52,8 +52,8 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
         source=client.execution_source()
         require(source == {'sha':accepted_gate,'clean':True}, 'Dirty or unaccepted execution source.')
 
-    def cloud_fresh(cloud):
-        observed=instant(cloud.get('observedAt'));now=clock()
+    def cloud_fresh(cloud,now=None):
+        observed=instant(cloud.get('observedAt'));now=clock() if now is None else now
         require(instant(bundle['review']['reviewedAt']) <= observed <= now and
                 (now-observed).total_seconds() <= 60, 'Live cloud observation stale or precedes review.')
 
@@ -111,8 +111,13 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
         # same-backend locks immediately before returning to PATCH transport.
         validate_source()
         verify_bundle(bundle, **proof_trust, now=clock())
-        if v2:client.assert_write_barrier()
-        if v2:cloud_fresh(final)
+        if v2:
+            client.assert_write_barrier()
+            # No further I/O after this final shared time decision. Even the
+            # lock inspection can outlive the approved window/proof age.
+            send_now=clock()
+            verify_bundle(bundle, **proof_trust, now=send_now)
+            cloud_fresh(final,now=send_now)
     result={'decision':'live_preflight_verified','method':METHOD,'proofHash':trust['approved_hash'],
             'liveConfigurationVerified':True,'activationExecuted':False,'checkOnly':not execute,
             'acceptedGateSha':accepted_gate,'approvedConfigurationHash':config_hash,
