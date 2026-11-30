@@ -81,4 +81,33 @@ class LocalDatabaseBarrier(unittest.TestCase):
                 self.client.freeze_cursor=None
                 cur.execute('ROLLBACK')
 
+    def test_RG16_live_reader_and_gate_distinguish_additions_from_missing_ids(self):
+        # Exercise the production SELECT and gate against a disposable real DB,
+        # not a prose attestation. All Google capabilities remain local doubles.
+        from test_live_release_v2 import inputs_v2,repin,NOW
+        from live_release_gate import evaluate_live_release
+        b,t,c=inputs_v2()
+        b['request']['database']=self.name
+        b['readback']['target']['database']=self.name
+        b['currentProof']['target']['database']=self.name
+        history=b['historicalEvidence']
+        history['fence']['body']['proof']['target']['database']=self.name
+        history['workflow']['body']['target']['database']=self.name
+        history['workflow']['body']['registrationIdsBefore']=['1']
+        history['workflow']['body']['registrationIdsAfter']=['1']
+        repin(b,t)
+        c.registration_persistence=self.client.registration_persistence
+        with self.local() as cur:cur.execute('INSERT INTO public.registrations VALUES (1),(2)')
+        observed=self.client.registration_persistence(b['request'],['1'])
+        self.assertEqual(observed['presentIds'],['1']);self.assertEqual(observed['totalCount'],2)
+        self.assertFalse(evaluate_live_release(b,t,c,clock=lambda:NOW)['activationExecuted'])
+        with self.local() as cur:
+            cur.execute('DELETE FROM public.registrations WHERE id=1')
+            cur.execute('INSERT INTO public.registrations VALUES (3)')
+        observed=self.client.registration_persistence(b['request'],['1'])
+        self.assertEqual(observed['presentIds'],[]);self.assertEqual(observed['totalCount'],2)
+        with self.assertRaisesRegex(ValueError,'Historical registration IDs missing'):
+            evaluate_live_release(b,t,c,clock=lambda:NOW)
+        self.assertNotIn('activate',c.calls)
+
 if __name__=='__main__':unittest.main(verbosity=2)

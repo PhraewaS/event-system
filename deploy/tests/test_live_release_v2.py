@@ -59,6 +59,13 @@ class V2Client(Client):
         self.calls.append('authorization')
         if self.auth_hook:self.auth_hook(self)
         return self.authorization,'synthetic-operator'
+    def registration_persistence(self,target,expected_ids):
+        self.calls.append('persistence')
+        return {'instance':target['instance_connection_name'],'database':target['database'],
+            'expectedIds':sorted(expected_ids),'presentIds':sorted(expected_ids),'totalCount':len(expected_ids)}
+    def activate(self,target,observation,*,authorize_now,token_operator=None):
+        if token_operator!='synthetic-operator':raise AssertionError('PATCH operator not bound to approval')
+        return super().activate(target,observation,authorize_now=authorize_now)
 
 
 def inputs_v2():
@@ -305,17 +312,18 @@ class ReleaseV2(unittest.TestCase):
         for mode in ('authorization','maintenance','clock'):
             b,t,c=inputs_v2();real=GoogleLiveReleaseClient();real.bind_target(b['request']);timer=[NOW]
             real.opener.open=Mock()
+            real.verify_patch_token_operator=Mock()
             def token():
                 if mode=='authorization':c.authorization['windowEnd']=stamp(1)
                 if mode=='maintenance':c.maintenance_changes={'observedIngress':'INGRESS_TRAFFIC_ALL'}
                 if mode=='clock':timer[0]=NOW+timedelta(hours=1)
                 return 'synthetic-token'
             real.token=token
-            def activate(target,observation,*,authorize_now):
+            def activate(target,observation,*,authorize_now,token_operator=None):
                 body={'name':target['service'],'etag':'etag','template':{'revision':'','containers':[]},
                     'traffic':[{'type':'TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST','percent':100}]}
                 return real.request('https://run.googleapis.com/v2/'+target['service']+'?updateMask=template.containers%2Ctemplate.revision%2Ctraffic',
-                                    method='PATCH',body=body,pre_send=authorize_now)
+                                    method='PATCH',body=body,pre_send=authorize_now,token_operator=token_operator)
             c.activate=activate
             with self.assertRaises(ValueError):evaluate_live_release(b,t,c,execute=True,clock=lambda:timer[0])
             real.opener.open.assert_not_called();self.assertFalse(real.mutation_may_have_started)

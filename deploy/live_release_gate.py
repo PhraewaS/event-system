@@ -52,6 +52,22 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
         source=client.execution_source()
         require(source == {'sha':accepted_gate,'clean':True}, 'Dirty or unaccepted execution source.')
 
+    def cloud_fresh(cloud):
+        observed=instant(cloud.get('observedAt'));now=clock()
+        require(instant(bundle['review']['reviewedAt']) <= observed <= now and
+                (now-observed).total_seconds() <= 60, 'Live cloud observation stale or precedes review.')
+
+    def persistence():
+        if not v2:return
+        ids=sorted(bundle['historicalEvidence']['workflow']['body']['registrationIdsAfter'])
+        report=client.registration_persistence(target,ids)
+        require(isinstance(report,dict) and set(report)=={'instance','database','expectedIds','presentIds','totalCount'},
+                'Current persistence observation required.')
+        require(report['instance']==target['instance_connection_name'] and report['database']==target['database']
+                and report['expectedIds']==ids and report['presentIds']==ids
+                and type(report['totalCount']) is int and report['totalCount']>=len(ids),
+                'Historical registration IDs missing or persistence observation mismatched.')
+
     def observe():
         verify_bundle(bundle, **proof_trust, now=clock())
         validate_source()
@@ -59,9 +75,7 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
         require(cloud.get('cloudFieldsMatch') is True and cloud.get('readOnly') is True and
                 cloud.get('releaseActivationAllowed') is False, 'Authoritative cloud observation failed.')
         require(cloud.get('configReviewHash') == config_hash, 'Full cloud configuration differs from approved content.')
-        observed=instant(cloud.get('observedAt'))
-        require(instant(bundle['review']['reviewedAt']) <= observed <= clock() and
-                (clock()-observed).total_seconds() <= 60, 'Live cloud observation stale or precedes review.')
+        cloud_fresh(cloud)
         facts=cloud.get('observed',{})
         require(all(isinstance(facts.get(k),str) and facts[k] for k in
                     ('serviceEtag','serviceUid','jobEtag','jobUid','servingRevision')), 'Cloud identity/concurrency facts missing.')
@@ -76,10 +90,12 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
         profile=historical_proof['migrationProfile']
         require(all(sql.get('migrationProfile',{}).get(k) == profile[k] for k in ('ownerRole','set','admin','inherit')),
                 'Controlled migration profile changed.')
+        persistence()
         validate_source()
         verify_bundle(bundle, **proof_trust, now=clock())
         maintenance()
         execution_approval()
+        if v2:cloud_fresh(cloud)
         return cloud
 
     execution_approval()
@@ -96,6 +112,7 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
         validate_source()
         verify_bundle(bundle, **proof_trust, now=clock())
         if v2:client.assert_write_barrier()
+        if v2:cloud_fresh(final)
     result={'decision':'live_preflight_verified','method':METHOD,'proofHash':trust['approved_hash'],
             'liveConfigurationVerified':True,'activationExecuted':False,'checkOnly':not execute,
             'acceptedGateSha':accepted_gate,'approvedConfigurationHash':config_hash,
@@ -111,11 +128,13 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
         require(final['observed'] == initial['observed'] and final['configReviewHash'] == initial['configReviewHash'],
                 'Configuration changed between preflight and execution.')
         try:
-            outcome=client.activate(target,final,authorize_now=authorize_send)
+            token_binding={} if not v2 else {'token_operator':bundle['currentProof']['operator']}
+            outcome=client.activate(target,final,authorize_now=authorize_send,**token_binding)
             require(outcome.get('verified') is True and isinstance(outcome.get('revision'),str)
                     and outcome['revision'].startswith(target['service']+'/revisions/'), 'Activation result unknown or mismatched.')
             client.assert_write_barrier()
             maintenance()
+            if v2:client.assert_write_barrier()
         except (Exception, KeyboardInterrupt):
             # Never automatically release our data barrier merely because a
             # PATCH timed out or a postcheck failed. The real client waits under
@@ -129,8 +148,16 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
                         if v2:
                             # A known disabled state alone is not enough to
                             # release a barrier while external isolation is lost.
-                            try:maintenance()
+                            maintenance_ok=False
+                            try:
+                                maintenance()
+                                maintenance_ok=True
                             except Exception:
+                                pass
+                            # The final metadata read can outlive the SQL backend.
+                            # Missing locks are a critical outcome, never success.
+                            client.assert_write_barrier()
+                            if not maintenance_ok:
                                 time.sleep(2)
                                 continue
                         break
