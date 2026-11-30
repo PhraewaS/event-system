@@ -2,6 +2,8 @@
 
 30 November 2026 · Issue #8 · Author `guluJa` · Requested reviewer `PhraewaS`.
 
+Latest correction: [PR #98 review disposition, exact-token binding, final freshness/lock checks and real RG-16 regression](release-gate-v2-review98.md). Original evidence below retains its assessed version; new results are recorded separately rather than silently replacing it.
+
 ## Accepted contract before code
 
 [PR #97](https://github.com/PhraewaS/event-system/pull/97) approved `bf24c08` at 19:27:24 UTC+7 and merged as `eb828685257e9718efe9c501de23e2b44ee4244f` at 19:28:11. The implementation branch is `codex/sprint2-release-gate-v2`, based on that staging merge. Behavioral RED was committed separately as `7c2a0ad` before implementation: the old coordinator rejects the V2 envelope and the old reader rejects the exact short service identity. These are missing behavior failures, not missing imports or setup failures.
