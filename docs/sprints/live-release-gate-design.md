@@ -1,5 +1,7 @@
 # CP-v1 live release gate - implementation plan / Issue #8
 
+> **Proposed amendment 29 November 2026:** [RG-v2](../features/F-05A-release-gate-v2.md) / [RG STS](../tests/release-gate-v2-sts.md) specify two bounded changes to the accepted #96 baseline: short service identity parsing and separate historical/current proof time policy. V2 needs contract review before code; existing LG barrier/recovery/source/mutation restrictions stay unchanged. The dated planning/status text below is retained as history.
+
 28 November 2026. Author `guluJa`; independent review pending. Parent: accepted PR #93 contract sections 3.1/3.2, CP-AC-08 and PR #95 metadata reader. This document versions the test design before the implementation. It does not approve any Cloud operation.
 
 The current metadata reader and offline proof parser remain separate components. A new operator-only coordinator composes them with instance-bound, read-only SQL observations, an authoritative image-tag/digest lookup, and independently pinned execution-source/configuration identities. JSON proof or a saved successful readback alone must never authorize a service mutation.

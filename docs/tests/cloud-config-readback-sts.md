@@ -1,5 +1,7 @@
 # Cloud config readback — test design before implementation
 
+> **Proposed 29 November amendment:** [RG-01–04](release-gate-v2-sts.md) extend RB-01/08 for exact short `revision.service` IDs while retaining project/resource/metadata safeguards. New tests remain planned; no reader implementation or live-read PASS is claimed by this document PR.
+
 28/11/2026 · #8 · accepted parent contract PR #93 / accepted offline-only boundary PR #94 (173da9f)
 
 Scope: read-only collector for Cloud Run service + serving revision + migration job, SQL instance metadata, executions and Secret Manager version **metadata**. No secret payload access, SQL queries, mutation, dispatch, deploy or activation. CP release hard stop remains unchanged. This implements observation preparation for CP-AC-08, not complete activation integration.
