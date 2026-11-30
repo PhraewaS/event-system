@@ -90,7 +90,16 @@ def validate_target(target):
 
 
 def verify_bundle(bundle, *, approved_hash, accepted_implementation, reviewers,
-                  activation_approved, now=None):
+                  activation_approved, now=None, approved_historical_hashes=None,
+                  approved_config_hash=None, accepted_gate_sha=None):
+    # Explicit dispatch only. A failed/unsupported V2 never falls back to V1.
+    if isinstance(bundle, dict) and 'schemaVersion' in bundle:
+        from release_proof_v2 import SCHEMA, verify_v2
+        require(bundle['schemaVersion'] == SCHEMA, 'Unsupported release schema.')
+        return verify_v2(bundle, approved_hash=approved_hash, accepted_implementation=accepted_implementation,
+                         reviewers=reviewers, activation_approved=activation_approved, now=now,
+                         approved_historical_hashes=approved_historical_hashes,
+                         approved_config_hash=approved_config_hash, accepted_gate_sha=accepted_gate_sha)
     require(activation_approved is True, 'Explicit activation decision approval required.')
     require(isinstance(bundle, dict) and set(bundle) == {'proof', 'review', 'readback', 'request'}, 'Invalid evidence envelope.')
     proof, review, readback, request = (bundle[k] for k in ('proof', 'review', 'readback', 'request'))

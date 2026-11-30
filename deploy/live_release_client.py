@@ -14,12 +14,13 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
 from contextlib import contextmanager
 from pathlib import Path
-from verify_credential_fence import validate_target
+from verify_credential_fence import validate_target, load_json, canonical_hash, require
 
 ROOT=Path(__file__).resolve().parents[1]
 TABLES=('events','login_rate_limits','registrations','schema_migrations','session','users')
@@ -30,7 +31,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class GoogleLiveReleaseClient:
-    def __init__(self):
+    def __init__(self, *, approval_path=None, approval_hash=None, operator=None):
         self.connector=None
         self.target=None
         self.mutation_may_have_started=False
@@ -39,6 +40,43 @@ class GoogleLiveReleaseClient:
         self.activation_operation=None
         self.activation_operation_settled=False
         self.opener=urllib.request.build_opener(NoRedirect())
+        self.approval_path=approval_path
+        self.approval_hash=approval_hash
+        self.operator=operator
+
+    def execution_authorization(self):
+        # A separate operator-selected, hash-pinned local authorization artifact.
+        # Re-read at every boundary: replacement/revocation cannot replay a receipt.
+        if not self.approval_path:raise ValueError('Trusted operator execution approval required.')
+        document=load_json(self.approval_path)
+        require(canonical_hash(document)==self.approval_hash, 'Execution authorization changed/revoked.')
+        executable='gcloud.cmd' if os.name=='nt' else 'gcloud'
+        active=self.command([executable,'config','get-value','account','--quiet','--verbosity=error'])
+        require(active==self.operator, 'Actual operator account differs from approval.')
+        return document,active
+
+    def external_maintenance(self,target,policy):
+        """Authoritative fixed-endpoint GET; never sets ingress or trusts active=true."""
+        from release_proof_v2 import validate_maintenance_policy
+        validate_maintenance_policy(policy,target);self.bind_target(target)
+        service=self.request('https://run.googleapis.com/v2/'+target['service'])
+        require(service.get('name')==target['service'] and service.get('uid')==policy['serviceUid']
+                and service.get('ingress')==policy['requiredIngress'], 'Maintenance identity/ingress lost or unknown.')
+        require(service.get('reconciling',False) is False and service.get('generation')==service.get('observedGeneration')
+                and isinstance(service.get('generation'),str) and bool(service['generation']) and bool(service.get('etag'))
+                and service.get('terminalCondition',{}).get('state')=='CONDITION_SUCCEEDED', 'Maintenance service not stable.')
+        # This initial policy supports only the authoritative service URLs. A
+        # custom/extra route requires a separately reviewed maintenance adapter.
+        routes=service.get('urls',[service.get('uri')])
+        require(isinstance(routes,list) and routes and all(isinstance(v,str) and v for v in routes)
+                and service.get('uri') in routes and set(routes)==set(policy['coveredRoutes']), 'Maintenance route coverage unknown.')
+        for field in ('traffic','trafficStatuses'):
+            traffic=service.get(field)
+            require(isinstance(traffic,list) and len(traffic)==1 and traffic[0].get('percent')==100
+                    and not traffic[0].get('tag'), 'Maintenance route/tag coverage changed.')
+        return {'observedAt':datetime.now(timezone.utc).isoformat(),'service':target['service'],
+                'serviceUid':service['uid'],'requiredIngress':policy['requiredIngress'],
+                'observedIngress':service['ingress'],'coveredRoutes':sorted(routes)}
 
     def bind_target(self,target):
         validate_target(target)

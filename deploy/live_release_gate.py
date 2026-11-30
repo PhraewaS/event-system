@@ -8,20 +8,45 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from verify_credential_fence import METHOD, instant, load_json, require, verify_bundle
+from release_proof_v2 import SCHEMA, verify_execution_approval
 
 
 def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
     require(type(execute) is bool, 'Invalid execution mode.')
     clock = clock or (lambda: datetime.now(timezone.utc))
     proof_trust = {k: trust[k] for k in ('approved_hash','accepted_implementation','reviewers','activation_approved')}
+    v2=isinstance(bundle,dict) and bundle.get('schemaVersion')==SCHEMA
+    if v2:
+        proof_trust.update({k:trust.get(k) for k in ('approved_historical_hashes','approved_config_hash','accepted_gate_sha')})
     accepted_gate = trust.get('accepted_gate_sha','')
     config_hash = trust.get('approved_config_hash','')
     require(re.fullmatch(r'[0-9a-f]{40}', accepted_gate or ''), 'Accepted gate source required.')
     require(re.fullmatch(r'sha256:[0-9a-f]{64}', config_hash or ''), 'Independent full-configuration approval required.')
     verify_bundle(bundle, **proof_trust, now=clock())
     target = bundle['request']
+    historical_proof=bundle['historicalEvidence']['fence']['body']['proof'] if v2 else bundle['proof']
+
+    def maintenance():
+        if not v2:return
+        policy=bundle['currentProof']['maintenancePolicy']
+        report=client.external_maintenance(target,policy)
+        require(isinstance(report,dict) and set(report)=={'observedAt','service','serviceUid','requiredIngress','observedIngress','coveredRoutes'},
+                'Authoritative maintenance observation required.')
+        require(report['service']==target['service'] and report['serviceUid']==policy['serviceUid']
+                and report['requiredIngress']==report['observedIngress']==policy['requiredIngress']
+                and isinstance(report['coveredRoutes'],list) and sorted(report['coveredRoutes'])==sorted(policy['coveredRoutes']),
+                'External maintenance lost or unknown; locks are insufficient.')
+        observed=instant(report['observedAt']);now=clock()
+        require(instant(bundle['review']['reviewedAt'])<=observed<=now and (now-observed).total_seconds()<=60,
+                'External maintenance observation stale/unknown.')
+
+    def execution_approval():
+        if not v2 or not execute:return
+        authorization,operator=client.execution_authorization()
+        verify_execution_approval(bundle,trust,authorization,source=client.execution_source(),operator=operator,now=clock())
 
     def validate_source():
         source=client.execution_source()
@@ -46,24 +71,36 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
                 and sql.get('roles') == target['roles'], 'Live SQL instance/database/role OID binding differs.')
         require(sql.get('replacementProfilesVerified') is True, 'Replacement SQL authority/isolation unverified.')
         require(type(sql.get('oldSessionCount')) is int and sql['oldSessionCount'] == 0, 'Old SQL sessions remain or are unknown.')
-        require(sql.get('oldRoleAttributes') == bundle['proof']['oldRoleAttributes'] and
-                sql.get('oldMemberships') == bundle['proof']['oldMemberships'], 'Old SQL attributes/memberships changed.')
-        profile=bundle['proof']['migrationProfile']
+        require(sql.get('oldRoleAttributes') == historical_proof['oldRoleAttributes'] and
+                sql.get('oldMemberships') == historical_proof['oldMemberships'], 'Old SQL attributes/memberships changed.')
+        profile=historical_proof['migrationProfile']
         require(all(sql.get('migrationProfile',{}).get(k) == profile[k] for k in ('ownerRole','set','admin','inherit')),
                 'Controlled migration profile changed.')
         validate_source()
         verify_bundle(bundle, **proof_trust, now=clock())
+        maintenance()
+        execution_approval()
         return cloud
 
+    execution_approval()
+    maintenance()
     initial=observe()
     def authorize_send():
         validate_source()
         verify_bundle(bundle, **proof_trust, now=clock())
         client.assert_write_barrier()
+        execution_approval()
+        maintenance()
+        # Maintenance/authorization reads may take time; repeat clock/source and
+        # same-backend locks immediately before returning to PATCH transport.
+        validate_source()
+        verify_bundle(bundle, **proof_trust, now=clock())
+        if v2:client.assert_write_barrier()
     result={'decision':'live_preflight_verified','method':METHOD,'proofHash':trust['approved_hash'],
             'liveConfigurationVerified':True,'activationExecuted':False,'checkOnly':not execute,
             'acceptedGateSha':accepted_gate,'approvedConfigurationHash':config_hash,
             'scope':'LIVE_RELEASE_PREFLIGHT_WITH_REVIEWED_HISTORICAL_ATTESTATIONS'}
+    if v2:result.update(schemaVersion=SCHEMA,externalMaintenanceVerified=True)
     if not execute:
         return result
     # Unlike a saved preflight receipt, this observation cannot be replayed into
@@ -78,6 +115,7 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
             require(outcome.get('verified') is True and isinstance(outcome.get('revision'),str)
                     and outcome['revision'].startswith(target['service']+'/revisions/'), 'Activation result unknown or mismatched.')
             client.assert_write_barrier()
+            maintenance()
         except (Exception, KeyboardInterrupt):
             # Never automatically release our data barrier merely because a
             # PATCH timed out or a postcheck failed. The real client waits under
@@ -88,6 +126,13 @@ def evaluate_live_release(bundle, trust, client, *, execute=False, clock=None):
                 while True:
                     try:
                         client.wait_until_disabled(target)
+                        if v2:
+                            # A known disabled state alone is not enough to
+                            # release a barrier while external isolation is lost.
+                            try:maintenance()
+                            except Exception:
+                                time.sleep(2)
+                                continue
                         break
                     except KeyboardInterrupt:
                         continue
@@ -110,7 +155,24 @@ def configuration_from_environment(env):
            'activation_approved':env.get('CP_ACTIVATION_APPROVED') == 'true',
            'accepted_gate_sha':env['CP_ACCEPTED_RELEASE_GATE_SHA'],
            'approved_config_hash':env['CP_APPROVED_CONFIG_SHA256']}
-    verify_bundle(bundle, **{k:v for k,v in trust.items() if k not in ('accepted_gate_sha','approved_config_hash')})
+    v2=isinstance(bundle,dict) and bundle.get('schemaVersion')==SCHEMA
+    if v2:
+        # Private operator context, not a new hosted workflow input or GitHub variable.
+        # Pins must come from actual independent review, never copied from bundle.
+        from pathlib import Path
+        pin_path=Path(env['CP_V2_TRUST_PATH']).resolve()
+        require(not pin_path.is_relative_to(Path(__file__).resolve().parents[1]), 'Trusted context must be outside checkout.')
+        pins=load_json(pin_path)
+        require(isinstance(pins,dict) and set(pins)=={'historicalHashes','executionApprovers'}, 'Invalid trusted V2 context.')
+        trust['approved_historical_hashes']=pins['historicalHashes']
+        require(isinstance(pins['executionApprovers'],list) and pins['executionApprovers']
+                and all(isinstance(v,str) and v for v in pins['executionApprovers']), 'Authorized approver identities required.')
+        trust['execution_approvers']=pins['executionApprovers']
+        if execute=='true':
+            trust['approved_execution_hash']=env['CP_EXECUTION_APPROVAL_SHA256']
+    proof_keys=('approved_hash','accepted_implementation','reviewers','activation_approved')
+    if v2:proof_keys+=('approved_historical_hashes','accepted_gate_sha','approved_config_hash')
+    verify_bundle(bundle, **{k:trust[k] for k in proof_keys})
     t=bundle['request']
     region=t['instance_connection_name'].split(':')[1]
     require(env.get('PROJECT_ID') == t['project'] and env.get('REGION') == region and
@@ -125,7 +187,16 @@ def main():
     # Validate proof/mode/request before constructing any authenticated client.
     bundle,trust,execute=configuration_from_environment(os.environ)
     from live_release_client import GoogleLiveReleaseClient
-    with GoogleLiveReleaseClient() as client:
+    kwargs={}
+    if bundle.get('schemaVersion')==SCHEMA and execute:
+        path=os.path.realpath(os.environ['CP_EXECUTION_APPROVAL_PATH'])
+        from pathlib import Path
+        root=Path(__file__).resolve().parents[1]
+        require(not Path(path).is_relative_to(root), 'Private authorization must be outside checkout.')
+        digest=os.environ['CP_EXECUTION_APPROVAL_SHA256'];operator=os.environ['CP_OPERATOR_IDENTITY']
+        require(re.fullmatch(r'sha256:[0-9a-f]{64}',digest), 'Trusted execution approval hash required.')
+        kwargs={'approval_path':path,'approval_hash':digest,'operator':operator}
+    with GoogleLiveReleaseClient(**kwargs) as client:
         result=evaluate_live_release(bundle,trust,client,execute=execute)
     print(json.dumps(result,sort_keys=True))
 
