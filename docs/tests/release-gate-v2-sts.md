@@ -1,6 +1,6 @@
 # RG-v2 STS — service identity and historical/current proof
 
-29 November 2026 · revised 30 November following PR #97 review · `guluJa` / requested reviewer `PhraewaS` · [Contract](../features/F-05A-release-gate-v2.md) · #8 · **All RG-01–22 planned, not executed**.
+29 November 2026 · revised 30 November following PR #97 review · `guluJa` / requested reviewer `PhraewaS` · [Contract](../features/F-05A-release-gate-v2.md) · #8 · **At design approval, all RG-01–22 were planned, not executed.** Subsequent [implementation/test mapping and actual results](../sprints/release-gate-v2-implementation.md) are recorded separately; the design index preserves its original planned status.
 
 ## Fixtures and oracle
 
@@ -35,10 +35,21 @@ Boundary clocks use exact instants; hold all unrelated freshness/window constrai
 | RG-21 / 05 | Trusted approval + coordinator ordering unit | Exact authorized execution record outside envelope; vary one target/current/history/config hash, accepted execution SHA, operator or window endpoint; missing/untrusted/revoked/unknown record, decision-only approval, future approvedAt or partially overlapping window. Repeat mismatch at entry, under barrier and after token retrieval before send; all other gates including maintenance and six locks pass | Valid record permits only the ordinary single conditional path in the mock. Each mismatch rejects before PATCH; copying submitted hashes or setting execution flags cannot confer trust. Window endpoints must exactly match; approval before window start is allowed only when execution is inside that window |
 | RG-22 / 05 | Maintenance metadata transport + coordinator ordering unit | Exact pinned internal-only service policy/UID/route coverage; maintenance valid at check-only then lost/unknown at execution entry, under barrier or after token retrieval before send, while six locks remain held. Also vary age exactly 60s vs +1ms, future timestamp, API failure, resource/UID/policy/route mismatch, pending state or submitted active=true; lose maintenance after possible send/before success | Fresh authoritative GET-only check is required at each boundary, including a new pre-send read; exact 60s allowed, stale/future/unknown/mismatch rejected. Pre-send loss yields zero PATCH despite locks; no ingress mutation or sensitive logging. Post-send loss cannot report success or auto-release barrier; retain barrier when possible and follow RG-20/#96 exact-operation recovery. Check-only does not require an execution record |
 
+## PR #98 implementation clarifications (same RG IDs)
+
+The accepted AC and RG-01–22 identifiers remain unchanged. [Review #98 disposition and results](../sprints/release-gate-v2-review98.md) add focused executable checks:
+
+| Existing IDs | Concrete regression |
+| --- | --- |
+| RG-21 | R9801: exact PATCH bearer is checked against authoritative Google UserInfo and the approved operator; mismatch/unverified/missing identity fails before PATCH, same-token positive and redaction checks. A selected gcloud label is insufficient. |
+| RG-11/19/21 | R9802: snapshot age crosses 60s during final SQL, token identity lookup or final maintenance; exact 60s allowed and +1ms rejected before PATCH. Maintenance freshness cannot refresh that snapshot. |
+| RG-20/22 | R9803: same-backend lock inspection follows the final maintenance read on success and recovery, including unknown maintenance plus lost locks. Missing locks cannot yield success or a normal safe recovery result. |
+| RG-16 | R9804 and local PostgreSQL test: a tracked old ID remains while new rows are added, then that ID is deleted and another row inserted so total count stays equal. The production SELECT and gate permit the addition but reject the missing ID. This does not equate the current full database hash to an old frozen hash. |
+
 ## Sequence and retained regression
 
 Contract/STS approval precedes new test/code work. Implementation first records meaningful RED for actual short-ID fixture and aged-history/fresh-current positive decision under the old logic; do not count missing imports, fixture errors or setup failures as RED. Add negative/boundary cases above, then GREEN with the same assertions. Keep prior V1, strict fence, WIF-only, metadata pagination/mount/drift, lifecycle business, clean-source and PR #96 recovery tests; update only the explicitly versioned V2 rule. Never delete or weaken an old negative test to conceal a new failure.
 
-Record exact commands, SHA and actual pass/fail/skip per suite; map each RG ID to executable tests and results in the later implementation PR. API fixtures/local integration are not actual GCP acceptance. A future approved live metadata read and check-only preflight are separate evidence and cannot count as activation. No Cloud or SQL test is executed in this contract PR.
+Record exact commands, SHA and actual pass/fail/skip per suite; map each RG ID to executable tests and results in the implementation PR. API fixtures/local integration are not actual GCP acceptance. A future approved live metadata read and check-only preflight are separate evidence and cannot count as activation. No Cloud or SQL test was executed in the contract-only PR #97; later local PostgreSQL implementation results are linked above.
 
 [Machine-readable design index](release-gate-v2-cases.json) contains the same 22 IDs, AC mapping and expected outcomes. It is a design index, not a fake passing envelope or executable runner. [Proposed runbook](../../deploy/release-gate-v2.md).

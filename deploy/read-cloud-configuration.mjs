@@ -76,7 +76,17 @@ export async function collectCloudConfiguration({expected,client,clock=Date.now}
     check(serving===revisionName(expected.pre_activation_revision)&&serving===revisionName(service.latestReadyRevision)&&
       serving===revisionName(service.latestCreatedRevision),'REVISION_DRIFT');
     const revision=await read(()=>client.readRevision(serving));
-    check(revision&&canonical(revision.name)===serving&&canonical(revision.service)===expected.service&&nonempty(revision.uid)&&
+    // Revision.service alone may be the exact short ID in the validated parent.
+    // Never trim, infer a missing identity, or relax other resource parsers.
+    const revisionService=value=>{
+      check(nonempty(value),'RESOURCE_IDENTITY_UNKNOWN');
+      if(!value.includes('/')){
+        check(/^[a-z][a-z0-9-]*$/.test(value)&&value===expected.service.split('/').at(-1),'REVISION_SERVICE_MISMATCH');
+        return expected.service;
+      }
+      return canonical(value);
+    };
+    check(revision&&canonical(revision.name)===serving&&revisionService(revision.service)===expected.service&&nonempty(revision.uid)&&
       revision.reconciling!==true&&Array.isArray(revision.conditions)&&revision.conditions.filter(c=>c.type==='Ready').length===1&&
       revision.conditions.some(c=>c.type==='Ready'&&c.state==='CONDITION_SUCCEEDED'),'REVISION_NOT_READY');
     const job=await read(()=>client.readJob());stableResource(job,expected.job,'JOB');

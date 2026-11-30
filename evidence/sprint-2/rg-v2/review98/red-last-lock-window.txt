@@ -1,0 +1,25 @@
+test_R9801_actual_activate_forwards_approval_operator_to_patch_transport (test_live_release_review98.Review98.test_R9801_actual_activate_forwards_approval_operator_to_patch_transport) ... ok
+test_R9801_missing_unverified_unavailable_identity_never_sends_patch_or_leaks (test_live_release_review98.Review98.test_R9801_missing_unverified_unavailable_identity_never_sends_patch_or_leaks) ... ok
+test_R9801_patch_token_identity_must_match_approval_not_gcloud_label (test_live_release_review98.Review98.test_R9801_patch_token_identity_must_match_approval_not_gcloud_label) ... ok
+test_R9801_same_verified_bearer_is_sent_once_after_identity_check (test_live_release_review98.Review98.test_R9801_same_verified_bearer_is_sent_once_after_identity_check) ... ok
+test_R9802_age_rechecked_after_token_identity_and_final_maintenance (test_live_release_review98.Review98.test_R9802_age_rechecked_after_token_identity_and_final_maintenance) ... ok
+test_R9802_cloud_snapshot_cannot_age_during_final_sql_reads (test_live_release_review98.Review98.test_R9802_cloud_snapshot_cannot_age_during_final_sql_reads) ... ok
+test_R9802_window_expiry_during_last_lock_inspection_stops_before_patch (test_live_release_review98.Review98.test_R9802_window_expiry_during_last_lock_inspection_stops_before_patch) ... FAIL
+test_R9803_lost_lock_during_unknown_maintenance_is_critical_in_recovery (test_live_release_review98.Review98.test_R9803_lost_lock_during_unknown_maintenance_is_critical_in_recovery) ... ok
+test_R9803_recovery_rechecks_lock_after_maintenance_before_release (test_live_release_review98.Review98.test_R9803_recovery_rechecks_lock_after_maintenance_before_release) ... ok
+test_R9803_success_rechecks_lock_after_last_maintenance_read (test_live_release_review98.Review98.test_R9803_success_rechecks_lock_after_last_maintenance_read) ... ok
+test_R9804_RG16_new_rows_allowed_but_lost_historical_id_blocks_live_gate (test_live_release_review98.Review98.test_R9804_RG16_new_rows_allowed_but_lost_historical_id_blocks_live_gate) ... ok
+
+======================================================================
+FAIL: test_R9802_window_expiry_during_last_lock_inspection_stops_before_patch (test_live_release_review98.Review98.test_R9802_window_expiry_during_last_lock_inspection_stops_before_patch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\tests\test_live_release_review98.py", line 135, in test_R9802_window_expiry_during_last_lock_inspection_stops_before_patch
+    with self.assertRaisesRegex(ValueError,'[Ee]xpired|window'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.215s
+
+FAILED (failures=1)

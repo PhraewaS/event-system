@@ -1,0 +1,57 @@
+test_R9801_patch_token_identity_must_match_approval_not_gcloud_label (test_live_release_review98.Review98.test_R9801_patch_token_identity_must_match_approval_not_gcloud_label) ... FAIL
+test_R9802_cloud_snapshot_cannot_age_during_final_sql_reads (test_live_release_review98.Review98.test_R9802_cloud_snapshot_cannot_age_during_final_sql_reads) ... FAIL
+test_R9803_recovery_rechecks_lock_after_maintenance_before_release (test_live_release_review98.Review98.test_R9803_recovery_rechecks_lock_after_maintenance_before_release) ... FAIL
+test_R9803_success_rechecks_lock_after_last_maintenance_read (test_live_release_review98.Review98.test_R9803_success_rechecks_lock_after_last_maintenance_read) ... FAIL
+test_R9804_RG16_new_rows_allowed_but_lost_historical_id_blocks_live_gate (test_live_release_review98.Review98.test_R9804_RG16_new_rows_allowed_but_lost_historical_id_blocks_live_gate) ... FAIL
+
+======================================================================
+FAIL: test_R9801_patch_token_identity_must_match_approval_not_gcloud_label (test_live_release_review98.Review98.test_R9801_patch_token_identity_must_match_approval_not_gcloud_label)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\tests\test_live_release_review98.py", line 42, in test_R9801_patch_token_identity_must_match_approval_not_gcloud_label
+    with self.assertRaisesRegex(ValueError,'[Tt]oken.*identity'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R9802_cloud_snapshot_cannot_age_during_final_sql_reads (test_live_release_review98.Review98.test_R9802_cloud_snapshot_cannot_age_during_final_sql_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\tests\test_live_release_review98.py", line 56, in test_R9802_cloud_snapshot_cannot_age_during_final_sql_reads
+    with self.assertRaisesRegex(ValueError,'[Ss]napshot|[Cc]loud observation stale'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R9803_recovery_rechecks_lock_after_maintenance_before_release (test_live_release_review98.Review98.test_R9803_recovery_rechecks_lock_after_maintenance_before_release)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\tests\test_live_release_review98.py", line 78, in test_R9803_recovery_rechecks_lock_after_maintenance_before_release
+    self.assertEqual(c.calls[last+1],'barrier-checked')
+AssertionError: 'freeze-exit' != 'barrier-checked'
+- freeze-exit
++ barrier-checked
+
+
+======================================================================
+FAIL: test_R9803_success_rechecks_lock_after_last_maintenance_read (test_live_release_review98.Review98.test_R9803_success_rechecks_lock_after_last_maintenance_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\tests\test_live_release_review98.py", line 70, in test_R9803_success_rechecks_lock_after_last_maintenance_read
+    with self.assertRaisesRegex(ValueError,'barrier lost'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_R9804_RG16_new_rows_allowed_but_lost_historical_id_blocks_live_gate (test_live_release_review98.Review98.test_R9804_RG16_new_rows_allowed_but_lost_historical_id_blocks_live_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\tests\test_live_release_review98.py", line 86, in test_R9804_RG16_new_rows_allowed_but_lost_historical_id_blocks_live_gate
+    with self.assertRaisesRegex(ValueError,'[Pp]ersist|historical.*[Ii][Dd]'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.046s
+
+FAILED (failures=5)

@@ -1,0 +1,21 @@
+test_RG05_aged_history_fresh_current_allows_live_decision_not_activation (test_live_release_v2.ReleaseV2.test_RG05_aged_history_fresh_current_allows_live_decision_not_activation) ... ERROR
+
+======================================================================
+ERROR: test_RG05_aged_history_fresh_current_allows_live_decision_not_activation (test_live_release_v2.ReleaseV2.test_RG05_aged_history_fresh_current_allows_live_decision_not_activation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\tests\test_live_release_v2.py", line 79, in test_RG05_aged_history_fresh_current_allows_live_decision_not_activation
+    r = evaluate_live_release(b, t, c, clock=lambda: NOW)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\live_release_gate.py", line 23, in evaluate_live_release
+    verify_bundle(bundle, **proof_trust, now=clock())
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\verify_credential_fence.py", line 95, in verify_bundle
+    require(isinstance(bundle, dict) and set(bundle) == {'proof', 'review', 'readback', 'request'}, 'Invalid evidence envelope.')
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint2-release-gate-v2\deploy\verify_credential_fence.py", line 32, in require
+    raise ValueError(message)
+ValueError: Invalid evidence envelope.
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (errors=1)

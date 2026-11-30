@@ -14,12 +14,13 @@ import re
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 import urllib.error
 import urllib.parse
 import urllib.request
 from contextlib import contextmanager
 from pathlib import Path
-from verify_credential_fence import validate_target
+from verify_credential_fence import validate_target, load_json, canonical_hash, require
 
 ROOT=Path(__file__).resolve().parents[1]
 TABLES=('events','login_rate_limits','registrations','schema_migrations','session','users')
@@ -30,7 +31,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 class GoogleLiveReleaseClient:
-    def __init__(self):
+    def __init__(self, *, approval_path=None, approval_hash=None, operator=None):
         self.connector=None
         self.target=None
         self.mutation_may_have_started=False
@@ -39,6 +40,43 @@ class GoogleLiveReleaseClient:
         self.activation_operation=None
         self.activation_operation_settled=False
         self.opener=urllib.request.build_opener(NoRedirect())
+        self.approval_path=approval_path
+        self.approval_hash=approval_hash
+        self.operator=operator
+
+    def execution_authorization(self):
+        # A separate operator-selected, hash-pinned local authorization artifact.
+        # Re-read at every boundary: replacement/revocation cannot replay a receipt.
+        if not self.approval_path:raise ValueError('Trusted operator execution approval required.')
+        document=load_json(self.approval_path)
+        require(canonical_hash(document)==self.approval_hash, 'Execution authorization changed/revoked.')
+        executable='gcloud.cmd' if os.name=='nt' else 'gcloud'
+        active=self.command([executable,'config','get-value','account','--quiet','--verbosity=error'])
+        require(active==self.operator, 'Actual operator account differs from approval.')
+        return document,active
+
+    def external_maintenance(self,target,policy):
+        """Authoritative fixed-endpoint GET; never sets ingress or trusts active=true."""
+        from release_proof_v2 import validate_maintenance_policy
+        validate_maintenance_policy(policy,target);self.bind_target(target)
+        service=self.request('https://run.googleapis.com/v2/'+target['service'])
+        require(service.get('name')==target['service'] and service.get('uid')==policy['serviceUid']
+                and service.get('ingress')==policy['requiredIngress'], 'Maintenance identity/ingress lost or unknown.')
+        require(service.get('reconciling',False) is False and service.get('generation')==service.get('observedGeneration')
+                and isinstance(service.get('generation'),str) and bool(service['generation']) and bool(service.get('etag'))
+                and service.get('terminalCondition',{}).get('state')=='CONDITION_SUCCEEDED', 'Maintenance service not stable.')
+        # This initial policy supports only the authoritative service URLs. A
+        # custom/extra route requires a separately reviewed maintenance adapter.
+        routes=service.get('urls',[service.get('uri')])
+        require(isinstance(routes,list) and routes and all(isinstance(v,str) and v for v in routes)
+                and service.get('uri') in routes and set(routes)==set(policy['coveredRoutes']), 'Maintenance route coverage unknown.')
+        for field in ('traffic','trafficStatuses'):
+            traffic=service.get(field)
+            require(isinstance(traffic,list) and len(traffic)==1 and traffic[0].get('percent')==100
+                    and not traffic[0].get('tag'), 'Maintenance route/tag coverage changed.')
+        return {'observedAt':datetime.now(timezone.utc).isoformat(),'service':target['service'],
+                'serviceUid':service['uid'],'requiredIngress':policy['requiredIngress'],
+                'observedIngress':service['ingress'],'coveredRoutes':sorted(routes)}
 
     def bind_target(self,target):
         validate_target(target)
@@ -61,6 +99,27 @@ class GoogleLiveReleaseClient:
         if not token:raise ValueError('Operator login required.')
         return token
 
+    def verify_patch_token_operator(self,access_token,operator):
+        """Inspect the exact PATCH bearer via Google's fixed UserInfo endpoint.
+
+        Never infer bearer identity from gcloud's selected account or a different
+        ID token. Missing email scope/verified identity fails closed. No token in
+        URLs, argv, logs or the returned report; this is not a token refresh.
+        """
+        require(isinstance(operator,str) and bool(operator), 'Approved token operator identity required.')
+        req=urllib.request.Request('https://openidconnect.googleapis.com/v1/userinfo',
+            method='GET',headers={'Authorization':'Bearer '+access_token})
+        try:
+            with self.opener.open(req,timeout=10) as response:
+                raw=response.read(16385)
+            require(len(raw)<=16384, 'Token identity response oversized.')
+            identity=json.loads(raw)
+            require(isinstance(identity,dict) and identity.get('email')==operator
+                    and identity.get('email_verified') is True and isinstance(identity.get('sub'),str)
+                    and bool(identity['sub']), 'Patch token identity differs from approved operator or is unverified.')
+        except Exception:
+            raise ValueError('Patch token identity unavailable, unverified or mismatched.') from None
+
     def execution_source(self):
         sha=self.command(['git','rev-parse','HEAD'])
         # Include staged, unstaged and untracked non-ignored files. Private proof
@@ -68,7 +127,7 @@ class GoogleLiveReleaseClient:
         dirty=self.command(['git','status','--porcelain','--untracked-files=all'])
         return {'sha':sha,'clean':not dirty}
 
-    def request(self,url,*,body=None,method='GET',secret_resource=None,pre_send=None):
+    def request(self,url,*,body=None,method='GET',secret_resource=None,pre_send=None,token_operator=None):
         if self.target is None:raise ValueError('Fixed target required before authentication.')
         t=self.target;region=t['instance_connection_name'].split(':')[1]
         run='https://run.googleapis.com/v2/'
@@ -87,8 +146,17 @@ class GoogleLiveReleaseClient:
                      '/secrets/gather-database-url/' not in secret_resource and
                      url=='https://secretmanager.googleapis.com/v1/'+secret_resource+':access')
         if not allowed:raise ValueError('Endpoint not allowed.')
+        require(token_operator is None or (method=='PATCH' and isinstance(token_operator,str) and bool(token_operator)),
+                'Token identity binding is scoped to PATCH.')
+        if method=='PATCH':require(callable(pre_send), 'Fresh pre-send authorization required.')
+        access_token=self.token()
+        if method=='PATCH':
+            expected=token_operator if token_operator is not None else self.operator
+            if expected is not None:
+                if self.operator is not None:require(self.operator==expected, 'Configured operator differs from approval.')
+                self.verify_patch_token_operator(access_token,expected)
         req=urllib.request.Request(url,data=None if body is None else json.dumps(body).encode('utf-8'),
-            method=method,headers={'Authorization':'Bearer '+self.token(),'Content-Type':'application/json'})
+            method=method,headers={'Authorization':'Bearer '+access_token,'Content-Type':'application/json'})
         if method=='PATCH':
             if not callable(pre_send):raise ValueError('Fresh pre-send authorization required.')
             pre_send()  # after token retrieval/metadata latency, immediately before sending
@@ -96,6 +164,20 @@ class GoogleLiveReleaseClient:
         try:
             with self.opener.open(req,timeout=25) as response:return json.load(response)
         except urllib.error.HTTPError as error:raise ValueError('Google operation rejected: HTTP '+str(error.code)) from None
+
+    def registration_persistence(self,target,expected_ids):
+        """Read historical journey IDs in one snapshot; extra normal rows are allowed."""
+        self.bind_target(target)
+        require(isinstance(expected_ids,list) and expected_ids and all(isinstance(v,str) and v for v in expected_ids)
+                and len(set(expected_ids))==len(expected_ids), 'Historical registration IDs required.')
+        with self.connection(target,'runtime') as cur:
+            cur.execute('BEGIN READ ONLY')
+            cur.execute("SELECT count(*),COALESCE(array_agg(id::text) FILTER (WHERE id::text = ANY(%s)),ARRAY[]::text[]) FROM public.registrations",
+                        (expected_ids,))
+            count,present=cur.fetchone()
+            cur.execute('ROLLBACK')
+        return {'instance':target['instance_connection_name'],'database':target['database'],
+                'expectedIds':sorted(expected_ids),'presentIds':sorted(present),'totalCount':count}
 
     def cloud_configuration(self,target):
         self.bind_target(target)
@@ -305,7 +387,7 @@ class GoogleLiveReleaseClient:
             try:time.sleep(2)
             except KeyboardInterrupt:continue
 
-    def activate(self,target,observation,*,authorize_now):
+    def activate(self,target,observation,*,authorize_now,token_operator=None):
         if not callable(authorize_now):raise ValueError('Fresh execution authorization required.')
         if self.baseline_service is not None or self.activation_operation is not None or self.mutation_may_have_started:
             raise ValueError('One activation attempt per operator client; no automatic retry.')
@@ -321,7 +403,8 @@ class GoogleLiveReleaseClient:
         body={'name':target['service'],'etag':service['etag'],'template':{'containers':containers,'revision':''},
               'traffic':[{'type':'TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST','percent':100}]}
         self.baseline_service=copy.deepcopy(service)
-        op=self.request(url+'?updateMask=template.containers%2Ctemplate.revision%2Ctraffic',method='PATCH',body=body,pre_send=authorize_now)
+        token_binding={} if token_operator is None else {'token_operator':token_operator}
+        op=self.request(url+'?updateMask=template.containers%2Ctemplate.revision%2Ctraffic',method='PATCH',body=body,pre_send=authorize_now,**token_binding)
         self.record_activation_operation(target,op)
         deadline=time.monotonic()+180
         while not self.activation_operation_settled:

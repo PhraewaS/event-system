@@ -1,0 +1,114 @@
+{
+  "observedAt": "2026-11-30T13:22:40.146513+00:00",
+  "reviewPR": 98,
+  "reviewUrl": "https://github.com/PhraewaS/event-system/pull/98#pullrequestreview-6112685915",
+  "reviewedHead": "916fd73d7919de69466c4c87bc35bb6ffe2dd7cb",
+  "disposition": "ACCEPT_ALL_FOUR_REQUESTS",
+  "redTestCommit": "5aeb7be153a2237cc61a48ae6ca6bc0ef3ba40e3",
+  "redBehaviorFailures": 5,
+  "additionalWindowBoundaryRed": {
+    "runtimeCommit": "6d37a90f661bf711f3711ebfafaa660b90628921",
+    "newTestAddedBeforeFix": true,
+    "failures": 1,
+    "log": "red-last-lock-window.txt"
+  },
+  "assessedRuntimeAndTestCommit": "cf0f298c5b6476f6e4e3f11b6843590b3002a849",
+  "sourceChecksums": {
+    "deploy/live_release_client.py": "9eefa49634b098e8b6205461bbc107e10e123cfec6345afba661d6709d61303f",
+    "deploy/live_release_gate.py": "8e51563960b315ca53f1436cfcfe13224bf0d4e027c844fbc5e43b389f45bddc",
+    "deploy/tests/test_live_release_db.py": "b3041427c1c1bb08aea4e59716a15c4077efd0d84cadaadc62e4d6d52259df14",
+    "deploy/tests/test_live_release_v2.py": "58e234b19678b40eaa502ad615d8d59c85d4fa5c45beea24580c18031bbd8338",
+    "deploy/tests/test_live_release_review98.py": "93950e9f16208674a7a9d324d3360e07648f5f6625ce436d2b0b8c4785139704"
+  },
+  "checksumFormat": "SHA256 of Git-blob bytes; logs UTF-8/LF with final blank lines normalized",
+  "pythonSuites": [
+    {
+      "command": "python -m unittest discover -s deploy/tests -p 'test_*credential*.py' -v",
+      "assessedCommit": "cf0f298c5b6476f6e4e3f11b6843590b3002a849",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "log": "green-credentials.txt"
+    },
+    {
+      "command": "python -m unittest discover -s deploy/tests -p 'test_live_release*.py' -v",
+      "assessedCommit": "cf0f298c5b6476f6e4e3f11b6843590b3002a849",
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0,
+      "log": "green-live.txt"
+    },
+    {
+      "command": "python -m unittest discover -s deploy/tests -p 'test_lifecycle_release.py' -v",
+      "assessedCommit": "cf0f298c5b6476f6e4e3f11b6843590b3002a849",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "log": "green-dispatch.txt"
+    }
+  ],
+  "pythonTotals": {
+    "passed": 100,
+    "failed": 0,
+    "skipped": 0
+  },
+  "node": {
+    "command": "npm test -- --reporter=verbose",
+    "assessedCommit": "6d37a90f661bf711f3711ebfafaa660b90628921",
+    "sourceUnchangedAtLatestAssessedCommit": true,
+    "filesPassed": 22,
+    "passed": 248,
+    "failed": 0,
+    "skipped": 0,
+    "log": "green-node.txt"
+  },
+  "build": {
+    "command": "npm run build",
+    "NODE_ENV": "production",
+    "assessedCommit": "cf0f298c5b6476f6e4e3f11b6843590b3002a849",
+    "passed": true,
+    "log": "build.txt"
+  },
+  "trace": [
+    {
+      "review": "token identity",
+      "sts": [
+        "RG-21"
+      ],
+      "tests": "test_live_release_review98.py / R9801: actual activate forwarding, exact bearer, wrong/unknown identity, redaction"
+    },
+    {
+      "review": "final snapshot age",
+      "sts": [
+        "RG-11",
+        "RG-19",
+        "RG-21"
+      ],
+      "tests": "same file / R9802: SQL, identity and maintenance latency; exact 60s/+1ms; window expiry during final lock inspection"
+    },
+    {
+      "review": "post-maintenance locks",
+      "sts": [
+        "RG-20",
+        "RG-22"
+      ],
+      "tests": "same file / R9803: successful path and recovery; unavailable maintenance with lost lock"
+    },
+    {
+      "review": "new rows versus lost old ID",
+      "sts": [
+        "RG-16"
+      ],
+      "tests": "same file / R9804; test_live_release_db.py::test_RG16_live_reader_and_gate_distinguish_additions_from_missing_ids (actual local SQL and coordinator)"
+    }
+  ],
+  "scope": "Google/identity transport uses local doubles only; disposable PostgreSQL 17 at loopback 127.0.0.1:55488; never Cloud SQL",
+  "hostedCI": "see current PR98 head checks; not included in local test counts",
+  "realIdentityAcceptance": "not run",
+  "browserE2E": "retained hosted CI suite, not run locally",
+  "deploymentPerformed": false,
+  "realDatabaseChanged": false,
+  "realCredentialsOrSessionsChanged": false,
+  "lifecycleActivated": false,
+  "githubVariablesOrWifShaChanged": false
+}
