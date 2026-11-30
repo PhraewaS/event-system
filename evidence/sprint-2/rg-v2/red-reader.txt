@@ -30,4 +30,3 @@ AssertionError: expected false to be true // Object.is equality
       Tests  1 failed (1)
    Start at  19:32:11
    Duration  722ms (transform 49%, import 28%, tests 16%, worker 7%)
-

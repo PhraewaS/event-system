@@ -1,10 +1,10 @@
 # F-05A — Release gate amendment RG-v2
 
-29 November 2026 · Issue [#8](https://github.com/PhraewaS/event-system/issues/8) · Author `guluJa` · Requested reviewer `PhraewaS` · **Proposed contract/STS; not accepted or implemented**.
+29 November 2026 · Issue [#8](https://github.com/PhraewaS/event-system/issues/8) · Author `guluJa` · Reviewer `PhraewaS` · **Contract/STS accepted at bf24c08 in PR #97 before implementation.** Later [implementation and verification status](../sprints/release-gate-v2-implementation.md) is recorded separately; actual execution remains unapproved.
 
 Base: `sprint2-staging` / `3e48a9ee89b54b41ca293f04745446527921f320` (PR #96). This amendment changes only the two rules below. The [CP-v1 contract](F-05A-cloudsql-credential-retirement.md), [LG design](../sprints/live-release-gate-design.md), role isolation, exact target binding, barriers and operation recovery remain applicable. No Cloud operation is authorized by review or merge of this document.
 
-**30 November review revision:** address PhraewaS's [review of c836568](https://github.com/PhraewaS/event-system/pull/97#pullrequestreview-6111905394) by specifying bound execution approval and authoritative ongoing external-maintenance checks in §3.4.1–3.4.2 / RG-21–22. These clarify the execution boundary of the proposed time-policy amendment; review/implementation remain pending. [Disposition](../sprints/release-gate-v2-review97.md).
+**30 November review revision:** addressed PhraewaS's [review of c836568](https://github.com/PhraewaS/event-system/pull/97#pullrequestreview-6111905394) by specifying bound execution approval and authoritative ongoing external-maintenance checks in §3.4.1–3.4.2 / RG-21–22. These clarified the execution boundary before the later design approval on bf24c08. [Disposition](../sprints/release-gate-v2-review97.md).
 
 ## 1. Reason, scope and unchanged behavior
 
@@ -117,10 +117,10 @@ Affected next implementation: metadata reader, proof schema/version dispatch, li
 
 ## 5. Definition of Done and evidence status
 
-- [ ] `PhraewaS` substantively reviews this contract/STS, and actual approval/date/accepted commit are recorded before implementation.
-- [ ] Future implementation preserves design commit history; meaningful behavioral RED precedes code and the same assertions pass GREEN. Positive/mismatch/time-boundary cases and inherited guards run with actual counts/SHA.
+- [x] `PhraewaS` substantively reviewed this contract/STS on bf24c08 in PR #97, 30 November 2026 at 19:27:24 UTC+7, before implementation.
+- [x] Local implementation preserves design history; behavioral RED commit 7c2a0ad precedes code, the same assertions pass GREEN, and positive/mismatch/time-boundary/inherited checks have [actual counts and assessed SHA](../../evidence/sprint-2/rg-v2/results.json). This is local verification, not implementation acceptance or cloud activation.
 - [ ] Reviewed implementation integrates into staging, then reviewed main release/CI; execution route and permissions are separately authorized where needed.
 - [ ] Actual proof/config review, approved window and check-only results exist; live gaps remain explicit. Only separate execution approval permits activation.
 - [ ] After authorized activation, cancellation/reactivation/persistence/access acceptance is captured before F-05A/#8 is closed.
 
-Current status: **design only; no RG-v2 automated results, no accepted V2 proof, no config hash certified by the corrected reader, no activation**. Prior real workflow/fence evidence remains valid for its documented scope, not a result of these new planned tests. Deliverable 2 §§3.2/3.4/3.5 require this versioned contract-before-code sequence, honest AC→test→result status, reviewed integration and actual deployed feature evidence; this amendment does not complete Sprint 2 or Sprint 3.
+Status at design approval (PR #97): **design only; no RG-v2 automated results, no accepted V2 proof, no config hash certified by the corrected reader, no activation**. Later local implementation results are linked above without rewriting that historical status. Prior real workflow/fence evidence remains valid for its documented scope. Deliverable 2 §§3.2/3.4/3.5 require this versioned contract-before-code sequence, honest AC→test→result status, reviewed integration and actual deployed feature evidence; this amendment does not complete Sprint 2 or Sprint 3.

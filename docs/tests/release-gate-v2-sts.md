@@ -1,6 +1,6 @@
 # RG-v2 STS — service identity and historical/current proof
 
-29 November 2026 · revised 30 November following PR #97 review · `guluJa` / requested reviewer `PhraewaS` · [Contract](../features/F-05A-release-gate-v2.md) · #8 · **All RG-01–22 planned, not executed**.
+29 November 2026 · revised 30 November following PR #97 review · `guluJa` / requested reviewer `PhraewaS` · [Contract](../features/F-05A-release-gate-v2.md) · #8 · **At design approval, all RG-01–22 were planned, not executed.** Subsequent [implementation/test mapping and actual results](../sprints/release-gate-v2-implementation.md) are recorded separately; the design index preserves its original planned status.
 
 ## Fixtures and oracle
 
@@ -39,6 +39,6 @@ Boundary clocks use exact instants; hold all unrelated freshness/window constrai
 
 Contract/STS approval precedes new test/code work. Implementation first records meaningful RED for actual short-ID fixture and aged-history/fresh-current positive decision under the old logic; do not count missing imports, fixture errors or setup failures as RED. Add negative/boundary cases above, then GREEN with the same assertions. Keep prior V1, strict fence, WIF-only, metadata pagination/mount/drift, lifecycle business, clean-source and PR #96 recovery tests; update only the explicitly versioned V2 rule. Never delete or weaken an old negative test to conceal a new failure.
 
-Record exact commands, SHA and actual pass/fail/skip per suite; map each RG ID to executable tests and results in the later implementation PR. API fixtures/local integration are not actual GCP acceptance. A future approved live metadata read and check-only preflight are separate evidence and cannot count as activation. No Cloud or SQL test is executed in this contract PR.
+Record exact commands, SHA and actual pass/fail/skip per suite; map each RG ID to executable tests and results in the implementation PR. API fixtures/local integration are not actual GCP acceptance. A future approved live metadata read and check-only preflight are separate evidence and cannot count as activation. No Cloud or SQL test was executed in the contract-only PR #97; later local PostgreSQL implementation results are linked above.
 
 [Machine-readable design index](release-gate-v2-cases.json) contains the same 22 IDs, AC mapping and expected outcomes. It is a design index, not a fake passing envelope or executable runner. [Proposed runbook](../../deploy/release-gate-v2.md).
