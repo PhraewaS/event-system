@@ -1,0 +1,11 @@
+
+Running 4 tests using 1 worker
+
+(node:19428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop] › tests\e2e\attendance.spec.ts:20:1 › F06-UI01: owner check-in, report and persistence after reload (1.8s)
+  ok 2 [desktop] › tests\e2e\attendance.spec.ts:33:1 › F06-UI02: before-start check-in is disabled and Participant cannot read or change attendance (1.6s)
+(node:24812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [mobile] › tests\e2e\attendance.spec.ts:20:1 › F06-UI01: owner check-in, report and persistence after reload (1.7s)
+  ok 4 [mobile] › tests\e2e\attendance.spec.ts:33:1 › F06-UI02: before-start check-in is disabled and Participant cannot read or change attendance (1.4s)

@@ -1,0 +1,47 @@
+
+ RUN  v5.0.5 C:/Users/natth/OneDrive/Documents/ChatGPT/SE/gather-sprint3-attendance
+
+ ❯ tests/attendance.test.ts (2 tests | 2 failed) 916ms
+   × F06-API01/02: owner check-in persists and concurrent repeats preserve first attendance 459ms
+   × F06-API06: private report counts ACTIVE and rounds percentages from persisted attendance 256ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/attendance.test.ts > F06-API01/02: owner check-in persists and concurrent repeats preserve first attendance
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ tests/attendance.test.ts:28:99
+     26| test('F06-API01/02: owner check-in persists and concurrent repeats pre…
+     27|  const f=await fixture();const a=await actor(),b=await actor('organize…
+     28|  const results=await Promise.all([check(a,f),check(b,f)]);for(const r …
+       |                                                                                                   ^
+     29|  expect(results[0].body.data).toEqual(results[1].body.data);expect(res…
+     30|  expect((await check(a,f).expect(200)).body.data).toEqual(results[0].b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/attendance.test.ts > F06-API06: private report counts ACTIVE and rounds percentages from persisted attendance
+Error: expected 200 "OK", got 404 "Not Found"
+ ❯ tests/attendance.test.ts:36:65
+
+ ❯ Test._assertStatus ../gather-lab6-special/node_modules/supertest/lib/test.js:404:14
+ ❯ ../gather-lab6-special/node_modules/supertest/lib/test.js:460:13
+ ❯ Test._assertFunction ../gather-lab6-special/node_modules/supertest/lib/test.js:437:13
+ ❯ Test.assert ../gather-lab6-special/node_modules/supertest/lib/test.js:302:23
+ ❯ localAssert ../gather-lab6-special/node_modules/supertest/lib/test.js:220:38
+ ❯ Server.<anonymous> ../gather-lab6-special/node_modules/supertest/lib/test.js:227:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  18:08:45
+   Duration  6.50s (import 79%, tests 15%, transform 6%)
+
