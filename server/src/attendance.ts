@@ -1,7 +1,9 @@
 import type {Pool} from 'pg';
 import {AppError} from './errors.js';
 
-export function checkInOpen(now:Date,startsAt:Date){return now>=startsAt;}
+// Fixed internal SQL, shared with real-PostgreSQL boundary tests. Keep both
+// timestamps in PostgreSQL: JS Date would truncate their microseconds.
+export const checkInOpenPredicate='observed_at >= starts_at';
 
 export async function checkInParticipant(pool:Pool,eventId:string,registrationId:string,organizerId:string){
   const client=await pool.connect();
@@ -9,16 +11,18 @@ export async function checkInParticipant(pool:Pool,eventId:string,registrationId
     await client.query('BEGIN');
     // All allocation/lifecycle writers also serialize on Event. Never acquire a
     // Participant lock after this lock: their order is Participant -> Event.
-    const event=await client.query('SELECT starts_at FROM events WHERE id=$1 AND organizer_id=$2 FOR UPDATE',[eventId,organizerId]);
+    const event=await client.query('SELECT id FROM events WHERE id=$1 AND organizer_id=$2 FOR UPDATE',[eventId,organizerId]);
     if(!event.rowCount)throw new AppError(404,'NOT_FOUND','Event not found.');
     const result=await client.query('SELECT status, checked_in_at FROM registrations WHERE id=$1 AND event_id=$2',[registrationId,eventId]);
     if(!result.rowCount)throw new AppError(404,'NOT_FOUND','Registration not found.');
     if(result.rows[0].status!=='ACTIVE')throw new AppError(409,'REGISTRATION_NOT_ACTIVE','Only active registrations can be checked in.');
-    const now=(await client.query('SELECT clock_timestamp() AS now')).rows[0].now;
-    if(!result.rows[0].checked_in_at&&!checkInOpen(now,event.rows[0].starts_at))throw new AppError(409,'CHECK_IN_NOT_OPEN','Check-in opens when the event starts.');
+    // Evaluate after acquiring the Event lock, not before waiting for it.
+    const eligibility=await client.query(`SELECT ${checkInOpenPredicate} AS open FROM
+      (SELECT clock_timestamp() AS observed_at,starts_at FROM events WHERE id=$1) AS boundary`,[eventId]);
+    if(!result.rows[0].checked_in_at&&!eligibility.rows[0].open)throw new AppError(409,'CHECK_IN_NOT_OPEN','Check-in opens when the event starts.');
     const saved=await client.query(`UPDATE registrations SET
-      checked_in_at=COALESCE(checked_in_at,$3), checked_in_by=COALESCE(checked_in_by,$4)
-      WHERE id=$1 AND event_id=$2 RETURNING id,checked_in_at AS "checkedInAt",checked_in_by AS "checkedInBy"`,[registrationId,eventId,now,organizerId]);
+      checked_in_at=COALESCE(checked_in_at,clock_timestamp()), checked_in_by=COALESCE(checked_in_by,$3)
+      WHERE id=$1 AND event_id=$2 RETURNING id,checked_in_at AS "checkedInAt",checked_in_by AS "checkedInBy"`,[registrationId,eventId,organizerId]);
     await client.query('COMMIT');
     return saved.rows[0];
   }catch(error){await client.query('ROLLBACK');throw error;}finally{client.release();}

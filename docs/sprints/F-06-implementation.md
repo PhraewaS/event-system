@@ -2,6 +2,8 @@
 
 1 December 2026 · Issue [#9](https://github.com/PhraewaS/event-system/issues/9)
 
+Current PR #102 review corrections and their updated verification are recorded in [F-06 review revision](F-06-review102.md); the initial implementation/source-specific results below remain historical evidence.
+
 ## Delivered behavior
 
 The owning Organizer can check in an ACTIVE registration after the event starts and retrieve private attendance totals. Repeated/concurrent check-in preserves the original actor and timestamp. The roster displays persisted status and a report; mobile attendee cards keep the action/status visible without horizontal scrolling. Existing registration, cancellation, capacity and daily-quota behavior is retained.

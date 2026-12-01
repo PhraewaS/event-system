@@ -1,0 +1,33 @@
+
+ RUN  v5.0.5 C:/Users/natth/OneDrive/Documents/ChatGPT/SE/gather-sprint3-attendance
+
+ ❯ tests/attendance.test.ts (8 tests | 1 failed | 7 skipped) 355ms
+   × review102 / check-in must not open one PostgreSQL microsecond before start 199ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/attendance.test.ts > review102 / check-in must not open one PostgreSQL microsecond before start
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/attendance.test.ts:53:103
+     51| });
+     52| test('review102 / check-in must not open one PostgreSQL microsecond be…
+     53|  expect(checkInOpen(new Date('2026-12-01T12:00:00.000099Z'),new Date('…
+       |                                                                                                       ^
+     54| });
+     55| test('F06-API04/07: backend enforces authentication, role, ownership a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  19:09:01
+   Duration  1.49s (import 60%, tests 28%, transform 11%, worker 1%)
+

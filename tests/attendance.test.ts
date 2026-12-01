@@ -6,7 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {createApp} from '../server/src/app.js';
 import {migrate} from '../server/src/migrate.js';
 import {seed,demoIds} from '../server/src/seed.js';
-import {checkInOpen} from '../server/src/attendance.js';
+import {checkInOpenPredicate} from '../server/src/attendance.js';
 const url=process.env.TEST_DATABASE_URL;
 if(!url||!['127.0.0.1','localhost'].includes(new URL(url).hostname)||!new URL(url).pathname.endsWith('_test'))throw Error('Isolated local *_test DB required');
 const pool=new Pool({connectionString:url,max:12});
@@ -47,10 +47,15 @@ test('F06-API03: before-start and cancelled registrations reject without changin
  expect((await check(a,cancelled).expect(409)).body.error.code).toBe('REGISTRATION_NOT_ACTIVE');
  expect((await pool.query('SELECT checked_in_at,checked_in_by FROM registrations')).rows.every(r=>r.checked_in_at===null&&r.checked_in_by===null)).toBe(true);
  expect((await pool.query('SELECT * FROM registrations ORDER BY id')).rows).toEqual(before);
- const starts=new Date('2026-12-01T12:00:00Z');expect(checkInOpen(new Date(+starts-1),starts)).toBe(false);expect(checkInOpen(starts,starts)).toBe(true);
 });
-test('review102 / check-in must not open one PostgreSQL microsecond before start',()=>{
- expect(checkInOpen(new Date('2026-12-01T12:00:00.000099Z'),new Date('2026-12-01T12:00:00.000100Z'))).toBe(false);
+test.each([
+ ['one microsecond before','2026-12-01T12:00:00.000099Z',false],
+ ['exactly at start','2026-12-01T12:00:00.000100Z',true],
+ ['one microsecond after','2026-12-01T12:00:00.000101Z',true],
+])('F06-DB02 / review102: PostgreSQL start predicate %s',async(_name,observedAt,expected)=>{
+ const result=await pool.query(`SELECT ${checkInOpenPredicate} AS open FROM
+   (SELECT $1::timestamptz AS observed_at,$2::timestamptz AS starts_at) AS boundary`,[observedAt,'2026-12-01T12:00:00.000100Z']);
+ expect(result.rows[0].open).toBe(expected);
 });
 test('F06-API04/07: backend enforces authentication, role, ownership and registration scope',async()=>{
  const f=await fixture(),g=await fixture(),a=await actor(),foreign=await actor('organizer2@example.test'),p=await actor('participant@example.test');

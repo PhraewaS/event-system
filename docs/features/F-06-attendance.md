@@ -7,6 +7,7 @@ Developer: `guluJa`. Requested independent reviewer: `PhraewaS`. Contract versio
 ## Rules and data
 
 - Only the owning Organizer checks in an ACTIVE registration belonging to that event. Authoritative database time must be at or after event start. There is no additional end cutoff because the baseline defines no event end time.
+- Eligibility is compared directly in PostgreSQL after the Event lock, preserving timestamp microseconds. The database also assigns the attendance timestamp; API callers cannot supply a clock or actor.
 - Repeated/concurrent check-in preserves the first timestamp and actor. No extra attendance row, seat or quota adjustment occurs.
 - Anonymous401, Participant403, foreign/missing event or unrelated registration404. Wrong role/CSRF is checked before private lookup. Invalid UUID/extra body/query400. Before start409 `CHECK_IN_NOT_OPEN`; cancelled409 `REGISTRATION_NOT_ACTIVE`.
 - Add nullable `checked_in_at` and `checked_in_by` to registrations via migration004. Both NULL or both present; a checked-in registration must be ACTIVE. Actor FK references users. Existing IDs/times/status and old migrations remain unchanged. Normal registration inserts omit these optional columns. No new table, trigger, background process or external provider.
