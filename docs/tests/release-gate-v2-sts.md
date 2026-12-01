@@ -53,3 +53,5 @@ Contract/STS approval precedes new test/code work. Implementation first records 
 Record exact commands, SHA and actual pass/fail/skip per suite; map each RG ID to executable tests and results in the implementation PR. API fixtures/local integration are not actual GCP acceptance. A future approved live metadata read and check-only preflight are separate evidence and cannot count as activation. No Cloud or SQL test was executed in the contract-only PR #97; later local PostgreSQL implementation results are linked above.
 
 [Machine-readable design index](release-gate-v2-cases.json) contains the same 22 IDs, AC mapping and expected outcomes. It is a design index, not a fake passing envelope or executable runner. [Proposed runbook](../../deploy/release-gate-v2.md).
+
+Separate 1 December representation correction: [RB-14](cloud-config-readback-sts.md) covers short `Job.latestCreatedExecution` references resolved through full bound list entries. It supports the retained metadata safeguards in RG-04; it does not renumber RG-01–22, weaken their outcomes or turn a diagnostic into gate approval. [Actual correction results](../sprints/execution-reference-readback.md).
