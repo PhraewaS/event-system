@@ -54,11 +54,20 @@ export async function collectCloudConfiguration({expected,client,clock=Date.now}
       const count=job.executionCount??0,latest=job.latestCreatedExecution;
       check(Number.isSafeInteger(count)&&count>=0,code);
       // Protobuf JSON may omit a zero count/reference for a job that has never run.
-      if(latest==null){check(count===0,code);return;}
+      if(latest==null){check(count===0,code);return null;}
       check(count>0&&['EXECUTION_SUCCEEDED','EXECUTION_FAILED','EXECUTION_CANCELLED'].includes(latest.completionStatus)&&
         nonempty(latest.name)&&nonempty(latest.completionTime)&&Number.isFinite(Date.parse(latest.completionTime)),code);
-      const name=canonical(latest.name);
+      // Only this reference may be short. Ownership is not inferred from its
+      // spelling: a short reference must later resolve through the full list.
+      const short=!latest.name.includes('/');
+      const name=short?`${expected.job}/executions/${latest.name}`:canonical(latest.name);
       check(new RegExp(`^${expected.job}/executions/[a-z][a-z0-9-]*$`).test(name),code);
+      return {name,short,completionTime:latest.completionTime};
+    };
+    const requireResolvedLatestExecution=(job,records)=>{
+      const latest=requireInactiveLatestExecution(job);
+      if(latest?.short)check(records.some(([name,uid,,,completed])=>name===latest.name&&
+        nonempty(uid)&&completed===latest.completionTime),'LATEST_EXECUTION_REFERENCE_UNBOUND');
     };
     const stableResource=(value,wanted,kind)=>{
       check(value&&canonical(value.name)===wanted,`${kind}_IDENTITY_MISMATCH`);
@@ -149,6 +158,7 @@ export async function collectCloudConfiguration({expected,client,clock=Date.now}
       return records.sort((a,b)=>a[0].localeCompare(b[0]));
     };
     const executionsBefore=await executionSnapshot();
+    requireResolvedLatestExecution(job,executionsBefore);
     const sameJob=(a,b)=>a.uid===b.uid&&a.etag===b.etag&&same(a.template,b.template)&&
       (a.executionCount??0)===(b.executionCount??0)&&same(a.latestCreatedExecution??null,b.latestCreatedExecution??null);
     for(const version of [wantedRuntime,wantedMigrator]){
@@ -166,9 +176,11 @@ export async function collectCloudConfiguration({expected,client,clock=Date.now}
       check(metadata&&secretVersion(metadata.name)===version&&metadata.state==='ENABLED','SECRET_CHANGED_DURING_READBACK');
     }
     // Re-scan every page near return: even a newly completed execution invalidates this observation.
-    check(same(executionsBefore,await executionSnapshot()),'JOB_EXECUTIONS_CHANGED_DURING_READBACK');
+    const executionsAfter=await executionSnapshot();
+    check(same(executionsBefore,executionsAfter),'JOB_EXECUTIONS_CHANGED_DURING_READBACK');
     const finalJob=await read(()=>client.readJob());stableResource(finalJob,expected.job,'JOB');
     check(sameJob(finalJob,job),'JOB_EXECUTIONS_OR_CONFIG_CHANGED_DURING_READBACK');
+    requireResolvedLatestExecution(finalJob,executionsAfter);
     check(clock()>=start&&clock()-start<=60000,'READBACK_TIME_BUDGET');
     return {...report,cloudFieldsMatch:true,observedAt:new Date(clock()).toISOString(),
       observed:{project:expected.project,projectNumber:number,service:expected.service,job:expected.job,
