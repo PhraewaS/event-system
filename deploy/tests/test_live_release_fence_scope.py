@@ -1,4 +1,4 @@
-"""Historical DB fence reuse across reviewed releases; synthetic/offline only."""
+"""Historical DB fence reuse; matched by existing CI test_live_release*.py discovery."""
 import copy
 import unittest
 from test_live_release_v2 import inputs_v2,repin,V2Client,NOW
