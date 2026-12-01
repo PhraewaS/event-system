@@ -1,5 +1,8 @@
 # RG-v2 operator sequence — proposed, not executable approval
 
+> **Pending successor design:** [RG-3 operator sequence](release-gate-v3.md) is proposed for review, not executable approval. This file and the current V2 guards remain unchanged in effect until implementation is accepted.
+
+
 PR #98 clarification of the existing sequence: current read-only persistence checks retain the reviewed workflow's registration IDs and allow extra rows; row count alone is not persistence proof. The exact PATCH bearer must have authoritative verified identity equal to the approved operator, with no account-label fallback. Recheck the Cloud snapshot's ≤60s age after all intervening reads/token identity lookup, not just the maintenance age. On success and recovery, inspect all six locks after the final maintenance read; during recovery inspect even when maintenance is unknown. See [review disposition and test results](../docs/sprints/release-gate-v2-review98.md). This is a code-review correction, not approval to execute the sequence.
 
 29 November 2026 · revised 30 November following PR #97 review · #8 · [Contract/AC](../docs/features/F-05A-release-gate-v2.md) · [STS](../docs/tests/release-gate-v2-sts.md).

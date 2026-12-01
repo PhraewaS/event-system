@@ -1,5 +1,8 @@
 # F-05A — Release gate amendment RG-v2
 
+> **Pending successor proposal, 1 December 2026:** [RG-3](F-05A-release-gate-v3.md) / [STS](../tests/release-gate-v3-sts.md) reduce repeated current-proof review and scope historical/candidate compatibility. RG-v2 text/results remain the accepted historical and implemented baseline until a separately reviewed implementation/release changes the selected path.
+
+
 29 November 2026 · Issue [#8](https://github.com/PhraewaS/event-system/issues/8) · Author `guluJa` · Reviewer `PhraewaS` · **Contract/STS accepted at bf24c08 in PR #97 before implementation.** Later [implementation and verification status](../sprints/release-gate-v2-implementation.md) is recorded separately; actual execution remains unapproved.
 
 Base: `sprint2-staging` / `3e48a9ee89b54b41ca293f04745446527921f320` (PR #96). This amendment changes only the two rules below. The [CP-v1 contract](F-05A-cloudsql-credential-retirement.md), [LG design](../sprints/live-release-gate-design.md), role isolation, exact target binding, barriers and operation recovery remain applicable. No Cloud operation is authorized by review or merge of this document.

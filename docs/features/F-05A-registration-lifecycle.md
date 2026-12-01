@@ -1,5 +1,8 @@
 # F-05A — ยกเลิกและกลับมาลงทะเบียน
 
+> **1 December 2026 — pending scope amendment:** [RG-3 contract](F-05A-release-gate-v3.md), [STS](../tests/release-gate-v3-sts.md) and [closeout](../sprints/F-05A-closeout.md) propose a bounded reviewed plan, non-mutating preflight before maintenance and retained execution safeguards. This docs proposal changes neither business AC nor current runtime gates; no operational approval is granted.
+
+
 > CP-v1 deployment-contract amendment acceptedใน PR #93 (1407833); [local/mocked implementation และสถานะactualcloud](../sprints/cloudsql-credential-retirement-implementation.md) ไม่เปลี่ยน business AC เดิม และยังไม่ยืนยันCloudcutover/activation
 
 > Acceptance record: PhraewaS APPROVED contract9477808 ใน PR #86 วันที่25/11/2026 16:13:03น. UTC+7; mergeเข้าsprint2-stagingเป็นbb5aeccเวลา16:14:08 ก่อน test-first e5cf5c1 และ implementation a5bed71 ข้อความ proposal/planned ด้านล่างคง snapshot ก่อนเริ่ม code; ผล implementation แยกใน [evidence/status](../sprints/F-05A-implementation.md)
