@@ -19,6 +19,7 @@ async function fixture(started=true){
 }
 test('F06-UI01: owner check-in, report and persistence after reload',async({page},info)=>{
  const f=await fixture();await login(page);await page.goto(`/organizer/events/${f.id}`);
+ await expect(page.getByRole('cell',{name:'participant@example.test',exact:true})).toBeVisible();
  const summary=page.getByRole('region',{name:'Attendance summary'});await expect(summary).toContainText('0.00%');
  await page.getByRole('button',{name:'Check in',exact:true}).click();await expect(page.getByText('Participant checked in. Attendance has been refreshed.',{exact:true})).toBeVisible();
  await expect(page.locator('tbody').getByText('Checked in',{exact:true})).toBeVisible();await expect(summary).toContainText('100.00%');

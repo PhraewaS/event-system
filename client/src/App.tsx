@@ -966,9 +966,9 @@ function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
       </div>
       {value.roster.length ? (
         <div className="table-scroll attendance-roster">
-          <table>
-            <thead>
-              <tr>
+          <table role="table" aria-label="Event registrations">
+            <thead role="rowgroup">
+              <tr role="row">
                 <th scope="col">Participant</th>
                 <th scope="col">Email address</th>
                 <th scope="col">Registered</th>
@@ -976,20 +976,20 @@ function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
                 <th scope="col">Attendance</th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {value.roster.map((r) => (
-                <tr key={r.id}>
-                  <td data-label="Participant">
+                <tr key={r.id} role="row">
+                  <td role="cell" data-label="Participant"><span className="mobile-cell-label" aria-hidden="true">Participant</span>
                     <strong>{r.participant.name}</strong>
                   </td>
-                  <td data-label="Email address">{r.participant.email}</td>
-                  <td data-label="Registered">
+                  <td role="cell" data-label="Email address"><span className="mobile-cell-label" aria-hidden="true">Email address</span>{r.participant.email}</td>
+                  <td role="cell" data-label="Registered"><span className="mobile-cell-label" aria-hidden="true">Registered</span>
                     {date(r.createdAt)} · {time(r.createdAt)}
                   </td>
-                  <td data-label="Status">
+                  <td role="cell" data-label="Status"><span className="mobile-cell-label" aria-hidden="true">Status</span>
                     <span className="badge">Confirmed</span>
                   </td>
-                  <td data-label="Attendance"><CheckInButton key={`${id}:${r.id}:${revision}`} eventId={id} entry={r} onResult={error=>{
+                  <td role="cell" data-label="Attendance"><span className="mobile-cell-label" aria-hidden="true">Attendance</span><CheckInButton key={`${id}:${r.id}:${revision}`} eventId={id} entry={r} onResult={error=>{
                     setFeedback({eventId:id,error:!!error,text:error||'Participant checked in. Attendance has been refreshed.'});
                     setRevision(v=>v+1);
                   }} /></td>
