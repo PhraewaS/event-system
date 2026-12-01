@@ -106,6 +106,12 @@ PR #86 ได้รับ PhraewaS APPROVED9477808 วันที่25/11/2026 
 
 ## 10. Current status after PR #88 / release review #89
 
+**28/11/2026 current PR #94 corrections:** [instance/sessionpreflights และoffline-onlyCPrelease](cloudsql-review94.md) กำหนดให้หยุดก่อนresetเมื่อbinding/SQLauthorityไม่ครบ ส่วนliveconfig/activationยังdeferredและblocked ไม่ใช้localtestsหรือstagingmergeแทนactualGCPacceptance
+
+**Current CP-v1 implementation update:** Contract #93 accepted94e99a3→1407833 (27/11/2026 19:21:06UTC+7) ก่อนREDa753e91และruntime5c14d86 ดู [AC→actual local/mocked tests และ remaining cloud gates](cloudsql-credential-retirement-implementation.md) งานนี้ยังรอindependentimplementationreview/stagingCI ไม่เปลี่ยนDBจริง/deploy/lifecycle และไม่ใช้ผลlocalแทนactualcloudacceptance ข้อความproposal/snapshotต่อไปเก็บเป็นประวัติ
+
+**27/11/2026 deployment-contract proposal (ไม่ rewrite snapshot ด้านล่าง):** [CP-v1 contract/AC/STS](../features/F-05A-cloudsql-credential-retirement.md) เสนอ Cloud SQL management-plane credential retirement สำหรับ #8 ฐาน sprint2-staging ee6e679; main ที่ fetch ได้ 50529ea ยังต้องคง cloud fence/activation acceptance เป็น pending CP-v1 ยังไม่ accepted/implemented และไม่ทำให้ F-05A/F-05B หรือ Deliverable 2 complete การเปลี่ยนรอบนี้ไม่มี schema/app/workflow/GCP mutation ใช้ชื่อ GitHub `guluJa`/`PhraewaS` สำหรับ author/reviewer และเก็บ contract review ก่อน implementation ของทางเลือกใหม่
+
 26/11/2026 00:32:07น. UTC+7: PhraewaS APPROVED8c543cf ก่อน PR #88 mergeเข้าsprint2-stagingเป็น86963e3เวลา00:32:15น. [Staging integration CI45665807924](https://github.com/PhraewaS/event-system/actions/runs/45665807924) ผ่าน116 unit/API/DB/client tests,42 browser executions,6 offline lifecycle release testsและ Compose/Docker จากแหล่งรวมจริง มิใช่ใช้ผลfeature branchแทนintegration
 
 | Feature / release | Current accepted source / evidence | Remaining gates |
@@ -118,3 +124,5 @@ PR #86 ได้รับ PhraewaS APPROVED9477808 วันที่25/11/2026 
 Review #89 วันที่26/11/2026 00:44:47น. ขอเพิ่ม historical Deploy rerun control และอัปเดตสถานะเอกสาร รับทั้งสองข้อ: gateปัจจุบันไม่ครอบคลุมworkflowsourceเก่าที่ rerun และต้องระบุaccepted sourceให้ตรงหลักฐาน การแก้ใน `codex/sprint2-release-review-89` เป็นdocs-only ไม่มีapplication/schema/GCP mutation ต้องผ่านPRเข้าสตagingตามworkflowก่อน #89 จะอัปเดตตาม ไม่เปิดrelease PRใหม่หรือIssueใหม่ ใช้ #8/#85 ต่อ
 
 ผล116/42ของ86963e3เป็นhistorical integration baselineของรอบนี้ ไม่ใช้รับรองdocs correction commitโดยอัตโนมัติ เมื่อรวมcorrectionแล้วให้เก็บfresh stagingและrelease-PR CIอีกรอบ mainยังe2b9842และ GCP Sprint2/cutover/activationยังpending อย่าอ้างว่า featureเปิดใช้งานบนเว็บจริงครบแล้ว
+
+**28/11/2026 readback preparation:** [Cloud metadata collector scope/tests](cloud-config-readback.md) adds read-only observation preparation after merged #94. CP release/activation remains blocked; SQL identities/source/writer inventory and actual cloud acceptance remain pending.

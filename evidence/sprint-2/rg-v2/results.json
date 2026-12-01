@@ -1,0 +1,208 @@
+{
+  "observedAt": "2026-11-30T12:49:34.228966+00:00",
+  "scope": "LOCAL_SYNTHETIC_AND_DISPOSABLE_LOOPBACK_POSTGRES_ONLY",
+  "contractReviewPR": 97,
+  "acceptedContractSha": "bf24c084fb6db33113683c477041fd9aa9fdc508",
+  "stagingBase": "eb828685257e9718efe9c501de23e2b44ee4244f",
+  "redTestCommit": "7c2a0ad",
+  "assessedRuntimeAndTestCommit": "5dd6787e8e5dfbe530b9624c5c82cbc6b4b9c39a",
+  "assessedFileSha256": {
+    "deploy/read-cloud-configuration.mjs": "6b3f5c87e0c9beeeab8d573b1cd4abc0e0860977ff551a904548710a92d2ce08",
+    "deploy/verify_credential_fence.py": "7963d2ddea76fa1d710e0ee0ae0a87734f2f5d5369a4494bcd845716c290e576",
+    "deploy/release_proof_v2.py": "9e4736db730a0d9e2ff30a6966b0730e3b53c7f6c38ada17125a21391e3acb3d",
+    "deploy/live_release_gate.py": "94f19753312eeb732d9b261a7a908d677b57cc63e83d183b147b9751664a2e1d",
+    "deploy/live_release_client.py": "12439c93e322f7bdc767754a4d4242060cf3bcbc0f5d86735a991d8cd549c206",
+    "deploy/tests/test_live_release_v2.py": "1cfc346fbe9bf28e843c912e7c38ccfde9680875b8cf68cad28321ea9ce1a0fe",
+    "tests/release-gate-v2-readback.test.ts": "3ffb56eb11dabd3195e57e9bbc99e26c53328033a7720556af98b3b6644676c5"
+  },
+  "pythonSuites": [
+    {
+      "command": "python -m unittest discover -s deploy/tests -p 'test_*credential*.py' -v",
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "log": "green-credentials-local.txt"
+    },
+    {
+      "command": "python -m unittest discover -s deploy/tests -p 'test_live_release*.py' -v",
+      "passed": 67,
+      "failed": 0,
+      "skipped": 0,
+      "log": "green-live-local.txt"
+    },
+    {
+      "command": "python -m unittest discover -s deploy/tests -p 'test_lifecycle_release.py' -v",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "log": "green-release-dispatch.txt"
+    }
+  ],
+  "pythonTotals": {
+    "passed": 88,
+    "failed": 0,
+    "skipped": 0
+  },
+  "nodeSuite": {
+    "command": "npm test -- --reporter=verbose",
+    "filesPassed": 22,
+    "passed": 248,
+    "failed": 0,
+    "skipped": 0,
+    "log": "green-node-all.txt"
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "log": "build.txt"
+  },
+  "rgDesignToExecutedTests": [
+    {
+      "id": "RG-01",
+      "file": "tests/release-gate-v2-readback.test.ts",
+      "selector": "RG-01",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-02",
+      "file": "tests/release-gate-v2-readback.test.ts",
+      "selector": "RG-02",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-03",
+      "file": "tests/release-gate-v2-readback.test.ts",
+      "selector": "RG-03",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-04",
+      "file": "tests/release-gate-v2-readback.test.ts",
+      "selector": "RG-04",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-05",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG05",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-06",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG06",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-07",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG07",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-08",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG08",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-09",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG09",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-10",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG10",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-11",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG11",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-12",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG12",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-13",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG13",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-14",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG14",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-15",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG15",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-16",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG16",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-17",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG17",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-18",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG18",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-19",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG19",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-20",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG20",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-21",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG21",
+      "status": "locally_tested_not_cloud_accepted"
+    },
+    {
+      "id": "RG-22",
+      "file": "deploy/tests/test_live_release_v2.py",
+      "selector": "test_RG22",
+      "status": "locally_tested_not_cloud_accepted"
+    }
+  ],
+  "environment": {
+    "postgres": "17, isolated new loopback cluster, 127.0.0.1:55488 / rg_v2_test, SCRAM host authentication",
+    "dependencies": "existing lockfile-installed node_modules; Python PyYAML 6.0.3 / pg8000 1.31.6 operator-test dependencies",
+    "initialSetupAttempts": "Initial no-local-DB checks skipped four barrier tests; an attempted full Node run first lacked TEST_DATABASE_URL, then a local admin profile lacked a synthetic password. These setup failures are not TDD RED or accepted results. Resolved using a new isolated PostgreSQL 17 cluster with explicit synthetic password/SCRAM; final suites above passed without skips. No application assertion was weakened."
+  },
+  "hostedCI": "pending user-created implementation PR",
+  "browserE2E": "not run locally; retained hosted CI suite",
+  "cloudAcceptance": "not run",
+  "realDatabaseChanged": false,
+  "deploymentPerformed": false,
+  "lifecycleActivated": false,
+  "githubVariablesOrWifShaChanged": false,
+  "syntheticLocalDatabaseOnly": true,
+  "sourceChecksumFormat": "SHA256 of repository Git-blob bytes at assessedRuntimeAndTestCommit; unchanged in documentation/evidence head",
+  "logEncoding": "UTF-8, LF newlines; final blank lines normalized for Git whitespace checks; substantive output retained"
+}
