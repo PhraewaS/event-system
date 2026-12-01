@@ -49,6 +49,9 @@ test('F06-API03: before-start and cancelled registrations reject without changin
  expect((await pool.query('SELECT * FROM registrations ORDER BY id')).rows).toEqual(before);
  const starts=new Date('2026-12-01T12:00:00Z');expect(checkInOpen(new Date(+starts-1),starts)).toBe(false);expect(checkInOpen(starts,starts)).toBe(true);
 });
+test('review102 / check-in must not open one PostgreSQL microsecond before start',()=>{
+ expect(checkInOpen(new Date('2026-12-01T12:00:00.000099Z'),new Date('2026-12-01T12:00:00.000100Z'))).toBe(false);
+});
 test('F06-API04/07: backend enforces authentication, role, ownership and registration scope',async()=>{
  const f=await fixture(),g=await fixture(),a=await actor(),foreign=await actor('organizer2@example.test'),p=await actor('participant@example.test');
  await request(app).post(`/api/events/${f.id}/registrations/${f.reg}/check-in`).send({}).expect(401);
