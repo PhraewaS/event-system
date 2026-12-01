@@ -2,6 +2,8 @@
 
 1 December 2026 · Author `guluJa` · requested reviewer `PhraewaS` · base `sprint2-staging` / `4be3890` (same content as reviewed main release `a1afc06` from PR #99).
 
+Current review follow-up: [PR #100 corrections and updated evidence](execution-reference-review100.md). The historical results below retain their original assessed source.
+
 ## Observed problem and bounded contract refinement
 
 The GET-only reader on accepted main passed short `Revision.service` but rejected `Job.latestCreatedExecution.name` as `CROSS_PROJECT_RESOURCE`. The actual latest reference was `gather-migrate-6gsd9`, terminal `EXECUTION_SUCCEEDED`, completion `2026-11-28T15:36:33.226229Z`. An independent read of the bound job's paginated execution list found the full name `projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate/executions/gather-migrate-6gsd9`, a nonempty UID and the same completionTime. No job was started, no secret payload or database was read and no Cloud setting was changed. This is an observed reference representation; a short string alone is not proof of project/job ownership. [Google ExecutionReference schema](https://cloud.google.com/run/docs/reference/rest/v2/projects.locations.jobs#ExecutionReference).

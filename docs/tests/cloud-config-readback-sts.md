@@ -30,3 +30,6 @@ PR #100 review clarification, 1 December: every returned execution on every page
 Review #95 additions above were specified before the corrective implementation. Stable completed execution history may pass, including API page order changes; a new completed execution must still fail because work happened during observation. Repeated reads remain non-atomic and never authorize activation.
 
 All API fixtures are synthetic. Tests do not authenticate to Google or establish real GCP readiness. Runtime collection requires a privately supplied authorized token provider; this turn prepares code only. Normal env literals/API response bodies are never persisted or returned; only whitelisted metadata is emitted. Sequential reads are not an atomic cross-service transaction: future activation needs reviewed authoritative readback + mutation binding/concurrency controls and SQL proof, hence current hard stop stays.
+
+
+PR #100 review disposition and actual RED/GREEN: [review record](../sprints/execution-reference-review100.md).

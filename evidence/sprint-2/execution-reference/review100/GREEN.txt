@@ -1,0 +1,11 @@
+
+ RUN  v5.0.5 C:/Users/natth/OneDrive/Documents/ChatGPT/SE/gather-sprint2-execution-reference
+
+
+ Test Files  5 passed (5)
+      Tests  210 passed (210)
+   Start at  13:48:28
+   Duration  1.67s (tests 65%, import 22%, transform 7%, worker 6%)
+
+    Isolate  5 workers spawned · ~183ms startup each (spawn + environment, per file)
+             at least ~731ms faster with isolate: false — reuses workers across files instead of one per file
