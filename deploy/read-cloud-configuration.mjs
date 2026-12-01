@@ -145,13 +145,22 @@ export async function collectCloudConfiguration({expected,client,clock=Date.now}
         const page=await read(()=>client.listExecutions(token));
         check(page&&Array.isArray(page.executions??[]),'EXECUTION_VISIBILITY_UNKNOWN');
         for(const execution of page.executions??[]){
-          check(nonempty(execution.completionTime)&&execution.reconciling!==true&&
+          check(nonempty(execution.completionTime)&&Number.isFinite(Date.parse(execution.completionTime))&&execution.reconciling!==true&&
             (execution.runningCount??0)===0,'JOB_EXECUTION_ACTIVE_OR_UNKNOWN');
           const name=canonical(execution.name);
           check(name.startsWith(`${expected.job}/executions/`)&&name.split('/').length===8&&
             nonempty(execution.uid)&&!names.has(name),'EXECUTION_IDENTITY_UNKNOWN');
+          // The full name binds the execution even on projections without a
+          // parent field. A supplied parent must never contradict that binding.
+          let parent=null;
+          if(Object.hasOwn(execution,'job')){
+            check(nonempty(execution.job),'EXECUTION_PARENT_JOB_MISMATCH');
+            parent=execution.job.includes('/')?canonical(execution.job):
+              execution.job===expected.job.split('/').at(-1)?expected.job:null;
+            check(parent===expected.job,'EXECUTION_PARENT_JOB_MISMATCH');
+          }
           names.add(name);
-          records.push([name,execution.uid,execution.createTime??'',execution.startTime??'',execution.completionTime]);
+          records.push([name,execution.uid,execution.createTime??'',execution.startTime??'',execution.completionTime,parent]);
         }
         token=page.nextPageToken??'';check(typeof token==='string'&&token.length<=4096,'EXECUTION_PAGINATION_UNKNOWN');
       }while(token);
