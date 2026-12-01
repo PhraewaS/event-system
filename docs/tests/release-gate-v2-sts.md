@@ -1,5 +1,7 @@
 # RG-v2 STS — service identity and historical/current proof
 
+Release-scope regression (1 December 2026): `deploy/tests/test_fence_release_scope.py` reuses an immutable original fence for a new reviewed image/revision only when every non-image target field matches. It rejects changed DB/identity/secret scope, old-candidate workflow, tampered history, live digest drift and old-candidate execution authorization. Existing RG-01–22 remain enabled and unchanged. Scope clarification: [contract §3.2](../features/F-05A-release-gate-v2.md#32-time-policy-and-scope-of-historical-claims).
+
 29 November 2026 · revised 30 November following PR #97 review · `guluJa` / requested reviewer `PhraewaS` · [Contract](../features/F-05A-release-gate-v2.md) · #8 · **At design approval, all RG-01–22 were planned, not executed.** Subsequent [implementation/test mapping and actual results](../sprints/release-gate-v2-implementation.md) are recorded separately; the design index preserves its original planned status.
 
 ## Fixtures and oracle
