@@ -6,6 +6,7 @@ import {randomUUID} from 'node:crypto';
 import {createApp} from '../server/src/app.js';
 import {migrate} from '../server/src/migrate.js';
 import {seed,demoIds} from '../server/src/seed.js';
+import {checkInOpen} from '../server/src/attendance.js';
 const url=process.env.TEST_DATABASE_URL;
 if(!url||!['127.0.0.1','localhost'].includes(new URL(url).hostname)||!new URL(url).pathname.endsWith('_test'))throw Error('Isolated local *_test DB required');
 const pool=new Pool({connectionString:url,max:12});
@@ -36,4 +37,46 @@ test('F06-API06: private report counts ACTIVE and rounds percentages from persis
  const f=await fixture();const a=await actor();await check(a,f).expect(200);
  for(let i=0;i<3;i++){const p=randomUUID();await pool.query("INSERT INTO users(id,email,name,role,password_hash) VALUES($1,$2,'Fixture','PARTICIPANT','synthetic')",[p,p+'@example.test']);await pool.query('INSERT INTO registrations(id,event_id,participant_id,status,cancelled_at) VALUES($1,$2,$3,$4,$5)',[randomUUID(),f.id,p,i===2?'CANCELLED':'ACTIVE',i===2?new Date():null]);}
  const r=await a.agent.get(`/api/organizer/events/${f.id}/attendance`).expect(200);expect(r.body.data).toEqual({eventId:f.id,activeRegistered:3,checkedIn:1,notCheckedIn:2,attendancePercent:33.33});
+ const next=(await pool.query("SELECT id FROM registrations WHERE event_id=$1 AND status='ACTIVE' AND checked_in_at IS NULL ORDER BY id LIMIT 1",[f.id])).rows[0];
+ await check(a,{id:f.id,reg:next.id}).expect(200);expect((await a.agent.get(`/api/organizer/events/${f.id}/attendance`).expect(200)).body.data).toMatchObject({activeRegistered:3,checkedIn:2,notCheckedIn:1,attendancePercent:66.67});
+});
+test('F06-API03: before-start and cancelled registrations reject without changing attendance',async()=>{
+ const a=await actor();const early=await fixture(false),cancelled=await fixture(true,'CANCELLED');
+ const before=(await pool.query('SELECT * FROM registrations ORDER BY id')).rows;
+ expect((await check(a,early).expect(409)).body.error.code).toBe('CHECK_IN_NOT_OPEN');
+ expect((await check(a,cancelled).expect(409)).body.error.code).toBe('REGISTRATION_NOT_ACTIVE');
+ expect((await pool.query('SELECT checked_in_at,checked_in_by FROM registrations')).rows.every(r=>r.checked_in_at===null&&r.checked_in_by===null)).toBe(true);
+ expect((await pool.query('SELECT * FROM registrations ORDER BY id')).rows).toEqual(before);
+ const starts=new Date('2026-12-01T12:00:00Z');expect(checkInOpen(new Date(+starts-1),starts)).toBe(false);expect(checkInOpen(starts,starts)).toBe(true);
+});
+test('F06-API04/07: backend enforces authentication, role, ownership and registration scope',async()=>{
+ const f=await fixture(),g=await fixture(),a=await actor(),foreign=await actor('organizer2@example.test'),p=await actor('participant@example.test');
+ await request(app).post(`/api/events/${f.id}/registrations/${f.reg}/check-in`).send({}).expect(401);
+ await request(app).get(`/api/organizer/events/${f.id}/attendance`).expect(401);
+ await check(p,f).expect(403);await p.agent.get(`/api/organizer/events/${f.id}/attendance`).expect(403);
+ const denied=await check(foreign,f).expect(404),missing=await check(a,{id:randomUUID(),reg:f.reg}).expect(404);expect(denied.body).toEqual(missing.body);
+ await foreign.agent.get(`/api/organizer/events/${f.id}/attendance`).expect(404);
+ await check(a,{id:f.id,reg:g.reg}).expect(404);await check(a,{id:randomUUID(),reg:f.reg}).expect(404);
+ await a.agent.post(`/api/events/${f.id}/registrations/${f.reg}/check-in`).send({}).expect(403);
+ expect((await pool.query('SELECT checked_in_at FROM registrations WHERE id=$1',[f.reg])).rows[0].checked_in_at).toBeNull();
+});
+test('F06-API05: strict inputs reject malformed IDs, extra fields, invalid JSON and report queries',async()=>{
+ const f=await fixture(),a=await actor();await check(a,{...f,id:'bad'}).expect(400);await check(a,f,{checkedInBy:demoIds.organizer2}).expect(400);
+ await a.agent.post(`/api/events/${f.id}/registrations/${f.reg}/check-in`).set('X-CSRF-Token',a.token).set('Content-Type','application/json').send('{').expect(400);
+ await a.agent.get(`/api/organizer/events/${f.id}/attendance?owner=${demoIds.organizer2}`).expect(400);
+ await a.agent.post(`/api/events/${f.id}/registrations/${f.reg}/check-in?override=true`).set('X-CSRF-Token',a.token).send({}).expect(400);
+ await a.agent.get('/api/organizer/events/bad/attendance').expect(400);
+ expect((await pool.query('SELECT checked_in_at FROM registrations WHERE id=$1',[f.reg])).rows[0].checked_in_at).toBeNull();
+});
+test('F06-API07: empty owner report is zero and roster exposes server eligibility',async()=>{
+ const f=await fixture(false),a=await actor();let r=await a.agent.get(`/api/events/${f.id}/registrations`).expect(200);expect(r.body.data[0]).toMatchObject({checkedInAt:null,canCheckIn:false});
+ await pool.query('DELETE FROM registrations WHERE event_id=$1',[f.id]);r=await a.agent.get(`/api/organizer/events/${f.id}/attendance`).expect(200);
+ expect(r.body.data).toEqual({eventId:f.id,activeRegistered:0,checkedIn:0,notCheckedIn:0,attendancePercent:0});
+});
+test('F06-DB01: migration replay preserves registration and attendance constraints reject partial or cancelled marks',async()=>{
+ const f=await fixture();const before=(await pool.query('SELECT * FROM registrations WHERE id=$1',[f.reg])).rows[0];
+ await migrate(pool);await migrate(pool);expect((await pool.query('SELECT * FROM registrations WHERE id=$1',[f.reg])).rows[0]).toEqual(before);
+ await expect(pool.query('UPDATE registrations SET checked_in_at=clock_timestamp() WHERE id=$1',[f.reg])).rejects.toMatchObject({code:'23514'});
+ await check(await actor(),f).expect(200);
+ await expect(pool.query("UPDATE registrations SET status='CANCELLED',cancelled_at=clock_timestamp() WHERE id=$1",[f.reg])).rejects.toMatchObject({code:'23514'});
 });

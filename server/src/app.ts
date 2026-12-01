@@ -28,6 +28,7 @@ import { lifecycleWritesEnabled } from "./lifecycle.js";
 import { readQuota } from "./quota.js";
 import {eventSelect,ownedEventSelect} from './events.js';
 import {changeEventCapacity} from './capacity.js';
+import {checkInParticipant,attendanceReport} from './attendance.js';
 import { PostgresRateLimitStore } from "./rate-limit-store.js";
 
 declare module "express-session" {
@@ -371,13 +372,24 @@ export function createApp(pool: Pool, secret: string, production = false, lifecy
       if (!owned.rowCount)
         throw new AppError(404, "NOT_FOUND", "Event not found.");
       const result = await pool.query(
-        `SELECT r.id,r.created_at AS "createdAt",json_build_object('id',u.id,'name',u.name,'email',u.email) AS participant
-      FROM registrations r JOIN users u ON u.id=r.participant_id WHERE r.event_id=$1 AND r.status='ACTIVE' ORDER BY r.created_at,r.id LIMIT 200 OFFSET $2`,
+        `SELECT r.id,r.created_at AS "createdAt",r.checked_in_at AS "checkedInAt",
+        (r.checked_in_at IS NULL AND clock_timestamp()>=e.starts_at) AS "canCheckIn",
+        json_build_object('id',u.id,'name',u.name,'email',u.email) AS participant
+      FROM registrations r JOIN users u ON u.id=r.participant_id JOIN events e ON e.id=r.event_id WHERE r.event_id=$1 AND r.status='ACTIVE' ORDER BY r.created_at,r.id LIMIT 200 OFFSET $2`,
         [id, offset],
       );
       page(res, result.rows, offset);
     },
   );
+  app.post('/api/events/:id/registrations/:registrationId/check-in',requireUser,role('ORGANIZER'),csrf,async(req,res)=>{
+    const id=uuid.parse(req.params.id),registrationId=uuid.parse(req.params.registrationId);
+    emptyInput.parse(req.body);emptyInput.parse(req.query);
+    res.json({data:await checkInParticipant(pool,id,registrationId,user(res).id)});
+  });
+  app.get('/api/organizer/events/:id/attendance',requireUser,role('ORGANIZER'),async(req,res)=>{
+    const id=uuid.parse(req.params.id);emptyInput.parse(req.query);
+    res.json({data:await attendanceReport(pool,id,user(res).id)});
+  });
   app.use("/api", (_req, _res) => {
     throw new AppError(404, "NOT_FOUND", "API route not found.");
   });

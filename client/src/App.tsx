@@ -13,6 +13,7 @@ import {
   type Registration,
   type DailyQuota,
   type RosterEntry,
+  type AttendanceSummary,
 } from "./api";
 
 type Navigate = (path: string) => void;
@@ -889,13 +890,29 @@ function CapacityForm({event,onResult}:{event:OwnedEvent;onResult:(error:string)
     <button className="button" type="submit" disabled={submitting||!event.capacityChangeOpen}>{submitting?'Saving…':'Save capacity'}</button>
   </form>;
 }
+function CheckInButton({eventId,entry,onResult}:{eventId:string;entry:RosterEntry;onResult:(error?:string)=>void}){
+  const [busy,setBusy]=useState(false);
+  const active=useRef(true);
+  useEffect(()=>{active.current=true;return()=>{active.current=false;};},[]);
+  async function submit(){
+    if(busy||!entry.canCheckIn)return;
+    setBusy(true);
+    try{await api(`/events/${eventId}/registrations/${entry.id}/check-in`,{method:'POST',body:'{}'});if(active.current)onResult();}
+    catch(error){if(active.current)onResult(message(error));}
+    finally{if(active.current)setBusy(false);}
+  }
+  if(entry.checkedInAt)return <span className="badge">Checked in</span>;
+  return <><button className="button secondary" disabled={busy||!entry.canCheckIn} onClick={submit}>{busy?'Checking in…':'Check in'}</button>
+    {!entry.canCheckIn&&<p className="muted-text">Opens at event start</p>}</>;
+}
 function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
   const [revision,setRevision]=useState(0);
   const [feedback,setFeedback]=useState<{eventId:string;error:boolean;text:string}|null>(null);
   const { value, loading, error } = useResource(async () => {
     // Check private ownership first; public event details alone grant no roster access.
     const roster = await collection<RosterEntry>(`/events/${id}/registrations`);
-    return { event: await api<OwnedEvent>(`/organizer/events/${id}`), roster };
+    return { event: await api<OwnedEvent>(`/organizer/events/${id}`), roster,
+      attendance:await api<AttendanceSummary>(`/organizer/events/${id}/attendance`) };
   }, `${id}:${revision}`);
   if (loading) return <Loading />;
   if (error || !value)
@@ -932,6 +949,11 @@ function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
         </div>
       </div>
       {feedback?.eventId===id&&<Notice error={feedback.error}>{feedback.text}</Notice>}
+      <section aria-label="Attendance summary" className="attendance-summary">
+        <div><strong>{value.attendance.checkedIn}</strong><span>Checked in</span></div>
+        <div><strong>{value.attendance.notCheckedIn}</strong><span>Not checked in</span></div>
+        <div><strong>{value.attendance.attendancePercent.toFixed(2)}%</strong><span>Attendance of active registrations</span></div>
+      </section>
       <CapacityForm key={`${id}:${revision}`} event={value.event} onResult={error=>{
         setFeedback({eventId:id,error:!!error,text:error||'Capacity updated. Registration counts have been refreshed.'});
         setRevision(v=>v+1);
@@ -951,6 +973,7 @@ function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
                 <th scope="col">Email address</th>
                 <th scope="col">Registered</th>
                 <th scope="col">Status</th>
+                <th scope="col">Attendance</th>
               </tr>
             </thead>
             <tbody>
@@ -966,6 +989,10 @@ function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
                   <td>
                     <span className="badge">Confirmed</span>
                   </td>
+                  <td><CheckInButton key={`${id}:${r.id}:${revision}`} eventId={id} entry={r} onResult={error=>{
+                    setFeedback({eventId:id,error:!!error,text:error||'Participant checked in. Attendance has been refreshed.'});
+                    setRevision(v=>v+1);
+                  }} /></td>
                 </tr>
               ))}
             </tbody>
