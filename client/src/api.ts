@@ -43,8 +43,11 @@ export type DailyQuota = {
 export type RosterEntry = {
   id: string;
   createdAt: string;
+  checkedInAt: string | null;
+  canCheckIn: boolean;
   participant: { id: string; name: string; email: string };
 };
+export type AttendanceSummary = {eventId:string;activeRegistered:number;checkedIn:number;notCheckedIn:number;attendancePercent:number};
 export class ApiError extends Error {
   constructor(
     public status: number,

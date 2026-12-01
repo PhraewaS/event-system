@@ -79,7 +79,7 @@ test.each([false,true])('CP-17 / real003 owner profile INHERIT=%s: DDL/ledger/ba
   const ownersBefore=(await ownerPool.query("SELECT oid,relname,relowner FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind='r' ORDER BY relname")).rows;
   await migrate(migrationPool,{ownerRole:old});await migrate(migrationPool,{ownerRole:old});
   expect((await ownerPool.query('SELECT * FROM registrations')).rows[0]).toMatchObject({...before[0],status:'ACTIVE',registered_at:before[0].created_at,cancelled_at:null});
-  expect((await ownerPool.query('SELECT name FROM schema_migrations ORDER BY name')).rows).toHaveLength(3);
+  expect((await ownerPool.query('SELECT name FROM schema_migrations ORDER BY name')).rows).toHaveLength(4);
   expect((await ownerPool.query("SELECT oid,relname,relowner FROM pg_class WHERE relnamespace='public'::regnamespace AND relkind='r' ORDER BY relname")).rows).toEqual(ownersBefore);
   expect((await migrationPool.query('SELECT session_user,current_user')).rows[0]).toEqual({session_user:migrator,current_user:migrator});
   expect((await migrationPool.query("SELECT pg_has_role(current_user,$1,'USAGE') AS inherited",[old])).rows[0].inherited).toBe(inherit);

@@ -841,7 +841,8 @@ describe("F-04 Organizer ownership and data integrity", () => {
       if (response.body.data.length === 200) expect(response.body.page.nextOffset).toBe(offset! + 200);
       else expect(response.body.page.nextOffset).toBeNull();
       for (const row of response.body.data) {
-        expect(Object.keys(row).sort()).toEqual(["createdAt", "id", "participant"]);
+        expect(Object.keys(row).sort()).toEqual(["canCheckIn", "checkedInAt", "createdAt", "id", "participant"]);
+        expect(row).toMatchObject({canCheckIn:false,checkedInAt:null});
         expect(Object.keys(row.participant).sort()).toEqual(["email", "id", "name"]);
         expect(row.participant).toEqual(expectedParticipants.get(row.participant.id));
         expect(Number.isNaN(Date.parse(row.createdAt))).toBe(false);

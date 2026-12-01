@@ -1002,7 +1002,7 @@ progress {
   font-size: 12px;
   margin-bottom: 18px;
 }
-.roster-summary {
+:is(.roster-summary, .attendance-summary) {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   background: white;
@@ -1011,22 +1011,22 @@ progress {
   margin-top: 32px;
   padding: 26px;
 }
-.roster-summary > div {
+:is(.roster-summary, .attendance-summary) > div {
   display: flex;
   flex-direction: column;
   padding-left: 24px;
   border-left: 1px solid var(--line);
 }
-.roster-summary > div:first-child {
+:is(.roster-summary, .attendance-summary) > div:first-child {
   border: 0;
   padding-left: 0;
 }
-.roster-summary strong {
+:is(.roster-summary, .attendance-summary) strong {
   font-size: 32px;
   font-weight: 500;
   color: var(--green);
 }
-.roster-summary span {
+:is(.roster-summary, .attendance-summary) span {
   font-size: 10px;
   color: #7e8e73;
   margin-top: 6px;
@@ -1408,16 +1408,16 @@ tr:last-child td {
   .publish-note {
     padding: 27px;
   }
-  .roster-summary {
+  :is(.roster-summary, .attendance-summary) {
     padding: 20px 14px;
   }
-  .roster-summary > div {
+  :is(.roster-summary, .attendance-summary) > div {
     padding-left: 12px;
   }
-  .roster-summary strong {
+  :is(.roster-summary, .attendance-summary) strong {
     font-size: 26px;
   }
-  .roster-summary span {
+  :is(.roster-summary, .attendance-summary) span {
     font-size: 9px;
   }
   .empty-state {
@@ -1456,4 +1456,15 @@ tr:last-child td {
   .breadcrumb {
     display: none;
   }
+}
+
+.mobile-cell-label { display: none; }
+@media (max-width: 680px) {
+  .attendance-roster table { min-width: 0; }
+  .attendance-roster table, .attendance-roster tbody, .attendance-roster tr { display: block; width: 100%; }
+  .attendance-roster thead { display: none; }
+  .attendance-roster tbody tr { padding: 12px; border-bottom: 1px solid var(--line); }
+  .attendance-roster td { display: grid; grid-template-columns: 95px minmax(0, 1fr); gap: 12px; padding: 10px 0; border: 0; overflow-wrap: anywhere; }
+  .attendance-roster .mobile-cell-label { display: block; font-size: 11px; color: #748365; }
+  .attendance-roster td .button { justify-self: start; }
 }

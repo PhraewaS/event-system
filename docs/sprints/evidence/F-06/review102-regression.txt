@@ -1,0 +1,12 @@
+
+ RUN  v5.0.5 C:/Users/natth/OneDrive/Documents/ChatGPT/SE/gather-sprint3-attendance
+
+
+ Test Files  26 passed (26)
+      Tests  370 passed (370)
+   Start at  19:10:43
+   Duration  68.87s (tests 87%, import 12%)
+
+    Isolate  26 workers spawned · ~186ms startup each (spawn + environment, per file)
+             at least ~4.64s faster with isolate: false — reuses workers across files instead of one per file
+
