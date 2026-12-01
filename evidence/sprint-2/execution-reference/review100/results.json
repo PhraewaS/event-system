@@ -1,0 +1,44 @@
+{
+  "recordedAt": "2026-12-01T06:49:11.497334+00:00",
+  "review": "https://github.com/PhraewaS/event-system/pull/100#pullrequestreview-6126323843",
+  "reviewedHead": "d8505c86fb2c6d9aeb6fd4866ace13670701aa12",
+  "requirement": "CP-AC-08",
+  "sts": "RB-14",
+  "designAndRedCommit": "d470bd9b6e9c1c82fec4ed3c14add221c4d2d1c4",
+  "assessedRuntimeAndTestCommit": "915f37ffeb8ab12437d2aea0c2aca32ff274dd41",
+  "assessedGitBlobSha256": {
+    "deploy/read-cloud-configuration.mjs": "9a4cb966ce927c364bab31c30500d129fab68212fa30c32f56963086ef7109f1",
+    "tests/execution-reference-review100.test.ts": "ebbf272322ce1b76cb572481ccb9a90ea8cddd1ac8a08bb311b7fde4d1284167"
+  },
+  "red": {
+    "command": "node node_modules/vitest/vitest.mjs run tests/execution-reference-review100.test.ts --no-color",
+    "failed": 2,
+    "passed": 0,
+    "setupFailureCountedAsRed": false,
+    "log": "RED.txt"
+  },
+  "green": {
+    "command": "node node_modules/vitest/vitest.mjs run tests/execution-reference-review100.test.ts tests/execution-reference-readback.test.ts tests/cloud-config-readback.test.ts tests/release-gate-v2-readback.test.ts tests/live-release-readback.test.ts --no-color",
+    "reviewRegressions": 59,
+    "retainedTests": 151,
+    "passed": 210,
+    "failed": 0,
+    "skipped": 0,
+    "log": "GREEN.txt"
+  },
+  "build": {
+    "command": "npm run build",
+    "NODE_ENV": "production",
+    "passed": true,
+    "log": "build.txt"
+  },
+  "hostedCI": "pending new PR head",
+  "peerReview": "requested again after changes",
+  "realCloudReadbackPerformed": false,
+  "secretPayloadRead": false,
+  "realDatabaseChanged": false,
+  "deploymentPerformed": false,
+  "lifecycleActivated": false,
+  "workflowOrWifOrVariablesChanged": false,
+  "scope": "Local synthetic metadata/bridge regressions and production build. Previous live diagnostic remains attributed to 5a74c99; it is not evidence for this new source or activation."
+}

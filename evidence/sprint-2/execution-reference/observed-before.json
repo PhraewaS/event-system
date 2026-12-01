@@ -1,0 +1,27 @@
+{
+  "scope": "SELECTED_PRE_CORRECTION_GET_ONLY_SNAPSHOTS_NOT_ATOMIC",
+  "readerSource": "a1afc06c42eac55371cce1e407c25f8934fdc181",
+  "metadataObservedAt": "2026-12-01T06:10:26.886213+00:00",
+  "cloudFieldsMatch": false,
+  "reasons": [
+    "CROSS_PROJECT_RESOURCE"
+  ],
+  "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+  "executionCount": 13,
+  "latestReference": {
+    "name": "gather-migrate-6gsd9",
+    "completionStatus": "EXECUTION_SUCCEEDED",
+    "completionTime": "2026-11-28T15:36:33.226229Z"
+  },
+  "matchingBoundExecution": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate/executions/gather-migrate-6gsd9",
+    "uid": "8e7f72b9-cbbb-471f-aa46-98f8ee1e7da5",
+    "completionTime": "2026-11-28T15:36:33.226229Z",
+    "reconciling": false,
+    "runningCount": 0
+  },
+  "fullBoundExecutionFound": true,
+  "secretPayloadRead": false,
+  "sqlConnectionOpened": false,
+  "cloudMutation": false
+}

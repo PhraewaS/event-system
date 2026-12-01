@@ -1,0 +1,51 @@
+{
+  "recordedAt": "2026-12-01T06:29:10.171965+00:00",
+  "requirement": "CP-AC-08",
+  "sts": "RB-14",
+  "base": "4be3890b57d1c8e9fd4d6c9740ebb6c88f7d6bed",
+  "designAndRedCommit": "09be6511310a042fbf84b8d5baf8de09ac27c92c",
+  "assessedRuntimeAndTestCommit": "5a74c99ba714647b06beff01dfca4ab04738da2d",
+  "assessedGitBlobSha256": {
+    "deploy/read-cloud-configuration.mjs": "6ae957d643acf789ea3343d66abd368c0f9bae7cf42fdb4a1682a8278acc0f10",
+    "tests/execution-reference-readback.test.ts": "2010248d077e0604b2c72d74a5a43cac5d164518e3f14c33ec9eb8d0351bffff"
+  },
+  "red": {
+    "command": "node node_modules/vitest/vitest.mjs run tests/execution-reference-readback.test.ts --no-color",
+    "failed": 8,
+    "passed": 28,
+    "total": 36,
+    "setupFailureCountedAsRed": false,
+    "log": "RED.txt"
+  },
+  "green": {
+    "command": "node node_modules/vitest/vitest.mjs run tests/execution-reference-readback.test.ts tests/cloud-config-readback.test.ts tests/release-gate-v2-readback.test.ts tests/live-release-readback.test.ts --no-color",
+    "newRB14Tests": 52,
+    "retainedTests": 99,
+    "passed": 151,
+    "failed": 0,
+    "skipped": 0,
+    "log": "GREEN.txt"
+  },
+  "build": {
+    "command": "npm run build",
+    "NODE_ENV": "production",
+    "passed": true,
+    "log": "build.txt"
+  },
+  "diagnostic": {
+    "source": "5a74c99ba714647b06beff01dfca4ab04738da2d",
+    "log": "GET-only-diagnostic.json",
+    "scope": "GET-only observation from unreviewed correction; not accepted main, gate PASS, reviewed proof or activation approval"
+  },
+  "hostedCI": "pending user-created PR",
+  "peerReview": "pending",
+  "stagingAndMainRelease": "pending",
+  "realDatabaseChanged": false,
+  "secretPayloadRead": false,
+  "jobExecuted": false,
+  "deploymentPerformed": false,
+  "lifecycleActivated": false,
+  "workflowOrWifOrVariablesChanged": false,
+  "verificationScope": "Affected read-only metadata/bridge suites and production build; full application/database/browser regression remains in hosted CI; no real SQL tests were run",
+  "checksumFormat": "Git-blob SHA256 for source; UTF-8/LF evidence with final blank lines normalized"
+}

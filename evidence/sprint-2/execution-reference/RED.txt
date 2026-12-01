@@ -1,0 +1,120 @@
+
+ RUN  v5.0.5 C:/Users/natth/OneDrive/Documents/ChatGPT/SE/gather-sprint2-execution-reference
+
+ ❯ tests/execution-reference-readback.test.ts (36 tests | 8 failed) 66ms
+   × RB-14 exact short latest reference resolves through the authoritative full list 13ms
+   × RB-14 short/full references produce identical complete config hash 8ms
+   × RB-14 short reference can resolve on a later page with authoritative project-number names 2ms
+   × RB-14 matched short terminal EXECUTION_SUCCEEDED remains metadata-only 2ms
+   × RB-14 matched short terminal EXECUTION_FAILED remains metadata-only 2ms
+   × RB-14 matched short terminal EXECUTION_CANCELLED remains metadata-only 1ms
+   × RB-14 pending short reference on job read 2 still rejects 3ms
+   × RB-14 pending short reference on job read 3 still rejects 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 exact short latest reference resolves through the authoritative full list
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/execution-reference-readback.test.ts:19:29
+     17| test('RB-14 exact short latest reference resolves through the authorit…
+     18|  const f=fixture();const r=await collectCloudConfiguration(f);
+     19|  expect(r.cloudFieldsMatch).toBe(true);expect(r.readOnly).toBe(true);e…
+       |                             ^
+     20|  expect(f.calls.filter(x=>x==='executions')).toHaveLength(2);
+     21|  expect(JSON.stringify(r)).not.toContain('NEVER_RETURN_THIS_SENTINEL');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 short/full references produce identical complete config hash
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/execution-reference-readback.test.ts:26:29
+     24| test('RB-14 short/full references produce identical complete config ha…
+     25|  const a=await readCloudForRelease(fixture()),b=await readCloudForRele…
+     26|  expect(a.cloudFieldsMatch).toBe(true);expect(b.cloudFieldsMatch).toBe…
+       |                             ^
+     27|  expect(a.configReviewHash).toMatch(/^sha256:[0-9a-f]{64}$/);expect(a.…
+     28| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 short reference can resolve on a later page with authoritative project-number names
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/execution-reference-readback.test.ts:34:72
+     32|  f.job.name=number(f.job.name);const entry={...f.execution,name:number…
+     33|  const tokens:string[]=[];(f.client as any).listExecutions=async(token…
+     34|  const r=await collectCloudConfiguration(f);expect(r.cloudFieldsMatch)…
+       |                                                                        ^
+     35| });
+     36|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 matched short terminal EXECUTION_SUCCEEDED remains metadata-only
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 matched short terminal EXECUTION_FAILED remains metadata-only
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 matched short terminal EXECUTION_CANCELLED remains metadata-only
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/execution-reference-readback.test.ts:39:72
+     37| test.each(['EXECUTION_SUCCEEDED','EXECUTION_FAILED','EXECUTION_CANCELL…
+     38|  const f=fixture();f.job.latestCreatedExecution.completionStatus=statu…
+     39|  const r=await collectCloudConfiguration(f);expect(r.cloudFieldsMatch)…
+       |                                                                        ^
+     40| });
+     41|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 pending short reference on job read 2 still rejects
+ FAIL  tests/execution-reference-readback.test.ts > RB-14 pending short reference on job read 3 still rejects
+AssertionError: expected [ 'CROSS_PROJECT_RESOURCE' ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "JOB_LATEST_EXECUTION_ACTIVE_OR_UNKNOWN",
++   "CROSS_PROJECT_RESOURCE",
+  ]
+
+ ❯ tests/execution-reference-readback.test.ts:67:55
+     65|  const f=fixture();const read=f.client.readJob;let n=0;
+     66|  f.client.readJob=async()=>{const job:any=await read();if(++n===at)job…
+     67|  expect((await collectCloudConfiguration(f)).reasons).toEqual(['JOB_LA…
+       |                                                       ^
+     68| });
+     69|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 28 passed (36)
+   Start at  13:23:44
+   Duration  735ms (transform 40%, tests 32%, import 22%, worker 6%)

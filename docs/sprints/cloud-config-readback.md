@@ -1,5 +1,7 @@
 # Cloud configuration readback — Issue #8
 
+> Latest 1 December correction: [bound short execution references / RB-14](execution-reference-readback.md). The results below preserve their original PR versions; current results and the separate GET-only diagnostic are linked in that correction record.
+
 > Current review #95 corrections: [mount binding and execution drift](cloud-config-review95.md). Current reader tests: 69 passed after round 2 latest-execution status correction. The 34-case result below records the original PR revision.
 
 28 November 2026 · Author `guluJa` · reviewer requested: `PhraewaS`
