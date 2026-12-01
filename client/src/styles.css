@@ -1457,3 +1457,13 @@ tr:last-child td {
     display: none;
   }
 }
+
+@media (max-width: 680px) {
+  .attendance-roster table { min-width: 0; }
+  .attendance-roster table, .attendance-roster tbody, .attendance-roster tr { display: block; width: 100%; }
+  .attendance-roster thead { display: none; }
+  .attendance-roster tbody tr { padding: 12px; border-bottom: 1px solid var(--line); }
+  .attendance-roster td { display: grid; grid-template-columns: 95px minmax(0, 1fr); gap: 12px; padding: 10px 0; border: 0; overflow-wrap: anywhere; }
+  .attendance-roster td::before { content: attr(data-label); font-size: 11px; color: #748365; }
+  .attendance-roster td .button { justify-self: start; }
+}

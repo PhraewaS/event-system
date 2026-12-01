@@ -965,7 +965,7 @@ function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
         </span>
       </div>
       {value.roster.length ? (
-        <div className="table-scroll">
+        <div className="table-scroll attendance-roster">
           <table>
             <thead>
               <tr>
@@ -979,17 +979,17 @@ function Roster({ id, navigate }: { id: string; navigate: Navigate }) {
             <tbody>
               {value.roster.map((r) => (
                 <tr key={r.id}>
-                  <td>
+                  <td data-label="Participant">
                     <strong>{r.participant.name}</strong>
                   </td>
-                  <td>{r.participant.email}</td>
-                  <td>
+                  <td data-label="Email address">{r.participant.email}</td>
+                  <td data-label="Registered">
                     {date(r.createdAt)} · {time(r.createdAt)}
                   </td>
-                  <td>
+                  <td data-label="Status">
                     <span className="badge">Confirmed</span>
                   </td>
-                  <td><CheckInButton key={`${id}:${r.id}:${revision}`} eventId={id} entry={r} onResult={error=>{
+                  <td data-label="Attendance"><CheckInButton key={`${id}:${r.id}:${revision}`} eventId={id} entry={r} onResult={error=>{
                     setFeedback({eventId:id,error:!!error,text:error||'Participant checked in. Attendance has been refreshed.'});
                     setRevision(v=>v+1);
                   }} /></td>

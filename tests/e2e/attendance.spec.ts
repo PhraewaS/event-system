@@ -26,6 +26,8 @@ test('F06-UI01: owner check-in, report and persistence after reload',async({page
  expect((await pool.query('SELECT checked_in_at,checked_in_by FROM registrations WHERE id=$1',[f.reg])).rows[0]).toMatchObject({checked_in_by:demoIds.organizer,checked_in_at:expect.any(Date)});
  expect((await (await page.request.get(`/api/organizer/events/${f.id}/attendance`)).json()).data).toMatchObject({activeRegistered:1,checkedIn:1,notCheckedIn:0,attendancePercent:100});
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ const attendanceCell=page.locator('td[data-label="Attendance"]');const box=await attendanceCell.boundingBox();expect(box).not.toBeNull();
+ expect(box!.x).toBeGreaterThanOrEqual(0);expect(box!.x+box!.width).toBeLessThanOrEqual(page.viewportSize()!.width);
  await page.screenshot({path:`artifacts/screenshots/f06-attendance-${info.project.name}.png`,fullPage:true});
 });
 test('F06-UI02: before-start check-in is disabled and Participant cannot read or change attendance',async({page})=>{
