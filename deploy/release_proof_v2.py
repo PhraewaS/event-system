@@ -69,7 +69,14 @@ def validate_fence(body, target, now):
     exact(p, 'method author operator implementationSha verifiedAt windowStart windowEnd target checks '
           'oldCredentialPositiveControl oldCredentialSqlstate retiredSessionCount oldRoleAttributes oldMemberships migrationProfile',
           'Invalid historical fence fields.')
-    validate_target(p['target']); require(p['target'] == target, 'Historical fence target mismatch.')
+    validate_target(p['target'])
+    # Fence facts concern the same DB/credential identities, not the application
+    # version later deployed over them. Keep the full old event/hash immutable;
+    # validate_workflow and current/live approvals still bind the new image.
+    release_fields = {'image_sha', 'image_digest', 'pre_activation_revision'}
+    require({k: v for k, v in p['target'].items() if k not in release_fields}
+            == {k: v for k, v in target.items() if k not in release_fields},
+            'Historical fence database/identity scope mismatch.')
     require(p['method'] == METHOD, 'Unsupported historical method.')
     for key in ('author', 'operator'): text(p[key])
     require(p['operator'] not in {r['name'] for r in target['roles'].values()}, 'Accountable human operator required.')

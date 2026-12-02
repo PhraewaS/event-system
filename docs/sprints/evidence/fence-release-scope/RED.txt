@@ -1,0 +1,54 @@
+test_execution_approval_remains_bound_to_new_candidate (test_fence_release_scope.FenceReleaseScope.test_execution_approval_remains_bound_to_new_candidate) ... ERROR
+test_non_image_fence_scope_changes_still_reject (test_fence_release_scope.FenceReleaseScope.test_non_image_fence_scope_changes_still_reject) ... ok
+test_old_workflow_does_not_verify_new_candidate (test_fence_release_scope.FenceReleaseScope.test_old_workflow_does_not_verify_new_candidate) ... ok
+test_same_database_new_reviewed_image_reuses_unchanged_fence (test_fence_release_scope.FenceReleaseScope.test_same_database_new_reviewed_image_reuses_unchanged_fence) ... ERROR
+test_unapproved_history_change_and_live_image_drift_reject (test_fence_release_scope.FenceReleaseScope.test_unapproved_history_change_and_live_image_drift_reject) ... ok
+
+======================================================================
+ERROR: test_execution_approval_remains_bound_to_new_candidate (test_fence_release_scope.FenceReleaseScope.test_execution_approval_remains_bound_to_new_candidate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\tests\test_fence_release_scope.py", line 77, in test_execution_approval_remains_bound_to_new_candidate
+    result=evaluate_live_release(b,t,c,execute=True,clock=lambda:NOW)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\live_release_gate.py", line 28, in evaluate_live_release
+    verify_bundle(bundle, **proof_trust, now=clock())
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\verify_credential_fence.py", line 99, in verify_bundle
+    return verify_v2(bundle, approved_hash=approved_hash, accepted_implementation=accepted_implementation,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\release_proof_v2.py", line 163, in verify_v2
+    old, completed = validate_fence(history['fence']['body'], target, verified)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\release_proof_v2.py", line 72, in validate_fence
+    validate_target(p['target']); require(p['target'] == target, 'Historical fence target mismatch.')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\verify_credential_fence.py", line 32, in require
+    raise ValueError(message)
+ValueError: Historical fence target mismatch.
+
+======================================================================
+ERROR: test_same_database_new_reviewed_image_reuses_unchanged_fence (test_fence_release_scope.FenceReleaseScope.test_same_database_new_reviewed_image_reuses_unchanged_fence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\tests\test_fence_release_scope.py", line 39, in test_same_database_new_reviewed_image_reuses_unchanged_fence
+    result=evaluate_live_release(b,t,c,execute=False,clock=lambda:NOW)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\live_release_gate.py", line 28, in evaluate_live_release
+    verify_bundle(bundle, **proof_trust, now=clock())
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\verify_credential_fence.py", line 99, in verify_bundle
+    return verify_v2(bundle, approved_hash=approved_hash, accepted_implementation=accepted_implementation,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\release_proof_v2.py", line 163, in verify_v2
+    old, completed = validate_fence(history['fence']['body'], target, verified)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\release_proof_v2.py", line 72, in validate_fence
+    validate_target(p['target']); require(p['target'] == target, 'Historical fence target mismatch.')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-sprint3-attendance\deploy\verify_credential_fence.py", line 32, in require
+    raise ValueError(message)
+ValueError: Historical fence target mismatch.
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.030s
+
+FAILED (errors=2)
