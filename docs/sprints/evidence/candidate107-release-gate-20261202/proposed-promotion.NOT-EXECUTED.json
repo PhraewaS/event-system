@@ -1,0 +1,42 @@
+{
+  "authorization": "NOT_YET_APPROVED",
+  "sourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "allowedChange": "traffic allocation only; keep template/image/identities/secrets/lifecycle=false unchanged",
+  "currentRecordedTraffic": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+      "revision": "gather-00015-84s",
+      "percent": 100
+    },
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+      "revision": "gather-00016-wvx",
+      "tag": "candidate107",
+      "uri": "https://candidate107---gather-75thi3dqbq-as.a.run.app"
+    }
+  ],
+  "proposedTraffic": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+      "revision": "gather-00016-wvx",
+      "percent": 100
+    }
+  ],
+  "removeOnlyTestTag": "candidate107",
+  "preconditions": [
+    "Fresh exact service UID/config/image/false flag match",
+    "Exact readback of current traffic before conditional etag PATCH",
+    "Explicit user approval for promotion and removal of test tag"
+  ],
+  "settlement": "Retain exact operation receipt; no blind PATCH retry or automatic traffic rollback",
+  "notIncluded": [
+    "lifecycle activation",
+    "maintenance",
+    "DB migration/seed/reset",
+    "password/membership changes",
+    "session termination",
+    "IAM/WIF/SHA/GitHub-variable changes"
+  ]
+}

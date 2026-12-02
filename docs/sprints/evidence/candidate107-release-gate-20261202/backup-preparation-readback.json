@@ -1,0 +1,94 @@
+{
+  "observedAt": "2026-12-02T14:14:13.930714+00:00",
+  "readOnly": true,
+  "instance": "gather-pg",
+  "databaseVersion": "POSTGRES_17",
+  "recentItems": [
+    {
+      "status": "SUCCESSFUL",
+      "id": "1796180400000",
+      "startTime": "2026-12-02T03:34:54.569Z",
+      "endTime": "2026-12-02T03:36:15.742Z",
+      "type": "AUTOMATED",
+      "windowStartTime": "2026-12-02T03:00:00Z",
+      "instance": "gather-pg",
+      "location": "asia",
+      "databaseVersion": "POSTGRES_17",
+      "backupKind": "SNAPSHOT"
+    },
+    {
+      "status": "SUCCESSFUL",
+      "id": "1796094000000",
+      "startTime": "2026-12-01T03:27:20.731Z",
+      "endTime": "2026-12-01T03:28:41.937Z",
+      "type": "AUTOMATED",
+      "windowStartTime": "2026-12-01T03:00:00Z",
+      "instance": "gather-pg",
+      "location": "asia",
+      "databaseVersion": "POSTGRES_17",
+      "backupKind": "SNAPSHOT"
+    },
+    {
+      "status": "SUCCESSFUL",
+      "id": "1796007600000",
+      "startTime": "2026-11-30T05:33:49.403Z",
+      "endTime": "2026-11-30T05:35:10.640Z",
+      "type": "AUTOMATED",
+      "windowStartTime": "2026-11-30T03:00:00Z",
+      "instance": "gather-pg",
+      "location": "asia",
+      "databaseVersion": "POSTGRES_17",
+      "backupKind": "SNAPSHOT"
+    },
+    {
+      "status": "SUCCESSFUL",
+      "id": "1795932995322",
+      "startTime": "2026-11-29T06:16:35.332Z",
+      "endTime": "2026-11-29T06:17:56.504Z",
+      "type": "ON_DEMAND",
+      "windowStartTime": "2026-11-29T06:16:35.322Z",
+      "instance": "gather-pg",
+      "location": "asia",
+      "databaseVersion": "POSTGRES_17",
+      "backupKind": "SNAPSHOT"
+    },
+    {
+      "status": "SUCCESSFUL",
+      "id": "1795921200000",
+      "startTime": "2026-11-29T04:57:47.765Z",
+      "endTime": "2026-11-29T04:59:09.002Z",
+      "type": "AUTOMATED",
+      "windowStartTime": "2026-11-29T03:00:00Z",
+      "instance": "gather-pg",
+      "location": "asia",
+      "databaseVersion": "POSTGRES_17",
+      "backupKind": "SNAPSHOT"
+    }
+  ],
+  "scope": "Most recent five backup references, not entire backup history",
+  "selectedExistingReference": {
+    "status": "SUCCESSFUL",
+    "id": "1796180400000",
+    "startTime": "2026-12-02T03:34:54.569Z",
+    "endTime": "2026-12-02T03:36:15.742Z",
+    "type": "AUTOMATED",
+    "windowStartTime": "2026-12-02T03:00:00Z",
+    "instance": "gather-pg",
+    "location": "asia",
+    "databaseVersion": "POSTGRES_17",
+    "backupKind": "SNAPSHOT"
+  },
+  "backupConfiguration": {
+    "startTime": "03:00",
+    "backupRetentionSettings": {
+      "retentionUnit": "COUNT",
+      "retainedBackups": 7
+    },
+    "enabled": true,
+    "transactionLogRetentionDays": 7
+  },
+  "backupCreated": false,
+  "restoreTested": false,
+  "recoveryRiskAccepted": false,
+  "requiredWindowDecision": "Reconfirm selected backup availability/applicability in window. Reconcile writes and migration004 after backup; no promise of restore/PITR or zero data loss. New backup/restore needs separate authorization."
+}
