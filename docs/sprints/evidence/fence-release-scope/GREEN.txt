@@ -1,0 +1,10 @@
+test_execution_approval_remains_bound_to_new_candidate (test_fence_release_scope.FenceReleaseScope.test_execution_approval_remains_bound_to_new_candidate) ... ok
+test_non_image_fence_scope_changes_still_reject (test_fence_release_scope.FenceReleaseScope.test_non_image_fence_scope_changes_still_reject) ... ok
+test_old_workflow_does_not_verify_new_candidate (test_fence_release_scope.FenceReleaseScope.test_old_workflow_does_not_verify_new_candidate) ... ok
+test_same_database_new_reviewed_image_reuses_unchanged_fence (test_fence_release_scope.FenceReleaseScope.test_same_database_new_reviewed_image_reuses_unchanged_fence) ... ok
+test_unapproved_history_change_and_live_image_drift_reject (test_fence_release_scope.FenceReleaseScope.test_unapproved_history_change_and_live_image_drift_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.041s
+
+OK
