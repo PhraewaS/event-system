@@ -1,3 +1,5 @@
+> Status update, 2 December 2026: authorized traffic-only promotion is complete, lifecycle remains false. [Actual result and configuration export](../candidate107-traffic-promotion-20261202/README.md). The preparation below records the earlier pre-promotion state; its original ZIP/workflow/fence evidence remains unchanged.
+
 # Candidate107 release / activation gate preparation
 
 Accepted application and gate source: `89d0d065dddfe015c74c001c76da47981ceb4bf1`. Candidate: `gather-00016-wvx`.

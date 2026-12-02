@@ -1,0 +1,262 @@
+{
+  "startedAt": "2026-12-02T14:28:11.235360+00:00",
+  "sourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "targetRevision": "gather-00016-wvx",
+  "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+  "authorization": "EXPLICIT_USER_CHAT_APPROVAL_TRAFFIC100_AND_REMOVE_CANDIDATE107_TAG_KEEP_FALSE",
+  "scope": "TRAFFIC_ONLY_NO_MAINTENANCE_NO_CHECK_ONLY_NO_ACTIVATION",
+  "maintenanceChanged": false,
+  "checkOnlyRun": false,
+  "lifecycleEnabled": false,
+  "passwordChanged": false,
+  "sessionsTerminated": false,
+  "migrationRun": false,
+  "newDeployment": false,
+  "githubVariablesWifShaAllowlistChanged": false,
+  "patchAttempted": true,
+  "preconditionsPassed": true,
+  "beforeService": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "uid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "etag": "\"CP21wNgGENCSsZAD/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9zZXJ2aWNlcy9nYXRoZXI\"",
+    "templateHash": "5a540cede8b4ab0bafd5eaa7049170f8abb11e5f54d0386bacd567687a8cf020",
+    "identity": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62"
+    ],
+    "secrets": [
+      {
+        "env": "DATABASE_URL",
+        "ref": {
+          "secret": "gather-runtime-database-url-v2",
+          "version": "2"
+        }
+      },
+      {
+        "env": "SESSION_SECRET",
+        "ref": {
+          "secret": "gather-session-secret",
+          "version": "latest"
+        }
+      }
+    ],
+    "lifecycle": [
+      "false"
+    ],
+    "migrationOwner": [],
+    "latestReadyRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "latestCreatedRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "traffic": [
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00015-84s",
+        "percent": 100
+      },
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00016-wvx",
+        "tag": "candidate107"
+      }
+    ],
+    "trafficStatuses": [
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00015-84s",
+        "percent": 100
+      },
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00016-wvx",
+        "tag": "candidate107",
+        "uri": "https://candidate107---gather-75thi3dqbq-as.a.run.app"
+      }
+    ],
+    "latestCreatedExecution": null
+  },
+  "beforeJob": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "uid": "8aef3c44-f03c-4ff2-838a-4626161b6e74",
+    "etag": "\"CJe0wNgGEOjevq8C/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9qb2JzL2dhdGhlci1taWdyYXRl\"",
+    "templateHash": "d3d82ccc471c9d60c5c63f9ee431c24309d995eb57b801cb186432e0597057d2",
+    "identity": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62"
+    ],
+    "secrets": [
+      {
+        "env": "DATABASE_URL",
+        "ref": {
+          "secret": "gather-migrator-database-url-v2",
+          "version": "1"
+        }
+      }
+    ],
+    "lifecycle": [],
+    "migrationOwner": [
+      "gather"
+    ],
+    "latestReadyRevision": null,
+    "latestCreatedRevision": null,
+    "traffic": null,
+    "trafficStatuses": null,
+    "latestCreatedExecution": {
+      "name": "gather-migrate-xl2kr",
+      "createTime": "2026-12-02T13:16:15.216094Z",
+      "completionTime": "2026-12-02T13:16:31.476247Z",
+      "completionStatus": "EXECUTION_SUCCEEDED"
+    }
+  },
+  "beforeIngress": "INGRESS_TRAFFIC_ALL",
+  "protectedConfigurationHash": "2cb6e31ce25507147f360612cdac294b8c90b1a2f022ab628846fe962571ad22",
+  "request": {
+    "updateMask": "traffic",
+    "body": {
+      "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "etag": "\"CP21wNgGENCSsZAD/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9zZXJ2aWNlcy9nYXRoZXI\"",
+      "traffic": [
+        {
+          "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+          "revision": "gather-00016-wvx",
+          "percent": 100
+        }
+      ]
+    }
+  },
+  "patchHttp": 200,
+  "operationName": "projects/cpe334-omega-3/locations/asia-southeast1/operations/35c4cf93-0fd5-45c2-b1b2-48075e157c0d",
+  "operationDone": true,
+  "operationErrorCode": null,
+  "trafficPromotionVerified": true,
+  "candidateTestTagRemoved": true,
+  "templateAndIngressUnchanged": true,
+  "migratorUnchanged": true,
+  "afterService": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "uid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "etag": "\"CIvWwNgGEPifs3I/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9zZXJ2aWNlcy9nYXRoZXI\"",
+    "templateHash": "5a540cede8b4ab0bafd5eaa7049170f8abb11e5f54d0386bacd567687a8cf020",
+    "identity": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62"
+    ],
+    "secrets": [
+      {
+        "env": "DATABASE_URL",
+        "ref": {
+          "secret": "gather-runtime-database-url-v2",
+          "version": "2"
+        }
+      },
+      {
+        "env": "SESSION_SECRET",
+        "ref": {
+          "secret": "gather-session-secret",
+          "version": "latest"
+        }
+      }
+    ],
+    "lifecycle": [
+      "false"
+    ],
+    "migrationOwner": [],
+    "latestReadyRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "latestCreatedRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "traffic": [
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00016-wvx",
+        "percent": 100
+      }
+    ],
+    "trafficStatuses": [
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00016-wvx",
+        "percent": 100
+      }
+    ],
+    "latestCreatedExecution": null
+  },
+  "afterJob": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "uid": "8aef3c44-f03c-4ff2-838a-4626161b6e74",
+    "etag": "\"CJe0wNgGEOjevq8C/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9qb2JzL2dhdGhlci1taWdyYXRl\"",
+    "templateHash": "d3d82ccc471c9d60c5c63f9ee431c24309d995eb57b801cb186432e0597057d2",
+    "identity": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "images": [
+      "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62"
+    ],
+    "secrets": [
+      {
+        "env": "DATABASE_URL",
+        "ref": {
+          "secret": "gather-migrator-database-url-v2",
+          "version": "1"
+        }
+      }
+    ],
+    "lifecycle": [],
+    "migrationOwner": [
+      "gather"
+    ],
+    "latestReadyRevision": null,
+    "latestCreatedRevision": null,
+    "traffic": null,
+    "trafficStatuses": null,
+    "latestCreatedExecution": {
+      "name": "gather-migrate-xl2kr",
+      "createTime": "2026-12-02T13:16:15.216094Z",
+      "completionTime": "2026-12-02T13:16:31.476247Z",
+      "completionStatus": "EXECUTION_SUCCEEDED"
+    }
+  },
+  "httpChecks": {
+    "https://gather-75thi3dqbq-as.a.run.app/api/health": {
+      "http": 200,
+      "body": {
+        "data": {
+          "status": "ok"
+        }
+      }
+    },
+    "https://gather-75thi3dqbq-as.a.run.app/api/ready": {
+      "http": 200,
+      "body": {
+        "status": "ready",
+        "db": "connected"
+      }
+    },
+    "https://gather-75thi3dqbq-as.a.run.app/api/events/844754ff-a174-4917-b70a-cb480013edee": {
+      "http": 200,
+      "body": {
+        "eventId": "844754ff-a174-4917-b70a-cb480013edee",
+        "registeredCount": 1,
+        "remainingPlaces": 3
+      }
+    },
+    "https://gather-297614851283.asia-southeast1.run.app/api/health": {
+      "http": 200,
+      "body": {
+        "data": {
+          "status": "ok"
+        }
+      }
+    },
+    "https://gather-297614851283.asia-southeast1.run.app/api/ready": {
+      "http": 200,
+      "body": {
+        "status": "ready",
+        "db": "connected"
+      }
+    },
+    "https://gather-297614851283.asia-southeast1.run.app/api/events/844754ff-a174-4917-b70a-cb480013edee": {
+      "http": 200,
+      "body": {
+        "eventId": "844754ff-a174-4917-b70a-cb480013edee",
+        "registeredCount": 1,
+        "remainingPlaces": 3
+      }
+    }
+  },
+  "completedAt": "2026-12-02T14:28:39.848344+00:00"
+}
