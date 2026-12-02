@@ -1,0 +1,50 @@
+{
+  "status": "COLLECTION_AND_REVIEW_MAP_ONLY",
+  "fields": {
+    "contractAndImplementationAccepted": {
+      "source": "Existing main89d0d06/review/CI",
+      "collection": "Reuse accepted records; verify clean execution source only"
+    },
+    "currentWindowApproved": {
+      "source": "New explicit user approval",
+      "collection": "Exact UTC+7 endpoints; no implied approval from this plan"
+    },
+    "freezeAndRecoveryReady": {
+      "source": "Fresh maintenance GET plus accepted controls/recovery scope",
+      "collection": "Ingress maintenance is external; check-only acquires no six-table barrier"
+    },
+    "backupAvailable": {
+      "source": "Existing successful backup metadata and user/reviewer recovery acceptance",
+      "collection": "Reconfirm availability; account for post-backup data/migration004; no new backup/restore by default"
+    },
+    "inventoryComplete": {
+      "source": "Retained technical inventory plus bounded changes and window control attestations",
+      "collection": "Only changed service/job/admin paths; no blanket IAM audit"
+    },
+    "legacyPathsStillFenced": {
+      "source": "Immutable fence plus continuity tail and current role/session observations",
+      "collection": "No old password replay/reset/revoke/termination"
+    },
+    "replacementSecretIsolationVerified": {
+      "source": "Retained isolation/IAM scope plus numeric versions and relevant policy-change tail",
+      "collection": "Inspect only drift/required boundary; no full audit or secret payload export"
+    },
+    "replacementAndMigrationProfilesVerified": {
+      "source": "Accepted coordinator SELECT/READ ONLY profile checks",
+      "collection": "Runtime and migrator metadata; controlled SET LOCAL ROLE in READ ONLY transaction, no DDL"
+    },
+    "oldSessionsZero": {
+      "source": "Current SELECT pg_stat_activity count",
+      "collection": "Observe only; nonzero/unknown stops instead of terminating sessions"
+    },
+    "historicalJourneyAndAccessAccepted": {
+      "source": "workflow-history-v2 exact hash + independent review",
+      "collection": "Reuse same-candidate cases; do not book/check-in again"
+    },
+    "targetAndConfigurationMatch": {
+      "source": "Accepted corrected reader + full-config hash and target/source binding",
+      "collection": "Fresh same target/current hash; no changing expected values to fit drift"
+    }
+  },
+  "noPassBooleansOrTimestampsManufactured": true
+}

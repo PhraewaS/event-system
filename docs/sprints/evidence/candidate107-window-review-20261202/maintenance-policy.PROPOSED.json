@@ -1,0 +1,10 @@
+{
+  "method": "CLOUD_RUN_INGRESS_INTERNAL_V1",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "requiredIngress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+  "coveredRoutes": [
+    "https://gather-297614851283.asia-southeast1.run.app",
+    "https://gather-75thi3dqbq-as.a.run.app"
+  ]
+}

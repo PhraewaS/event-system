@@ -1,0 +1,126 @@
+{
+  "scope": "Reviewer source-to-check map; paths refer to original retained v4 ZIP; no booleans are approval",
+  "checks": {
+    "contractAccepted": {
+      "sources": [
+        "Reviewed contracts/implementation #93–#98 and accepted main history"
+      ],
+      "review": "Confirm historical contract/implementation mapping, not a new code review"
+    },
+    "changeApproved": {
+      "sources": [
+        "Original 29Nov authorized window in FENCE-FACTS-REVIEW and recorded operation scope"
+      ],
+      "review": "Confirm original user approval scope; do not create a new fence approval"
+    },
+    "freezeConfirmed": {
+      "sources": [
+        "history/fence/in-flight-before.json",
+        "history/fence/in-flight-after.json",
+        "history/fence/frozen-baseline-before.json",
+        "history/fence/frozen-baseline-after.json"
+      ],
+      "review": "Review historical barrier/in-flight facts and exact equal baseline objects"
+    },
+    "backupVerified": {
+      "sources": [
+        "history/fence/backup-reuse-verification.json"
+      ],
+      "review": "Historical backup fact only; current backup applicability is separate"
+    },
+    "inventoryComplete": {
+      "sources": [
+        "writer-resource-inventory.json",
+        "allow-binding-paths.json",
+        "earlier-observations/deploy-workflow.json"
+      ],
+      "review": "Bounded historical scope/control decision required; later snapshots do not prove every prior moment"
+    },
+    "noUncontrolledPaths": {
+      "sources": [
+        "IAM-ASSESSMENT-TH.txt",
+        "closure/policy-snapshot-assessment.json",
+        "continuity-early.json",
+        "continuity-later.json",
+        "closure/continuity-tail.json"
+      ],
+      "review": "Accept only supported scoped controls/attestations; no blanket all-admin-path claim"
+    },
+    "oldRoutesDisabled": {
+      "sources": [
+        "history/fence/FENCE-FACTS-REVIEW.json",
+        "earlier-observations/service-restored.json",
+        "writer-resource-inventory.json"
+      ],
+      "review": "Evaluate historical route/writer boundary with credential retirement; no new route/fence work"
+    },
+    "replacementSecretIsolationVerified": {
+      "sources": [
+        "earlier-observations/current-secret-direct-policies.json",
+        "service-account-policy-key-inventory.json",
+        "retained-iam/"
+      ],
+      "review": "Use inherited/retained IAM scope; direct secret policy alone is insufficient"
+    },
+    "managementOperationsSucceeded": {
+      "sources": [
+        "history/fence/password-rotation-terminal.json",
+        "history/fence/membership-replacement-terminal.json"
+      ],
+      "review": "Existing terminal-success receipts; never rerun operations"
+    },
+    "membershipReadbackVerified": {
+      "sources": [
+        "history/fence/profile-after.json"
+      ],
+      "review": "Existing role flags/memberships; preserve LOGIN=true under accepted credential-retirement method"
+    },
+    "inFlightWriteAborted": {
+      "sources": [
+        "history/fence/in-flight-before.json",
+        "history/fence/in-flight-after.json"
+      ],
+      "review": "Historical aborted transaction/57P01/commit-not-issued facts"
+    },
+    "baselinePreserved": {
+      "sources": [
+        "history/fence/frozen-baseline-before.json",
+        "history/fence/frozen-baseline-after.json"
+      ],
+      "review": "Canonical objects equal; do not equate that frozen baseline with later evolving application data"
+    },
+    "replacementConnectionReady": {
+      "sources": [
+        "history/fence/profile-after.json",
+        "history/fence/FENCE-FACTS-REVIEW.json",
+        "history/organizer/"
+      ],
+      "review": "Actual historical replacement connections/workflow"
+    },
+    "normalJourneyPassed": {
+      "sources": [
+        "history/organizer/",
+        "history/participant/",
+        "history/owner-final/"
+      ],
+      "review": "29Nov actual historical cases remain dated; candidate89 workflow is a separate later artifact"
+    },
+    "accessRestrictionsPassed": {
+      "sources": [
+        "history/participant/",
+        "history/owner-final/"
+      ],
+      "review": "Existing historical negative/ownership cases; no new UAT rerun"
+    },
+    "migrationProfileVerified": {
+      "sources": [
+        "history/fence/profile-after.json",
+        "history/fence/schema-grant-readback.json",
+        "earlier-observations/current-sql-profile.json"
+      ],
+      "review": "Confirm owner=gather, SET=true, ADMIN=false, INHERIT=false and separately accept privileged-path scope"
+    }
+  },
+  "privilegedPathReviewed": "PENDING_INDEPENDENT_SCOPE_DECISION",
+  "normalizedApprovedFenceCreated": false
+}

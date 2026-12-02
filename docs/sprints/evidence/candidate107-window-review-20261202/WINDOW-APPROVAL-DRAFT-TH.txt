@@ -1,0 +1,11 @@
+ร่างขออนุมัติ window — ยังไม่ใช่การอนุมัติที่ได้รับ
+
+เมื่อ supporting review ผ่านและผู้ใช้กับ PhraewaS พร้อม ให้กรอกวันเวลา UTC+7 ที่ตกลงจริงทั้งสองจุด (45นาที):
+เริ่ม: ...
+สิ้นสุด: ...
+
+ขออนุมัติ maintenance แบบ ingress INTERNAL_ONLY เฉพาะ Gather service UID cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d เพื่อเก็บข้อมูลปัจจุบันที่จำเป็นแบบ read-only และให้คืน ingress ALL ภายใน window เมื่อ operation settled/configเดิม/lifecycle=false. ใช้ gather-00016-wvx100% และ image/identities/secret referencesเดิม.
+
+รอบนี้ไม่รวมการรัน check-only จนกว่าจะมี actual hashes ที่ reviewer ตรวจแล้วและผู้ใช้อนุมัติ decision-only อีกครั้ง; ไม่อนุมัติ activation, DB write/restore/new backup, password/membership change, session termination หรือ deploy/IAM/WIF/GitHub variables/SHA changes.
+
+ถ้าระบุเวลาไม่ได้/reviewerไม่พร้อม/supporting mappingไม่ผ่าน ยังไม่เริ่ม window. ห้ามใช้ข้อความนี้แทน approved record.

@@ -1,0 +1,12 @@
+{
+  "targetShapeValid": true,
+  "currentFieldCoverage": 11,
+  "historicalFieldCoverage": 16,
+  "workflowHashUnchanged": true,
+  "liveCalls": 0,
+  "sqlConnections": 0,
+  "maintenanceStarted": false,
+  "checkOnlyRun": false,
+  "reviewApprovalManufactured": false,
+  "activationApproved": false
+}

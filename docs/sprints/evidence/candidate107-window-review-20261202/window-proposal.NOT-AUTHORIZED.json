@@ -1,0 +1,116 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "preparedAt": "2026-12-02T14:43:44.542116+00:00",
+  "target": {
+    "project": "cpe334-omega-3",
+    "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "database": "gather",
+    "roles": {
+      "old": {
+        "name": "gather",
+        "oid": 16577
+      },
+      "runtime": {
+        "name": "gather_runtime_v2",
+        "oid": 16663
+      },
+      "migrator": {
+        "name": "gather_migrator_v2",
+        "oid": 16664
+      }
+    },
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+    "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+  },
+  "operator": {
+    "github": "guluJa",
+    "gcp": "natthawadee.phukhamao@gmail.com"
+  },
+  "independentReviewer": "PhraewaS",
+  "durationMinutes": 45,
+  "timezone": "Asia/Bangkok",
+  "windowStart": null,
+  "windowEnd": null,
+  "clockStartsOnlyAfter": "Supporting mapping/recovery/writer-controls accepted, reviewer and user online, exact endpoints approved by user",
+  "completedPrerequisites": {
+    "promotion100NoTags": "https://github.com/PhraewaS/event-system/blob/10ad98fa386a48a0263615d434529e4bf4c76130/docs/sprints/evidence/candidate107-traffic-promotion-20261202/README.md",
+    "sameCandidateWorkflow": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055",
+    "workflowCanonicalHash": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5",
+    "supportingConfigHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d"
+  },
+  "maintenanceProposal": {
+    "updateMask": "ingress",
+    "entry": {
+      "method": "CLOUD_RUN_INGRESS_INTERNAL_V1",
+      "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+      "requiredIngress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+      "coveredRoutes": [
+        "https://gather-297614851283.asia-southeast1.run.app",
+        "https://gather-75thi3dqbq-as.a.run.app"
+      ]
+    },
+    "restoreToObservedIngress": "INGRESS_TRAFFIC_ALL",
+    "requiresExplicitUserApprovalForEntryAndRestoration": true,
+    "trafficImageTemplateSecretsMustStayUnchanged": true
+  },
+  "relativeSchedule": [
+    {
+      "minutes": "0–5",
+      "action": "Authorized ingress-only maintenance; settle exact operation/readback; do not start if reviewer unavailable"
+    },
+    {
+      "minutes": "5–15",
+      "action": "Only fresh current configuration/SQL/persistence/backup availability and bounded inventory/continuity tail; no journey/fence rerun"
+    },
+    {
+      "minutes": "15–25",
+      "action": "Reviewer inspects actual normalized bodies and canonical hashes, posts trusted exact-hash decision; user issues separate decision-only authorization"
+    },
+    {
+      "minutes": "25–35",
+      "action": "Fresh readback and coordinator check-only if all ages/approvals fit; no barrier locks or mutation"
+    },
+    {
+      "minutes": "35–45",
+      "action": "Under paired user authorization restore observed public ingress if false/config/operation state safe; GET verification and close window"
+    }
+  ],
+  "freshnessSeconds": {
+    "currentProof": 900,
+    "readback": 300,
+    "liveCloudObservation": 60
+  },
+  "notAuthorizedNow": [
+    "maintenance",
+    "SQL live collection for current proof",
+    "check-only",
+    "activation",
+    "password/membership change",
+    "session termination",
+    "deploy/migration/seed",
+    "IAM/WIF/GitHub variables/SHA allowlist change"
+  ],
+  "windowApprovalDoesNotAuthorize": [
+    "check-only without later exact-hash decision approval",
+    "activation",
+    "backup creation/restore",
+    "SQL write/locks/session termination"
+  ],
+  "safeCoordinatorModeWhenLaterAuthorized": {
+    "CP_CHECK_ONLY": "true",
+    "CP_EXECUTE_APPROVED_ACTIVATION": "false"
+  },
+  "actualCurrentProofCreated": false,
+  "actualReviewerApprovalCreated": false,
+  "actualTrustedPinsCreated": false,
+  "actualExecutionApprovalCreated": false,
+  "checkOnlyRun": false
+}
