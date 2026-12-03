@@ -1,0 +1,37 @@
+{
+  "body": {
+    "schemaVersion": "CP_CURRENT_ATTESTATION_V2",
+    "collectedAt": "2026-12-03T11:19:49.994423+00:00",
+    "intervalStart": "2026-12-03T10:57:16.196675+00:00",
+    "intervalEnd": "2026-12-03T11:19:49.994423+00:00",
+    "resources": [
+      "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+      "cpe334-omega-3:asia-southeast1:gather-pg",
+      "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+      "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+    ],
+    "operator": "natthawadee.phukhamao@gmail.com",
+    "sources": [
+      "inputs/channel-controls/writer-channels-live-20261203.json",
+      "inputs/channel-controls/own-cloudshell-state-20261203.json",
+      "inputs/channel-controls/own-sql-studio-observation-20261203.json",
+      "inputs/channel-controls/own-terminal-details-20261203.json",
+      "inputs/window/reviewer-readiness.json",
+      "inputs/window/current-sql-profile.json",
+      "inputs/retained/closure/policy-snapshot-assessment.json",
+      "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7376045902"
+    ],
+    "statements": [
+      "Shared project jobs/executions/actions/build/SQL-management operations were enumerated within their stated locations; no active jobs were found at the recorded snapshot, not a guarantee about future dispatch.",
+      "Old revisions and legacy seed/reset jobs still exist; Scheduler and Deploy demo remained disabled; human/admin and migration-owner SET paths are controlled paths to assess, not assumed eliminated.",
+      "User confirmed no self-configured external automation; operator reported reviewer availability/channel restraint. This does not replace exact independent scope acceptance.",
+      "SESSION_SECRET latest was retained under the reported no-change window controls; numeric database secret refs and exact role/OID/ACL/ledger profiles were observed by the accepted reader."
+    ],
+    "gaps": [
+      "INDEPENDENT_SCOPED_PRIVILEGED_PATH_AND_ISOLATION_DECISION_PENDING"
+    ]
+  },
+  "hash": "sha256:3acdef6697730c735e1e11ade4ef02d470d744a222749c7fea88db84f09d3dac",
+  "evidenceRef": "inventoryEvidence.DRAFT.json"
+}

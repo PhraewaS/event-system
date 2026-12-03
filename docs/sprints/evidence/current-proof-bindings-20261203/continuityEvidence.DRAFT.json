@@ -1,0 +1,36 @@
+{
+  "body": {
+    "schemaVersion": "CP_CURRENT_ATTESTATION_V2",
+    "collectedAt": "2026-12-03T11:19:49.994423+00:00",
+    "intervalStart": "2026-11-29T06:46:05.471Z",
+    "intervalEnd": "2026-12-03T11:19:49.994423+00:00",
+    "resources": [
+      "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+      "cpe334-omega-3:asia-southeast1:gather-pg",
+      "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+      "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+    ],
+    "operator": "natthawadee.phukhamao@gmail.com",
+    "sources": [
+      "inputs/retained/continuity-early.json",
+      "inputs/retained/continuity-later.json",
+      "inputs/retained/continuity-organization.json",
+      "inputs/retained/closure/continuity-tail.json",
+      "inputs/window/continuity-tail.json",
+      "inputs/window/reviewer-readiness.json",
+      "inputs/window/maintenance-final-observation.json"
+    ],
+    "statements": [
+      "Audit query intervals join the retained fence-completion cutoff through 2026-12-03T11:19:43.774389+00:00; source response collection completed at 2026-12-03T11:19:49.994423+00:00. Source timestamps are retained byte-for-byte.",
+      "Raw audit coverage ends before final collection by approximately6.22seconds. The interval through final collection additionally references the reported approved-window channel restraints, not an extension of the audit query or a proof of every SQL write.",
+      "Available project/organization metadata, historical role retirement/profile evidence and user channel controls must be assessed together. No absence-of-log or zero-session inference proves every alternate privileged path closed.",
+      "The3December review accepted observations only, expressly withholding currentProof/final fence pins approval."
+    ],
+    "gaps": [
+      "INDEPENDENT_SCOPED_CONTINUITY_AND_CONTROL_COVERAGE_DECISION_PENDING"
+    ]
+  },
+  "hash": "sha256:f2f0c5f4382dcb77f6b50967d8eeac3c66c00a3aba368c8f09feb2d1b9d40fe8",
+  "evidenceRef": "continuityEvidence.DRAFT.json"
+}

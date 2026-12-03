@@ -1,0 +1,38 @@
+{
+  "assembledAt": "2026-12-03T11:47:23.857785+00:00",
+  "status": "SCHEMA_COMPLETE_REVIEW_DRAFTS_NOT_OPERATIONAL_APPROVAL",
+  "acceptedSource": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "currentProofHash": "sha256:30694958cbfd69588e741b173e6859bdf209d22e19eceb2a6125f47b589231eb",
+  "draftHistoricalHashes": {
+    "fence": "sha256:a719cc1312de9057c7624e2aa4fa78f53803023ce5e48fdaa0039408f4c5ec87",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "inventoryBodyHash": "sha256:3acdef6697730c735e1e11ade4ef02d470d744a222749c7fea88db84f09d3dac",
+  "continuityBodyHash": "sha256:f2f0c5f4382dcb77f6b50967d8eeac3c66c00a3aba368c8f09feb2d1b9d40fe8",
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "currentVerifiedAtRetainedFromActualCollection": "2026-12-03T11:19:49.994423+00:00",
+  "latestAuditQueryEndRetained": "2026-12-03T11:19:43.774389+00:00",
+  "proofAgeSecondsAtAssembly": 1653.863362,
+  "maintenanceRestoredAt": "2026-12-03T11:34:40.835866+00:00",
+  "currentOperationallyUsable": false,
+  "notReadyReasons": [
+    "Named independent historical/privileged-path/workflow decisions not yet approved",
+    "Current draft retains unestablished checks and explicit attestation gaps",
+    "Maintenance already ended; current data is not a new live proof;900/300/60-second rules still apply",
+    "No exact-hash currentProof approval, post-review readback or user decision-only authorization exists"
+  ],
+  "pureShapeAndHashChecksPassed": true,
+  "conditionalPostDecisionSchemaChecksPassed": true,
+  "unapprovedDraftRejections": {
+    "historical-fence": "Incomplete historical fence facts.",
+    "inventory": "Unresolved inventory/continuity gaps.",
+    "continuity": "Unresolved inventory/continuity gaps."
+  },
+  "trustedPinFileCreated": false,
+  "approvedReviewOrReadbackInvented": false,
+  "gateOrCheckOnlyInvoked": false,
+  "cloudCalls": 0,
+  "sqlConnections": 0,
+  "historicalFenceOrUatRerun": false,
+  "mainOrStagingChanged": false
+}

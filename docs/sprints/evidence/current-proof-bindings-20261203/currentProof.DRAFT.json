@@ -1,0 +1,137 @@
+{
+  "author": "guluJa",
+  "operator": "natthawadee.phukhamao@gmail.com",
+  "implementationSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "verifiedAt": "2026-12-03T11:19:49.994423+00:00",
+  "windowStart": "2026-12-03T18:15:00+07:00",
+  "windowEnd": "2026-12-03T19:00:00+07:00",
+  "historicalHashes": {
+    "fence": "sha256:a719cc1312de9057c7624e2aa4fa78f53803023ce5e48fdaa0039408f4c5ec87",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "target": {
+    "project": "cpe334-omega-3",
+    "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "database": "gather",
+    "roles": {
+      "old": {
+        "name": "gather",
+        "oid": 16577
+      },
+      "runtime": {
+        "name": "gather_runtime_v2",
+        "oid": 16663
+      },
+      "migrator": {
+        "name": "gather_migrator_v2",
+        "oid": 16664
+      }
+    },
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+    "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+  },
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "checks": {
+    "backupAvailable": false,
+    "contractAndImplementationAccepted": true,
+    "currentWindowApproved": true,
+    "freezeAndRecoveryReady": false,
+    "historicalJourneyAndAccessAccepted": false,
+    "inventoryComplete": false,
+    "legacyPathsStillFenced": false,
+    "oldSessionsZero": true,
+    "replacementAndMigrationProfilesVerified": true,
+    "replacementSecretIsolationVerified": false,
+    "targetAndConfigurationMatch": true
+  },
+  "inventoryEvidence": {
+    "body": {
+      "schemaVersion": "CP_CURRENT_ATTESTATION_V2",
+      "collectedAt": "2026-12-03T11:19:49.994423+00:00",
+      "intervalStart": "2026-12-03T10:57:16.196675+00:00",
+      "intervalEnd": "2026-12-03T11:19:49.994423+00:00",
+      "resources": [
+        "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+        "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+        "cpe334-omega-3:asia-southeast1:gather-pg",
+        "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+        "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+      ],
+      "operator": "natthawadee.phukhamao@gmail.com",
+      "sources": [
+        "inputs/channel-controls/writer-channels-live-20261203.json",
+        "inputs/channel-controls/own-cloudshell-state-20261203.json",
+        "inputs/channel-controls/own-sql-studio-observation-20261203.json",
+        "inputs/channel-controls/own-terminal-details-20261203.json",
+        "inputs/window/reviewer-readiness.json",
+        "inputs/window/current-sql-profile.json",
+        "inputs/retained/closure/policy-snapshot-assessment.json",
+        "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7376045902"
+      ],
+      "statements": [
+        "Shared project jobs/executions/actions/build/SQL-management operations were enumerated within their stated locations; no active jobs were found at the recorded snapshot, not a guarantee about future dispatch.",
+        "Old revisions and legacy seed/reset jobs still exist; Scheduler and Deploy demo remained disabled; human/admin and migration-owner SET paths are controlled paths to assess, not assumed eliminated.",
+        "User confirmed no self-configured external automation; operator reported reviewer availability/channel restraint. This does not replace exact independent scope acceptance.",
+        "SESSION_SECRET latest was retained under the reported no-change window controls; numeric database secret refs and exact role/OID/ACL/ledger profiles were observed by the accepted reader."
+      ],
+      "gaps": [
+        "INDEPENDENT_SCOPED_PRIVILEGED_PATH_AND_ISOLATION_DECISION_PENDING"
+      ]
+    },
+    "hash": "sha256:3acdef6697730c735e1e11ade4ef02d470d744a222749c7fea88db84f09d3dac",
+    "evidenceRef": "inventoryEvidence.DRAFT.json"
+  },
+  "continuityEvidence": {
+    "body": {
+      "schemaVersion": "CP_CURRENT_ATTESTATION_V2",
+      "collectedAt": "2026-12-03T11:19:49.994423+00:00",
+      "intervalStart": "2026-11-29T06:46:05.471Z",
+      "intervalEnd": "2026-12-03T11:19:49.994423+00:00",
+      "resources": [
+        "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+        "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+        "cpe334-omega-3:asia-southeast1:gather-pg",
+        "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+        "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+      ],
+      "operator": "natthawadee.phukhamao@gmail.com",
+      "sources": [
+        "inputs/retained/continuity-early.json",
+        "inputs/retained/continuity-later.json",
+        "inputs/retained/continuity-organization.json",
+        "inputs/retained/closure/continuity-tail.json",
+        "inputs/window/continuity-tail.json",
+        "inputs/window/reviewer-readiness.json",
+        "inputs/window/maintenance-final-observation.json"
+      ],
+      "statements": [
+        "Audit query intervals join the retained fence-completion cutoff through 2026-12-03T11:19:43.774389+00:00; source response collection completed at 2026-12-03T11:19:49.994423+00:00. Source timestamps are retained byte-for-byte.",
+        "Raw audit coverage ends before final collection by approximately6.22seconds. The interval through final collection additionally references the reported approved-window channel restraints, not an extension of the audit query or a proof of every SQL write.",
+        "Available project/organization metadata, historical role retirement/profile evidence and user channel controls must be assessed together. No absence-of-log or zero-session inference proves every alternate privileged path closed.",
+        "The3December review accepted observations only, expressly withholding currentProof/final fence pins approval."
+      ],
+      "gaps": [
+        "INDEPENDENT_SCOPED_CONTINUITY_AND_CONTROL_COVERAGE_DECISION_PENDING"
+      ]
+    },
+    "hash": "sha256:f2f0c5f4382dcb77f6b50967d8eeac3c66c00a3aba368c8f09feb2d1b9d40fe8",
+    "evidenceRef": "continuityEvidence.DRAFT.json"
+  },
+  "maintenancePolicy": {
+    "method": "CLOUD_RUN_INGRESS_INTERNAL_V1",
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "requiredIngress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+    "coveredRoutes": [
+      "https://gather-297614851283.asia-southeast1.run.app",
+      "https://gather-75thi3dqbq-as.a.run.app"
+    ]
+  }
+}

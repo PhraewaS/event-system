@@ -1,0 +1,24 @@
+{
+  "offlineChecksPassed": 15,
+  "checks": [
+    "all-file-byte-hashes",
+    "exact-current-fields-and11-booleans",
+    "exact16-historical-check-names",
+    "all-canonical-body-and-history-bindings",
+    "canonical-current-export",
+    "exact-targets-and-maintenance-policy",
+    "unchanged-historical-workflow-body",
+    "original-collection-and-audit-times-not-retimed",
+    "original-fence-window-target-and-login-retained",
+    "draft-fence-rejected-until-real-scope-decision",
+    "draft-attestation-gaps-rejected",
+    "conditional-patch-hash-and-supported-history-shape-only",
+    "wrong-retirement-sqlstate-rejected",
+    "changed-db-identity-scope-rejected",
+    "no-approval-or-operational-pass-created"
+  ],
+  "currentOperationallyUsable": false,
+  "gateInvoked": false,
+  "cloudCalls": 0,
+  "sqlConnections": 0
+}

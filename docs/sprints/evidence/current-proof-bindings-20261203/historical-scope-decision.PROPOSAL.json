@@ -1,0 +1,35 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_AN_APPROVAL_OR_TRUSTED_PIN",
+  "inputBodyHash": "sha256:a719cc1312de9057c7624e2aa4fa78f53803023ce5e48fdaa0039408f4c5ec87",
+  "patchRequiresActualIndependentDecision": [
+    {
+      "path": "/proof/checks/inventoryComplete",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/checks/migrationProfileVerified",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/checks/noUncontrolledPaths",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/checks/replacementSecretIsolationVerified",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/migrationProfile/privilegedPathReviewed",
+      "from": false,
+      "to": true
+    }
+  ],
+  "resultingBodyHashIfEveryNamedScopeIsExplicitlyAccepted": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+  "workflowBodyHashForSeparateAcceptance": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5",
+  "privilegedScope": "Runtime cannot reach owner/cloudsqlsuperuser and cannot schema CREATE; migrator may SET LOCAL ROLE gather with SET=true ADMIN=false INHERIT=false for accepted migrations; legacy identities excluded by the retained scoped secret/impersonation policy assessment; human/admin paths remain named, controlled exceptions, not universally removed. Reviewer must independently accept/reject this bounded interpretation and the attached source mapping.",
+  "noArtifactApprovalCreated": true
+}

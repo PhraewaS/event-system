@@ -1,0 +1,10 @@
+{
+  "hashTypes": "Canonical body hashes, not raw file hashes; candidates are not trusted pins",
+  "currentProofDraft": "sha256:30694958cbfd69588e741b173e6859bdf209d22e19eceb2a6125f47b589231eb",
+  "historicalFenceDraftBody": "sha256:a719cc1312de9057c7624e2aa4fa78f53803023ce5e48fdaa0039408f4c5ec87",
+  "historicalFenceBodyOnlyIfIndependentNamedDecisionsAccepted": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+  "historicalWorkflowBody": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5",
+  "inventoryBody": "sha256:3acdef6697730c735e1e11ade4ef02d470d744a222749c7fea88db84f09d3dac",
+  "continuityBody": "sha256:f2f0c5f4382dcb77f6b50967d8eeac3c66c00a3aba368c8f09feb2d1b9d40fe8",
+  "configBody": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d"
+}
