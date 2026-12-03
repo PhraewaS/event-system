@@ -1,0 +1,16 @@
+{
+  "status": "REVIEW_MAP_NOT_ALL_TRUE_GATE_CHECKS",
+  "fields": {
+    "contractAndImplementationAccepted": "Reuse merged/accepted main89d0d06, prior independent review and CI; clean checkout checked before maintenance.",
+    "currentWindowApproved": "user-authorization.json and reviewer-readiness.json; maintenance/read-only only, no check-only or activation approval.",
+    "freezeAndRecoveryReady": "maintenance observation plus paired ingress restore authorization and previously reviewed recovery plan; no SHARE barrier in this step; reviewer must assess stated scope.",
+    "backupAvailable": "current-backup.json: existing backup1796180400000 SUCCESSFUL, before004/candidate data; no tested restore or zero-loss claim.",
+    "inventoryComplete": "Retained inventory plus shared snapshot and personal controls referenced in CURRENT-OBSERVATIONS; reviewer assesses bounded scope, not all paths eliminated.",
+    "legacyPathsStillFenced": "Historical original fence plus new continuity-tail and current role/session profile; no legacy credential replay or new fence.",
+    "replacementSecretIsolationVerified": "Retained isolation/IAM evidence, exact numeric DB secret refs, current profile and policy-change tail. Not a new blanket inherited IAM audit.",
+    "replacementAndMigrationProfilesVerified": "current-sql-profile.json: accepted source verified replacement ACL/roles/OIDs/ledger and controlled SET LOCAL ROLE in READ ONLY transaction.",
+    "oldSessionsZero": "current-sql-profile.json: oldSessionCount0 at18:18:32, no termination.",
+    "historicalJourneyAndAccessAccepted": "Reuse exact workflow-history-v2 body/hash and prior same-candidate tests; no booking/check-in repeated.",
+    "targetAndConfigurationMatch": "Corrected accepted metadata reader and full config export agree; numeric DB secrets, revision16/digest/source bound; SESSION_SECRET latest retained without version changes."
+  }
+}

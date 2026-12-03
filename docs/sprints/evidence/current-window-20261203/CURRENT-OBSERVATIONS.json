@@ -1,0 +1,206 @@
+{
+  "body": {
+    "schemaVersion": "CP_CURRENT_OBSERVATIONS_REVIEW_V1",
+    "scope": "Actual observation body for independent review; not a CP_RELEASE_V2 approved envelope, trusted pins, check-only receipt or activation authorization",
+    "author": "guluJa",
+    "operator": "natthawadee.phukhamao@gmail.com",
+    "windowStart": "2026-12-03T18:15:00+07:00",
+    "windowEnd": "2026-12-03T19:00:00+07:00",
+    "target": {
+      "project": "cpe334-omega-3",
+      "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+      "database": "gather",
+      "roles": {
+        "old": {
+          "name": "gather",
+          "oid": 16577
+        },
+        "runtime": {
+          "name": "gather_runtime_v2",
+          "oid": 16663
+        },
+        "migrator": {
+          "name": "gather_migrator_v2",
+          "oid": 16664
+        }
+      },
+      "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+      "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+      "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+      "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+      "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+      "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+    },
+    "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+    "configCollectedAt": "2026-12-03T11:18:53.610Z",
+    "sqlProfile": {
+      "observedAt": "2026-12-03T11:18:32.488689+00:00",
+      "profile": {
+        "instance": "cpe334-omega-3:asia-southeast1:gather-pg",
+        "database": "gather",
+        "roles": {
+          "old": {
+            "name": "gather",
+            "oid": 16577
+          },
+          "runtime": {
+            "name": "gather_runtime_v2",
+            "oid": 16663
+          },
+          "migrator": {
+            "name": "gather_migrator_v2",
+            "oid": 16664
+          }
+        },
+        "replacementProfilesVerified": true,
+        "oldSessionCount": 0,
+        "oldRoleAttributes": {
+          "login": true,
+          "createrole": false,
+          "createdb": false
+        },
+        "oldMemberships": [],
+        "migrationProfile": {
+          "ownerRole": "gather",
+          "admin": false,
+          "inherit": false,
+          "set": true
+        }
+      }
+    },
+    "maintenance": {
+      "observedAt": "2026-12-03T11:18:55.816992+00:00",
+      "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+      "requiredIngress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+      "observedIngress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+      "coveredRoutes": [
+        "https://gather-297614851283.asia-southeast1.run.app",
+        "https://gather-75thi3dqbq-as.a.run.app"
+      ]
+    },
+    "persistence": {
+      "observedAt": "2026-12-03T11:18:35.361799+00:00",
+      "instance": "cpe334-omega-3:asia-southeast1:gather-pg",
+      "database": "gather",
+      "expectedIds": [
+        "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+        "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "dbf9bcd9-b20e-451d-bd05-6e3101a58656"
+      ],
+      "presentIds": [
+        "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+        "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "dbf9bcd9-b20e-451d-bd05-6e3101a58656"
+      ],
+      "totalCount": 15
+    },
+    "invariants": {
+      "observedAt": "2026-12-03T11:18:43.516495+00:00",
+      "readOnlyIdentity": [
+        "on",
+        "gather",
+        "gather_runtime_v2",
+        "gather_runtime_v2"
+      ],
+      "overCapacityCount": 0,
+      "duplicateActiveCount": 0,
+      "invalidAttendanceCount": 0
+    },
+    "image": {
+      "observedAt": "2026-12-03T11:18:35.363570+00:00",
+      "digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62"
+    },
+    "backup": {
+      "observedAt": "2026-12-03T11:18:46.532043+00:00",
+      "metadata": {
+        "id": "1796180400000",
+        "instance": "gather-pg",
+        "status": "SUCCESSFUL",
+        "type": "AUTOMATED",
+        "startTime": "2026-12-02T03:34:54.569Z",
+        "endTime": "2026-12-02T03:36:15.742Z",
+        "databaseVersion": "POSTGRES_17",
+        "location": "asia"
+      },
+      "restoreTested": false,
+      "backupCreated": false,
+      "scope": "Existing snapshot predates migration004/candidate data; use accepted recovery/reconcile plan; no restore approval."
+    },
+    "inventory": {
+      "sharedSnapshotRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7376045902",
+      "ownCloudShell": {
+        "observedAt": "2026-12-03T11:05:21.769661+00:00",
+        "operator": "natthawadee.phukhamao@gmail.com",
+        "http": 200,
+        "environment": {
+          "name": "users/natthawadee.phukhamao@gmail.com/environments/default",
+          "state": "SUSPENDED"
+        },
+        "mode": "GET_METADATA_ONLY",
+        "shellStarted": false,
+        "commandExecuted": false,
+        "limitations": "Environment state only; not a process/cron/tmux inventory and not a statement about other users."
+      },
+      "ownSqlStudio": {
+        "source": "Observed in existing SQL Studio tab, not an exported SQL result file",
+        "url": "https://console.cloud.google.com/sql/instances/gather-pg/studio?project=cpe334-omega-3",
+        "mode": "SELECT_ONLY_SESSION_METADATA_NOT_CURRENT_PROOF_APPROVAL",
+        "query": "SELECT clock_timestamp() AS observed_at, current_user AS observer, pg_has_role(current_user, 'pg_read_all_stats', 'USAGE') AS all_stats_visible, pid, pid = pg_backend_pid() AS is_this_check, usename, datname, application_name, state, xact_start, query_start, wait_event_type, wait_event FROM pg_stat_activity WHERE datname = current_database() AND backend_type = 'client backend' ORDER BY pid;",
+        "observedRows": [
+          {
+            "observed_at": "2026-12-03T11:03:06.959477Z",
+            "observer": "postgres",
+            "all_stats_visible": true,
+            "pid": 828737,
+            "is_this_check": true,
+            "usename": "postgres",
+            "datname": "gather",
+            "application_name": "Cloud_SQL_Studio",
+            "state": "active",
+            "xact_start": "2026-12-03T11:03:06.948299Z",
+            "query_start": "2026-12-03T11:03:06.948299Z"
+          }
+        ],
+        "uiTotalRows": 1,
+        "scope": "All client backends in current database gather at observation; exactly one was the observation query. Not a guarantee of subsequent activity or other databases.",
+        "sqlMutation": false,
+        "sessionsTerminated": false,
+        "credentialsReadOrPrinted": false
+      },
+      "ownExternalAutomation": "User explicitly confirmed they have not configured external automation",
+      "independentReviewerReadiness": {
+        "reviewer": "PhraewaS",
+        "confirmedByUser": true,
+        "source": "User replied to readiness question in this chat: PhraewaS พร้อมและยืนยันแล้ว",
+        "scope": "Online to review actual files/hashes and refrain from starting jobs/system changes through channels under their control for the agreed window",
+        "windowStart": "2026-12-03T18:15:00+07:00",
+        "windowEnd": "2026-12-03T19:00:00+07:00",
+        "currentProofApproved": false,
+        "checkOnlyApproved": false,
+        "activationApproved": false
+      },
+      "scope": "Bounded shared project channels plus individual controls; not a claim of elimination of all privileged human/impersonation paths"
+    },
+    "continuity": {
+      "file": "continuity-tail.json",
+      "intervalStart": "2026-12-01T10:04:40.461782Z",
+      "intervalEnd": "2026-12-03T11:19:43.774389+00:00",
+      "metadataEntries": 40,
+      "paginationComplete": true,
+      "scope": "Available audit metadata in project and organization for selected DB/deploy/identity services. No request/response payload or secret. Not a record of every SQL write or other user/machine shell action; combine retained scope and explicit window controls. No absent-event claim proves absence of an unlogged path."
+    },
+    "historicalWorkflowHash": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5",
+    "reusedHistoryRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7375489925",
+    "reviewState": "PENDING_INDEPENDENT_ACTUAL_CONTENT_REVIEW",
+    "checkOnlyRun": false,
+    "activationRun": false,
+    "databaseMutations": false,
+    "fenceNormalizedApproval": "Not manufactured from supporting ZIP hash approval; retain original source mapping for reviewer"
+  },
+  "hash": "sha256:d148d9e00f3a94e11f25406fce4a456c49070195e1f6a3d5ebe3f6a29adf50a8",
+  "evidenceRef": "Gather-Current-Window-2026-12-03.zip/CURRENT-OBSERVATIONS.json"
+}
