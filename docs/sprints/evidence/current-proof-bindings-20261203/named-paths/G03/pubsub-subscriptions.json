@@ -1,0 +1,9 @@
+{
+  "observedAt": "2026-12-03T12:16:39.573044+00:00",
+  "http": 200,
+  "paginationComplete": true,
+  "unreachable": [],
+  "subscriptions": [],
+  "count": 0,
+  "scope": "Current resources in cpe334-omega-3 only. No pull/publish/ack/seek/message or token probe; no secret payload. Endpoint query/fragment/userinfo and OIDC audience are not retained."
+}

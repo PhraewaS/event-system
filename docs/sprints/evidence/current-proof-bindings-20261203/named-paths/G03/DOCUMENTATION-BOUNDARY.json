@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "url": "https://docs.cloud.google.com/pubsub/docs/audit-logging",
+      "supports": "Pub/Sub administrative resource create/delete/update/ModifyPushConfig and policy-write methods are Admin Activity; message Publish/Subscribe/Acknowledge are not currently Data Access audit records."
+    },
+    {
+      "url": "https://docs.cloud.google.com/logging/docs/audit#admin-activity",
+      "supports": "Admin Activity is generated for configuration changes and cannot be disabled/excluded. This does not assert a complete message/SQL/token trail."
+    },
+    {
+      "url": "https://docs.cloud.google.com/logging/docs/routing/overview#required",
+      "supports": "The required sink routes relevant audit records to the source resource required bucket and cannot be modified/deleted. Current _Required metadata is separately recorded."
+    }
+  ],
+  "readOnlyDocumentationReview": true,
+  "notAProofOfRuntimeHistory": true
+}

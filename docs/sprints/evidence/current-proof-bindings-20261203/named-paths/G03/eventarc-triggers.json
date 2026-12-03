@@ -1,0 +1,7 @@
+{
+  "observedAt": "2026-12-03T12:16:43.387398+00:00",
+  "apiState": "DISABLED",
+  "runtimeListAttempted": false,
+  "apiEnableAttempted": false,
+  "scope": "API not enabled: do not infer no stored or in-flight triggers. Pub/Sub resources and available configuration audit evidence are separate."
+}

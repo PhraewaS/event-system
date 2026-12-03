@@ -1,0 +1,14 @@
+{
+  "collectedAt": "2026-12-03T12:16:50.684751+00:00",
+  "intervalStart": "2026-11-29T05:34:41.605634Z",
+  "intervalEnd": "2026-12-03T12:16:43.388398+00:00",
+  "http": 200,
+  "paginationComplete": true,
+  "resourceNames": [
+    "projects/cpe334-omega-3",
+    "organizations/757477937360"
+  ],
+  "filter": "timestamp>=\"2026-11-29T05:34:41.605634Z\" AND timestamp<=\"2026-12-03T12:16:43.388398+00:00\" AND (log_id(\"cloudaudit.googleapis.com/activity\") OR log_id(\"cloudaudit.googleapis.com/data_access\") OR log_id(\"cloudaudit.googleapis.com/system_event\") OR log_id(\"cloudaudit.googleapis.com/policy\")) AND (protoPayload.serviceName=\"pubsub.googleapis.com\" OR protoPayload.serviceName=\"eventarc.googleapis.com\")",
+  "entries": [],
+  "scope": "New targeted configuration audit query. No historical timestamp is extended. Available audit metadata is not every message publish/subscribe/ack or token invocation. Current empty list alone is not historical absence."
+}

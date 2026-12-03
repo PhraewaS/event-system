@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-12-03T12:18:43.175225+00:00",
+  "http": 200,
+  "metadata": {
+    "name": "projects/cpe334-omega-3/locations/global/buckets/_Required",
+    "retentionDays": 400,
+    "locked": true,
+    "lifecycleState": "ACTIVE",
+    "createTime": null,
+    "updateTime": null
+  },
+  "scope": "Current required-bucket retention metadata only. Not message/token activity inspection or a historical configuration export. No logging setting changed."
+}

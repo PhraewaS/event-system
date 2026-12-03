@@ -1,0 +1,33 @@
+{
+  "id": "G03",
+  "path": "Pub/Sub managed service agent / potential alternate token path",
+  "principals": [
+    "service-297614851283@gcp-sa-pubsub.iam.gserviceaccount.com"
+  ],
+  "resources": [
+    "project Pub/Sub",
+    "token/signing/implicit delegation permissions"
+  ],
+  "accountableController": "Google-managed service identity; project operators guluJa/PhraewaS control their own configuration/policy changes",
+  "retainedCapabilityOrRoute": "roles/pubsub.serviceAgent has candidate getAccessToken/getOpenIdToken/implicitDelegation/signBlob/signJwt in retained expansion; Pub/Sub API indexed ENABLED.",
+  "controlAndStatus": "Do not add publisher/subscription/token delegation or reconfigure triggers during controlled window. Retained asset index has no indexed topic/subscription asset, but this is explicitly not runtime absence. No new Pub/Sub audit or token probe is performed. New targeted GET lists at3December19:16 return HTTP200, complete pagination, zero topics/subscriptions in this project. Thus no current project-owned subscription push endpoint or OIDC service-account reference exists in these returned configuration lists. Eventarc remains API-disabled; no stored-trigger absence is asserted.",
+  "sourceIds": [
+    "E01",
+    "E02",
+    "E03",
+    "E18",
+    "E14",
+    "E16",
+    "G03-NEW-PUBSUB-CONFIG",
+    "G03-NEW-CONFIG-AUDIT",
+    "G03-NEW-RETENTION"
+  ],
+  "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Asset index29November; available audit tail through3December18:19:43. New separate observation3December12:16Z. New Pub/Sub/Eventarc-only audit query covers 2026-11-29T05:34:41.605634Z through 2026-12-03T12:16:43.388398+00:00 as the actual query file records; no old query timestamp/filter is rewritten.",
+  "notEstablishedByTheseSources": "No project-owned configured Pub/Sub topic/subscription endpoint/auth-SA is returned at the new read; no Pub/Sub/Eventarc audit entries are available in the specified project+organization interval. No claim of every historical message/token or all foreign-project subscriptions. Eventarc stored-trigger runtime list was not attempted because API is disabled. Those limitations do not establish a configured Gather route; independent reviewer must accept/reject the proposed bounded platform exception. Historical inactivity is an inference limited to recorded configuration evidence, not a recreated runtime snapshot.",
+  "decisionFields": [
+    "inventoryComplete",
+    "noUncontrolledPaths",
+    "replacementSecretIsolationVerified"
+  ],
+  "reviewState": "TARGETED_G03_EVIDENCE_SUPPLIED_PENDING_EXACT_SCOPE_DECISION"
+}

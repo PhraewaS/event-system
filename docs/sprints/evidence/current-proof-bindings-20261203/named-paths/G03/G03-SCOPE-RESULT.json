@@ -1,0 +1,61 @@
+{
+  "status": "G03_TARGETED_CONFIGURATION_EVIDENCE_COMPLETE_SCOPE_DECISION_PENDING",
+  "reviewRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7377812757",
+  "newObservation": {
+    "topics": 0,
+    "subscriptions": 0,
+    "projectOwnedPushEndpoints": [],
+    "projectOwnedPushAuthServiceAccounts": [],
+    "pubsubHttp": 200,
+    "paginationComplete": true,
+    "eventarcApi": "DISABLED",
+    "eventarcStoredTriggerListRead": false
+  },
+  "historicalQuery": {
+    "start": "2026-11-29T05:34:41.605634Z",
+    "end": "2026-12-03T12:16:43.388398+00:00",
+    "resources": [
+      "projects/cpe334-omega-3",
+      "organizations/757477937360"
+    ],
+    "services": [
+      "pubsub.googleapis.com",
+      "eventarc.googleapis.com"
+    ],
+    "http": 200,
+    "paginationComplete": true,
+    "entries": 0
+  },
+  "requiredBucket": {
+    "observedAt": "2026-12-03T12:18:43.175225+00:00",
+    "http": 200,
+    "metadata": {
+      "name": "projects/cpe334-omega-3/locations/global/buckets/_Required",
+      "retentionDays": 400,
+      "locked": true,
+      "lifecycleState": "ACTIVE",
+      "createTime": null,
+      "updateTime": null
+    },
+    "scope": "Current required-bucket retention metadata only. Not message/token activity inspection or a historical configuration export. No logging setting changed."
+  },
+  "supportedConclusion": "No currently configured project-owned Pub/Sub subscription/topic is returned, therefore no such configured delivery endpoint or OIDC auth service-account route to Gather/runtime/migrator is present in these lists. The added configuration-audit query fills the services omitted from old E14; no recorded entries were found in the covered interval.",
+  "boundedRetrospectiveInference": "Current empty config + no recorded configuration changes within available mandatory Admin Activity scope support the proposed absence of an observed project-owned configured Pub/Sub route during the covered period. They are not a past runtime dump, an all-projects assertion or evidence about every message/token. Keep this distinction in independent review.",
+  "notEstablished": [
+    "Every past message publish/subscribe/ack or token invocation",
+    "All foreign-project resources or Google internal behavior",
+    "Direct runtime list of stored Eventarc triggers while the API is disabled"
+  ],
+  "proposedNamedException": "Retain G03 Google-managed service agent role as a named platform exception, with no observed project-owned configured Pub/Sub delivery route to Gather. Do not claim token/signing capabilities removed or universally denied.",
+  "proposedFenceResultHashStillUnchanged": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+  "fiveFieldPatchApplied": false,
+  "trustedPinInstalled": false,
+  "currentProofRefreshed": false,
+  "apiEnabled": false,
+  "tokenProbe": false,
+  "messagesReadOrPublished": false,
+  "sqlConnections": 0,
+  "checkOnlyRun": false,
+  "deploy": false,
+  "lifecycleChanged": false
+}
