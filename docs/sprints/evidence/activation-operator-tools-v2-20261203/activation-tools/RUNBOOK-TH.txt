@@ -1,0 +1,44 @@
+ACTIVATION OPERATOR TOOLS — พร้อมใช้เมื่อได้รับคำอนุมัติจริงเท่านั้น
+
+Core ที่ใช้: clean accepted main89d0d06; เครื่องมือนี้อยู่นอกcheckout ไม่เปลี่ยนcontract/STS/application/coreและไม่ต้องเปิดPRใหม่
+สถานะเริ่มต้น: user-authorization=PENDING; reviewer readiness=false; ไม่มีcurrentProof/review/APPROVED_EXECUTIONสร้างไว้ล่วงหน้า
+
+ก่อนเปิดwindow
+1. บันทึกข้อความผู้ใช้ที่อนุมัติmaintenance/READONLY/paired restorationจริง พร้อมเวลาเริ่ม–จบที่ยืนยัน และbackup/recoveryเดิม ลงactivation-live-20261203/user-authorization.json โดยwindowStart/windowEndต้องเป็นISO+07:00 state=APPROVED_MAINTENANCE_ONLY, approvedIngressEntryAndRestoration=true ไม่อนุมัติactivationจากข้อความนี้
+2. บันทึกความพร้อมและการงดงานของPhraewaSสำหรับwindowจริงในreviewer-readiness.json พร้อมsource/refจริง confirmedByUser=trueหลังผู้ใช้ยืนยันได้ ห้ามขยายเวลาconfirmationเก่าเอง
+3. ไม่แก้GitHubvariables/WIF/allowlist/credentials ไม่build/push/migrate/seed/reset/terminate
+
+คำสั่งสำหรับassistant/operator (ใช้Pythonที่เตรียมconnector dependenciesไว้แล้ว)
+python activation-tools/round.py collect
+- ตัวดำเนินการเก็บingressmaintenance+GET/SQLREADONLY; inventory/auditเฉพาะdeltaหลังcutoffที่มี;ประกอบfullcurrentProofทันทีและpublishIssue#8ผ่านevidencebranchเดิม
+- Watchdogก่อนจบwindow5นาทีคืนingressได้เฉพาะสถานะที่ยืนยันปลอดภัย และไม่แข่งคืนpublicระหว่างexecution attempt/unknown send
+- ไม่ทำfence/UATหรือnormal journeysเดิมซ้ำ;ไม่รันstandalonecheck-onlyซ้ำเพราะรอบก่อนผ่านแล้ว ส่วนexecutioncoreจะตรวจliveconditionsสดตามcontractเอง
+
+python activation-tools/round.py review <actual PhraewaS comment ID>
+- เก็บคำตอบactualAPPROVED/4hashes/เวลาGitHubจริง,post-reviewreadbackและbundle
+- แสดงexecution-approval.PENDING.jsonให้ผู้ใช้อนุมัติactual hashes/target/window ไม่เติมAPPROVED_EXECUTIONแทนผู้ใช้
+
+หลังผู้ใช้อนุมัติexecutionจริง
+4. บันทึกtrusted-execution-approval.jsonเฉพาะ12fieldsตามcontractในoperator-context/activation-liveนอกcheckout โดยactualapprover=guluJa, operator=natthawadee.phukhamao@gmail.com, actualapprovalRef/approvedAt, canonicaltarget/current/history/confighashes, acceptedExecutionShaและwindowตรงcurrentProofทุกค่า
+5. เก็บexecution-approval-source.jsonระบุsource=DIRECT_USER_CHAT,actualUserText,approvalRefและauthorizationHashตรงrecordจริง; trusted-pins.jsonต้องexacthistoricalHashesจากdirectPhrareviewและexecutionApprovers=[guluJa] ตามผู้ใช้ที่ได้รับอนุญาต ไม่ใช้operatorมารับรองproofแทนPhra
+python activation-tools/round.py execute
+- re-readactualindependentreview;validateprivateboundapprovalก่อนPATCH;refreshpost-reviewreadbackด้วยGETจริงไม่เปลี่ยนverifiedAtของcurrentProof;เรียกconfiguration_from_environmentจากlocaldictเท่านั้น แล้วaccepted evaluate_live_release(execute=True)
+- inheritedclientตรวจtarget/source/image/fullconfig/SQL/persistence/freshness,6SHARElocks,actualtokenidentityและetag,conditionalPATCHเพียงครั้งเดียว;บันทึกintentก่อนsendและexactoperationreceiptก่อนpoll
+- เปลี่ยนเฉพาะflagfalse->true พร้อมserver-generatedrevision/trafficLATEST100%จากimageเดิม;ไม่เปลี่ยนsecret/identity/volumes/ค่าอื่น
+- หลังcoreยืนยันผลและlocksแล้วcapturepost-activationstate ตรวจallowedtemplate diffและoperationสำเร็จ ก่อนคืนingressALLและตรวจ4HTTPGET
+
+กรณีหยุดก่อนsend
+python activation-tools/round.py restore
+- คืนingressเฉพาะknownbaselinefalseหรือverifiedenabledstate ไม่restoreDBหรือเปลี่ยนflag
+กรณีอาจsendแล้วแต่ผลไม่แน่นอน: คงmaintenance/barrierตามcore#96 ห้ามkillprocess/autoPATCHซ้ำ/เปิดpublicตามเวลา รับrecoveryapprovalแยกถ้าจำเป็น การหมดwindowหลังsendไม่ใช่การยืนยันsettlement
+
+การยืนยันผล
+- บันทึกactualactivation/result/op/readback/4HTTPchecksลงIssue#8หลังจบรอบ ไม่ใช้check-onlyreceiptเก่าเป็นexecutionreceipt
+- actualcancel/reactivateเป็นacceptanceที่ยังขาด ไม่ใช่UATเดิมซ้ำ;ต้องระบุsyntheticfixtures/การเปลี่ยนสถานะที่จะให้ผู้ใช้อนุมัติ หากยังไม่ได้อนุมัติการทดสอบธุรกิจห้ามเขียนข้อมูลเอง
+- อายุ900/300/60ยังคงตามcontract;ถ้าpeer/userตอบช้าเกินงบให้หยุดก่อนPATCH ไม่ต่อtimestampหรืออ้างว่าผ่านเอง
+
+R1/R2 correction (3Dec source review#7383746707)
+- collect/execute/restore/watchdog share an atomic O_EXCL per-window stage claim. No timeout/PID-based stealing. Unknown execution/process outcome retains claim. Known stopped-before-send is recorded with matching stageClaimId before cleanup can run.
+- entry and restoration use separate phase/attempt/window/service-bound journals. Each receipt belongs to its exact attempt; an entry operation cannot serve restoration. MAY_SEND without that receipt blocks; no automatic second PATCH.
+- generic operation settlement never writes a restoration receipt while settling entry. Existing legacy pending files are ignored by v2journals.
+- formerbuild_collection_tools.py is now verification-only; it cannot regenerate old wrappers or approval records.

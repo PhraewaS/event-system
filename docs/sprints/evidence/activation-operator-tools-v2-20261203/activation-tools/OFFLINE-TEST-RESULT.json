@@ -1,0 +1,17 @@
+{
+  "observedAt": "2026-12-03T15:59:59.903992+00:00",
+  "command": "python -X utf8 -m unittest -v test_restore_policy.py test_no_approval.py test_coordination_policy.py test_coordination_regressions.py",
+  "testsRun": 34,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "17pure restoration guards +7portable atomic-stage/journal guards +5pending/capability +5fake-transport R1/R2 regressions. No real authorization, Cloud/SQL or network transport executed.",
+  "reviewRequestsAddressed": [
+    "R1 atomic shared claims across collect/execute/restore/watchdog; distinguish terminal pre-send failures",
+    "R2 per-phase/attempt/window journals; no entry receipt reuse; no second PATCH after missing restoration response"
+  ],
+  "cloudCalls": 0,
+  "sqlConnections": 0,
+  "maintenanceStartedByTests": false,
+  "activationExecuted": false
+}
