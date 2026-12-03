@@ -1,0 +1,51 @@
+{
+  "appliedAt": "2026-12-03T12:30:50.414604+00:00",
+  "appliedChanges": [
+    {
+      "path": "/proof/checks/inventoryComplete",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/checks/migrationProfileVerified",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/checks/noUncontrolledPaths",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/checks/replacementSecretIsolationVerified",
+      "from": false,
+      "to": true
+    },
+    {
+      "path": "/proof/migrationProfile/privilegedPathReviewed",
+      "from": false,
+      "to": true
+    }
+  ],
+  "actualChangedPaths": [
+    "/proof/checks/inventoryComplete",
+    "/proof/checks/migrationProfileVerified",
+    "/proof/checks/noUncontrolledPaths",
+    "/proof/checks/replacementSecretIsolationVerified",
+    "/proof/migrationProfile/privilegedPathReviewed"
+  ],
+  "inputDraftBodyHash": "sha256:a719cc1312de9057c7624e2aa4fa78f53803023ce5e48fdaa0039408f4c5ec87",
+  "expectedReviewedFenceBodyHash": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+  "actualFenceBodyHash": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+  "resultMatchesActualIndependentDecision": true,
+  "workflowBodyHash": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5",
+  "workflowFileByteIdenticalToPreviouslyAcceptedSource": true,
+  "methodTargetImplementationFlagsAndOriginalEventTimesUnchanged": true,
+  "originalVerifiedAt": "2026-11-29T06:46:05.471Z",
+  "originalWindowStart": "2026-11-29T13:15:00+07:00",
+  "originalWindowEnd": "2026-11-29T14:15:00+07:00",
+  "scopeReviewTimeKeptSeparate": "2026-12-03T12:25:52Z",
+  "checkOnlyRun": false,
+  "cloudCalls": 0,
+  "sqlConnections": 0
+}

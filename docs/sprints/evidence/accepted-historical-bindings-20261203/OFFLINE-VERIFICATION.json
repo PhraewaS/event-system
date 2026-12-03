@@ -1,0 +1,10 @@
+{
+  "historyAcceptedAndHashBound": true,
+  "changedFieldsExactly5": true,
+  "originalFactsAndTimesRetained": true,
+  "historicalSchemaAndWorkflowValidated": true,
+  "currentProofApproved": false,
+  "checkOnlyRun": false,
+  "cloudCalls": 0,
+  "sqlConnections": 0
+}
