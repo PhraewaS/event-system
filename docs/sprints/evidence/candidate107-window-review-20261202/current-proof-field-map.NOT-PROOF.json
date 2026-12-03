@@ -14,8 +14,8 @@
       "collection": "Ingress maintenance is external; check-only acquires no six-table barrier"
     },
     "backupAvailable": {
-      "source": "Existing successful backup metadata and user/reviewer recovery acceptance",
-      "collection": "Reconfirm availability; account for post-backup data/migration004; no new backup/restore by default"
+      "source": "Existing backup1796180400000 metadata plus RECOVERY-PLAN-TH.md naming guluJa as decision/data owner; actual risk/window acceptance still required",
+      "collection": "Reconfirm availability/applicability in authorized window; no restore/new backup/reapply004 by default"
     },
     "inventoryComplete": {
       "source": "Retained technical inventory plus bounded changes and window control attestations",

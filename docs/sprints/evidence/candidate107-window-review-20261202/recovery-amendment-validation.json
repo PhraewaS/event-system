@@ -1,0 +1,22 @@
+{
+  "source": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "migrationSourceChecksumsMatchDeployedImage": {
+    "001_initial.sql": true,
+    "002_login_rate_limits.sql": true,
+    "003_registration_lifecycle.sql": true,
+    "004_attendance.sql": true
+  },
+  "existing004LedgerMatches": true,
+  "existingUpgradePreservedOldDataHashes": {
+    "users": true,
+    "events": true,
+    "registrations": true
+  },
+  "newLiveGcpCalls": 0,
+  "newSqlConnections": 0,
+  "migrationRerun": false,
+  "maintenanceStarted": false,
+  "checkOnlyRun": false,
+  "riskOrApprovalManufactured": false,
+  "allReviewRequestsAddressedInPreparation": true
+}

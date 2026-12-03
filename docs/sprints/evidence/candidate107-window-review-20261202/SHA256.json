@@ -1,9 +1,13 @@
 {
-  "README.md": "89f718805b7d1cd85fb9c631ddfc8eac498eea603f1b2a58b8b70beea78cb78c",
-  "window-proposal.NOT-AUTHORIZED.json": "6393ea1278dbf1af8935ef835e372c3b36dc7e21b4cc8e09edb5f831358f7519",
+  "README.md": "7a038f3dcb78fef3bd234dd46cb511bfad0ea463695d2ab3919925bb037923bd",
+  "window-proposal.NOT-AUTHORIZED.json": "e98fff644e0c98c802a83a1d24d13514726720ec1b289602f92441b036d7f04b",
   "maintenance-policy.PROPOSED.json": "cc0ae871dbce93ebb9eb86ae83c9548e1633b9027f499903af260e8e5b48f41f",
-  "current-proof-field-map.NOT-PROOF.json": "cf3964375a5386b5cf03aba917f7fa95a8abc93f68d9aaacc432ae363d6da4a3",
+  "current-proof-field-map.NOT-PROOF.json": "97606d42d62b374d9d0347a837991714fc18e9286bc6587032fec2523a31b2c1",
   "historical-fence-check-map.NOT-APPROVED.json": "d0294494ba8f76a61642364f856153443c106b55d2e3c9000045baf24021cfbf",
   "WINDOW-APPROVAL-DRAFT-TH.txt": "4fe57d0694e31d361f9c13a05321ee551f2a60da9d4b26a5644437700ad56333",
-  "preparation-validation.json": "40aac5da7934e18f115cf8d0451acd17ff51f12cea5ffd6bb3bf0d5aa7dc84f2"
+  "preparation-validation.json": "40aac5da7934e18f115cf8d0451acd17ff51f12cea5ffd6bb3bf0d5aa7dc84f2",
+  "RECOVERY-PLAN-TH.md": "c1e9b4056e27dcc05c92f274e216797b16f6880d47a3e49ce129f5842ad2be38",
+  "POST004-VERIFY.READONLY.sql": "36f97ef270bbd1eb81580341c1503bc5b1775030debdb2f459d1fa7ffbce8d72",
+  "review-disposition-20261203.json": "51cf3e140bb8064039172ae8666497f2221d1e7f00c47a7971d16e72a2856b9a",
+  "recovery-amendment-validation.json": "2a8cd8762f4c43d89b36bbdd4eb129e40c5cf7c9ca7e27da23066a7fe9340acd"
 }

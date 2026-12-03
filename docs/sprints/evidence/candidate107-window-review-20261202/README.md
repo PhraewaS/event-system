@@ -10,9 +10,13 @@ Source/gate: `89d0d065dddfe015c74c001c76da47981ceb4bf1`. Revision: `gather-00016
 - Workflow hash `sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5`; retain actual source/time/body. Config hash `sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d` is a supporting snapshot, not a fresh approved current proof.
 - Reviewed implementation/main CI and completed same-candidate publish/book/owner/check-in cases. No new PR, IAM audit, deployment or fence/UAT rerun is requested.
 
+## Recovery amendment — 3 December 2026
+
+PhraewaS [confirmed DB fence/hash consistency and requested recovery details](https://github.com/PhraewaS/event-system/issues/8#issuecomment-7367667475). All requested documentation changes are addressed in [RECOVERY-PLAN-TH.md](RECOVERY-PLAN-TH.md): backup1796180400000, guluJa as decision/reconciliation owner and [READ ONLY post004 verification recipe](POST004-VERIFY.READONLY.sql). Actual004 already passed; do not rerun it now. This supporting reply is not current-proof/check-only/activation approval. Next coordination is a45-minute slot with user/reviewer available; no new fence/hash recheck is requested.
+
 ## Before starting the clock
 
-PhraewaS confirms supporting scope from the existing packet and the explicit historical check map, including controlled migration owner SET path. This is a content/scope review; do not mark unknown checks true. Each responsible operator confirms control of their own writer/admin channels for the planned window. Confirm recovery responsibility and post-backup exposure (existing backup1796180400000 predates migration004/new data). No tested restore/PITR or zero-loss promise is inferred.
+Use the existing supporting review and amended recovery plan; do not request the same fence/hash inspection again. Each responsible operator confirms control of their own writer/admin channels for the actual window, and the user accepts its recovery/downtime scope. The actual normalized proof still needs independent exact-body/hash review inside that window, including the supported migration owner path; no all-true checks or approval is manufactured. No tested restore/PITR or zero-loss promise is inferred.
 
 The user and reviewer must both be available before requesting exact start/end approval. Proposed duration: **45 minutes, Asia/Bangkok**. Start/end remain unset; this document is not an authorization.
 
@@ -28,7 +32,7 @@ If reviewer is unavailable, evidence ages expire, SQL roles/sessions/config drif
 
 ## Requested reviewer reply before a window is booked
 
-Reviewer: PhraewaS. Reply supporting scope REVIEWED or name the specific field/source gap in historical-fence-check-map.NOT-APPROVED.json; confirm the controls of channels you actually manage and a45-minute UTC+7 availability slot. This is not currentProof approval, maintenance authorization or permission to activate. No need to inspect the same cloud/IAM paths again without a specific drift/gap.
+Reviewer: PhraewaS. Supporting fence/hash consistency has already been acknowledged in the3December comment; do not repeat that inspection. The remaining coordination is a45-minute UTC+7 availability slot and controls of channels you actually manage for that window. Any additional specific gap must name its field/source. Actual currentProof approval still happens after fresh collection inside the approved window; no maintenance/check-only/activation authorization is implied.
 
 ## Actual current-proof review reply — only inside the approved window
 

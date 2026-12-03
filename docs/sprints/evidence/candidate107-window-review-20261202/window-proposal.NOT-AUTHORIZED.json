@@ -38,7 +38,7 @@
   "timezone": "Asia/Bangkok",
   "windowStart": null,
   "windowEnd": null,
-  "clockStartsOnlyAfter": "Supporting mapping/recovery/writer-controls accepted, reviewer and user online, exact endpoints approved by user",
+  "clockStartsOnlyAfter": "Reviewer and user online, responsible channels controlled, recovery scope accepted in explicit user approval with exact endpoints; actual current-proof/hash review follows collection inside that window",
   "completedPrerequisites": {
     "promotion100NoTags": "https://github.com/PhraewaS/event-system/blob/10ad98fa386a48a0263615d434529e4bf4c76130/docs/sprints/evidence/candidate107-traffic-promotion-20261202/README.md",
     "sameCandidateWorkflow": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055",
@@ -112,5 +112,49 @@
   "actualReviewerApprovalCreated": false,
   "actualTrustedPinsCreated": false,
   "actualExecutionApprovalCreated": false,
-  "checkOnlyRun": false
+  "checkOnlyRun": false,
+  "amendedAt": "2026-12-03T09:35:39.521731+00:00",
+  "latestSupportingReview": {
+    "reviewer": "PhraewaS",
+    "reviewRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7367667475",
+    "serverCreatedAt": "2026-12-03T04:27:32Z",
+    "reportedConfirmation": "DB fence and hash match, as stated in the actual comment; no exact current-proof approval inferred",
+    "disposition": [
+      {
+        "request": "Use backup1796180400000",
+        "decision": "ACCEPTED",
+        "implementation": "RECOVERY-PLAN-TH.md identifies exact instance/reference/date/scope; actual availability to be reconfirmed in authorized window"
+      },
+      {
+        "request": "Name recovery decision and post-backup data owners",
+        "decision": "ACCEPTED",
+        "implementation": "guluJa is accountable decision-maker and reconciliation owner; agent acts only under explicit approval; PhraewaS remains independent reviewer"
+      },
+      {
+        "request": "Explain verification after004",
+        "decision": "ACCEPTED",
+        "implementation": "Existing successful004/unchanged-data proof referenced; READ ONLY SQL recipe added for a separately authorized recovered target; no rerun now"
+      },
+      {
+        "request": "Keep #8 open until GCP cancel/reactivate complete",
+        "decision": "ACCEPTED",
+        "implementation": "Issue stays open; no lifecycle activation or completion claim"
+      }
+    ],
+    "currentProofApproved": false,
+    "checkOnlyAuthorized": false,
+    "executionApproved": false,
+    "windowAvailabilityProvided": false,
+    "riskAcceptanceManufactured": false
+  },
+  "recoveryPlan": {
+    "document": "RECOVERY-PLAN-TH.md",
+    "selectedBackupId": "1796180400000",
+    "instance": "gather-pg",
+    "decisionOwner": "guluJa",
+    "postBackupDataOwner": "guluJa",
+    "independentReviewer": "PhraewaS",
+    "actualRecoveryOrRiskAcceptanceApproved": false,
+    "post004ReadOnlyRecipe": "POST004-VERIFY.READONLY.sql"
+  }
 }
