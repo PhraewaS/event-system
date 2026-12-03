@@ -1,0 +1,113 @@
+{
+  "observedAt": "2026-12-03T12:35:55.955437+00:00",
+  "http": 200,
+  "paginationComplete": true,
+  "successfulBackups": [
+    {
+      "id": "1796266800000",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED",
+      "startTime": "2026-12-03T03:31:29.903Z",
+      "endTime": "2026-12-03T03:32:10.587Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1796180400000",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED",
+      "startTime": "2026-12-02T03:34:54.569Z",
+      "endTime": "2026-12-02T03:36:15.742Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1796094000000",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED",
+      "startTime": "2026-12-01T03:27:20.731Z",
+      "endTime": "2026-12-01T03:28:41.937Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1796007600000",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED",
+      "startTime": "2026-11-30T05:33:49.403Z",
+      "endTime": "2026-11-30T05:35:10.640Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1795932995322",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "ON_DEMAND",
+      "startTime": "2026-11-29T06:16:35.332Z",
+      "endTime": "2026-11-29T06:17:56.504Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1795921200000",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED",
+      "startTime": "2026-11-29T04:57:47.765Z",
+      "endTime": "2026-11-29T04:59:09.002Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1795892177806",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "ON_DEMAND",
+      "startTime": "2026-11-28T18:56:17.813Z",
+      "endTime": "2026-11-28T18:57:38.946Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1795834800000",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED",
+      "startTime": "2026-11-28T04:23:07.390Z",
+      "endTime": "2026-11-28T04:24:28.598Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    },
+    {
+      "id": "1795748400000",
+      "instance": "gather-pg",
+      "status": "SUCCESSFUL",
+      "type": "AUTOMATED",
+      "startTime": "2026-11-27T03:28:45.397Z",
+      "endTime": "2026-11-27T03:30:06.649Z",
+      "databaseVersion": "POSTGRES_17",
+      "location": "asia"
+    }
+  ],
+  "latestSuccessful": {
+    "id": "1796266800000",
+    "instance": "gather-pg",
+    "status": "SUCCESSFUL",
+    "type": "AUTOMATED",
+    "startTime": "2026-12-03T03:31:29.903Z",
+    "endTime": "2026-12-03T03:32:10.587Z",
+    "databaseVersion": "POSTGRES_17",
+    "location": "asia"
+  },
+  "scope": "Existing metadata for proposed backup/recovery reference only. Availability must be reconfirmed in authorized window. No restore test or zero-loss claim.",
+  "backupCreated": false,
+  "restorePerformed": false,
+  "sqlConnections": 0,
+  "maintenanceStarted": false,
+  "currentProofRefreshed": false
+}

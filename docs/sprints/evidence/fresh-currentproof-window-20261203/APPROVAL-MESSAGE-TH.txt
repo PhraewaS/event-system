@@ -1,0 +1,5 @@
+อนุมัติรอบเก็บ currentProof วันที่ 3 ธ.ค. 2026 เวลา 20:15–21:00 น. เวลาไทย รวม maintenance แบบ ingress-only การเก็บ metadata/SQL แบบอ่านอย่างเดียว การรีวิวโดย PhraewaS และคืน ingress ภายในช่วงนี้ค่ะ รับทราบ downtime ชั่วคราวและคง lifecycle=false โดยเริ่มได้เมื่อ PhraewaS ยืนยันพร้อมสำหรับช่วงนี้แล้ว
+
+ยอมรับใช้ backup gather-pg หมายเลข 1796266800000 ที่ตรวจ metadata เป็น SUCCESSFUL วันนี้ โดย guluJa รับผิดชอบการตัดสินใจ recovery และข้อมูลหลัง backup/reconciliation รับทราบว่ายังไม่ได้ทดสอบ restore/PITR และหากกู้คืนจริง ข้อมูลหลังเริ่ม backup วันที่ 3 ธ.ค. เวลา 10:31:29 น. อาจไม่ครบหรือต้อง reconcile เพิ่มค่ะ
+
+ยังไม่อนุมัติ check-only, activation, deploy, เปลี่ยนข้อมูล/รหัส/roles, ตัด sessions, สร้าง backup ใหม่ หรือ restore/export/reapply/reconciliation writes และไม่เปลี่ยน IAM/WIF/GitHub variables/SHA allowlist ค่ะ check-only และการกู้คืนฐานข้อมูลจริงต้องขออนุมัติแยก

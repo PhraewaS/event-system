@@ -1,0 +1,20 @@
+{
+  "state": "PROPOSED_NOT_AUTHORIZED",
+  "historicalBindingsAccepted": true,
+  "historicalHashes": {
+    "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "actualCurrentProofCreated": false,
+  "actualCurrentReviewCreated": false,
+  "actualUserWindowApproval": false,
+  "backupExposureAccepted": false,
+  "reviewerAvailabilityConfirmed": false,
+  "maintenanceStarted": false,
+  "checkOnlyRun": false,
+  "newBackupCreated": false,
+  "restorePerformed": false,
+  "deploy": false,
+  "sqlConnections": 0,
+  "sourceMainChanged": false
+}

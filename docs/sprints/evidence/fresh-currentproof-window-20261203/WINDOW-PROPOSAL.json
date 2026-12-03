@@ -1,0 +1,127 @@
+{
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "windowStart": "2026-12-03T20:15:00+07:00",
+  "windowEnd": "2026-12-03T21:00:00+07:00",
+  "timezone": "Asia/Bangkok",
+  "durationMinutes": 45,
+  "operator": "guluJa",
+  "gcpOperator": "natthawadee.phukhamao@gmail.com",
+  "independentReviewer": "PhraewaS",
+  "expectedTarget": {
+    "project": "cpe334-omega-3",
+    "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "database": "gather",
+    "roles": {
+      "old": {
+        "name": "gather",
+        "oid": 16577
+      },
+      "runtime": {
+        "name": "gather_runtime_v2",
+        "oid": 16663
+      },
+      "migrator": {
+        "name": "gather_migrator_v2",
+        "oid": 16664
+      }
+    },
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+    "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+  },
+  "historicalHashes": {
+    "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "historyAcceptanceRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7378220944",
+  "priorConfigHashReferenceOnly": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "proposedBackupReference": {
+    "id": "1796266800000",
+    "instance": "gather-pg",
+    "status": "SUCCESSFUL",
+    "type": "AUTOMATED",
+    "startTime": "2026-12-03T03:31:29.903Z",
+    "endTime": "2026-12-03T03:32:10.587Z",
+    "databaseVersion": "POSTGRES_17",
+    "location": "asia"
+  },
+  "backupExposureConservativeStart": "2026-12-03T03:31:29.903Z",
+  "recoveryDecisionOwner": "guluJa",
+  "postBackupDataAndReconciliationOwner": "guluJa",
+  "pairedIngressScope": {
+    "enter": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+    "restore": "INGRESS_TRAFFIC_ALL",
+    "updateMask": "ingress",
+    "templateTrafficImageIdentitiesSecretsMustNotChange": true,
+    "restoreNoLaterThan": "2026-12-03T21:00:00+07:00"
+  },
+  "proposedAllowedActions": [
+    "Ingress-only maintenance and paired restoration",
+    "Required metadata GET/log-read and SELECT/READ ONLY collection using existing replacement identities",
+    "Assemble schema-complete currentProof and canonical hashes immediately after collection",
+    "Independent exact-hash currentProof/config review; record actual decision only after content is seen"
+  ],
+  "notIncluded": [
+    "check-only without later exact-hash user decision-only approval",
+    "activation",
+    "deploy/build/push/migration/seed/reset",
+    "database writes/SHARE locks/role or password changes/session termination",
+    "new backup/restore/export/reapply/reconciliation writes",
+    "GitHub variables/WIF/SHA allowlist/IAM or secret changes"
+  ],
+  "beforeEntryRequired": [
+    "Actual user approval of this exact window, downtime, paired restoration and specified backup/recovery exposure",
+    "PhraewaS online and agrees to renew already accepted named-channel controls for this new window; only report changes, no repeated all-channel audit",
+    "Accepted history unchanged; clean source89d0d06; target/config stable; no unresolved relevant delta",
+    "All collection/assembly/hash-publication tools prepared before entry"
+  ],
+  "userApproved": false,
+  "reviewerAvailableForThisNewWindowConfirmed": false,
+  "backupExposureAccepted": false,
+  "maintenanceStarted": false,
+  "currentProofCollected": false,
+  "checkOnlyAuthorized": false,
+  "activationAuthorized": false,
+  "schedule": [
+    {
+      "minutes": "0–3",
+      "activity": "Authorized ingress entry and authoritative readback"
+    },
+    {
+      "minutes": "3–8",
+      "activity": "Only fresh current observations and bounded deltas, not fence/UAT/history review"
+    },
+    {
+      "minutes": "8–9",
+      "activity": "Assemble real13-field currentProof, verify hashes, publish exact candidate/full config for review"
+    },
+    {
+      "minutes": "9–16",
+      "activity": "PhraewaS reviews current contents/hashes; history already accepted is referenced unchanged"
+    },
+    {
+      "minutes": "16–18",
+      "activity": "Only if review is actually approved and time budget fits, ask user for separate exact-hash decision-only approval"
+    },
+    {
+      "minutes": "18–23",
+      "activity": "Check-only only under that later separate approval; otherwise no coordinator call"
+    },
+    {
+      "minutes": "23–45",
+      "activity": "Record result and restore ingress safely within approved end; no automatic activation"
+    }
+  ],
+  "freshnessSeconds": {
+    "currentProof": 900,
+    "postReviewReadback": 300,
+    "inProcessCloud": 60
+  },
+  "expiryPolicy": "Do not extend/reuse timestamps or silently move the window. If actual review/approval cannot fit, stop and perform paired ingress restoration while false; a future fresh current observation is distinct from immutable history."
+}

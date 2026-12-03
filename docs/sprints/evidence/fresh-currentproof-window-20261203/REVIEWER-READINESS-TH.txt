@@ -1,0 +1,5 @@
+เสนอรอบเก็บ currentProof วันนี้ 3 ธ.ค. 2026 เวลา 20:15–21:00 น. เวลาไทยค่ะ รอบนี้ใช้ historical fence/workflow hashes ที่ PhraewaS รับรองแล้ว ไม่ตรวจ fence/UAT เดิมซ้ำ และยังไม่เริ่มจนกว่าผู้ใช้อนุมัติ window/backup exposure และ reviewer ยืนยันพร้อม
+
+รบกวน PhraewaS ตอบเพียงว่าพร้อมตรวจ full currentProof/config และ actual hashes ในช่วงนี้หรือไม่ พร้อมยืนยันงดสั่งงาน/เปลี่ยนระบบผ่านช่องทางเดิมที่ตนควบคุมตลอดช่วง และแจ้งเฉพาะสิ่งที่เปลี่ยนจากขอบเขตที่รับรองแล้ว ไม่ต้องส่งรายการช่องทางเดิมทั้งหมดหรือล็อกอิน DB เพิ่มค่ะ
+
+เมื่อได้รับไฟล์จริงแล้วจึงตรวจ normalized bodies, currentProofHash, configReviewHash และ historical hashes ที่อ้าง พร้อมบันทึกผลและเวลาจริงใน Issue #8 คำยืนยันความพร้อมนี้ไม่ใช่ APPROVED currentProof หรือ check-only/activation approval และไม่ต้องลง approval ล่วงหน้าค่ะ

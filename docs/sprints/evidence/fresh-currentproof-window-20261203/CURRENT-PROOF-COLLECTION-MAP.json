@@ -1,0 +1,45 @@
+{
+  "currentProofFields": [
+    "author",
+    "operator",
+    "implementationSha",
+    "verifiedAt",
+    "windowStart",
+    "windowEnd",
+    "historicalHashes",
+    "target",
+    "configReviewHash",
+    "checks",
+    "inventoryEvidence",
+    "continuityEvidence",
+    "maintenancePolicy"
+  ],
+  "checks": {
+    "contractAndImplementationAccepted": "Reuse accepted main89d0d06/history of tests/reviews; confirm clean local execution source only.",
+    "currentWindowApproved": "New actual user window approval, paired restore and scoped recovery/exposure decision; no approval inferred from this proposal.",
+    "freezeAndRecoveryReady": "Fresh authoritative internal ingress/UID/routes observation plus approved recovery scope; no SHARE barrier in read-only/check-only phase.",
+    "backupAvailable": "Reconfirm exact1796266800000 SUCCESSFUL/available in window and bind the user acceptance. If missing/changed stop, no silent fallback/new backup.",
+    "inventoryComplete": "Reuse accepted named matrix/history; refresh only idle jobs/actions/builds/scheduler state and relevant changed paths; renew human controls for new window.",
+    "legacyPathsStillFenced": "Reuse accepted retirement; add general audit delta after18:19:43 and Pub/Sub/Eventarc delta after19:16:43, plus current old-role flags/memberships/session count. No old password replay.",
+    "replacementSecretIsolationVerified": "Accepted scoped identity/IAM boundary plus relevant policy/credential delta; current enabled numeric DB secrets, actual runtime/migrator profiles; record SESSION_SECRET latest resolution without changing it.",
+    "replacementAndMigrationProfilesVerified": "Accepted SELECT-only client checks exactDB/roleOIDs/ACL/owners/ledger001–004 and migrator SET LOCAL ROLE only within READ ONLY transaction; no grant/reset/migrate.",
+    "oldSessionsZero": "Fresh pg_stat_activity count for old role in allDBs; nonzero/unknown stops, no terminate.",
+    "historicalJourneyAndAccessAccepted": "Use accepted workflow hash and fresh SELECT-only presence of3tracked registration IDs. No new publish/book/check-in/cancel/reactivate test.",
+    "targetAndConfigurationMatch": "Fresh accepted metadata reader/full config canonical hash, exact revision16/traffic100/no tags/image digest/pinned numeric DB secrets/idle migration job."
+  },
+  "collectionOrder": [
+    "Begin maintenance only after actual approvals/readiness",
+    "Metadata/job/queue/backup/numeric secret metadata and SQL profile/persistence/invariants",
+    "Bounded audit delta with the missing-service branch retained; combine actual raw query cutoff and accepted channel-control statements honestly",
+    "Last authoritative maintenance/cloud snapshot; collect terminal timestamps from actual observations",
+    "Immediately assemble full currentProof and both attestation body hashes from these files, not a generic observation-only summary",
+    "Publish full normalized currentProof/config to reviewer before any request for decision-only approval",
+    "Only after real reviewer approval collect new readback; in-process<=60s cloud re-observation belongs to any later separately approved check-only"
+  ],
+  "generalAuditDeltaFrom": "2026-12-03T11:19:43.774389+00:00",
+  "pubsubEventarcAuditDeltaFrom": "2026-12-03T12:16:43.388398+00:00",
+  "historyNotRecollected": true,
+  "proofPassChecksMustNotBePreFilled": true,
+  "actualCurrentProofCreated": false,
+  "actualReviewRecordCreated": false
+}

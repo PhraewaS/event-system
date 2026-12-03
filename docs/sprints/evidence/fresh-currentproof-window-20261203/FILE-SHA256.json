@@ -1,0 +1,18 @@
+{
+  "accepted-historicalHashes.json": "0474d048b739a774f99a34decbd9b2193bed3cf92ef3e65e0698bbedccf86204",
+  "accepted-source/release_proof_v2.py": "26cafc50c0af9bc3d78732b1a5bb2fb58b8d475e2af076c2e3fc7a4f60b76340",
+  "accepted-source/verify_credential_fence.py": "7963d2ddea76fa1d710e0ee0ae0a87734f2f5d5369a4494bcd845716c290e576",
+  "APPROVAL-MESSAGE-TH.txt": "76d4243e17842374921c22287e7fc4c46518e274bd279ed9611282ab55542f6d",
+  "backup-planning-readback.json": "3868a3c318cfd4231b587558b534c3f25387a581cb26e4339a9b1a723fd35cbc",
+  "BACKUP-RECOVERY-SCOPE.md": "35639c1bd7cbf502dbe4129337dfcc050834f2f7751db2377b481a50aadfb970",
+  "CURRENT-PROOF-COLLECTION-MAP.json": "4953ed5fa784769bb1e900c1522a68936d388e6979d0e6567463eb69596332e9",
+  "expected-target.json": "6333e9b5703f32ea8cb1db665688c310b3003f98bfa5257e575c32194c9df48c",
+  "historicalEvidence.ACCEPTED.json": "3b9125c7456ff50d54bd2784670379ddada691e07ce6ab74b9e1e4f0c718ca25",
+  "HISTORY-ACCEPTANCE-RECEIPT.json": "554da3f31e2928d9f084680beb49c1c592efbfd3b4dbdbcfdfa1191fa5726c5d",
+  "maintenance-policy.json": "cc0ae871dbce93ebb9eb86ae83c9548e1633b9027f499903af260e8e5b48f41f",
+  "PREPARATION-STATUS.json": "23b5f4024e07d4aae5a15ff7ec8d6cb39a012f664326d9ce01008dfa29f488bd",
+  "README-TH.md": "6751d8a3f7b711b1486666e3b56074adb4c959dc57ce2f9d81536aad613a95f2",
+  "REVIEWER-READINESS-TH.txt": "dd47c3e8509b543777dbe36b95972a662f605dbd225de22f05c04ed90324fd44",
+  "verify-preparation.py": "716500daed85ce5fbff8c22fd157a60531df9365eb17fe032621bd51af50f0fe",
+  "WINDOW-PROPOSAL.json": "7d67b8b8f05d78fb2a1bfc4c5e0c11a69158cac4439bb7ee787dfe8cab10b114"
+}
