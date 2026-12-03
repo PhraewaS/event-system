@@ -1,0 +1,14 @@
+test_activation_accepts_server_generated_container_name_without_dropping_fields (test_live_release_postcheck.RevisionPostcheck.test_activation_accepts_server_generated_container_name_without_dropping_fields) ... ok
+test_disabled_recovery_rejects_changed_container_name_without_releasing_barrier (test_live_release_postcheck.RevisionPostcheck.test_disabled_recovery_rejects_changed_container_name_without_releasing_barrier) ... Activation outcome unverified. Holding the database write barrier; retain external maintenance and restore verified compatible lifecycle-disabled service. Read retries only; do not terminate this operator process.
+ok
+test_disabled_recovery_uses_immutable_revision_baseline_and_gets_only (test_live_release_postcheck.RevisionPostcheck.test_disabled_recovery_uses_immutable_revision_baseline_and_gets_only) ... Activation outcome unverified. Holding the database write barrier; retain external maintenance and restore verified compatible lifecycle-disabled service. Read retries only; do not terminate this operator process.
+ok
+test_explicit_container_name_remains_exact (test_live_release_postcheck.RevisionPostcheck.test_explicit_container_name_remains_exact) ... ok
+test_revision_configuration_drift_cannot_pass (test_live_release_postcheck.RevisionPostcheck.test_revision_configuration_drift_cannot_pass) ... ok
+test_service_template_drift_cannot_pass_even_if_revision_matches (test_live_release_postcheck.RevisionPostcheck.test_service_template_drift_cannot_pass_even_if_revision_matches) ... ok
+test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.300s
+
+OK

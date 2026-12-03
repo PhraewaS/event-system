@@ -1,5 +1,7 @@
 # F-05A implementation / verification record
 
+**Current live acceptance addendum, 4 December 2026:** cancellation and reactivation passed on main `89d0d06`, revision `gather-00017-6hd`, with reload, request-log and independent SQL persistence/count verification. See [the bounded result and postcheck correction](activation-postcheck-20261204.md). The historical pending statements below retain their original scope/date. Operator-tool correction review and integration remain pending; the actual activation outcome remains the separately approved manual recovery recorded in Issue #8.
+
 25 พฤศจิกายน 2026 · Developer `guluJa` · independent reviewer `PhraewaS`
 
 **Status: accepted in sprint2-staging through PR #87; main/GCP release pending.** PhraewaS APPROVED f3c691a วันที่25/11/2026 23:37:38น. UTC+7; merge921ffdcเวลา23:37:45น. พร้อม [staging CI](https://github.com/PhraewaS/event-system/actions/runs/45655949506) ผ่าน Records pending ด้านล่างเป็นประวัติก่อน acceptance นี้ F-05B #85 ดำเนินต่อแยกใน [status matrix](F-05B-implementation.md); F-06 #9 ยังเป็น Sprint3 งาน F-05 รวมใน #8 ยังไม่ปิด

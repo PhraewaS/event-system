@@ -33,10 +33,12 @@ class Review98(unittest.TestCase):
     def test_R9801_actual_activate_forwards_approval_operator_to_patch_transport(self):
         b,_,_=setup();t=b['request'];real=GoogleLiveReleaseClient()
         old={'etag':'etag','uid':'uid','template':{'containers':[{'env':[{'name':'REGISTRATION_LIFECYCLE_WRITES_ENABLED','value':'false'}]}]}}
+        old['latestReadyRevision']=t['service']+'/revisions/old'
+        old_revision={'name':old['latestReadyRevision'],**old['template'],'conditions':[{'type':'Ready','state':'CONDITION_SUCCEEDED'}]}
         op={'name':t['service'].split('/services/')[0]+'/operations/synthetic-98','done':True,'response':{'name':t['service']}}
-        real.request=Mock(side_effect=[old,op,{}])
-        real.activate(t,{'observed':{'serviceEtag':'etag','serviceUid':'uid'}},authorize_now=lambda:None,token_operator='synthetic-operator')
-        patch_call=real.request.call_args_list[1]
+        real.request=Mock(side_effect=[old,old_revision,op,{}])
+        real.activate(t,{'observed':{'serviceEtag':'etag','serviceUid':'uid','servingRevision':old['latestReadyRevision']}},authorize_now=lambda:None,token_operator='synthetic-operator')
+        patch_call=real.request.call_args_list[2]
         self.assertEqual(patch_call.kwargs['method'],'PATCH')
         self.assertEqual(patch_call.kwargs['token_operator'],'synthetic-operator')
 

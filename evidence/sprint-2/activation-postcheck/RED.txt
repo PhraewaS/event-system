@@ -1,0 +1,100 @@
+test_activation_accepts_server_generated_container_name_without_dropping_fields (test_live_release_postcheck.RevisionPostcheck.test_activation_accepts_server_generated_container_name_without_dropping_fields) ... FAIL
+test_disabled_recovery_rejects_changed_container_name_without_releasing_barrier (test_live_release_postcheck.RevisionPostcheck.test_disabled_recovery_rejects_changed_container_name_without_releasing_barrier) ... Activation outcome unverified. Holding the database write barrier; retain external maintenance and restore verified compatible lifecycle-disabled service. Read retries only; do not terminate this operator process.
+ok
+test_disabled_recovery_uses_immutable_revision_baseline_and_gets_only (test_live_release_postcheck.RevisionPostcheck.test_disabled_recovery_uses_immutable_revision_baseline_and_gets_only) ... Activation outcome unverified. Holding the database write barrier; retain external maintenance and restore verified compatible lifecycle-disabled service. Read retries only; do not terminate this operator process.
+ERROR
+test_explicit_container_name_remains_exact (test_live_release_postcheck.RevisionPostcheck.test_explicit_container_name_remains_exact) ... ok
+test_revision_configuration_drift_cannot_pass (test_live_release_postcheck.RevisionPostcheck.test_revision_configuration_drift_cannot_pass) ... 
+  test_revision_configuration_drift_cannot_pass (test_live_release_postcheck.RevisionPostcheck.test_revision_configuration_drift_cannot_pass) (label='missing-name') ... FAIL
+test_service_template_drift_cannot_pass_even_if_revision_matches (test_live_release_postcheck.RevisionPostcheck.test_service_template_drift_cannot_pass_even_if_revision_matches) ... ok
+test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) ... 
+  test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='wrong-observed-revision') ... FAIL
+  test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='wrong-resource') ... FAIL
+  test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='not-ready') ... FAIL
+  test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='enabled-baseline') ... FAIL
+  test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='missing-observed-revision') ... FAIL
+
+======================================================================
+ERROR: test_disabled_recovery_uses_immutable_revision_baseline_and_gets_only (test_live_release_postcheck.RevisionPostcheck.test_disabled_recovery_uses_immutable_revision_baseline_and_gets_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 137, in test_disabled_recovery_uses_immutable_revision_baseline_and_gets_only
+    client.wait_until_disabled(t)
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\live_release_client.py", line 387, in wait_until_disabled
+    try:time.sleep(2)
+        ^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\unittest\mock.py", line 1139, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\unittest\mock.py", line 1143, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\dependencies\python\Lib\unittest\mock.py", line 1198, in _execute_mock_call
+    raise effect
+test_live_release_postcheck.MonitoringContinues
+
+======================================================================
+FAIL: test_activation_accepts_server_generated_container_name_without_dropping_fields (test_live_release_postcheck.RevisionPostcheck.test_activation_accepts_server_generated_container_name_without_dropping_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 77, in test_activation_accepts_server_generated_container_name_without_dropping_fields
+    self.assertTrue(result['verified'])
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_revision_configuration_drift_cannot_pass (test_live_release_postcheck.RevisionPostcheck.test_revision_configuration_drift_cannot_pass) (label='missing-name')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 107, in test_revision_configuration_drift_cannot_pass
+    self.assertFalse(client.activate(t, observation, authorize_now=lambda: None)['verified'])
+AssertionError: True is not false
+
+======================================================================
+FAIL: test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='wrong-observed-revision')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 126, in test_unreviewed_or_unready_baseline_cannot_send_patch
+    with self.assertRaises(ValueError): client.activate(t, observation, authorize_now=lambda: None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='wrong-resource')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 126, in test_unreviewed_or_unready_baseline_cannot_send_patch
+    with self.assertRaises(ValueError): client.activate(t, observation, authorize_now=lambda: None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='not-ready')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 126, in test_unreviewed_or_unready_baseline_cannot_send_patch
+    with self.assertRaises(ValueError): client.activate(t, observation, authorize_now=lambda: None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='enabled-baseline')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 126, in test_unreviewed_or_unready_baseline_cannot_send_patch
+    with self.assertRaises(ValueError): client.activate(t, observation, authorize_now=lambda: None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_unreviewed_or_unready_baseline_cannot_send_patch (test_live_release_postcheck.RevisionPostcheck.test_unreviewed_or_unready_baseline_cannot_send_patch) (kind='missing-observed-revision')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\natth\OneDrive\Documents\ChatGPT\SE\gather-activation-postcheck\deploy\tests\test_live_release_postcheck.py", line 126, in test_unreviewed_or_unready_baseline_cannot_send_patch
+    with self.assertRaises(ValueError): client.activate(t, observation, authorize_now=lambda: None)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.375s
+
+FAILED (failures=7, errors=1)
