@@ -1,0 +1,19 @@
+{
+  "01-before-cancel.txt": "2f4949b1cd5e381936161fd540a8bfe93420d056d151b421a351a147f5263741",
+  "02-cancelled-ui.png": "0a60d343a7e47e572c5b6462ffa39665f2cb7fa2b18533815eb72ab5575728b0",
+  "02-cancelled-ui.txt": "95911258ba5b67d174078e4cebab797a21c0b34ab9855951bdadf07b0d45c573",
+  "03-cancelled-after-reload.txt": "241482e397be5d24d896204fa21896c691212072bd56e9bea9bd76ada83f707c",
+  "04-cancelled-own-api.txt": "8d9ca029d0c2a0f98127d6d3eb6214c0c6fe935373253c130f37d63eabbda9c9",
+  "05-cancelled-seat-quota.png": "6335915dd1a4f7e10db2102b05d1a1ca091d8b9865eaa4d86311a80fb8b58e03",
+  "05-cancelled-seat-quota.txt": "b2584372d4ec33352cb014d87bdc3745d314b0cfab74ad22900953ec9dce0251",
+  "06-reactivated-ui.png": "ee62012069bbb584ea5ad3d2a263a2402da6ecd62fc48a92242df66f4de7d51f",
+  "06-reactivated-ui.txt": "07c8c068b7a432e31d33b08663b3c71fbaebf2b8b1a39d08e0b6470c16540b97",
+  "07-reactivated-after-reload.txt": "07c8c068b7a432e31d33b08663b3c71fbaebf2b8b1a39d08e0b6470c16540b97",
+  "08-reactivated-own-api.txt": "45ae1de35955d76ca14c5a1f3d0a9643d6822f684113a9fd0a788d19c436cf4e",
+  "09-reactivated-seat.png": "66018a76e8fa5db686c113f83ae397756da0d3a9a2f7976c2eabaa2ff9e2e423",
+  "09-reactivated-seat.txt": "04e9309f54901330c2026c3d85310431a09070fc43b555d0268543221d2a46de",
+  "browser-observation.json": "30838e9ebd61c9688cb19ef86bb4e5ee0b0b0516662da738bee723c583413e12",
+  "collect_live_result.py": "a56050d0ea98a77c94283c055b0d42234672a499d22ea7a41fcea41e29d5416b",
+  "LIVE-RESULT.json": "455622298742aa4854653a5dfabe09c0d50d873e50813a13881c49d3c24d4b40",
+  "RESULT.md": "1f6a62b22fd97a780280ff65ec3d4b6fb6a185a7bfd7021a8c8b5abfd32ba621"
+}

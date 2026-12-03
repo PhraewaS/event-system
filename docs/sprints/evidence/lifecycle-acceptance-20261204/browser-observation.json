@@ -1,0 +1,17 @@
+{
+  "recordedAt": "2026-12-03T17:08:35.254Z",
+  "host": "https://gather-75thi3dqbq-as.a.run.app",
+  "eventId": "844754ff-a174-4917-b70a-cb480013edee",
+  "registrationId": "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+  "participant": "participant@example.test",
+  "cancelledAt": "2026-12-03T17:07:11.104Z",
+  "reactivatedAt": "2026-12-03T17:08:02.180Z",
+  "sameId": true,
+  "sameCreatedAt": "2026-12-02T13:51:07.620Z",
+  "cancelledPersistedAfterReload": true,
+  "activePersistedAfterReload": true,
+  "cancelledRemaining": 4,
+  "reactivatedRemaining": 3,
+  "capacity": 4,
+  "cancelledDailyCount": 0
+}

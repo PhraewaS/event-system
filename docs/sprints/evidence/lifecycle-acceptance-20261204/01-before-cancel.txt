@@ -1,0 +1,151 @@
+- link "Skip to content":
+  - /url: "#main"
+- complementary:
+  - link "gather .":
+    - /url: /events
+    - generic: ✳
+    - text: gather
+    - generic: .
+  - paragraph: MAKE ROOM FOR MORE
+  - navigation "Main navigation":
+    - link "Discover events":
+      - /url: /events
+      - generic: ◈
+      - text: Discover events
+    - link "My registrations":
+      - /url: /my-registrations
+      - generic: ▤
+      - text: My registrations
+  - text: ✳
+  - paragraph:
+    - text: A little curiosity.
+    - text: A lot of possibility.
+  - generic: GOOD PEOPLE. SHARED EXPERIENCES.
+- banner:
+  - generic: ST
+  - strong: Sam Taylor
+  - generic: Participant
+  - button "Sign out"
+- main [active]:
+  - paragraph: YOUR PLANS, ALL TOGETHER
+  - heading "My registrations" [level=1]
+  - link "Explore events ↗":
+    - /url: /events
+  - article:
+    - strong: "18"
+    - generic: Dec
+    - generic: Confirmed
+    - heading "S2-F06-89d0d06-20261202-OWNER" [level=2]:
+      - link "S2-F06-89d0d06-20261202-OWNER":
+        - /url: /events/844754ff-a174-4917-b70a-cb480013edee
+    - paragraph: Dec 18, 2026 · 6:00 PM GMT+7
+    - paragraph: Synthetic candidate107 test only
+    - generic: Registration 12007d79-e2b6-43aa-9ab4-7bd1fb738434
+    - button "Cancel registration"
+  - article:
+    - strong: "10"
+    - generic: Dec
+    - generic: Confirmed
+    - heading "S2-CANDIDATE-3e48a9e-20261129-A" [level=2]:
+      - link "S2-CANDIDATE-3e48a9e-20261129-A":
+        - /url: /events/dfd4e7a3-fbb5-4a47-b032-af492a2bd26e
+    - paragraph: Dec 10, 2026 · 2:00 PM GMT+7
+    - paragraph: Synthetic candidate test only
+    - generic: Registration d0b4c646-66b1-404c-96c6-1bc2e658961a
+    - button "Cancel registration"
+  - article:
+    - strong: "15"
+    - generic: Dec
+    - generic: Confirmed
+    - heading "S2-POSTDEPLOY-2d04245-A" [level=2]:
+      - link "S2-POSTDEPLOY-2d04245-A":
+        - /url: /events/4a3d188b-b002-4d99-91d9-55bbcf646f95
+    - paragraph: Dec 15, 2026 · 10:00 AM GMT+7
+    - paragraph: Synthetic verification only
+    - generic: Registration ed70d8c4-25c1-4c5a-a44f-6456ba476b7f
+    - button "Cancel registration"
+  - article:
+    - strong: "9"
+    - generic: Dec
+    - generic: Confirmed
+    - heading "LAB7-POSTDEPLOY-e2b9842-NEXT" [level=2]:
+      - link "LAB7-POSTDEPLOY-e2b9842-NEXT":
+        - /url: /events/d46b4da1-97b0-41f4-b582-d202e94941f9
+    - paragraph: Dec 9, 2026 · 12:00 PM GMT+7
+    - paragraph: Synthetic verification only
+    - generic: Registration 4f6cafc2-54af-444f-aa6d-aadb527a7836
+    - button "Cancel registration"
+  - article:
+    - strong: "8"
+    - generic: Dec
+    - generic: Confirmed
+    - heading "LAB7-POSTDEPLOY-e2b9842-B" [level=2]:
+      - link "LAB7-POSTDEPLOY-e2b9842-B":
+        - /url: /events/0e107d4d-b93e-4394-995a-467da98454d2
+    - paragraph: Dec 8, 2026 · 12:00 PM GMT+7
+    - paragraph: Synthetic verification only
+    - generic: Registration 70b34852-13e7-49da-855c-6edd57ff1ebf
+    - button "Cancel registration"
+  - article:
+    - strong: "8"
+    - generic: Dec
+    - generic: Confirmed
+    - heading "LAB7-POSTDEPLOY-e2b9842-A" [level=2]:
+      - link "LAB7-POSTDEPLOY-e2b9842-A":
+        - /url: /events/54dd917f-f5f3-45f0-820d-724443a8fa58
+    - paragraph: Dec 8, 2026 · 12:00 PM GMT+7
+    - paragraph: Synthetic verification only
+    - generic: Registration 3f791268-fdff-498c-95e0-1ecc04a46ed3
+    - button "Cancel registration"
+  - article:
+    - strong: "25"
+    - generic: Nov
+    - generic: Confirmed
+    - heading "UAT-L6-RETEST-GROUP04-2311-2011-D1" [level=2]:
+      - link "UAT-L6-RETEST-GROUP04-2311-2011-D1":
+        - /url: /events/588d9082-430a-43f6-affb-b05f22fe173b
+    - paragraph: Nov 25, 2026 · 8:11 PM GMT+7
+    - paragraph: Demo Room A
+    - generic: Registration 44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2
+  - article:
+    - strong: "25"
+    - generic: Nov
+    - generic: Confirmed
+    - heading "UAT-L6-GROUP04-2211-2038-B" [level=2]:
+      - link "UAT-L6-GROUP04-2211-2038-B":
+        - /url: /events/21cfd8f4-7936-485d-b2d7-78f96a22d8b3
+    - paragraph: Nov 25, 2026 · 8:39 PM GMT+7
+    - paragraph: Demo Room A
+    - generic: Registration e67ae665-5f1d-4079-9c84-1a2745b8b08d
+  - article:
+    - strong: "24"
+    - generic: Nov
+    - generic: Confirmed
+    - heading "UAT-L6-GROUP04-2211-2038-A" [level=2]:
+      - link "UAT-L6-GROUP04-2211-2038-A":
+        - /url: /events/a8aba273-ad29-4183-a575-590c65c823d2
+    - paragraph: Nov 24, 2026 · 8:38 PM GMT+7
+    - paragraph: Demo Room A
+    - generic: Registration de76ba50-7ee6-43b1-8265-cbf234807410
+  - article:
+    - strong: "24"
+    - generic: Nov
+    - generic: Confirmed
+    - heading "C05-PERSIST-2026-11-21" [level=2]:
+      - link "C05-PERSIST-2026-11-21":
+        - /url: /events/c75e5db0-9695-40b8-9815-94a6b75ecf36
+    - paragraph: Nov 24, 2026 · 10:00 AM GMT+7
+    - paragraph: Online C-05 test
+    - generic: Registration 644cd4df-b3db-4f7b-b1ad-e50e1aa2d0f3
+  - article:
+    - strong: "28"
+    - generic: Nov
+    - generic: Confirmed
+    - heading "Lab 5 C-04 synthetic event - 20 Nov 2026" [level=2]:
+      - link "Lab 5 C-04 synthetic event - 20 Nov 2026":
+        - /url: /events/de6bc9f8-7c7f-4358-8759-9d0ce25de02f
+    - paragraph: Nov 28, 2026 · 2:00 PM GMT+7
+    - paragraph: Demo only
+    - generic: Registration f780209b-eeaf-4ed9-a3ad-fa52727e50a2
+- contentinfo:
+  - generic: gather. A good reason to get together.

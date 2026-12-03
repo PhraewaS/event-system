@@ -1,0 +1,59 @@
+- link "Skip to content":
+  - /url: "#main"
+- complementary:
+  - link "gather .":
+    - /url: /events
+    - generic: ✳
+    - text: gather
+    - generic: .
+  - paragraph: MAKE ROOM FOR MORE
+  - navigation "Main navigation":
+    - link "Discover events":
+      - /url: /events
+      - generic: ◈
+      - text: Discover events
+    - link "My registrations":
+      - /url: /my-registrations
+      - generic: ▤
+      - text: My registrations
+  - text: ✳
+  - paragraph:
+    - text: A little curiosity.
+    - text: A lot of possibility.
+  - generic: GOOD PEOPLE. SHARED EXPERIENCES.
+- banner:
+  - generic: ST
+  - strong: Sam Taylor
+  - generic: Participant
+  - button "Sign out"
+- main [active]:
+  - link "← All events":
+    - /url: /events
+  - generic: Bring
+  - generic: your ideas.
+  - generic: GATHER / TOGETHER
+  - paragraph: BROUGHT TOGETHER BY Alex Morgan
+  - heading "S2-F06-89d0d06-20261202-OWNER" [level=1]
+  - paragraph: Synthetic candidate107 acceptance test. No real event or attendees. Verifies publish, capacity, registration persistence and attendance report while lifecycle remains disabled.
+  - complementary:
+    - generic: Registration is open
+    - heading "Make it a date." [level=2]
+    - term: When
+    - definition:
+      - text: 2026-12-18 (Asia/Bangkok)
+      - text: 6:00 PM GMT+7
+    - term: Where
+    - definition: Synthetic candidate107 test only
+    - term: Registration closes
+    - definition:
+      - text: Dec 17, 2026
+      - text: 6:00 PM GMT+7
+    - strong: "4"
+    - text: places left
+    - generic: of 4
+    - progressbar "Places filled"
+    - status: "Registrations on 2026-12-18 (Asia/Bangkok): 0 / 2"
+    - button "Reserve my place ↗"
+    - paragraph: One registration per person. Your place is confirmed as soon as you register.
+- contentinfo:
+  - generic: gather. A good reason to get together.
