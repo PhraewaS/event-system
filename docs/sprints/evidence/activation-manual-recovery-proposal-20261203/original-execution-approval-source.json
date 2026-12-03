@@ -1,0 +1,9 @@
+{
+  "source": "DIRECT_USER_CHAT",
+  "actualUserText": "อนุมัติ execution ตามขอบเขตนี้",
+  "approvalRef": "codex-chat:call_ec001b2aca464e91b6d8f0558a0f4711:user-response",
+  "observedAt": "2026-12-03T16:17:43.007525+00:00",
+  "questionScope": "Explicit question for servicegather/source89d0d06/window3Dec22:40–23:55 and exact hashes independently approved by PhraewaS in7384512724; includes6SHARElocks,flagfalse->true,newrevisionfromsameimage/traffic100%,verifiedrestoration; excludesbuild/migration/password/roles/sessiontermination/IAM/WIF/variables/business-data tests.",
+  "authorizationHash": "sha256:cb871fd312fb7322d52ff8f80f49e7bad8bb74fb75f674775022c1f0ef06745f",
+  "independentReviewRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7384512724"
+}

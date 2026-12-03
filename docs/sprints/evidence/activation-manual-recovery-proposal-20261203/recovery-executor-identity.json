@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-03T23:28:41.3599007+07:00",
+  "processId": 45968,
+  "processName": "python.exe",
+  "parentProcessId": 49760,
+  "creationDate": "2026-12-03T23:17:49.2311970+07:00",
+  "stageClaimId": "d44b792e2afe4ced84a9553ca40b3f1d",
+  "stage": "execute",
+  "windowKey": "sha256:bdaddf5efeda9fefee2cbd12d82b5a20930738b0e317b5ae8e41a7a3814b935c",
+  "commandMatchesExactOperatorExecuteStage": true,
+  "processStopped": false
+}

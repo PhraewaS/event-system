@@ -1,0 +1,17 @@
+{
+  "approver": "guluJa",
+  "state": "APPROVED_EXECUTION",
+  "approvalRef": "codex-chat:call_ec001b2aca464e91b6d8f0558a0f4711:user-response",
+  "approvedAt": "2026-12-03T16:17:43.007525+00:00",
+  "operator": "natthawadee.phukhamao@gmail.com",
+  "targetHash": "sha256:e5c726d9ee83ea4f7e1e951012ea0a46a99645a81fee4620e24e093a34b35eb0",
+  "currentProofHash": "sha256:61c9f62a3204e930ab91fa374f4f3cd0848425baf84404fbe22b347f1e699514",
+  "historicalHashes": {
+    "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "acceptedExecutionSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "windowStart": "2026-12-03T22:40:00+07:00",
+  "windowEnd": "2026-12-03T23:55:00+07:00"
+}

@@ -1,0 +1,46 @@
+{
+  "state": "PROPOSAL_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_NEW_USER_RECOVERY_APPROVAL",
+  "preferredMode": "MANUAL_ADOPT_VERIFIED_ENABLED_REVISION",
+  "reason": "Core compares different REST resource representations; coordinator did not report success. Manual same-resource verification matches every field including container name.",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "sourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "originalOperation": "projects/cpe334-omega-3/locations/asia-southeast1/operations/2e318522-4edb-49a0-8980-4ffd2b424bd6",
+  "baselineConfigHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "executorPid": 45968,
+  "executorCreationDate": "2026-12-03T23:17:49.2311970+07:00",
+  "executorStageClaimId": "d44b792e2afe4ced84a9553ca40b3f1d",
+  "heldBarrierBackendPid": 841776,
+  "maintenanceRequired": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+  "recoveryWindowEnd": "2026-12-03T23:55:00+07:00",
+  "steps": [
+    "Do not change/hotpatch the running core or claim activation_verified. Retain maintenance and the current barrier.",
+    "Obtain independent review of the full before/after same-resource evidence and this special manual-recovery scope. Obtain explicit user recovery approval; original execution approval alone does not authorize stopping its process.",
+    "Immediately before any approved cleanup re-read original terminal-success operation, ready revision17/exclusive100%, full Service-template-to-Service-template and Revision-to-Revision flag-only changes, exact identities/secrets/volumes; recheck the one six-table barrier and the precise executor PID/creation time/command/stage claim. Stop on any mismatch.",
+    "Only under explicit new approval stop the one identified local coordinator process45968. This closes its own SQL connection/barrier841776; do not terminate any other process/session or execute SQL writes. Confirm the executor exited and its barrier/backend disappeared.",
+    "Re-read unchanged known enabled/internal state. Archive the exact old claim as an explicitly authorized manual resolution after process/barrier closure; never silently steal an active claim or fabricate SUCCEEDED/coordinator receipts. Serialize the recovery restoration with a new claim.",
+    "Use at most one conditional ingress-only restoration attempt with a phase/attempt-bound journal. Keep image/flagtrue/revision17/traffic100/identities/secrets unchanged. Unknown receipt stops; no lifecycle PATCH retry. Verify operation and four HTTP GETs, then record MANUAL_RECOVERY_VERIFIED_ENABLED, not coordinator success."
+  ],
+  "notAuthorizedByProposal": [
+    "process stop",
+    "SQL session termination",
+    "barrier release",
+    "ingress restoration",
+    "new lifecycle PATCH",
+    "DB data/schema/password/role changes",
+    "new build/migration/seed",
+    "core/code/contract edits"
+  ],
+  "contractDisposition": "This is an explicitly proposed operator recovery exception to the automatic disabled-state wait, not a claim the existing coordinator accepted enabled state. Needs independent scope review and actual new user approval. If this exception is not accepted, fallback is separately approved flag-only rollback to a verified compatible disabled state; do not execute either path on this proposal.",
+  "fallbackOption": "One separately approved recovery flagfalse update (not retrying activation), exact terminal operation and same-resource disabled verification, then approved own-executor cleanup/public restoration. No rollback requested or authorized yet.",
+  "evidenceRefs": [
+    "recovery-same-resource-verification.json",
+    "recovery-barrier-readback.json",
+    "recovery-executor-identity.json",
+    "exact-activation-operation-readback.json",
+    "full-config.json",
+    "recovery-current-service.json",
+    "recovery-current-revision.json"
+  ]
+}
