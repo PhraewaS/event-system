@@ -1,0 +1,13 @@
+{
+  "rows": 16,
+  "retainedSources": 26,
+  "distinctProjectAndSaPolicyMembers": 13,
+  "unmappedSnapshotMembers": [],
+  "exactIsolationTuples": 9,
+  "sourceHashesVerified": true,
+  "scopeReviewPending": true,
+  "fiveFieldPatchApplied": false,
+  "cloudCalls": 0,
+  "sqlConnections": 0,
+  "fenceOrUatRerun": false
+}

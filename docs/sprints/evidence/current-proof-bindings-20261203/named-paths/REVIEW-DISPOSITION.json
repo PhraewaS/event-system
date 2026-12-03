@@ -1,0 +1,17 @@
+{
+  "reviewRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7377325872",
+  "reviewer": "PhraewaS",
+  "serverCreatedAt": "2026-12-03T11:54:00Z",
+  "acceptedRequests": [
+    "Map remaining human/admin/service-agent/WIF/legacy paths to exact principals/resources, responsible controllers, concrete controls, coverage periods and retained file locators",
+    "Preserve owner SET profile facts acknowledged by reviewer without upgrading that acknowledgment into five-field patch approval",
+    "Keep scope limitations and historical/current time distinction; no new full audit/fence/UAT"
+  ],
+  "noRequestRejected": true,
+  "fiveFieldPatchApproved": false,
+  "patchApplied": false,
+  "oldDraftBodyAndProposalHashesUnchanged": true,
+  "currentProofRefreshed": false,
+  "cloudCalls": 0,
+  "sqlConnections": 0
+}

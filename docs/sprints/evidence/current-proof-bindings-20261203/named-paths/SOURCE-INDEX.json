@@ -1,0 +1,188 @@
+{
+  "E01": {
+    "path": "sources/E01-scoped-allow-policy-inventory.json",
+    "sha256": "3284ec0027fe874bebcb9271b2a0a52e52030d783b9d8f8cacb3b2d0b88b5469",
+    "originalSourceTimes": {
+      "observedAt": "2026-11-29T05:33:31.717430+00:00"
+    },
+    "scope": "29November pre-window policy snapshot. Allow entries are not a full effective-IAM verdict; no later snapshot is backdated."
+  },
+  "E02": {
+    "path": "sources/E02-path-policy-inputs.json",
+    "sha256": "97a1efdcfcfc2be6b0bd4616dd4805ae1cd127fda7b48fbee97a692c11ffc156",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-01T09:59:21.397838+00:00",
+      "completedAt": "2026-12-01T09:59:38.317256+00:00",
+      "parentPolicyReadAt": "2026-12-01T10:01:20.965951+00:00"
+    },
+    "scope": "1December assembled policy inputs, including retained fallbacks and role-definition times. TransportAttempts may be403 even where retained policy data is available; preserve those distinctions."
+  },
+  "E03": {
+    "path": "sources/E03-allow-binding-paths.json",
+    "sha256": "54426a675dfc3a464dd8aeea5f8f538e12c11c28ab30b251b5322b2cbc431caa",
+    "originalSourceTimes": {},
+    "scope": "Named permission candidates from expanded role definitions; does not override Deny/PAB/conditions or prove all transitive paths."
+  },
+  "E04": {
+    "path": "sources/E04-service-account-policy-key-inventory.json",
+    "sha256": "8a73f10319feeb0e6d4826859393ec9ea7c8fd9a5b1686e518a2b14f57662cdc",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-01T09:45:12.890366+00:00"
+    },
+    "scope": "Six named service-account direct policies/key metadata at1December snapshot; no mint/key material and no universal future key-absence claim."
+  },
+  "E05": {
+    "path": "sources/E05-writer-resource-inventory.json",
+    "sha256": "f3f9251303499ffba2e41737044a9225c8f62a0d758c91de776efc5fbe8aed23",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-01T09:38:37.105521+00:00"
+    },
+    "scope": "1December services/jobs/revisions snapshot, including legacy resources. Not a proof that idle resources cannot be invoked."
+  },
+  "E06": {
+    "path": "sources/E06-writer-channels-live-20261203.json",
+    "sha256": "beaac793c905a30051698382404d35f15c685d1f4bd6297493a0ec92b0537e85",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-03T10:57:18.540997+00:00"
+    },
+    "scope": "3December17:57 shared channel snapshot. Complete pages in named locations; not global arbitrary external inventory."
+  },
+  "E07": {
+    "path": "sources/E07-FENCE-FACTS-REVIEW.json",
+    "sha256": "62823b2203150a698d168d05c72b3f875c22bd23ac788a94a1610a56186776c6",
+    "originalSourceTimes": {},
+    "scope": "Original29November credential retirement facts/time window; no independent operational approval inferred."
+  },
+  "E08": {
+    "path": "sources/E08-current-sql-profile.json",
+    "sha256": "4a944824cc794a61f00eb05ff670de35c5f5084e220c9358aec9175a3fe14b3a",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-03T11:18:32.488689+00:00"
+    },
+    "scope": "3December18:18 accepted SELECT-only collector role/OID/ACL/ledger and owner SET profile; not an IAM-wide verdict."
+  },
+  "E09": {
+    "path": "sources/E09-condition-after.txt",
+    "sha256": "5d945b7f4b7a8c2bb6c3743f6658542d710edb015b7b5f3c2ffb6bd946c59571",
+    "originalSourceTimes": {},
+    "scope": "Retained27November provider condition; not a fresh read of provider state on3December."
+  },
+  "E10": {
+    "path": "sources/E10-cloud-verification.json",
+    "sha256": "76cc1725b54000ee7d4f52d819c55f93677248539fb64a5ce7fa22e4ed0d8d94",
+    "originalSourceTimes": {
+      "checkedAt": "2026-11-27T10:26:23.212Z"
+    },
+    "scope": "27November exact approved SHA addition/readback and unchanged-service scope."
+  },
+  "E11": {
+    "path": "sources/E11-READ-ME-TH.txt",
+    "sha256": "5d133452e26c29b7c01cd6581d8ef55c35c330f1ee661fe7eb4e14b5e6e57c98",
+    "originalSourceTimes": {},
+    "scope": "27November historical source WIF rejection for one recorded run/attempt, not every historical SHA."
+  },
+  "E12": {
+    "path": "sources/E12-results.json",
+    "sha256": "4f31ecb035cf5010fa3d2f05b1920e8dcb8ef905653d3146ed87a80a593bcab0",
+    "originalSourceTimes": {},
+    "scope": "Ten exact deployer permission tuples at their recorded27November times, not all accounts/resources/impersonation paths."
+  },
+  "E13": {
+    "path": "sources/E13-policy-snapshot-assessment.json",
+    "sha256": "bd8a5c06cd2a794db182e29189523ddf04c1374dd122ba4f6157259cfff2870d",
+    "originalSourceTimes": {},
+    "scope": "Nine exact isolation/impersonation tuples in enumerated direct/inherited snapshots, not all alternate identity/admin paths."
+  },
+  "E14": {
+    "path": "sources/E14-continuity-tail.json",
+    "sha256": "e09269ad43631e278a15b666d610bd21f2d7131ab3fc718f51effcd1fea44801",
+    "originalSourceTimes": {
+      "collectedAt": "2026-12-03T11:19:49.994423+00:00",
+      "intervalStart": "2026-12-01T10:04:40.461782Z",
+      "intervalEnd": "2026-12-03T11:19:43.774389+00:00"
+    },
+    "scope": "Available project/organization audit metadata tail; not every SQL write. Query cutoff is distinct from collection time."
+  },
+  "E15": {
+    "path": "sources/E15-user-authorization.json",
+    "sha256": "1460f648c689166141b4acc50e5c9423a8c15aae1a35766b9b5a2f0f35a36516",
+    "originalSourceTimes": {},
+    "scope": "User maintenance/read-only/paired-restoration approval for3December18:15–19:00 only. No backup-risk/check-only/activation approval."
+  },
+  "E16": {
+    "path": "sources/E16-reviewer-readiness.json",
+    "sha256": "f27d0ecb62c84e73ca10100d86b454c949a6653b2f2c44d796e04cb6bc5e5533",
+    "originalSourceTimes": {},
+    "scope": "User reported PhraewaS readiness and restraint commitment in chat; this is not a newly signed statement authored by PhraewaS and not a29November retrospective attestation."
+  },
+  "E17": {
+    "path": "sources/E17-window-restored.json",
+    "sha256": "763bd9f3026e81935ecd9b441333241e3c5d0de6ac4eee2c57609fe7822a3378",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-03T11:34:40.835866+00:00"
+    },
+    "scope": "Actual maintenance ended18:34:40 on3December. Public ingress is not claimed frozen after restoration."
+  },
+  "E18": {
+    "path": "sources/E18-extended-inventory-readback.json",
+    "sha256": "725f11c4d0a78e18779733ed345a1848e890ea4b0f4f8268d4ad474012d33197",
+    "originalSourceTimes": {
+      "observedAt": "2026-11-29T05:34:41.605634+00:00"
+    },
+    "scope": "29November asset index/execution and build-trigger snapshot; zero indexed assets is not runtime absence."
+  },
+  "E19": {
+    "path": "sources/E19-low-privilege-sql-inventory.json",
+    "sha256": "a84ee3067f1afd18edf5f189852a9b876098e2572a0d293a2887c977a4371f26",
+    "originalSourceTimes": {
+      "observedAt": "2026-11-29T05:44:33.899672+00:00"
+    },
+    "scope": "29November PostgreSQL role/member inventory. Google system role control differs from a human SQL login; no passwords included."
+  },
+  "E20": {
+    "path": "sources/E20-github-demo-wif-account-variable.json",
+    "sha256": "6def4e68463c7a28e4a7915b3b37dec70e40f3d6fa8bc40065789000d13896c3",
+    "originalSourceTimes": {},
+    "scope": "Historical demo environment variable points to gather-deployer; not a fresh variable lookup and not changed here."
+  },
+  "E21": {
+    "path": "sources/E21-historical-fence.DRAFT.json",
+    "sha256": "5a84faaa6efd5de8c4b2b15215635f441121932d51b7c03879b7c6dd43a0567a",
+    "originalSourceTimes": {},
+    "scope": "Previously published draft bytes retained. No patch is applied by this mapping."
+  },
+  "E22": {
+    "path": "sources/E22-historical-scope-decision.PROPOSAL.json",
+    "sha256": "0459f9889408c99af7bbc2bc45d828c7a58bce7122991814a4cf842ee2ac84d6",
+    "originalSourceTimes": {},
+    "scope": "Previously published five-field proposal and candidate result hash unchanged; not permission to apply it."
+  },
+  "E23": {
+    "path": "sources/E23-historical-workflow.json",
+    "sha256": "0f0d740bba9e545368e44feb297075da17f4a760d9b4bebb3c87ae94f4304fc8",
+    "originalSourceTimes": {},
+    "scope": "Previously published same-candidate workflow retained byte-for-byte; no UAT rerun."
+  },
+  "E24": {
+    "path": "sources/E24-own-cloudshell-state-20261203.json",
+    "sha256": "336bb6fce27cae74341593c490cf0fa7cf6b09f1502304600cc9553c90e2a0a6",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-03T11:05:21.769661+00:00"
+    },
+    "scope": "Actual operator Cloud Shell SUSPENDED at18:05 on3December, not the state of PhraewaS Cloud Shell."
+  },
+  "E25": {
+    "path": "sources/E25-own-sql-studio-observation-20261203.json",
+    "sha256": "218303701f9ecd18170f60c2092ee4978732be2cb37a05bf9594d7f46d79e980",
+    "originalSourceTimes": {},
+    "scope": "Observed SELECT-only Studio result at18:03: only this check client backend in gather, not an ongoing zero-session guarantee."
+  },
+  "E26": {
+    "path": "sources/E26-own-terminal-details-20261203.json",
+    "sha256": "f0c159e18884f421cdcfd86fe23d6476e94f76bc66a3addeb569ad501f31509a",
+    "originalSourceTimes": {
+      "observedAt": "2026-12-03T11:05:23.4517803+00:00"
+    },
+    "scope": "Local process/script/child/TCP indicators only, no command lines/environment credentials retained."
+  }
+}

@@ -1,0 +1,625 @@
+{
+  "status": "EVIDENCE_LINKED_SCOPE_REVIEW_NOT_APPROVAL",
+  "rows": [
+    {
+      "id": "H01",
+      "path": "Human operator / direct console, Cloud Shell, SQL Studio and local tools",
+      "principals": [
+        "user:natthawadee.phukhamao@gmail.com"
+      ],
+      "resources": [
+        "project/cpe334-omega-3",
+        "gather-pg",
+        "gather-database-url",
+        "gather-runtime-database-url-v2",
+        "gather-migrator-database-url-v2",
+        "SA policy on gather-deployer/gather-deployer-v2/gather-runner"
+      ],
+      "accountableController": "guluJa controls own actions; accountable operator for project work",
+      "retainedCapabilityOrRoute": "Recorded roles/writer + WIF updater + scoped SA/Run/repository policy manager and named secret access; may invoke work or change relevant policies. Treat as privileged, not removed.",
+      "controlAndStatus": "No deploy/job/SQL-write/IAM/credential/config change outside approved read-only work; own external automation explicitly denied by user. Shell SUSPENDED and local/Studio observations recorded. Do not infer absent rights.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E15",
+        "E16",
+        "E24",
+        "E25",
+        "E26"
+      ],
+      "coverage": "User-reported commitment for3December18:15–19:00. Actual public maintenance18:18–18:34:40; not retrospective proof of29November human inactivity. Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim.",
+      "notEstablishedByTheseSources": "No comprehensive list of every credential holder or proof of all past human activity;29November inactivity cannot be inferred from3December commitment.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "H02",
+      "path": "Human project/organization administrator",
+      "principals": [
+        "user:Praewa4679@gmail.com"
+      ],
+      "resources": [
+        "project/cpe334-omega-3",
+        "organization/757477937360",
+        "IAM/SA/secret/SQL user management"
+      ],
+      "accountableController": "PhraewaS controls own human admin actions; guluJa coordinates approved work",
+      "retainedCapabilityOrRoute": "Recorded project roles/owner and organizationAdmin/serviceUsageAdmin/workforcePoolAdmin, including policy-control and potential downstream impersonation/secret/user-management routes.",
+      "controlAndStatus": "Recorded machine observation17:50 and user-reported readiness/channel restraint for approved window. No assertion that Owner/admin permission was revoked or that all admin paths were technically blocked.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E16"
+      ],
+      "coverage": "User-reported commitment for3December18:15–19:00. Actual public maintenance18:18–18:34:40; not retrospective proof of29November human inactivity. Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim.",
+      "notEstablishedByTheseSources": "Direct personal Cloud Shell/Studio state and retrospective29November control are not established by another user reading shared metadata; reviewer should accept/reject named exception explicitly.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "H03",
+      "path": "Human PostgreSQL administration login",
+      "principals": [
+        "postgres"
+      ],
+      "resources": [
+        "gather-pg/databases/gather",
+        "PostgreSQL role membership and session administration"
+      ],
+      "accountableController": "Known team use: guluJa as authorized operator; PhraewaS for own credentials/actions. Exhaustive credential-holder list not supplied.",
+      "retainedCapabilityOrRoute": "Retained postgres membership in cloudsqlsuperuser; recorded independent session-authority precheck and authorized past fence. GCP IAM user and SQL login are distinct.",
+      "controlAndStatus": "No reset/ALTER ROLE/GRANT/terminate/session writes in3December collection. SELECT-only Studio result and replacement-account collector do not exercise admin mutation.",
+      "sourceIds": [
+        "E07",
+        "E19",
+        "E25",
+        "E15"
+      ],
+      "coverage": "User-reported commitment for3December18:15–19:00. Actual public maintenance18:18–18:34:40; not retrospective proof of29November human inactivity. Retained SQL snapshot29November05:44Z; Studio3December11:03Z.",
+      "notEstablishedByTheseSources": "Shared SQL login does not identify which human used it at other times or prove no other credential holders.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "W01",
+      "path": "GitHub WIF provider → v2 deployer",
+      "principals": [
+        "principalSet://iam.googleapis.com/projects/297614851283/locations/global/workloadIdentityPools/github-actions/attribute.repository_id/1438471476",
+        "gather-deployer-v2@cpe334-omega-3.iam.gserviceaccount.com"
+      ],
+      "resources": [
+        "github-actions/github-main",
+        "PhraewaS/event-system/.github/workflows/deploy.yml",
+        "environment/demo"
+      ],
+      "accountableController": "guluJa and PhraewaS control authorized repository/environment/provider changes; Google operates token exchange",
+      "retainedCapabilityOrRoute": "workloadIdentityUser binding to v2; retained provider CEL binds repo/owner IDs, main/workflow_ref/environment/demo, events and two exact historical SHAs.",
+      "controlAndStatus": "Deploy demo disabled_manually at17:57; no queued/running/waiting jobs; no new dispatch/rerun/merge/provider/variables change in reported window. Retained positive authentication and exact historical negative test, not a claim that all revisions were tested.",
+      "sourceIds": [
+        "E04",
+        "E09",
+        "E10",
+        "E11",
+        "E06",
+        "E12",
+        "E16",
+        "E20"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. WIF condition observed27November; human controls3December only.",
+      "notEstablishedByTheseSources": "No fresh provider/variable read in this offline task; WIF authentication success does not grant deploy rights or prove arbitrary alternate trust closed.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "W02",
+      "path": "Retired deployer identities / potential resource mutation or impersonation",
+      "principals": [
+        "gather-deployer@cpe334-omega-3.iam.gserviceaccount.com",
+        "gather-deployer-v2@cpe334-omega-3.iam.gserviceaccount.com"
+      ],
+      "resources": [
+        "gather service",
+        "gather-migrate job",
+        "gather Artifact Registry",
+        "gather-runner SA",
+        "replacement secrets/SA targets enumerated in nine-tuple assessment"
+      ],
+      "accountableController": "guluJa controls project invocations; PhraewaS controls own Owner/IAM actions",
+      "retainedCapabilityOrRoute": "Retained ten tuples deny service update/job run+update/upload/runner actAs for these two principals; nine snapshot tuples cover only their named targets.",
+      "controlAndStatus": "Keep removed mutation grants absent and do not restore grant/impersonation/keys during controlled window. Direct SA-policy managers remain named human exceptions; no key mint or permission probe repeated.",
+      "sourceIds": [
+        "E12",
+        "E13",
+        "E04",
+        "E01",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Ten actual tuples27November; nine snapshot tuples1December.",
+      "notEstablishedByTheseSources": "Ten/nine scoped results do not mean every deploy/actAs/token path on every principal is denied.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "L01",
+      "path": "Legacy runner → old revisions and seed/reset jobs",
+      "principals": [
+        "gather-runner@cpe334-omega-3.iam.gserviceaccount.com",
+        "PostgreSQL/gather"
+      ],
+      "resources": [
+        "gather revisions00001–00014",
+        "gather-seed",
+        "gather-demo-password-reset",
+        "gather-database-url:latest"
+      ],
+      "accountableController": "guluJa controls job/traffic work; PhraewaS controls own admin changes; Cloud Run platform executes configured workloads",
+      "retainedCapabilityOrRoute": "Legacy runner still has Cloud SQL Client and legacy-secret accessor in retained policy; seed/reset configs still reference legacy shared secret. Resources still exist.",
+      "controlAndStatus": "Original credential rotation/rejection28P01 + memberships removed + old-session0; replacement secrets isolated only within enumerated snapshot scope. Current16 has100%/no tags; all3 jobs idle at17:57. Do not invoke jobs, re-route traffic, update legacy secret/reset login, or change policies during window.",
+      "sourceIds": [
+        "E05",
+        "E06",
+        "E07",
+        "E08",
+        "E02",
+        "E13",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Original fence29November13:46; live role observation3December18:18.",
+      "notEstablishedByTheseSources": "Existence/idle state is not a disabled-job proof. Current zero sessions is not a substitute for historical credential-rejection evidence.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "R01",
+      "path": "Replacement runtime → application database",
+      "principals": [
+        "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "PostgreSQL/gather_runtime_v2"
+      ],
+      "resources": [
+        "gather revisions00015/00016",
+        "gather-runtime-database-url-v2:2",
+        "gather-session-secret:latest"
+      ],
+      "accountableController": "guluJa controls accepted application/traffic configuration; Cloud Run platform runs workload",
+      "retainedCapabilityOrRoute": "Legitimate application writer on behalf of authenticated users; recorded role/table ACL, no schema CREATE or owner membership.",
+      "controlAndStatus": "Numeric DB secret pinned2; exact source/digest/revision profile observed; ingress internal18:18–18:34 covers supported public routes. SESSION_SECRET latest retained with no-change commitment. This path is allowed, not eliminated.",
+      "sourceIds": [
+        "E06",
+        "E08",
+        "E02",
+        "E13",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "coverage": "User-reported commitment for3December18:15–19:00. Actual public maintenance18:18–18:34:40; not retrospective proof of29November human inactivity. Profile/config3December18:18.",
+      "notEstablishedByTheseSources": "Ingress does not block all internal/admin/token paths. Existing IAM snapshot and human controls require bounded independent review; no fresh inherited IAM audit here.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "R02",
+      "path": "Replacement migrator → controlled owner SET path",
+      "principals": [
+        "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "PostgreSQL/gather_migrator_v2",
+        "PostgreSQL/gather"
+      ],
+      "resources": [
+        "gather-migrate",
+        "gather-migrator-database-url-v2:1",
+        "public schema owner"
+      ],
+      "accountableController": "guluJa controls authorized migration execution; PhraewaS reviews scope",
+      "retainedCapabilityOrRoute": "SET owner gather=true, ADMIN=false, INHERIT=false; owner CREATE permitted only after SET. Runtime has no owner/CREATE.",
+      "controlAndStatus": "Job latest migration004 terminal success and no active execution17:57. No migration invocation/owner writes in window;3December collector used SET LOCAL ROLE only inside READ ONLY transaction. Reviewer acknowledged exact profile facts, not approval of the full five-field patch.",
+      "sourceIds": [
+        "E07",
+        "E08",
+        "E06",
+        "E13",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Original owner profile29November and current18:18.",
+      "notEstablishedByTheseSources": "Acknowledging role flags alone does not approve broader privileged-path review or independent trust pins.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "B01",
+      "path": "Cloud Build execution service account",
+      "principals": [
+        "297614851283@cloudbuild.gserviceaccount.com"
+      ],
+      "resources": [
+        "project Cloud Build",
+        "gather Artifact Registry"
+      ],
+      "accountableController": "Google executes build; guluJa/PhraewaS control own build submissions and IAM",
+      "retainedCapabilityOrRoute": "Recorded roles/cloudbuild.builds.builder has candidate repository upload capability.",
+      "controlAndStatus": "No active global/asia-southeast1 build and no triggers in those locations17:57; do not create/rerun build or change build IAM during window. Manual authorized builds2December are recorded in audit tail, not unexplained new writers.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E06",
+        "E14",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Shared current build snapshot3December17:57.",
+      "notEstablishedByTheseSources": "No exhaustive other-region/external build submitter assertion; enumerated project IAM scopes and human exceptions are the review boundary.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "G01",
+      "path": "Cloud Build managed service agent",
+      "principals": [
+        "service-297614851283@gcp-sa-cloudbuild.iam.gserviceaccount.com"
+      ],
+      "resources": [
+        "project Cloud Build",
+        "service-account token delegation",
+        "Artifact Registry"
+      ],
+      "accountableController": "Google-managed principal; guluJa/PhraewaS control authorized project entry actions, not Google internal processes",
+      "retainedCapabilityOrRoute": "roles/cloudbuild.serviceAgent has candidate token-generation and upload permissions in retained role expansion.",
+      "controlAndStatus": "Treat as an explicit trusted-platform exception; not removed or impersonated. Control build entrypoints and no-grant/no-policy-change window, plus retained empty active builds.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E06",
+        "E14",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Project entry controls3December window.",
+      "notEstablishedByTheseSources": "No independent proof of every Google-internal delegation chain. Named exception must be accepted as such, not re-labelled DENIED by nine tuples.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "G02",
+      "path": "Cloud Run managed service agent",
+      "principals": [
+        "service-297614851283@serverless-robot-prod.iam.gserviceaccount.com"
+      ],
+      "resources": [
+        "gather service/job orchestration",
+        "configured runtime/migrator service accounts",
+        "image access"
+      ],
+      "accountableController": "Google-managed orchestration; guluJa/PhraewaS control own service/job/IAM changes",
+      "retainedCapabilityOrRoute": "roles/run.serviceAgent includes candidate actAs/token operations/image access. It is expected to orchestrate configured identities.",
+      "controlAndStatus": "No service-template/job/IAM changes except explicitly approved ingress-only maintenance; revision/traffic/secrets matched before/after. All job executions complete at snapshot. Do not claim service agent disabled or stripped.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E06",
+        "E14",
+        "E15",
+        "E16",
+        "E17"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Authorized ingress changes and current profiles3December.",
+      "notEstablishedByTheseSources": "Service-agent impersonation powers are not one of the nine target tuples; fixed allowed-workload/platform trust is a reviewer scope decision.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "G03",
+      "path": "Pub/Sub managed service agent / potential alternate token path",
+      "principals": [
+        "service-297614851283@gcp-sa-pubsub.iam.gserviceaccount.com"
+      ],
+      "resources": [
+        "project Pub/Sub",
+        "token/signing/implicit delegation permissions"
+      ],
+      "accountableController": "Google-managed service identity; project operators guluJa/PhraewaS control their own configuration/policy changes",
+      "retainedCapabilityOrRoute": "roles/pubsub.serviceAgent has candidate getAccessToken/getOpenIdToken/implicitDelegation/signBlob/signJwt in retained expansion; Pub/Sub API indexed ENABLED.",
+      "controlAndStatus": "Do not add publisher/subscription/token delegation or reconfigure triggers during controlled window. Retained asset index has no indexed topic/subscription asset, but this is explicitly not runtime absence. No new Pub/Sub audit or token probe is performed.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E03",
+        "E18",
+        "E14",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Asset index29November; available audit tail through3December18:19:43.",
+      "notEstablishedByTheseSources": "Runtime subscription/publisher/in-flight external invocation inventory and exhaustive transitive reachability are not established by these sources. Reviewer must state whether a named Google-platform exception within Gather scope suffices or identify the exact still-relevant path; do not automatically close it.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "G04",
+      "path": "Artifact/Container Registry managed agents",
+      "principals": [
+        "service-297614851283@gcp-sa-artifactregistry.iam.gserviceaccount.com",
+        "service-297614851283@containerregistry.iam.gserviceaccount.com"
+      ],
+      "resources": [
+        "project artifact/container registries",
+        "gather repository"
+      ],
+      "accountableController": "Google-managed registry services; guluJa/PhraewaS control own build/image/policy entrypoints",
+      "retainedCapabilityOrRoute": "Retained project registry service-agent roles. These entries are not recorded direct application SQL logins or DB-secret accessor grants.",
+      "controlAndStatus": "No build/push/deploy/policy update in window; actual accepted image digest and tag mapping collected. Preserve Google-managed roles; no universal transitive deny assertion.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E06",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Actual candidate digest observation3December18:18.",
+      "notEstablishedByTheseSources": "Candidate permission table does not enumerate all downstream managed-service behavior or prove arbitrary identity paths absent.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "G05",
+      "path": "Default Compute service account / other configured workload possibility",
+      "principals": [
+        "297614851283-compute@developer.gserviceaccount.com"
+      ],
+      "resources": [
+        "project/default service account",
+        "possible unenumerated compute workload"
+      ],
+      "accountableController": "guluJa/PhraewaS control own project workload and IAM changes; Google manages service-account infrastructure",
+      "retainedCapabilityOrRoute": "Recorded project binding is logging.logWriter; SA policy snapshot empty. Do not infer additional database grants from name, or infer global incapability from this single binding.",
+      "controlAndStatus": "No configured Gather service/job in retained/current metadata uses this account; no compute asset appears in retained asset index. Keep project workload/policy changes restrained.",
+      "sourceIds": [
+        "E01",
+        "E02",
+        "E04",
+        "E05",
+        "E06",
+        "E18",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim.",
+      "notEstablishedByTheseSources": "No all-region/all-project Compute inventory or exhaustive resource-policy verdict; absence in the retained index is scoped only.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "G06",
+      "path": "Cloud SQL platform administration/service roles",
+      "principals": [
+        "cloudsqladmin",
+        "cloudsqlagent",
+        "cloudsqlconnpooladmin",
+        "cloudsqlimportexport",
+        "cloudsqlobservability",
+        "cloudsqlreplica",
+        "cloudsqlsuperuser"
+      ],
+      "resources": [
+        "gather-pg platform maintenance/backup/replication roles"
+      ],
+      "accountableController": "Google controls system roles; guluJa/PhraewaS control human SQL-admin/API entry actions",
+      "retainedCapabilityOrRoute": "Retained role inventory includes cloudsqladmin and system agent roles. The team must not claim exclusive superuser authority or elimination of Google-managed administration.",
+      "controlAndStatus": "No team use of cloudsqladmin/no alteration of platform roles; only accepted replacement SELECT-only profiles. Automated backup/system operations in audit tail are distinguished from user mutations.",
+      "sourceIds": [
+        "E19",
+        "E07",
+        "E08",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Recorded platform/SQL observations at their actual times.",
+      "notEstablishedByTheseSources": "No claim that all Google platform writes can be frozen by team commitments; platform trust/recovery scope must be explicitly understood.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    },
+    {
+      "id": "S01",
+      "path": "Scheduler / manual or external dispatch boundary",
+      "principals": [
+        "cloudscheduler.googleapis.com",
+        "human/API callers",
+        "external automation if any"
+      ],
+      "resources": [
+        "project Scheduler API",
+        "possible stored jobs and direct job/service entry"
+      ],
+      "accountableController": "guluJa and PhraewaS for own entrypoints; actual external controller must be named if applicable",
+      "retainedCapabilityOrRoute": "Scheduler service DISABLED at17:57; stored-job runtime list was not read/enabled. GitHub manual rerun/job run and direct Cloud Shell remain distinct routes.",
+      "controlAndStatus": "Keep Scheduler/Deploy demo disabled; do not manually dispatch. User denied self-configured external automation. No claim that another person/external system has none or that indexed zero equals stored-job zero.",
+      "sourceIds": [
+        "E06",
+        "E18",
+        "E15",
+        "E16",
+        "E24",
+        "E26"
+      ],
+      "coverage": "Static policy/resource snapshots keep their own29November/1December observation times.3December shared read is17:57; no continuous effective-IAM claim. Individual controls only for the agreed3December window.",
+      "notEstablishedByTheseSources": "PhraewaS/external automation cannot be certified by the operator API state; retrospective29November and external in-flight jobs are not proven absent by these snapshots.",
+      "decisionFields": [
+        "inventoryComplete",
+        "noUncontrolledPaths",
+        "replacementSecretIsolationVerified"
+      ],
+      "reviewState": "NAMED_EXCEPTION_FOR_INDEPENDENT_SCOPE_DECISION_NOT_APPROVED"
+    }
+  ],
+  "projectAndSixSaPolicyMembersMapped": true,
+  "allNamedSourceMembersMappedButNotUniversalInventory": true,
+  "nineExactTuples": [
+    {
+      "id": "runtime-to-legacy-secret",
+      "accessTuple": {
+        "principal": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//secretmanager.googleapis.com/projects/cpe334-omega-3/secrets/gather-database-url",
+        "permission": "secretmanager.versions.access"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "runtime-to-migrator-secret",
+      "accessTuple": {
+        "principal": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//secretmanager.googleapis.com/projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2",
+        "permission": "secretmanager.versions.access"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "migrator-to-runtime-secret",
+      "accessTuple": {
+        "principal": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//secretmanager.googleapis.com/projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2",
+        "permission": "secretmanager.versions.access"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "legacy-runner-to-runtime-secret",
+      "accessTuple": {
+        "principal": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//secretmanager.googleapis.com/projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2",
+        "permission": "secretmanager.versions.access"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "legacy-runner-to-migrator-secret",
+      "accessTuple": {
+        "principal": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//secretmanager.googleapis.com/projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2",
+        "permission": "secretmanager.versions.access"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "runtime-to-migrator-token",
+      "accessTuple": {
+        "principal": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//iam.googleapis.com/projects/cpe334-omega-3/serviceAccounts/gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "permission": "iam.serviceAccounts.getAccessToken"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "legacy-runner-to-migrator-token",
+      "accessTuple": {
+        "principal": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//iam.googleapis.com/projects/cpe334-omega-3/serviceAccounts/gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "permission": "iam.serviceAccounts.getAccessToken"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "old-deployer-to-migrator-actas",
+      "accessTuple": {
+        "principal": "gather-deployer@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//iam.googleapis.com/projects/cpe334-omega-3/serviceAccounts/gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "permission": "iam.serviceAccounts.actAs"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    },
+    {
+      "id": "v2-deployer-to-migrator-actas",
+      "accessTuple": {
+        "principal": "gather-deployer-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "fullResourceName": "//iam.googleapis.com/projects/cpe334-omega-3/serviceAccounts/gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "permission": "iam.serviceAccounts.actAs"
+      },
+      "decision": "NO_ALLOW_BINDING_IN_ENUMERATED_SNAPSHOT",
+      "unknowns": [],
+      "scope": "Exactly this tuple in enumerated inputs, not all downstream identities."
+    }
+  ],
+  "historicalCoverageBoundary": "Sources E01/E18/E19 are pre-window29November observations. E07 proves actual credential retirement facts. Later1December policies/3December commitments are not retroactive continuous controls; source E14/retained continuity cover available metadata only. Do not assert global historical no-write/no-token activity.",
+  "currentWindowBoundary": "Only declared3December18:15–19:00 commitments and actual18:18–18:34 maintenance. They do not supply a new active window or renew proof timestamps.",
+  "patchApplied": false,
+  "trustedPinInstalled": false
+}
