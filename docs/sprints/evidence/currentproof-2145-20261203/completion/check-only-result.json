@@ -1,0 +1,23 @@
+{
+  "startedAt": "2026-12-03T15:00:21.186078+00:00",
+  "completedAt": "2026-12-03T15:00:59.118922+00:00",
+  "result": {
+    "decision": "live_preflight_verified",
+    "method": "CLOUDSQL_CREDENTIAL_RETIREMENT_V1",
+    "proofHash": "sha256:e63de35ab1f1995cecb86245037f3a6e6e13b2e2f0328543c463560acb1a665c",
+    "liveConfigurationVerified": true,
+    "activationExecuted": false,
+    "checkOnly": true,
+    "acceptedGateSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "approvedConfigurationHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+    "scope": "LIVE_RELEASE_PREFLIGHT_WITH_REVIEWED_HISTORICAL_ATTESTATIONS",
+    "schemaVersion": "CP_RELEASE_V2",
+    "externalMaintenanceVerified": true
+  },
+  "databaseMutations": false,
+  "locksAcquired": false,
+  "sessionsTerminated": false,
+  "deploymentPerformed": false,
+  "ingressMutationByGate": false,
+  "userAuthorizationRef": "decision-only-user-authorization.json"
+}

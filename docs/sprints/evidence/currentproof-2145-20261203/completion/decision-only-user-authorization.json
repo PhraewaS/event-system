@@ -1,0 +1,46 @@
+{
+  "state": "USER_DELEGATED_DECISION_ONLY_CHECK",
+  "originalUserText": "เอาตามไฟล์งานกำหนดหรือตามที่คุณเห็นสมควร",
+  "questionScope": "Choice between returning ingress now or running check-only only inside approved21:45–22:30 window; both exclude activation/deploy/DB changes.",
+  "operatorDecision": "Run read-only check-only while exact reviewed proof remains fresh; no activation.",
+  "recordedAt": "2026-12-03T15:00:21.185077+00:00",
+  "target": {
+    "project": "cpe334-omega-3",
+    "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "database": "gather",
+    "roles": {
+      "old": {
+        "name": "gather",
+        "oid": 16577
+      },
+      "runtime": {
+        "name": "gather_runtime_v2",
+        "oid": 16663
+      },
+      "migrator": {
+        "name": "gather_migrator_v2",
+        "oid": 16664
+      }
+    },
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+    "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+  },
+  "currentProofHash": "sha256:e63de35ab1f1995cecb86245037f3a6e6e13b2e2f0328543c463560acb1a665c",
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "historicalHashes": {
+    "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "windowStart": "2026-12-03T21:45:00+07:00",
+  "windowEnd": "2026-12-03T22:30:00+07:00",
+  "execute": false,
+  "activationApproved": false,
+  "databaseChangesApproved": false
+}

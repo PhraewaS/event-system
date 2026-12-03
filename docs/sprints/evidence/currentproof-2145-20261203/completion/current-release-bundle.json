@@ -1,0 +1,360 @@
+{
+  "schemaVersion": "CP_RELEASE_V2",
+  "historicalEvidence": {
+    "fence": {
+      "body": {
+        "schemaVersion": "CP_FENCE_HISTORY_V2",
+        "proof": {
+          "method": "CLOUDSQL_CREDENTIAL_RETIREMENT_V1",
+          "author": "guluJa",
+          "operator": "natthawadee.phukhamao@gmail.com",
+          "implementationSha": "3e48a9ee89b54b41ca293f04745446527921f320",
+          "verifiedAt": "2026-11-29T06:46:05.471Z",
+          "windowStart": "2026-11-29T13:15:00+07:00",
+          "windowEnd": "2026-11-29T14:15:00+07:00",
+          "target": {
+            "project": "cpe334-omega-3",
+            "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+            "database": "gather",
+            "roles": {
+              "old": {
+                "name": "gather",
+                "oid": 16577
+              },
+              "runtime": {
+                "name": "gather_runtime_v2",
+                "oid": 16663
+              },
+              "migrator": {
+                "name": "gather_migrator_v2",
+                "oid": 16664
+              }
+            },
+            "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+            "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+            "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+            "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+            "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00015-84s",
+            "image_sha": "3e48a9ee89b54b41ca293f04745446527921f320",
+            "image_digest": "sha256:6a5a8bb979d324b1799312a499dc2f61d3110a286fee8c694a297da2598c5c1f",
+            "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+            "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+          },
+          "checks": {
+            "accessRestrictionsPassed": true,
+            "backupVerified": true,
+            "baselinePreserved": true,
+            "changeApproved": true,
+            "contractAccepted": true,
+            "freezeConfirmed": true,
+            "inFlightWriteAborted": true,
+            "inventoryComplete": true,
+            "managementOperationsSucceeded": true,
+            "membershipReadbackVerified": true,
+            "migrationProfileVerified": true,
+            "noUncontrolledPaths": true,
+            "normalJourneyPassed": true,
+            "oldRoutesDisabled": true,
+            "replacementConnectionReady": true,
+            "replacementSecretIsolationVerified": true
+          },
+          "oldCredentialPositiveControl": true,
+          "oldCredentialSqlstate": "28P01",
+          "retiredSessionCount": 0,
+          "oldRoleAttributes": {
+            "login": true,
+            "createrole": false,
+            "createdb": false
+          },
+          "oldMemberships": [],
+          "migrationProfile": {
+            "ownerRole": "gather",
+            "set": true,
+            "admin": false,
+            "inherit": false,
+            "privilegedPathReviewed": true
+          }
+        },
+        "completedAt": "2026-11-29T06:46:05.471Z",
+        "eventEvidence": {
+          "management": "inputs/fence/password-rotation-terminal.json + inputs/fence/membership-replacement-terminal.json",
+          "inFlight": "inputs/fence/in-flight-before.json + inputs/fence/in-flight-after.json",
+          "baselineBeforeHash": "sha256:eed223bc4a45d16ec1cb54e9abab9ba05f5503ea3b279c9f24b27bc1ce9ab4cd",
+          "baselineAfterHash": "sha256:eed223bc4a45d16ec1cb54e9abab9ba05f5503ea3b279c9f24b27bc1ce9ab4cd"
+        }
+      },
+      "hash": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+      "evidenceRef": "historical-fence.ACCEPTED.json"
+    },
+    "workflow": {
+      "body": {
+        "schemaVersion": "CP_WORKFLOW_HISTORY_V2",
+        "target": {
+          "project": "cpe334-omega-3",
+          "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+          "database": "gather",
+          "roles": {
+            "old": {
+              "name": "gather",
+              "oid": 16577
+            },
+            "runtime": {
+              "name": "gather_runtime_v2",
+              "oid": 16663
+            },
+            "migrator": {
+              "name": "gather_migrator_v2",
+              "oid": 16664
+            }
+          },
+          "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+          "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+          "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+          "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+          "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+          "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+          "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+        },
+        "sourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+        "actor": "guluJa / authorized operator-assisted browser testing with Alex Morgan and Sam Taylor synthetic accounts",
+        "observedAt": "2026-12-02T14:01:27.940429+00:00",
+        "checks": {
+          "normalJourney": true,
+          "persistence": true,
+          "accessRestrictions": true
+        },
+        "evidenceRefs": [
+          "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347314194",
+          "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347703999",
+          "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347716197",
+          "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055",
+          "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347907935"
+        ],
+        "registrationIdsBefore": [
+          "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+          "dbf9bcd9-b20e-451d-bd05-6e3101a58656"
+        ],
+        "registrationIdsAfter": [
+          "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+          "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+          "dbf9bcd9-b20e-451d-bd05-6e3101a58656"
+        ],
+        "scope": [
+          "candidate107 tag / gather-00016-wvx / no production traffic promotion",
+          "publish, capacity, Participant registration confirmation and reload, own API, owner roster/report and SELECT-only persistence",
+          "Participant report/roster403, foreign registration404, anonymous401; previous registrations and check-in actor/time retained",
+          "selected F06 owner check-in/report and responsive UI; full negative/concurrent/microsecond cases attributed to accepted CI, not claimed replayed on cloud",
+          "lifecycle=false; no cancel/reactivate acceptance or current proof/approval claim"
+        ]
+      },
+      "hash": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5",
+      "evidenceRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055"
+    }
+  },
+  "currentProof": {
+    "author": "guluJa",
+    "operator": "natthawadee.phukhamao@gmail.com",
+    "implementationSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "verifiedAt": "2026-12-03T14:48:17.310935+00:00",
+    "windowStart": "2026-12-03T21:45:00+07:00",
+    "windowEnd": "2026-12-03T22:30:00+07:00",
+    "historicalHashes": {
+      "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+      "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+    },
+    "target": {
+      "project": "cpe334-omega-3",
+      "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+      "database": "gather",
+      "roles": {
+        "old": {
+          "name": "gather",
+          "oid": 16577
+        },
+        "runtime": {
+          "name": "gather_runtime_v2",
+          "oid": 16663
+        },
+        "migrator": {
+          "name": "gather_migrator_v2",
+          "oid": 16664
+        }
+      },
+      "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+      "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+      "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+      "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+      "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+      "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+    },
+    "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+    "checks": {
+      "contractAndImplementationAccepted": true,
+      "currentWindowApproved": true,
+      "freezeAndRecoveryReady": true,
+      "backupAvailable": true,
+      "inventoryComplete": true,
+      "legacyPathsStillFenced": true,
+      "replacementSecretIsolationVerified": true,
+      "replacementAndMigrationProfilesVerified": true,
+      "oldSessionsZero": true,
+      "historicalJourneyAndAccessAccepted": true,
+      "targetAndConfigurationMatch": true
+    },
+    "inventoryEvidence": {
+      "body": {
+        "schemaVersion": "CP_CURRENT_ATTESTATION_V2",
+        "collectedAt": "2026-12-03T14:48:17.310935+00:00",
+        "intervalStart": "2026-12-03T21:45:00+07:00",
+        "intervalEnd": "2026-12-03T14:48:17.310935+00:00",
+        "resources": [
+          "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+          "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+          "cpe334-omega-3:asia-southeast1:gather-pg",
+          "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+          "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+        ],
+        "operator": "natthawadee.phukhamao@gmail.com",
+        "sources": [
+          "writer-channels-live.json",
+          "current-extra-metadata.json",
+          "DELTA-ASSESSMENT.json",
+          "current-sql-profile.json",
+          "full-config.json",
+          "user-authorization.json",
+          "reviewer-readiness.json",
+          "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7378220944"
+        ],
+        "statements": [
+          "Retain the independently accepted named human/admin/platform exceptions and controlled migrator SET owner path. This is not a claim every privileged path was removed.",
+          "Fresh scoped service/jobs/executions/actions/build metadata is complete with no active jobs at the recorded snapshots; accepted Scheduler/Eventarc APIs remain disabled, not proof of absent stored/in-flight triggers. Pub/Sub topics/subscriptions returned no items in project scope.",
+          "Operator executes only approved ingress/read-only collection; PhraewaS explicitly renewed restraint over their controlled channels for21:45–22:30. Accepted prior personal/external-channel scope is reused with the assessed delta, not a fresh universal machine audit.",
+          "Pinned numeric DB secret versions authenticate through the accepted read-only profiles. SESSION_SECRET retains latest and its numeric resolution is recorded; no version changes are approved in this window."
+        ],
+        "gaps": []
+      },
+      "hash": "sha256:3764fd48eec25f78185c8782610df1de81dda7bf5fb374fe2d6e126c82e51ff2",
+      "evidenceRef": "inventoryEvidence.json"
+    },
+    "continuityEvidence": {
+      "body": {
+        "schemaVersion": "CP_CURRENT_ATTESTATION_V2",
+        "collectedAt": "2026-12-03T14:48:17.310935+00:00",
+        "intervalStart": "2026-11-29T06:46:05.471Z",
+        "intervalEnd": "2026-12-03T14:48:17.310935+00:00",
+        "resources": [
+          "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+          "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+          "cpe334-omega-3:asia-southeast1:gather-pg",
+          "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+          "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+        ],
+        "operator": "natthawadee.phukhamao@gmail.com",
+        "sources": [
+          "historicalEvidence.ACCEPTED.json",
+          "HISTORY-ACCEPTANCE-RECEIPT.json",
+          "current-audit-delta.json",
+          "DELTA-ASSESSMENT.json",
+          "reviewer-readiness.json",
+          "user-authorization.json",
+          "terminal-maintenance-observation.json",
+          "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7378443030"
+        ],
+        "statements": [
+          "Accepted retained historical scope and audit intervals are reused through their actual cutoffs. New selected-service query groups begin at their retained cutoffs and end at ['2026-12-03T14:46:40.586357+00:00', '2026-12-03T14:46:40.586357+00:00']. Raw query times are not extended.",
+          "The short interval after the last raw audit cutoff through 2026-12-03T14:48:17.310935+00:00 is supported by renewed named-channel controls, the operator no-change record and final authoritative maintenance observation. It is not fabricated log coverage or a guarantee against every unlogged SQL write/message/token/foreign project.",
+          "The assessed delta contains no unresolved relevant change outside the independently accepted named scope. Retired role flags/memberships and old-session count are freshly observed; old credentials are not replayed and the fence/UAT are not repeated."
+        ],
+        "gaps": []
+      },
+      "hash": "sha256:6caf6b929dede2cd8dc23f3354773f572177c77fe8385c40ea876688f2d4f45c",
+      "evidenceRef": "continuityEvidence.json"
+    },
+    "maintenancePolicy": {
+      "method": "CLOUD_RUN_INGRESS_INTERNAL_V1",
+      "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+      "requiredIngress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+      "coveredRoutes": [
+        "https://gather-297614851283.asia-southeast1.run.app",
+        "https://gather-75thi3dqbq-as.a.run.app"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "PhraewaS",
+    "state": "APPROVED",
+    "currentProofHash": "sha256:e63de35ab1f1995cecb86245037f3a6e6e13b2e2f0328543c463560acb1a665c",
+    "historicalHashes": {
+      "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+      "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+    },
+    "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+    "reviewedAt": "2026-12-03T14:55:10Z"
+  },
+  "readback": {
+    "observedAt": "2026-12-03T14:56:54.809163+00:00",
+    "writesEnabled": false,
+    "target": {
+      "project": "cpe334-omega-3",
+      "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+      "database": "gather",
+      "roles": {
+        "old": {
+          "name": "gather",
+          "oid": 16577
+        },
+        "runtime": {
+          "name": "gather_runtime_v2",
+          "oid": 16663
+        },
+        "migrator": {
+          "name": "gather_migrator_v2",
+          "oid": 16664
+        }
+      },
+      "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+      "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+      "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+      "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+      "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+      "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+    }
+  },
+  "request": {
+    "project": "cpe334-omega-3",
+    "instance_connection_name": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "database": "gather",
+    "roles": {
+      "old": {
+        "name": "gather",
+        "oid": 16577
+      },
+      "runtime": {
+        "name": "gather_runtime_v2",
+        "oid": 16663
+      },
+      "migrator": {
+        "name": "gather_migrator_v2",
+        "oid": 16664
+      }
+    },
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "runtime_service_account": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "migrator_service_account": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "pre_activation_revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "image_sha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "image_digest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "runtime_secret_version": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+    "migrator_secret_version": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+  }
+}
