@@ -1,0 +1,13 @@
+{
+  "observedAt": "2026-12-03T15:39:28.934513+00:00",
+  "command": "python -X utf8 -m unittest -v test_restore_policy.py test_no_approval.py",
+  "testsRun": 22,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "scope": "Offline synthetic policy tests and isolated mocked pending-approval guards. No test may use actual live authorization to dispatch a stage.",
+  "cloudCalls": 0,
+  "sqlConnections": 0,
+  "maintenanceStartedByTests": false,
+  "activationExecuted": false
+}
