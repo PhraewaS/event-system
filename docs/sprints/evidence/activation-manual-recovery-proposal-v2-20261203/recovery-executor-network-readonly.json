@@ -1,0 +1,26 @@
+[
+  {
+    "LocalAddress": "192.168.180.112",
+    "LocalPort": 55850,
+    "RemoteAddress": "34.126.167.136",
+    "RemotePort": 3307,
+    "OwningProcess": 45968,
+    "State": 5
+  },
+  {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 55829,
+    "RemoteAddress": "127.0.0.1",
+    "RemotePort": 55828,
+    "OwningProcess": 45968,
+    "State": 5
+  },
+  {
+    "LocalAddress": "127.0.0.1",
+    "LocalPort": 55828,
+    "RemoteAddress": "127.0.0.1",
+    "RemotePort": 55829,
+    "OwningProcess": 45968,
+    "State": 5
+  }
+]

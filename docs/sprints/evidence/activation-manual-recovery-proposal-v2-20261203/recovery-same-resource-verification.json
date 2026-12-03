@@ -1,0 +1,31 @@
+{
+  "observedAt": "2026-12-03T16:25:40.336843+00:00",
+  "state": "READ_ONLY_RECOVERY_DIAGNOSIS_NOT_COORDINATOR_SUCCESS",
+  "checks": {
+    "serviceTemplateExactExceptApprovedFlagAndRevision": true,
+    "servingContainersExactComparedToBaselineServingPlusApprovedFlag": true,
+    "runtimeIdentityUnchanged": true,
+    "volumesUnchanged": true,
+    "imageUnchanged": true,
+    "operationTerminalSuccess": true,
+    "exclusiveLatestTraffic": true,
+    "newRevisionReady": true,
+    "externalMaintenanceStillInternal": true,
+    "oneObservedSixTableMigratorBarrier": true
+  },
+  "allComparedChecks": true,
+  "servingRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "baselineTemplateContainerName": null,
+  "baselineServingContainerName": "gather-1",
+  "currentTemplateContainerName": null,
+  "currentServingContainerName": "gather-1",
+  "barrierPids": [
+    841776
+  ],
+  "operationName": "projects/cpe334-omega-3/locations/asia-southeast1/operations/2e318522-4edb-49a0-8980-4ffd2b424bd6",
+  "additionalPatch": false,
+  "processStopped": false,
+  "locksReleased": false,
+  "publicIngressRestored": false,
+  "reason": "Accepted core compares Revision containers to Service.template containers directly. Auto-generated name exists in both baseline/current Revision but not either Service.template. Same-resource full comparisons above preserve name; no field discarded."
+}

@@ -1,0 +1,146 @@
+{
+  "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "uid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "generation": "34",
+  "createTime": "2026-11-19T12:34:51.689607Z",
+  "updateTime": "2026-12-03T16:19:33.227866Z",
+  "creator": "Praewa4679@gmail.com",
+  "lastModifier": "natthawadee.phukhamao@gmail.com",
+  "client": "gcloud",
+  "clientVersion": "594.0.1",
+  "ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+  "launchStage": "GA",
+  "template": {
+    "scaling": {
+      "maxInstanceCount": 3
+    },
+    "timeout": "300s",
+    "serviceAccount": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+    "containers": [
+      {
+        "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+        "env": [
+          {
+            "name": "NODE_ENV",
+            "value": "production"
+          },
+          {
+            "name": "TZ",
+            "value": "Asia/Bangkok"
+          },
+          {
+            "name": "DB_POOL_MAX",
+            "value": "3"
+          },
+          {
+            "name": "DATABASE_URL",
+            "valueSource": {
+              "secretKeyRef": {
+                "secret": "gather-runtime-database-url-v2",
+                "version": "2"
+              }
+            }
+          },
+          {
+            "name": "SESSION_SECRET",
+            "valueSource": {
+              "secretKeyRef": {
+                "secret": "gather-session-secret",
+                "version": "latest"
+              }
+            }
+          },
+          {
+            "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+            "value": "true"
+          }
+        ],
+        "resources": {
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          },
+          "cpuIdle": true,
+          "startupCpuBoost": true
+        },
+        "ports": [
+          {
+            "name": "http1",
+            "containerPort": 8080
+          }
+        ],
+        "volumeMounts": [
+          {
+            "name": "cloudsql",
+            "mountPath": "/cloudsql"
+          }
+        ],
+        "startupProbe": {
+          "timeoutSeconds": 240,
+          "periodSeconds": 240,
+          "failureThreshold": 1,
+          "tcpSocket": {
+            "port": 8080
+          }
+        }
+      }
+    ],
+    "volumes": [
+      {
+        "name": "cloudsql",
+        "cloudSqlInstance": {
+          "instances": [
+            "cpe334-omega-3:asia-southeast1:gather-pg"
+          ]
+        }
+      }
+    ],
+    "maxInstanceRequestConcurrency": 80,
+    "client": "gcloud",
+    "clientVersion": "594.0.1",
+    "sandboxes": {}
+  },
+  "traffic": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+      "percent": 100
+    }
+  ],
+  "scaling": {
+    "maxInstanceCount": 3
+  },
+  "urls": [
+    "https://gather-297614851283.asia-southeast1.run.app",
+    "https://gather-75thi3dqbq-as.a.run.app"
+  ],
+  "observedGeneration": "34",
+  "terminalCondition": {
+    "type": "Ready",
+    "state": "CONDITION_SUCCEEDED",
+    "lastTransitionTime": "2026-12-03T16:19:41.197235Z"
+  },
+  "conditions": [
+    {
+      "type": "RoutesReady",
+      "state": "CONDITION_SUCCEEDED",
+      "lastTransitionTime": "2026-12-03T16:19:41.154035Z"
+    },
+    {
+      "type": "ConfigurationsReady",
+      "state": "CONDITION_SUCCEEDED",
+      "lastTransitionTime": "2026-12-03T16:19:34.727522Z"
+    }
+  ],
+  "latestReadyRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "latestCreatedRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "trafficStatuses": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+      "revision": "gather-00017-6hd",
+      "percent": 100
+    }
+  ],
+  "uri": "https://gather-75thi3dqbq-as.a.run.app",
+  "satisfiesPzs": true,
+  "etag": "\"CJWtxtgGEJDr02w/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9zZXJ2aWNlcy9nYXRoZXI\""
+}

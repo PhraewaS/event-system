@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-12-03T16:42:25.723710+00:00",
+  "pid": 841776,
+  "sessionUser": "gather_migrator_v2",
+  "backendStart": "2026-12-03 16:18:42.021925+00:00",
+  "transactionStart": "2026-12-03 16:18:42.513432+00:00",
+  "lastQueryStart": "2026-12-03 16:42:25.020124+00:00",
+  "state": "idle in transaction",
+  "applicationName": "",
+  "clientAddress": null,
+  "clientPort": -1,
+  "queryHash": "sha256:b48d4099bd48d5b3eb116183b2d131cb8e67f84d28fde5c678a0e44c93b9f8f0",
+  "queryExactlyMatchesAcceptedCoreBarrierInspection": true,
+  "sqlMutations": false,
+  "processStopped": false
+}

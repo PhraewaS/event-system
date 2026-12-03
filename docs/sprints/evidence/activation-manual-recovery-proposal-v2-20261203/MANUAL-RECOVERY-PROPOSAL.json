@@ -1,0 +1,70 @@
+{
+  "state": "PROPOSAL_ONLY_REQUIRES_INDEPENDENT_REVIEW_AND_NEW_USER_RECOVERY_APPROVAL",
+  "preferredMode": "MANUAL_ADOPT_VERIFIED_ENABLED_REVISION",
+  "reason": "Core compares different REST resource representations; coordinator did not report success. Manual same-resource verification matches every field including container name.",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "sourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "originalOperation": "projects/cpe334-omega-3/locations/asia-southeast1/operations/2e318522-4edb-49a0-8980-4ffd2b424bd6",
+  "baselineConfigHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "executorPid": 45968,
+  "executorCreationDate": "2026-12-03T23:17:49.2311970+07:00",
+  "executorStageClaimId": "d44b792e2afe4ced84a9553ca40b3f1d",
+  "heldBarrierBackendPid": 841776,
+  "maintenanceRequired": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+  "recoveryWindowEnd": "2026-12-04T00:15:00+07:00",
+  "steps": [
+    "Do not change/hotpatch the running core or claim activation_verified. Retain maintenance and the current barrier.",
+    "Obtain independent review of the full before/after same-resource evidence and this special manual-recovery scope. Obtain explicit user recovery approval; original execution approval alone does not authorize stopping its process.",
+    "Before cleanup require fresh original-operation/revision/config/exact-process/claim plus the complete backend-attribution tuple and six-lock observation. If the bounded attribution is not accepted/established, stop. No inferred direct proxy-port match.",
+    "Only after independent acceptance and NEW user approval of this version/window stop exactly local process45968 after rechecking creationtime/command/claim. Never call SQL session-termination functions. Observe its process exit and disappearance of841776/sixlocks; if not, stop and report.",
+    "Re-read unchanged known enabled/internal state. Archive the exact old claim as an explicitly authorized manual resolution after process/barrier closure; never silently steal an active claim or fabricate SUCCEEDED/coordinator receipts. Serialize the recovery restoration with a new claim.",
+    "Use at most one conditional ingress-only restoration attempt with a phase/attempt-bound journal. Keep image/flagtrue/revision17/traffic100/identities/secrets unchanged. Unknown receipt stops; no lifecycle PATCH retry. Verify operation and four HTTP GETs, then record MANUAL_RECOVERY_VERIFIED_ENABLED, not coordinator success."
+  ],
+  "notAuthorizedByProposal": [
+    "process stop",
+    "SQL session termination",
+    "barrier release",
+    "ingress restoration",
+    "new lifecycle PATCH",
+    "DB data/schema/password/role changes",
+    "new build/migration/seed",
+    "core/code/contract edits"
+  ],
+  "contractDisposition": "This is an explicitly proposed operator recovery exception to the automatic disabled-state wait, not a claim the existing coordinator accepted enabled state. Needs independent scope review and actual new user approval. If this exception is not accepted, fallback is separately approved flag-only rollback to a verified compatible disabled state; do not execute either path on this proposal.",
+  "fallbackOption": "One separately approved recovery flagfalse update (not retrying activation), exact terminal operation and same-resource disabled verification, then approved own-executor cleanup/public restoration. No rollback requested or authorized yet.",
+  "evidenceRefs": [
+    "recovery-same-resource-verification.json",
+    "recovery-barrier-readback.json",
+    "recovery-executor-identity.json",
+    "exact-activation-operation-readback.json",
+    "full-config.json",
+    "recovery-current-service.json",
+    "recovery-current-revision.json",
+    "recovery-backend-attribution-readonly.json",
+    "recovery-executor-network-readonly.json",
+    "activation-attempt.json"
+  ],
+  "version": 2,
+  "previousPlanHash": "sha256:b78317da2d09811b221bfd6182c132c231bd9f3be22092fef0241e2096f9e8eb",
+  "windowDisposition": "Proposal requests a separate recovery-only authorization through4Dec00:15. The original execution/currentProof window22:40–23:55 remains immutable; no current/historical timestamp or normal activation permission is extended.",
+  "backendAttribution": {
+    "method": "Controlled-scope composite attribution, followed by observed release after closing only the verified own local process; never SQL-target a backend by an assumed PID.",
+    "processEvidence": "PID45968 exact round.py execute command, creation23:17:49, stageclaimd44b and activationattempt23:17:53 linked to actual authorization hash.",
+    "backendEvidence": "841776/gather_migrator_v2 backend23:18:42 and transaction23:18:42, six target SHARElocks, continuously refreshed lastquery exactly matches accepted core assert_write_barrier SHA256b48d4099bd48d5b3eb116183b2d131cb8e67f84d28fde5c678a0e44c93b9f8f0.",
+    "networkEvidence": "PID45968 has one established database TCP socket to gather-pg publicIP34.126.167.136:3307.",
+    "limits": "CloudSQL proxy reports client_addrNULL/client_port-1, so no direct end-to-end TCP port mapping is claimed. A single same-role backend alone is not ownership proof. Require this complete process/claim/time/query/lock/network tuple fresh and independent acceptance of this bounded attribution before cleanup.",
+    "cleanupTarget": "ONLY verified local process45968 with exact creationtime/command/claim; never pg_terminate_backend(841776) or another DB session.",
+    "postcondition": "After the approved own-process stop, require841776 and its six ShareLocks disappear and no other relevant six-table barrier persists. Otherwise stop; keep maintenance, no extra termination/public restore."
+  },
+  "failureStops": {
+    "beforeCleanup": "Any attribution/processcreation/claim/operation/config/flag/traffic/ready/lock mismatch or unknown => no stop/PATCH. Notify user and PhraewaS with scoped evidence.",
+    "processOrLocksRemain": "If ownprocess fails to exit or backend/locks remain after bounded observation, do not repeatkill/terminateDBsession. Keep maintenance/claim, report actual state and seek new recovery instructions.",
+    "stateChangesAfterBarrierRelease": "If config/revision/traffic/flag/identity/secret/operation changes after release, retain internal ingress; report that barrier is now released, do not falsely claim it held; no auto-relock/rollback/new revision.",
+    "ingressFailureOrUnknown": "Persist phase/attempt journal. Missing receipt or unverifiedoperation => no secondPATCH, no inferredsuccess. Read-only status collection/notify user and PhraewaS only; actualingressmaybeunknown mustbe reported.",
+    "after2355BeforeNewApproval": "Without a new explicit recovery-window approval,23:55stopsfurthercleanup/ingresswrites; originalcoordinator/maintenance remain asactuallyobserved; readonlymonitoring/notification only.",
+    "recoveryDeadline": "Even if approved separately through4Dec00:15, afterthatdeadline no cleanup/write/publicopen/rollback fromexpiredapproval. Preserveobservedstate and requestfurtherinstructions.",
+    "noAutomaticExtension": "Never edit original proof/approval timestamps or windowend. No oldpassword restore/sessiontermination/rollback/lifecyclePATCHretry."
+  }
+}

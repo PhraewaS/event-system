@@ -1,0 +1,21 @@
+{
+  "observedAt": "2026-12-03T16:25:32.092798+00:00",
+  "mode": "READ_ONLY",
+  "barriers": [
+    {
+      "pid": 841776,
+      "sessionUser": "gather_migrator_v2",
+      "shareLockedTables": 6,
+      "tables": [
+        "events",
+        "login_rate_limits",
+        "registrations",
+        "schema_migrations",
+        "session",
+        "users"
+      ]
+    }
+  ],
+  "sessionTerminated": false,
+  "databaseMutations": false
+}
