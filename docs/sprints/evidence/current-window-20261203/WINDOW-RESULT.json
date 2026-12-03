@@ -1,0 +1,49 @@
+{
+  "status": "REVIEWED_OBSERVATIONS_PUBLIC_RESTORED_NO_CHECK_ONLY",
+  "windowStart": "2026-12-03T18:15:00+07:00",
+  "windowEnd": "2026-12-03T19:00:00+07:00",
+  "maintenanceEntered": "2026-12-03T11:18:13.058038+00:00",
+  "restoredAt": "2026-12-03T11:34:40.835866+00:00",
+  "reviewUrl": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7376753615",
+  "reviewState": "REVIEWED_OBSERVATIONS_ONLY",
+  "observationsBodyHash": "sha256:d148d9e00f3a94e11f25406fce4a456c49070195e1f6a3d5ebe3f6a29adf50a8",
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "restorationOperation": "projects/cpe334-omega-3/locations/asia-southeast1/operations/a319a53d-d7ac-441f-a6a1-dc19d0d2ce77",
+  "publicIngress": "INGRESS_TRAFFIC_ALL",
+  "revision": "gather-00016-wvx",
+  "trafficPercent": 100,
+  "tags": [],
+  "sameTemplateAsBeforeMaintenance": true,
+  "lifecycle": false,
+  "publicGetChecks": [
+    {
+      "url": "https://gather-297614851283.asia-southeast1.run.app/events",
+      "status": 200,
+      "observedAt": "2026-12-03T11:34:40.113102+00:00"
+    },
+    {
+      "url": "https://gather-297614851283.asia-southeast1.run.app/ready",
+      "status": 200,
+      "observedAt": "2026-12-03T11:34:40.264436+00:00"
+    },
+    {
+      "url": "https://gather-75thi3dqbq-as.a.run.app/events",
+      "status": 200,
+      "observedAt": "2026-12-03T11:34:40.462221+00:00"
+    },
+    {
+      "url": "https://gather-75thi3dqbq-as.a.run.app/ready",
+      "status": 200,
+      "observedAt": "2026-12-03T11:34:40.833848+00:00"
+    }
+  ],
+  "checkOnlyRun": false,
+  "activationRun": false,
+  "databaseMutations": false,
+  "passwordOrMembershipChanges": false,
+  "sessionsTerminated": false,
+  "deployOrMigrationPerformed": false,
+  "backupCreatedOrRestored": false,
+  "currentProofOrFinalFencePinsApproved": false,
+  "remaining": "Independent schema-complete currentProof/final historical pins and separate user decision are still prerequisites for check-only; no observation timestamp renewal or historical fence/UAT rerun."
+}

@@ -1,0 +1,14 @@
+{
+  "reviewer": "PhraewaS",
+  "reviewUrl": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7376753615",
+  "serverCreatedAt": "2026-12-03T11:28:37Z",
+  "serverUpdatedAt": "2026-12-03T11:28:37Z",
+  "state": "REVIEWED_OBSERVATIONS_ONLY",
+  "observationsBodyHash": "sha256:d148d9e00f3a94e11f25406fce4a456c49070195e1f6a3d5ebe3f6a29adf50a8",
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "body": "REVIEWED — observations match the stated scope\n\nตรวจ ZIP จาก commit `2581434631295696f6905775bd0dc4e4a307563d` แล้วค่ะ ค่า SHA-256 ของ ZIP ตรงกับที่แจ้ง และรัน verify-actual.py แบบ offline ผ่านครบรายการ รวมถึงเทียบ observation body กับไฟล์ผลที่แนบแล้ว ไม่พบข้อมูลขัดกันภายในชุดนี้ค่ะ\n\nActual observation body hash:\n`sha256:d148d9e00f3a94e11f25406fce4a456c49070195e1f6a3d5ebe3f6a29adf50a8`\n\nAccepted full config hash:\n`sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d`\n\nหลักฐานที่บันทึกไว้ระบุ gather-00016-wvx รับ traffic 100%, lifecycle=false และ ingress เป็น INTERNAL_ONLY ในเวลาที่เก็บข้อมูล พบ registration IDs ที่ติดตามครบ 3 รายการ ส่วน old gather sessions, over-capacity, duplicate ACTIVE และ invalid attendance เป็น 0 ตามผลที่แนบค่ะ\n\nรับทราบข้อจำกัดว่า audit tail ไม่ครอบคลุมทุก SQL write และ backup 1796180400000 อยู่ก่อน migration004/ข้อมูล candidate โดยยังไม่ได้ทดสอบ restore ค่ะ ผล SQL profile เป็นผลสรุปจากตัวเก็บหลักฐาน ไม่ใช่การตรวจฐานข้อมูลสดซ้ำโดยแพร\n\nรีวิวนี้จำกัดเฉพาะ observations ที่แนบ ยังไม่ใช่การอนุมัติ currentProof/final fence pins, check-only หรือ activation และไม่ยืนยันสถานะระบบหลังเวลาเก็บหลักฐานค่ะ ก่อนดำเนินขั้นถัดไปต้องตรวจ freshness และรับอนุมัติแยกตามแผน รบกวนแนบผลคืน ingress หลังดำเนินการด้วยค่ะ",
+  "currentProofApproval": false,
+  "finalFencePinsApproval": false,
+  "checkOnlyApproval": false,
+  "activationApproval": false
+}
