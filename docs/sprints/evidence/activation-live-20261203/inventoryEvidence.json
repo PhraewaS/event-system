@@ -1,0 +1,35 @@
+{
+  "body": {
+    "schemaVersion": "CP_CURRENT_ATTESTATION_V2",
+    "collectedAt": "2026-12-03T16:09:18.313354+00:00",
+    "intervalStart": "2026-12-03T22:40:00+07:00",
+    "intervalEnd": "2026-12-03T16:09:18.313354+00:00",
+    "resources": [
+      "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+      "cpe334-omega-3:asia-southeast1:gather-pg",
+      "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2",
+      "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+    ],
+    "operator": "natthawadee.phukhamao@gmail.com",
+    "sources": [
+      "writer-channels-live.json",
+      "current-extra-metadata.json",
+      "DELTA-ASSESSMENT.json",
+      "current-sql-profile.json",
+      "full-config.json",
+      "user-authorization.json",
+      "reviewer-readiness.json",
+      "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7378220944"
+    ],
+    "statements": [
+      "Retain the independently accepted named human/admin/platform exceptions and controlled migrator SET owner path. This is not a claim every privileged path was removed.",
+      "Fresh scoped service/jobs/executions/actions/build metadata is complete with no active jobs at the recorded snapshots; accepted Scheduler/Eventarc APIs remain disabled, not proof of absent stored/in-flight triggers. Pub/Sub topics/subscriptions returned no items in project scope.",
+      "Operator executes only approved ingress/read-only collection; PhraewaS explicitly renewed restraint over their controlled channels for the exact approved activation window. Accepted prior personal/external-channel scope is reused with the assessed delta, not a fresh universal machine audit.",
+      "Pinned numeric DB secret versions authenticate through the accepted read-only profiles. SESSION_SECRET retains latest and its numeric resolution is recorded; no version changes are approved in this window."
+    ],
+    "gaps": []
+  },
+  "hash": "sha256:4f55eb2b59bb7f4bdd5a6b7a90be7487e1fc6e58c0a334d96487b76179995e10",
+  "evidenceRef": "inventoryEvidence.json"
+}

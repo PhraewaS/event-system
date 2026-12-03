@@ -1,0 +1,21 @@
+{
+  "state": "APPROVED_MAINTENANCE_ONLY",
+  "windowStart": "2026-12-03T22:40:00+07:00",
+  "windowEnd": "2026-12-03T23:55:00+07:00",
+  "operator": "guluJa",
+  "gcpOperator": "natthawadee.phukhamao@gmail.com",
+  "independentReviewer": "PhraewaS",
+  "approvedBackupId": "1796266800000",
+  "backupExposureAccepted": true,
+  "backupAcceptanceSource": "Earlier explicit user acceptance remains scoped to the same existing backup and exposure; not new maintenance approval.",
+  "recoveryOwner": "guluJa",
+  "approvedIngressEntryAndRestoration": true,
+  "checkOnlyAuthorization": false,
+  "activationAuthorization": false,
+  "originalUserText": "อนุมัติ maintenance วันที่ 3 ธ.ค. เวลา 22:40–23:55 น. รวมเก็บเฉพาะสถานะปัจจุบันแบบอ่านอย่างเดียว ให้ PhraewaS รีวิว currentProof/config hashes และคืน ingress ตามแผนค่ะ ใช้ historical bindings และ backup/recovery เดิม ไม่ตรวจ fence/UAT ซ้ำ เริ่มเมื่อ PhraewaS ยืนยันพร้อม และยังไม่ส่ง activation PATCH จนกว่าฉันอนุมัติ execution หลังเห็น hashes จริงค่ะ",
+  "latestInstruction": "Maintenance/read-only/review/paired restoration only. Actual bound execution approval still required before any activation PATCH.",
+  "recordedAt": "2026-12-03T15:34:06.787049+00:00",
+  "source": "Explicit user authorization in this chat,3December2026",
+  "operatorToolScopeReviewRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7384267780",
+  "operatorToolSourceCommit": "a1cc17f56562d3ed7e4633a2a3bd1bd626c1534b"
+}

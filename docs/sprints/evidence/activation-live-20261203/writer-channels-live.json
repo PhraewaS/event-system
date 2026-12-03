@@ -1,0 +1,388 @@
+{
+  "observedAt": "2026-12-03T16:08:52.936035+00:00",
+  "project": "cpe334-omega-3",
+  "region": "asia-southeast1",
+  "mode": "READ_ONLY_CHANNEL_INVENTORY_NOT_CURRENT_PROOF",
+  "channels": {
+    "jobs": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.197471+00:00",
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-demo-password-reset",
+          "reconciling": null,
+          "latestCreatedExecution": {
+            "name": "gather-demo-password-reset-sbk4n",
+            "createTime": "2026-11-21T10:07:44.580835Z",
+            "completionTime": "2026-11-21T10:08:06.763266Z",
+            "completionStatus": "EXECUTION_SUCCEEDED"
+          },
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com",
+          "containers": [
+            {
+              "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:ba7e30c96739aa086d7547852261ed8790aa639038581d4202bcea8fbdd95756",
+              "secretReferences": [
+                {
+                  "variable": "DATABASE_URL",
+                  "reference": {
+                    "secret": "gather-database-url",
+                    "version": "latest"
+                  }
+                },
+                {
+                  "variable": "DEMO_PASSWORDS_JSON",
+                  "reference": {
+                    "secret": "gather-demo-password",
+                    "version": "3"
+                  }
+                }
+              ],
+              "lifecycleFlags": []
+            }
+          ]
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-seed",
+          "reconciling": null,
+          "latestCreatedExecution": {
+            "name": "gather-seed-rrlqk",
+            "createTime": "2026-11-19T12:34:06.553975Z",
+            "completionTime": "2026-11-19T12:34:26.107281Z",
+            "completionStatus": "EXECUTION_SUCCEEDED"
+          },
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com",
+          "containers": [
+            {
+              "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather:latest",
+              "secretReferences": [
+                {
+                  "variable": "DATABASE_URL",
+                  "reference": {
+                    "secret": "gather-database-url",
+                    "version": "latest"
+                  }
+                },
+                {
+                  "variable": "DEMO_PASSWORD",
+                  "reference": {
+                    "secret": "gather-demo-password",
+                    "version": "latest"
+                  }
+                }
+              ],
+              "lifecycleFlags": []
+            }
+          ]
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+          "reconciling": null,
+          "latestCreatedExecution": {
+            "name": "gather-migrate-xl2kr",
+            "createTime": "2026-12-02T13:16:15.216094Z",
+            "completionTime": "2026-12-02T13:16:31.476247Z",
+            "completionStatus": "EXECUTION_SUCCEEDED"
+          },
+          "serviceAccount": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "containers": [
+            {
+              "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+              "secretReferences": [
+                {
+                  "variable": "DATABASE_URL",
+                  "reference": {
+                    "secret": "gather-migrator-database-url-v2",
+                    "version": "1"
+                  }
+                }
+              ],
+              "lifecycleFlags": []
+            }
+          ]
+        }
+      ]
+    },
+    "service": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.197471+00:00",
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+          "uid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+          "reconciling": null,
+          "ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+          "traffic": [
+            {
+              "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+              "revision": "gather-00016-wvx",
+              "percent": 100
+            }
+          ],
+          "trafficStatuses": [
+            {
+              "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+              "revision": "gather-00016-wvx",
+              "percent": 100
+            }
+          ],
+          "serviceAccount": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "containers": [
+            {
+              "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+              "secretReferences": [
+                {
+                  "variable": "DATABASE_URL",
+                  "reference": {
+                    "secret": "gather-runtime-database-url-v2",
+                    "version": "2"
+                  }
+                },
+                {
+                  "variable": "SESSION_SECRET",
+                  "reference": {
+                    "secret": "gather-session-secret",
+                    "version": "latest"
+                  }
+                }
+              ],
+              "lifecycleFlags": [
+                {
+                  "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+                  "value": "false"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "revisions": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.197471+00:00",
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+          "createTime": "2026-12-02T13:16:49.194273Z",
+          "serviceAccount": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00015-84s",
+          "createTime": "2026-11-28T15:36:47.011704Z",
+          "serviceAccount": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00014-84n",
+          "createTime": "2026-11-25T18:17:29.330701Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00013-zwn",
+          "createTime": "2026-11-24T17:50:44.628915Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00012-7lx",
+          "createTime": "2026-11-23T06:45:34.853916Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00011-24v",
+          "createTime": "2026-11-21T20:54:45.274252Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00010-69h",
+          "createTime": "2026-11-21T16:03:14.507395Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00009-hxz",
+          "createTime": "2026-11-21T14:58:18.850327Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00008-k4s",
+          "createTime": "2026-11-21T14:56:32.147543Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00007-sl2",
+          "createTime": "2026-11-21T13:53:55.921389Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00006-rts",
+          "createTime": "2026-11-21T10:37:04.534432Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00005-f4x",
+          "createTime": "2026-11-21T08:16:21.409167Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00004-gbf",
+          "createTime": "2026-11-20T19:54:38.199535Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00003-q22",
+          "createTime": "2026-11-20T19:04:54.627441Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00002-jb7",
+          "createTime": "2026-11-20T16:24:09.154085Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        },
+        {
+          "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00001-5s8",
+          "createTime": "2026-11-19T12:34:51.998296Z",
+          "serviceAccount": "gather-runner@cpe334-omega-3.iam.gserviceaccount.com"
+        }
+      ]
+    },
+    "runOperations": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.201300+00:00",
+      "paginationComplete": true,
+      "totalObserved": 63,
+      "active": []
+    },
+    "sqlOperations": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.852052+00:00",
+      "paginationComplete": true,
+      "totalObserved": 31,
+      "active": []
+    },
+    "buildsRegional": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.905317+00:00",
+      "paginationComplete": true,
+      "totalObserved": 2,
+      "active": []
+    },
+    "buildsGlobal": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.872793+00:00",
+      "paginationComplete": true,
+      "totalObserved": 1,
+      "active": []
+    },
+    "triggersRegional": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:51.474534+00:00",
+      "paginationComplete": true,
+      "items": []
+    },
+    "schedulerApi": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:50.852052+00:00",
+      "paginationComplete": true,
+      "items": [
+        {
+          "name": "projects/297614851283/services/cloudscheduler.googleapis.com",
+          "state": "DISABLED"
+        }
+      ]
+    },
+    "triggersGlobal": {
+      "http": 200,
+      "observedAt": "2026-12-03T16:08:51.474534+00:00",
+      "paginationComplete": true,
+      "items": []
+    },
+    "jobExecutions": {
+      "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-seed": {
+        "http": 200,
+        "observedAt": "2026-12-03T16:08:52.937035+00:00",
+        "paginationComplete": true,
+        "totalObserved": 1,
+        "active": [],
+        "latest": [
+          {
+            "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-seed/executions/gather-seed-rrlqk",
+            "startTime": "2026-11-19T12:34:09.863508Z",
+            "completionTime": "2026-11-19T12:34:26.107281Z"
+          }
+        ]
+      },
+      "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-demo-password-reset": {
+        "http": 200,
+        "observedAt": "2026-12-03T16:08:52.937035+00:00",
+        "paginationComplete": true,
+        "totalObserved": 2,
+        "active": [],
+        "latest": [
+          {
+            "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-demo-password-reset/executions/gather-demo-password-reset-sbk4n",
+            "startTime": "2026-11-21T10:07:47.199575Z",
+            "completionTime": "2026-11-21T10:08:06.763266Z"
+          }
+        ]
+      },
+      "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate": {
+        "http": 200,
+        "observedAt": "2026-12-03T16:08:52.938033+00:00",
+        "paginationComplete": true,
+        "totalObserved": 14,
+        "active": [],
+        "latest": [
+          {
+            "name": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate/executions/gather-migrate-xl2kr",
+            "startTime": "2026-12-02T13:16:21.282573Z",
+            "completionTime": "2026-12-02T13:16:31.476247Z"
+          }
+        ]
+      }
+    },
+    "githubRuns": {
+      "queued": {
+        "ok": true,
+        "items": []
+      },
+      "in_progress": {
+        "ok": true,
+        "items": []
+      },
+      "waiting": {
+        "ok": true,
+        "items": []
+      },
+      "pending": {
+        "ok": true,
+        "items": []
+      },
+      "requested": {
+        "ok": true,
+        "items": []
+      }
+    },
+    "githubWorkflows": {
+      "ok": true,
+      "items": [
+        {
+          "id": 422613354,
+          "name": "CI & Docker Build",
+          "path": ".github/workflows/ci-docker.yml",
+          "state": "active"
+        },
+        {
+          "id": 425195927,
+          "name": "Deploy demo",
+          "path": ".github/workflows/deploy.yml",
+          "state": "disabled_manually"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "Point-in-time metadata only; not a freeze or proof of no future writes.",
+    "No secret payload, SQL session queries, inherited IAM re-evaluation or historical UAT/fence rerun.",
+    "Cloud Shell, human intent and external/other-machine writers require individual confirmation."
+  ]
+}

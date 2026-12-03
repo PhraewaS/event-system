@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-12-03T16:08:21.327963+00:00",
+  "instance": "cpe334-omega-3:asia-southeast1:gather-pg",
+  "database": "gather",
+  "expectedIds": [
+    "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+    "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+    "dbf9bcd9-b20e-451d-bd05-6e3101a58656"
+  ],
+  "presentIds": [
+    "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+    "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+    "dbf9bcd9-b20e-451d-bd05-6e3101a58656"
+  ],
+  "totalCount": 15
+}

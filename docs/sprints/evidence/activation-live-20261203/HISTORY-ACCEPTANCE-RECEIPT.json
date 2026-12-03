@@ -1,0 +1,20 @@
+{
+  "status": "ACCEPTED_HISTORICAL_BINDINGS_ONLY",
+  "reviewer": "PhraewaS",
+  "reviewRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7378220944",
+  "reviewServerCreatedAt": "2026-12-03T12:25:52Z",
+  "reviewServerUpdatedAt": "2026-12-03T12:25:52Z",
+  "reviewReceiptCanonicalHash": "sha256:7b029ff1f0d542d0bdbfea4c1cfbe2398e65f8349ae0cf8180dedc2e1e1a88ad",
+  "historicalHashes": {
+    "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "acceptedScope": "Exact five-field proposal and workflow accepted with named human/admin/platform exceptions. G03 retrospective inference is limited to project-owned configuration and available audit evidence; not all message/token/foreign-project activity or proof that disabled Eventarc has no stored/in-flight trigger.",
+  "appliedPatchExactlyMatchesReview": true,
+  "reviewAllowsRetainedControlledMigrationOwnerPath": true,
+  "currentProofApproval": false,
+  "newWindowApproval": false,
+  "checkOnlyApproval": false,
+  "executionOrActivationApproval": false,
+  "approvedHistoricalBodiesRef": "historicalEvidence.ACCEPTED.json"
+}

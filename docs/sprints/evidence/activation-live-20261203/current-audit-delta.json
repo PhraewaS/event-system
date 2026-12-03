@@ -1,0 +1,148 @@
+{
+  "groups": [
+    {
+      "label": "general",
+      "intervalStart": "2026-12-03T14:46:40.586357+00:00",
+      "intervalEnd": "2026-12-03T16:08:47.150576+00:00",
+      "collectedAt": "2026-12-03T16:08:51.795047+00:00",
+      "filter": "timestamp>=\"2026-12-03T14:46:40.586357+00:00\" AND timestamp<=\"2026-12-03T16:08:47.150576+00:00\" AND (log_id(\"cloudaudit.googleapis.com/activity\") OR log_id(\"cloudaudit.googleapis.com/data_access\") OR log_id(\"cloudaudit.googleapis.com/system_event\") OR log_id(\"cloudaudit.googleapis.com/policy\")) AND (protoPayload.serviceName=\"run.googleapis.com\" OR protoPayload.serviceName=\"cloudsql.googleapis.com\" OR protoPayload.serviceName=\"secretmanager.googleapis.com\" OR protoPayload.serviceName=\"iam.googleapis.com\" OR protoPayload.serviceName=\"cloudresourcemanager.googleapis.com\" OR protoPayload.serviceName=\"serviceusage.googleapis.com\" OR protoPayload.serviceName=\"cloudscheduler.googleapis.com\" OR protoPayload.serviceName=\"cloudbuild.googleapis.com\" OR protoPayload.serviceName=\"artifactregistry.googleapis.com\" OR protoPayload.serviceName=\"iamcredentials.googleapis.com\" OR protoPayload.serviceName=\"sts.googleapis.com\")",
+      "http": 200,
+      "paginationComplete": true,
+      "resourceNames": [
+        "projects/cpe334-omega-3",
+        "organizations/757477937360"
+      ],
+      "entries": [
+        {
+          "timestamp": "2026-12-03T15:00:47.119114Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "gde720ehzgc2",
+          "serviceName": "cloudsql.googleapis.com",
+          "methodName": "cloudsql.instances.connect",
+          "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+          "principalEmail": "natthawadee.phukhamao@gmail.com",
+          "delegationPrincipals": [],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T15:01:34.571975Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "1lhplsge16pao",
+          "serviceName": "run.googleapis.com",
+          "methodName": "google.cloud.run.v2.Services.UpdateService",
+          "resourceName": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+          "principalEmail": "natthawadee.phukhamao@gmail.com",
+          "delegationPrincipals": [],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T15:01:35.611036364Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "xchfevdsq1e",
+          "serviceName": "iam.googleapis.com",
+          "methodName": "iam.serviceAccounts.actAs",
+          "resourceName": "projects/-/serviceAccounts/gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "principalEmail": "natthawadee.phukhamao@gmail.com",
+          "delegationPrincipals": [],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T15:01:36.876293Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Fsystem_event",
+          "insertId": "m7if8td4rew",
+          "serviceName": "run.googleapis.com",
+          "methodName": "/Services.UpdateService",
+          "resourceName": "namespaces/cpe334-omega-3/services/gather",
+          "principalEmail": null,
+          "delegationPrincipals": [],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T15:01:43.410435Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "-2h4enjegy8u6",
+          "serviceName": "cloudsql.googleapis.com",
+          "methodName": "cloudsql.instances.connect",
+          "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+          "principalEmail": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "delegationPrincipals": [
+            "service-297614851283@serverless-robot-prod.iam.gserviceaccount.com"
+          ],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T15:59:39.403712Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "-jx97d7eoines",
+          "serviceName": "cloudsql.googleapis.com",
+          "methodName": "cloudsql.instances.connect",
+          "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+          "principalEmail": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "delegationPrincipals": [
+            "service-297614851283@serverless-robot-prod.iam.gserviceaccount.com"
+          ],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T16:07:53.870643Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "13pc3urco6z",
+          "serviceName": "run.googleapis.com",
+          "methodName": "google.cloud.run.v2.Services.UpdateService",
+          "resourceName": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+          "principalEmail": "natthawadee.phukhamao@gmail.com",
+          "delegationPrincipals": [],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T16:07:54.207083639Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "1rag1ype1163y",
+          "serviceName": "iam.googleapis.com",
+          "methodName": "iam.serviceAccounts.actAs",
+          "resourceName": "projects/-/serviceAccounts/gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "principalEmail": "natthawadee.phukhamao@gmail.com",
+          "delegationPrincipals": [],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T16:07:56.012758Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Fsystem_event",
+          "insertId": "nccdwxdhnpq",
+          "serviceName": "run.googleapis.com",
+          "methodName": "/Services.UpdateService",
+          "resourceName": "namespaces/cpe334-omega-3/services/gather",
+          "principalEmail": null,
+          "delegationPrincipals": [],
+          "statusCode": 0
+        },
+        {
+          "timestamp": "2026-12-03T16:08:13.378513Z",
+          "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+          "insertId": "b3yyvceqil1c",
+          "serviceName": "cloudsql.googleapis.com",
+          "methodName": "cloudsql.instances.connect",
+          "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+          "principalEmail": "natthawadee.phukhamao@gmail.com",
+          "delegationPrincipals": [],
+          "statusCode": 0
+        }
+      ]
+    },
+    {
+      "label": "pubsub-eventarc",
+      "intervalStart": "2026-12-03T14:46:40.586357+00:00",
+      "intervalEnd": "2026-12-03T16:08:47.150576+00:00",
+      "collectedAt": "2026-12-03T16:08:55.363135+00:00",
+      "filter": "timestamp>=\"2026-12-03T14:46:40.586357+00:00\" AND timestamp<=\"2026-12-03T16:08:47.150576+00:00\" AND (log_id(\"cloudaudit.googleapis.com/activity\") OR log_id(\"cloudaudit.googleapis.com/data_access\") OR log_id(\"cloudaudit.googleapis.com/system_event\") OR log_id(\"cloudaudit.googleapis.com/policy\")) AND (protoPayload.serviceName=\"pubsub.googleapis.com\" OR protoPayload.serviceName=\"eventarc.googleapis.com\")",
+      "http": 200,
+      "paginationComplete": true,
+      "resourceNames": [
+        "projects/cpe334-omega-3",
+        "organizations/757477937360"
+      ],
+      "entries": []
+    }
+  ],
+  "scope": "Available selected-service project/organization metadata only. Retains actual query cutoffs; not every SQL write/message/token/foreign project. Combine accepted named exceptions and renewed operator/reviewer controls; no universal all-paths elimination claim."
+}

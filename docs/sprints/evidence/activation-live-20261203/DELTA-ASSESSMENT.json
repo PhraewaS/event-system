@@ -1,0 +1,134 @@
+{
+  "state": "ASSESSED_WITHIN_ACCEPTED_NAMED_SCOPE",
+  "assessedAt": "2026-12-03T16:09:13.037945+00:00",
+  "auditDeltaHash": "sha256:748bcf2342f0ab17e299590c8d4f389a61e9832fb1b95d8389d44fb52a8fc4b7",
+  "inventoryHash": "sha256:41ad7cfd5d2c7676d0446cfd428d3ede4ed8727a2e5be2ed41cbb81aca22c063",
+  "entryAssessments": [
+    {
+      "timestamp": "2026-12-03T15:00:47.119114Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "gde720ehzgc2",
+      "serviceName": "cloudsql.googleapis.com",
+      "methodName": "cloudsql.instances.connect",
+      "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "Connection metadata for a named operator/replacement identity; not a statement-level SQL audit or elimination of privileged paths."
+    },
+    {
+      "timestamp": "2026-12-03T15:01:34.571975Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "1lhplsge16pao",
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v2.Services.UpdateService",
+      "resourceName": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "Bound prior restoration/current ingress entry; actual operation records and unchanged full configuration attached."
+    },
+    {
+      "timestamp": "2026-12-03T15:01:35.611036364Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "xchfevdsq1e",
+      "serviceName": "iam.googleapis.com",
+      "methodName": "iam.serviceAccounts.actAs",
+      "resourceName": "projects/-/serviceAccounts/gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "actAs authorization associated with bound ingress change; not an IAM binding mutation."
+    },
+    {
+      "timestamp": "2026-12-03T15:01:36.876293Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Fsystem_event",
+      "insertId": "m7if8td4rew",
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Services.UpdateService",
+      "resourceName": "namespaces/cpe334-omega-3/services/gather",
+      "principalEmail": null,
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "System completion associated with bound ingress operations."
+    },
+    {
+      "timestamp": "2026-12-03T15:01:43.410435Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "-2h4enjegy8u6",
+      "serviceName": "cloudsql.googleapis.com",
+      "methodName": "cloudsql.instances.connect",
+      "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+      "principalEmail": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "delegationPrincipals": [
+        "service-297614851283@serverless-robot-prod.iam.gserviceaccount.com"
+      ],
+      "statusCode": 0,
+      "assessment": "Connection metadata for a named operator/replacement identity; not a statement-level SQL audit or elimination of privileged paths."
+    },
+    {
+      "timestamp": "2026-12-03T15:59:39.403712Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "-jx97d7eoines",
+      "serviceName": "cloudsql.googleapis.com",
+      "methodName": "cloudsql.instances.connect",
+      "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+      "principalEmail": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "delegationPrincipals": [
+        "service-297614851283@serverless-robot-prod.iam.gserviceaccount.com"
+      ],
+      "statusCode": 0,
+      "assessment": "Connection metadata for a named operator/replacement identity; not a statement-level SQL audit or elimination of privileged paths."
+    },
+    {
+      "timestamp": "2026-12-03T16:07:53.870643Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "13pc3urco6z",
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v2.Services.UpdateService",
+      "resourceName": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "Bound prior restoration/current ingress entry; actual operation records and unchanged full configuration attached."
+    },
+    {
+      "timestamp": "2026-12-03T16:07:54.207083639Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "1rag1ype1163y",
+      "serviceName": "iam.googleapis.com",
+      "methodName": "iam.serviceAccounts.actAs",
+      "resourceName": "projects/-/serviceAccounts/gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "actAs authorization associated with bound ingress change; not an IAM binding mutation."
+    },
+    {
+      "timestamp": "2026-12-03T16:07:56.012758Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Fsystem_event",
+      "insertId": "nccdwxdhnpq",
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Services.UpdateService",
+      "resourceName": "namespaces/cpe334-omega-3/services/gather",
+      "principalEmail": null,
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "System completion associated with bound ingress operations."
+    },
+    {
+      "timestamp": "2026-12-03T16:08:13.378513Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "b3yyvceqil1c",
+      "serviceName": "cloudsql.googleapis.com",
+      "methodName": "cloudsql.instances.connect",
+      "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "Connection metadata for a named operator/replacement identity; not a statement-level SQL audit or elimination of privileged paths."
+    }
+  ],
+  "unresolvedRelevantChanges": [],
+  "scope": "Only already accepted named exceptions plus bound operation/connection metadata. Unknown actions do not become pass automatically. Raw log times/limitations remain unchanged."
+}

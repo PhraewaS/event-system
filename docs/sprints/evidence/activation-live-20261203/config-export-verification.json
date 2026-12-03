@@ -1,0 +1,22 @@
+{
+  "collectedAt": "2026-12-03T16:08:43.338Z",
+  "readOnly": true,
+  "cloudFieldsMatch": true,
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "exportMatchesAcceptedReader": true,
+  "literalCredentialScreenPassed": true,
+  "checkOnlyRun": false,
+  "releaseActivationAllowed": false,
+  "notVerified": [
+    "sql_database_name",
+    "sql_role_names_and_oids",
+    "source_commit_sha",
+    "all_writer_inventory_and_permissions",
+    "other_environment_and_secret_settings",
+    "atomic_mutation_binding"
+  ],
+  "serviceUrls": [
+    "https://gather-297614851283.asia-southeast1.run.app",
+    "https://gather-75thi3dqbq-as.a.run.app"
+  ]
+}
