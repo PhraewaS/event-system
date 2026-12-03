@@ -1,0 +1,18 @@
+{
+  "state": "APPROVED_MAINTENANCE_ONLY",
+  "windowStart": "2026-12-03T21:45:00+07:00",
+  "windowEnd": "2026-12-03T22:30:00+07:00",
+  "operator": "guluJa",
+  "gcpOperator": "natthawadee.phukhamao@gmail.com",
+  "independentReviewer": "PhraewaS",
+  "approvedBackupId": "1796266800000",
+  "backupExposureAccepted": true,
+  "backupAcceptanceSource": "Earlier explicit user acceptance remains scoped to the same existing backup and exposure; not new maintenance approval.",
+  "recoveryOwner": "guluJa",
+  "approvedIngressEntryAndRestoration": true,
+  "checkOnlyAuthorization": false,
+  "activationAuthorization": false,
+  "originalUserText": "อนุมัติ maintenance วันนี้ 3 ธ.ค. เวลา 21:45–22:30 น. รวมเก็บ currentProof แบบอ่านอย่างเดียว ให้ PhraewaS รีวิว และคืน ingress ค่ะ คง backup/recovery เดิม ช่วยทำต่อเลย ยังไม่ check-only deploy เปลี่ยนฐานข้อมูล หรือเปิด lifecycle นะคะ",
+  "latestInstruction": "Execute only the approved ingress/read-only/review/restoration scope within21:45–22:30. No check-only/deploy/database changes/lifecycle.",
+  "recordedAt": "2026-12-03T14:44:55.484219+00:00"
+}

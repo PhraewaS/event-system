@@ -1,0 +1,38 @@
+{
+  "name": "projects/cpe334-omega-3/locations/asia-southeast1/operations/f5debb36-1d44-48a2-8868-8e94b491c54d",
+  "done": true,
+  "observedAt": "2026-12-03T14:45:40.570376+00:00",
+  "before": "INGRESS_TRAFFIC_ALL",
+  "after": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+  "service": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "uid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+    "etag": "\"CI-BxtgGEJCe5NgD/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9zZXJ2aWNlcy9nYXRoZXI\"",
+    "generation": "31",
+    "observedGeneration": "31",
+    "latestReadyRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "traffic": [
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00016-wvx",
+        "percent": 100
+      }
+    ],
+    "trafficStatuses": [
+      {
+        "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION",
+        "revision": "gather-00016-wvx",
+        "percent": 100
+      }
+    ],
+    "uri": "https://gather-75thi3dqbq-as.a.run.app",
+    "urls": [
+      "https://gather-297614851283.asia-southeast1.run.app",
+      "https://gather-75thi3dqbq-as.a.run.app"
+    ],
+    "templateHash": "sha256:ee0c959aca62ba4ff7ce8360fb2ff291e25edc0f58763e9260a933b6605a5db4",
+    "signature": "sha256:9a0ab1e366d435d30303b6eff86013957b6418fee9831d9e1af69fdc0c0af16c",
+    "observedAt": "2026-12-03T14:45:42.676645+00:00"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "observedAt": "2026-12-03T14:45:59.161293+00:00",
+  "profile": {
+    "instance": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "database": "gather",
+    "roles": {
+      "old": {
+        "name": "gather",
+        "oid": 16577
+      },
+      "runtime": {
+        "name": "gather_runtime_v2",
+        "oid": 16663
+      },
+      "migrator": {
+        "name": "gather_migrator_v2",
+        "oid": 16664
+      }
+    },
+    "replacementProfilesVerified": true,
+    "oldSessionCount": 0,
+    "oldRoleAttributes": {
+      "login": true,
+      "createrole": false,
+      "createdb": false
+    },
+    "oldMemberships": [],
+    "migrationProfile": {
+      "ownerRole": "gather",
+      "admin": false,
+      "inherit": false,
+      "set": true
+    }
+  }
+}

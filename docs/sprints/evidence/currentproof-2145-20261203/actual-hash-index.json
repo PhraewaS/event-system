@@ -1,0 +1,15 @@
+{
+  "currentProofHash": "sha256:e63de35ab1f1995cecb86245037f3a6e6e13b2e2f0328543c463560acb1a665c",
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d",
+  "historicalHashes": {
+    "fence": "sha256:59d7591ebe334f5283fa7a48d0fc3b2dcc48851211e68895cee5ab7b9d2bcc7e",
+    "workflow": "sha256:86bf8e66ce803a621f8950504dbe86f19c9778cb4c30e00a228d6fb3be40a3b5"
+  },
+  "inventoryBodyHash": "sha256:3764fd48eec25f78185c8782610df1de81dda7bf5fb374fe2d6e126c82e51ff2",
+  "continuityBodyHash": "sha256:6caf6b929dede2cd8dc23f3354773f572177c77fe8385c40ea876688f2d4f45c",
+  "verifiedAt": "2026-12-03T14:48:17.310935+00:00",
+  "state": "ACTUAL_CURRENT_CONTENT_PENDING_INDEPENDENT_REVIEW",
+  "reviewerApprovalCreated": false,
+  "checkOnlyRun": false,
+  "activationRun": false
+}

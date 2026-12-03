@@ -1,0 +1,125 @@
+{
+  "state": "ASSESSED_WITHIN_ACCEPTED_NAMED_SCOPE",
+  "assessedAt": "2026-12-03T14:48:12.461589+00:00",
+  "assessedBy": "guluJa / assistant-assisted operator review",
+  "auditDeltaHash": "sha256:4b723b243c1bbb21e8f0ccab776df6fed5db7bde4932c66918ce215f2787a9de",
+  "inventoryHash": "sha256:52c07f98ef43d5dfcbe841503be29416c0c32c934d577fc0390bf79be07d607d",
+  "entryAssessments": [
+    {
+      "timestamp": "2026-12-03T11:34:30.534056Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "1lhplsge16c6t",
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v2.Services.UpdateService",
+      "resourceName": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "Prior18:34 ingress restoration; linked prior operation/readback, unchanged revision/template signature."
+    },
+    {
+      "timestamp": "2026-12-03T11:34:31.324500166Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "ix99ckdk9gh",
+      "serviceName": "iam.googleapis.com",
+      "methodName": "iam.serviceAccounts.actAs",
+      "resourceName": "projects/-/serviceAccounts/gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "actAs authorization associated with prior authorized ingress restoration; not a new IAM binding."
+    },
+    {
+      "timestamp": "2026-12-03T11:34:32.647295Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Fsystem_event",
+      "insertId": "m7if8td3qzk",
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Services.UpdateService",
+      "resourceName": "namespaces/cpe334-omega-3/services/gather",
+      "principalEmail": null,
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "System-event completion of prior ingress restoration."
+    },
+    {
+      "timestamp": "2026-12-03T11:34:39.824817Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "-tws9y1dtn44",
+      "serviceName": "cloudsql.googleapis.com",
+      "methodName": "cloudsql.instances.connect",
+      "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+      "principalEmail": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "delegationPrincipals": [
+        "service-297614851283@serverless-robot-prod.iam.gserviceaccount.com"
+      ],
+      "statusCode": 0,
+      "assessment": "Expected Cloud Run replacement runtime Cloud SQL connection after prior ingress restoration."
+    },
+    {
+      "timestamp": "2026-12-03T12:16:10.915189Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "-tws9y1dumjo",
+      "serviceName": "cloudsql.googleapis.com",
+      "methodName": "cloudsql.instances.connect",
+      "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+      "principalEmail": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "delegationPrincipals": [
+        "service-297614851283@serverless-robot-prod.iam.gserviceaccount.com"
+      ],
+      "statusCode": 0,
+      "assessment": "Existing replacement runtime Cloud SQL connection; read as connection metadata, not proof of SQL statement contents."
+    },
+    {
+      "timestamp": "2026-12-03T14:45:35.475573Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "12kkm28d1os9",
+      "serviceName": "run.googleapis.com",
+      "methodName": "google.cloud.run.v2.Services.UpdateService",
+      "resourceName": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "This21:45 authorized ingress-only entry; linked current exact operation/readback."
+    },
+    {
+      "timestamp": "2026-12-03T14:45:35.772886418Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "vxtroe1026r",
+      "serviceName": "iam.googleapis.com",
+      "methodName": "iam.serviceAccounts.actAs",
+      "resourceName": "projects/-/serviceAccounts/gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "actAs authorization associated with current ingress entry; no binding change."
+    },
+    {
+      "timestamp": "2026-12-03T14:45:37.591449Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Fsystem_event",
+      "insertId": "-v2j7ste2eooo",
+      "serviceName": "run.googleapis.com",
+      "methodName": "/Services.UpdateService",
+      "resourceName": "namespaces/cpe334-omega-3/services/gather",
+      "principalEmail": null,
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "System-event completion of current authorized ingress entry."
+    },
+    {
+      "timestamp": "2026-12-03T14:45:55.259594Z",
+      "logName": "projects/cpe334-omega-3/logs/cloudaudit.googleapis.com%2Factivity",
+      "insertId": "ujl90jek9fgw",
+      "serviceName": "cloudsql.googleapis.com",
+      "methodName": "cloudsql.instances.connect",
+      "resourceName": "projects/cpe334-omega-3/instances/gather-pg",
+      "principalEmail": "natthawadee.phukhamao@gmail.com",
+      "delegationPrincipals": [],
+      "statusCode": 0,
+      "assessment": "Operator authorized read-only connector connection for this collection; SQL behavior supported separately by accepted reader code and profile/invariant observations."
+    }
+  ],
+  "unresolvedRelevantChanges": [],
+  "priorRestorationEvidence": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7377148429; retained actual-window-20261203/window-restored.json",
+  "priorRestorationBodyHash": "sha256:b0c3bdba992b9dc003e3b8b9a0a541b2ee7695a2fa14629f7dce4782e6ca4eda",
+  "scope": "Accepted named paths/exceptions only; audit absence does not prove every SQL/message/token/foreign route absent. No observed credential/secret/IAM mutation or new deployment/migration in this bounded available delta. Existing runtime connections are not re-labelled forbidden paths. Human controls remain explicitly scoped."
+}

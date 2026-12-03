@@ -1,0 +1,12 @@
+{
+  "observedAt": "2026-12-03T14:46:10.511219+00:00",
+  "readOnlyIdentity": [
+    "on",
+    "gather",
+    "gather_runtime_v2",
+    "gather_runtime_v2"
+  ],
+  "overCapacityCount": 0,
+  "duplicateActiveCount": 0,
+  "invalidAttendanceCount": 0
+}

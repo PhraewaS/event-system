@@ -1,0 +1,61 @@
+{
+  "eventarcApi": {
+    "observedAt": "2026-12-03T14:46:52.465587+00:00",
+    "http": 200,
+    "paginationComplete": true,
+    "items": [
+      {
+        "name": "projects/297614851283/services/eventarc.googleapis.com",
+        "state": "DISABLED"
+      }
+    ]
+  },
+  "sessionSecretLatest": {
+    "observedAt": "2026-12-03T14:46:54.684936+00:00",
+    "http": 200,
+    "paginationComplete": true,
+    "items": [
+      {
+        "name": "projects/297614851283/secrets/gather-session-secret/versions/1",
+        "state": "ENABLED",
+        "createTime": "2026-11-19T12:21:17.497171Z"
+      }
+    ]
+  },
+  "runtimeSecret": {
+    "observedAt": "2026-12-03T14:46:57.074795+00:00",
+    "http": 200,
+    "paginationComplete": true,
+    "items": [
+      {
+        "name": "projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+        "state": "ENABLED",
+        "createTime": "2026-11-28T10:21:03.639937Z"
+      }
+    ]
+  },
+  "migratorSecret": {
+    "observedAt": "2026-12-03T14:46:59.230576+00:00",
+    "http": 200,
+    "paginationComplete": true,
+    "items": [
+      {
+        "name": "projects/297614851283/secrets/gather-migrator-database-url-v2/versions/1",
+        "state": "ENABLED",
+        "createTime": "2026-11-28T10:21:11.793461Z"
+      }
+    ]
+  },
+  "pubsubTopics": {
+    "observedAt": "2026-12-03T14:47:01.673014+00:00",
+    "http": 200,
+    "paginationComplete": true,
+    "items": []
+  },
+  "pubsubSubscriptions": {
+    "observedAt": "2026-12-03T14:47:06.051230+00:00",
+    "http": 200,
+    "paginationComplete": true,
+    "items": []
+  }
+}

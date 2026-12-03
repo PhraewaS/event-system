@@ -1,0 +1,14 @@
+{
+  "reviewer": "PhraewaS",
+  "confirmedByUser": true,
+  "confirmedByDirectGitHubReply": false,
+  "source": "User reports PhraewaS confirmed availability21:45–22:30 in this chat. Latest fetched Issue reply still names the old window; no new direct reply is invented.",
+  "reschedulingCommentRef": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7379496155",
+  "reviewRef": null,
+  "windowStart": "2026-12-03T21:45:00+07:00",
+  "windowEnd": "2026-12-03T22:30:00+07:00",
+  "scope": "Same named-channel restraint and independent actual-content/hash review only. Confirm latest reply before entry.",
+  "currentProofApproved": false,
+  "checkOnlyApproved": false,
+  "activationApproved": false
+}

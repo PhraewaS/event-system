@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-12-03T14:46:13.163241+00:00",
+  "metadata": {
+    "id": "1796266800000",
+    "instance": "gather-pg",
+    "status": "SUCCESSFUL",
+    "type": "AUTOMATED",
+    "startTime": "2026-12-03T03:31:29.903Z",
+    "endTime": "2026-12-03T03:32:10.587Z",
+    "databaseVersion": "POSTGRES_17",
+    "location": "asia"
+  },
+  "restoreTested": false,
+  "backupCreated": false,
+  "scope": "Existing backup1796266800000; user accepted conservative post-backup exposure and untested restore; no restore approval."
+}
