@@ -1,0 +1,18 @@
+{
+  "observedAt": "2026-12-03T17:00:36.9466845+00:00",
+  "sqlTerminationUsed": false,
+  "claim": {
+    "claimId": "d44b792e2afe4ced84a9553ca40b3f1d",
+    "stage": "execute",
+    "windowKey": "sha256:bdaddf5efeda9fefee2cbd12d82b5a20930738b0e317b5ae8e41a7a3814b935c",
+    "pid": 45968,
+    "state": "ACTIVE"
+  },
+  "commandLine": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe\" -X utf8 output/reviews/release107-window-review-20261202/activation-tools/round.py execute",
+  "sqlRemotePort": 3307,
+  "creationDate": "2026-12-03T23:17:49.2311970+07:00",
+  "sqlRemoteAddress": "34.126.167.136",
+  "action": "STOP_EXACT_APPROVED_LOCAL_EXECUTOR_ONCE",
+  "planHash": "sha256:bb4a4912b55bb955c64548ac758df707409bd50b82a1ced57e4b87dac6d7d0bc",
+  "processId": 45968
+}

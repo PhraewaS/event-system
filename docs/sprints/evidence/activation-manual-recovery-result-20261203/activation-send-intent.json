@@ -1,0 +1,6 @@
+{
+  "observedAt": "2026-12-03T16:19:32.237921+00:00",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "outcome": "MAY_SEND_UNTIL_AUTHORITATIVELY_SETTLED",
+  "automaticPublicRestorationAllowed": false
+}

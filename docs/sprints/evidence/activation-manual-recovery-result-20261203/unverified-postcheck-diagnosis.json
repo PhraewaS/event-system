@@ -1,0 +1,91 @@
+{
+  "observedAt": "2026-12-03T16:20:39.888252+00:00",
+  "ingress": "INGRESS_TRAFFIC_INTERNAL_ONLY",
+  "latestCreatedRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "latestReadyRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "generation": "34",
+  "generationType": "str",
+  "observedGeneration": "34",
+  "reconciling": null,
+  "terminalCondition": {
+    "type": "Ready",
+    "state": "CONDITION_SUCCEEDED",
+    "lastTransitionTime": "2026-12-03T16:19:41.197235Z"
+  },
+  "traffic": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+      "percent": 100
+    }
+  ],
+  "trafficStatuses": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+      "revision": "gather-00017-6hd",
+      "percent": 100
+    }
+  ],
+  "expectedEnabledTemplateDiffPaths": [],
+  "servingContainersDiffPaths": [
+    "/0/name [missing/extra]"
+  ],
+  "servingServiceAccountMatches": true,
+  "expectedVolumes": [
+    {
+      "name": "cloudsql",
+      "cloudSqlInstance": {
+        "instances": [
+          "cpe334-omega-3:asia-southeast1:gather-pg"
+        ]
+      }
+    }
+  ],
+  "servingVolumes": [
+    {
+      "name": "cloudsql",
+      "cloudSqlInstance": {
+        "instances": [
+          "cpe334-omega-3:asia-southeast1:gather-pg"
+        ]
+      }
+    }
+  ],
+  "servingConditions": [
+    {
+      "type": "Ready",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Deploying revision succeeded in 6.03s.",
+      "lastTransitionTime": "2026-12-03T16:19:39.735402Z"
+    },
+    {
+      "type": "Active",
+      "state": "CONDITION_SUCCEEDED",
+      "lastTransitionTime": "2026-12-03T16:19:39.872215Z",
+      "severity": "INFO"
+    },
+    {
+      "type": "ResourcesAvailable",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Provisioning imported containers completed in 2.89s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+      "lastTransitionTime": "2026-12-03T16:19:37.513878Z"
+    },
+    {
+      "type": "ContainerReady",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Container image import completed.",
+      "lastTransitionTime": "2026-12-03T16:19:34.618680Z"
+    },
+    {
+      "type": "ContainerHealthy",
+      "state": "CONDITION_SUCCEEDED",
+      "message": "Containers became healthy in 1.47s.",
+      "lastTransitionTime": "2026-12-03T16:19:39.687619Z"
+    }
+  ],
+  "servingReconciling": null,
+  "operationDone": true,
+  "operationError": null,
+  "lifecycleObserved": "true",
+  "newPatch": false,
+  "processOrSessionTerminated": false
+}

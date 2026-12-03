@@ -1,0 +1,15 @@
+{
+  "state": "MANUAL_RECOVERY_VERIFIED_ENABLED",
+  "manualRecovery": true,
+  "observedAt": "2026-12-03T17:01:55.006505+00:00",
+  "ingress": "INGRESS_TRAFFIC_ALL",
+  "lifecycle": "true",
+  "operation": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/operations/86958e88-ac99-4cc0-8b23-c8a49c85ed66",
+    "done": true,
+    "phase": "restoration",
+    "attemptId": "bf303b7c389d424c8fd8b033802b1d93",
+    "observedAt": "2026-12-03T17:01:50.521151+00:00"
+  },
+  "coreAutomaticVerificationPassed": false
+}

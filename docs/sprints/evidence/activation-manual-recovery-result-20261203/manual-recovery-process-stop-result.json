@@ -1,0 +1,8 @@
+{
+  "otherProcessesStopped": false,
+  "observedAt": "2026-12-03T17:00:40.0023791+00:00",
+  "sqlTerminationUsed": false,
+  "processGone": true,
+  "processId": 45968,
+  "planHash": "sha256:bb4a4912b55bb955c64548ac758df707409bd50b82a1ced57e4b87dac6d7d0bc"
+}

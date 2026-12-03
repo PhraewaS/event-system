@@ -1,0 +1,11 @@
+{
+  "phase": "restoration",
+  "attemptId": "bf303b7c389d424c8fd8b033802b1d93",
+  "windowKey": "sha256:bdaddf5efeda9fefee2cbd12d82b5a20930738b0e317b5ae8e41a7a3814b935c",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "targetIngress": "INGRESS_TRAFFIC_ALL",
+  "state": "SETTLED",
+  "operationName": "projects/cpe334-omega-3/locations/asia-southeast1/operations/86958e88-ac99-4cc0-8b23-c8a49c85ed66",
+  "receiptForAttemptId": "bf303b7c389d424c8fd8b033802b1d93"
+}

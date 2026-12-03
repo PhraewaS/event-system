@@ -1,0 +1,20 @@
+{
+  "state": "APPROVED_CONDITIONAL_MANUAL_RECOVERY",
+  "approver": "guluJa",
+  "source": "DIRECT_USER_CHAT",
+  "actualUserText": "อนุมัติแผนใหม่และ recovery ถึง00:15",
+  "approvalRef": "codex-chat:call_e547d4b2ea1d4e2a986d669e99fdca33:user-response",
+  "observedAt": "2026-12-03T16:50:35.279331+00:00",
+  "planHash": "sha256:bb4a4912b55bb955c64548ac758df707409bd50b82a1ced57e4b87dac6d7d0bc",
+  "requiresIndependentScopeApproval": true,
+  "executorPid": 45968,
+  "executorCreationDate": "2026-12-03T23:17:49.2311970+07:00",
+  "backendPid": 841776,
+  "revision": "gather-00017-6hd",
+  "lifecycleDesired": true,
+  "originalExecutionWindowEnd": "2026-12-03T23:55:00+07:00",
+  "recoveryWindowEnd": "2026-12-04T00:15:00+07:00",
+  "newLifecyclePatchApproved": false,
+  "sqlBackendTerminationApproved": false,
+  "otherProcessOrSessionTerminationApproved": false
+}
