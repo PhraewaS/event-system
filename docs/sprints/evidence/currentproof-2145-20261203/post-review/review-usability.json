@@ -1,0 +1,8 @@
+{
+  "independentContentReviewRetained": true,
+  "postReviewReadbackCollected": true,
+  "userExecutionApproval": false,
+  "checkOnlyRun": false,
+  "activationRun": false,
+  "note": "Current proof/readback remain time-bound; no coordinator invoked and no automatic reuse after restoration or expiry."
+}

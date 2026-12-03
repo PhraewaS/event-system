@@ -1,0 +1,42 @@
+{
+  "scope": "CLOUD_RUN_SQL_ATTACHMENT_SECRET_METADATA_ONLY",
+  "readOnly": true,
+  "cloudFieldsMatch": true,
+  "releaseActivationAllowed": false,
+  "notVerified": [
+    "sql_database_name",
+    "sql_role_names_and_oids",
+    "source_commit_sha",
+    "all_writer_inventory_and_permissions",
+    "other_environment_and_secret_settings",
+    "atomic_mutation_binding"
+  ],
+  "reasons": [],
+  "observedAt": "2026-12-03T14:56:52.581Z",
+  "observed": {
+    "project": "cpe334-omega-3",
+    "projectNumber": "297614851283",
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "job": "projects/cpe334-omega-3/locations/asia-southeast1/jobs/gather-migrate",
+    "servingRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00016-wvx",
+    "revisionUid": "b953a0ea-fd71-4753-a4bf-aa6eafefac2e",
+    "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "serviceEtag": "\"CI-BxtgGEJCe5NgD/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9zZXJ2aWNlcy9nYXRoZXI\"",
+    "jobUid": "8aef3c44-f03c-4ff2-838a-4626161b6e74",
+    "jobEtag": "\"CJe0wNgGEOjevq8C/cHJvamVjdHMvY3BlMzM0LW9tZWdhLTMvbG9jYXRpb25zL2FzaWEtc291dGhlYXN0MS9qb2JzL2dhdGhlci1taWdyYXRl\"",
+    "runtime": {
+      "serviceAccount": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+      "instance": "cpe334-omega-3:asia-southeast1:gather-pg",
+      "databaseSecretVersion": "projects/cpe334-omega-3/secrets/gather-runtime-database-url-v2/versions/2"
+    },
+    "migrator": {
+      "serviceAccount": "gather-migrator-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+      "instance": "cpe334-omega-3:asia-southeast1:gather-pg",
+      "databaseSecretVersion": "projects/cpe334-omega-3/secrets/gather-migrator-database-url-v2/versions/1"
+    }
+  },
+  "durationMs": 5276,
+  "configReviewHash": "sha256:b7f5691efc42d91ff1ae8b3653918af565b0fd9cf67184077a2807b72400ba5d"
+}
