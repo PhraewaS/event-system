@@ -28,6 +28,7 @@ class TransportBoundary(unittest.TestCase):
         template={'containers':[{'image':'approved','env':[{'name':'REGISTRATION_LIFECYCLE_WRITES_ENABLED','value':'false'}]}],
                   'serviceAccount':t['runtime_service_account'],'volumes':[]}
         c.baseline_service={'uid':'uid','template':copy.deepcopy(template)};c.freeze_cursor=Mock();c.freeze_cursor.fetchone.return_value=(6,)
+        c.baseline_serving=copy.deepcopy(template)
         false={'uid':'uid','template':template,'latestReadyRevision':t['service']+'/revisions/disabled','latestCreatedRevision':t['service']+'/revisions/disabled',
                'generation':'3','observedGeneration':'3','terminalCondition':{'state':'CONDITION_SUCCEEDED'},
                'trafficStatuses':[{'revision':'disabled','percent':100}]}
@@ -86,15 +87,17 @@ class TransportBoundary(unittest.TestCase):
              'generation':'2','observedGeneration':'2','terminalCondition':{'state':'CONDITION_SUCCEEDED'},
              'trafficStatuses':[{'revision':'new','percent':100}]}
         revision={**new_template,'conditions':[{'type':'Ready','state':'CONDITION_SUCCEEDED'}]}
+        old_revision={**copy.deepcopy(template),'name':t['service']+'/revisions/old','conditions':[{'type':'Ready','state':'CONDITION_SUCCEEDED'}]}
         gets=[old,new]
         def request(url,**kwargs):
             calls.append((url,copy.deepcopy(kwargs)))
             if kwargs.get('method')=='PATCH':return {'name':t['service'].split('/services/')[0]+'/operations/activation','done':True,'response':{'name':t['service']}}
+            if url.endswith('/revisions/old'):return old_revision
             if '/revisions/' in url:return revision
             return gets.pop(0)
         c.request=request
-        result=c.activate(t,{'observed':{'serviceEtag':'etag','serviceUid':'uid'}},authorize_now=lambda:None)
-        self.assertTrue(result['verified']);self.assertEqual(len(calls),4)
+        result=c.activate(t,{'observed':{'serviceEtag':'etag','serviceUid':'uid','servingRevision':t['service']+'/revisions/old'}},authorize_now=lambda:None)
+        self.assertTrue(result['verified']);self.assertEqual(len(calls),5)
         patches=[(u,k) for u,k in calls if k.get('method')=='PATCH'];self.assertEqual(len(patches),1)
         url,kwargs=patches[0];body=kwargs['body']
         self.assertEqual(body['etag'],'etag');self.assertEqual(set(body['template']),{'containers','revision'})

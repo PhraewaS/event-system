@@ -37,6 +37,7 @@ class GoogleLiveReleaseClient:
         self.mutation_may_have_started=False
         self.freeze_cursor=None
         self.baseline_service=None
+        self.baseline_serving=None
         self.activation_operation=None
         self.activation_operation_settled=False
         self.opener=urllib.request.build_opener(NoRedirect())
@@ -374,8 +375,8 @@ class GoogleLiveReleaseClient:
                     canonical(current.get('latestCreatedRevision'))==revision and len(traffic)==1 and
                     traffic[0].get('percent')==100 and not traffic[0].get('tag') and canonical(traffic[0].get('revision'))==revision):
                     serving=self.request('https://run.googleapis.com/v2/'+revision)
-                    if (serving.get('containers')==baseline['containers'] and serving.get('serviceAccount')==baseline.get('serviceAccount') and
-                        serving.get('volumes')==baseline.get('volumes') and serving.get('reconciling') is not True and
+                    if (self.baseline_serving is not None and
+                        self.revision_configuration(serving)==self.baseline_serving and serving.get('reconciling') is not True and
                         any(c.get('type')=='Ready' and c.get('state')=='CONDITION_SUCCEEDED' for c in serving.get('conditions',[]))):
                         self.assert_write_barrier()
                         return
@@ -387,6 +388,12 @@ class GoogleLiveReleaseClient:
             try:time.sleep(2)
             except KeyboardInterrupt:continue
 
+    @staticmethod
+    def revision_configuration(revision):
+        # Compare the same REST resource representation. In particular, retain
+        # every container field, including the server-generated container name.
+        return copy.deepcopy({k:revision.get(k) for k in ('containers','volumes','serviceAccount')})
+
     def activate(self,target,observation,*,authorize_now,token_operator=None):
         if not callable(authorize_now):raise ValueError('Fresh execution authorization required.')
         if self.baseline_service is not None or self.activation_operation is not None or self.mutation_may_have_started:
@@ -396,6 +403,24 @@ class GoogleLiveReleaseClient:
         service=self.request(url)
         if service.get('etag')!=observation['observed']['serviceEtag'] or service.get('uid')!=observation['observed']['serviceUid']:
             raise ValueError('Service changed before conditional update.')
+        # The approved full-config hash already covers this immutable serving
+        # Revision. Bind its exact resource name to the reviewed observation;
+        # never use Service.template as a substitute for a Revision baseline.
+        baseline_revision=service.get('latestReadyRevision')
+        require(isinstance(baseline_revision,str) and
+                re.fullmatch(re.escape(target['service'])+r'/revisions/[a-z][a-z0-9-]*',baseline_revision) and
+                baseline_revision==observation['observed'].get('servingRevision'),
+                'Reviewed serving revision baseline missing or changed.')
+        serving=self.request('https://run.googleapis.com/v2/'+baseline_revision)
+        require(serving.get('name')==baseline_revision and serving.get('reconciling') is not True and
+                any(c.get('type')=='Ready' and c.get('state')=='CONDITION_SUCCEEDED' for c in serving.get('conditions',[])),
+                'Serving revision baseline unavailable or not ready.')
+        baseline_serving=self.revision_configuration(serving)
+        require(isinstance(baseline_serving['containers'],list) and bool(baseline_serving['containers']),
+                'Serving revision containers missing.')
+        serving_flags=[e for e in baseline_serving['containers'][0].get('env',[]) if e.get('name')=='REGISTRATION_LIFECYCLE_WRITES_ENABLED']
+        require(len(serving_flags)==1 and serving_flags[0].get('value')=='false' and 'valueSource' not in serving_flags[0],
+                'Serving revision lifecycle baseline changed.')
         containers=copy.deepcopy(service['template']['containers'])
         flags=[e for e in containers[0]['env'] if e.get('name')=='REGISTRATION_LIFECYCLE_WRITES_ENABLED']
         if len(flags)!=1 or flags[0].get('value')!='false' or 'valueSource' in flags[0]:raise ValueError('Lifecycle baseline changed.')
@@ -403,6 +428,7 @@ class GoogleLiveReleaseClient:
         body={'name':target['service'],'etag':service['etag'],'template':{'containers':containers,'revision':''},
               'traffic':[{'type':'TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST','percent':100}]}
         self.baseline_service=copy.deepcopy(service)
+        self.baseline_serving=baseline_serving
         token_binding={} if token_operator is None else {'token_operator':token_operator}
         op=self.request(url+'?updateMask=template.containers%2Ctemplate.revision%2Ctraffic',method='PATCH',body=body,pre_send=authorize_now,**token_binding)
         self.record_activation_operation(target,op)
@@ -431,7 +457,8 @@ class GoogleLiveReleaseClient:
             and len(traffic)==1 and traffic[0].get('percent')==100 and revision_name(traffic[0].get('revision'))==revision and not traffic[0].get('tag'))
         if verified:
             actual=self.request('https://run.googleapis.com/v2/'+revision)
-            verified=(actual.get('containers')==containers and actual.get('serviceAccount')==expected_template.get('serviceAccount')
-                and actual.get('volumes')==expected_template.get('volumes') and actual.get('reconciling') is not True
+            expected_serving=copy.deepcopy(self.baseline_serving)
+            next(e for e in expected_serving['containers'][0]['env'] if e.get('name')=='REGISTRATION_LIFECYCLE_WRITES_ENABLED')['value']='true'
+            verified=(self.revision_configuration(actual)==expected_serving and actual.get('reconciling') is not True
                 and any(c.get('type')=='Ready' and c.get('state')=='CONDITION_SUCCEEDED' for c in actual.get('conditions',[])))
         return {'revision':revision,'verified':verified}
