@@ -2,6 +2,8 @@
 
 ## Current product baseline - 4 December 2026
 
+PR2 documentation: the [requirement coverage/results matrix](docs/sprints/final-coverage-results.md) and [full recorded case catalog](docs/sprints/final-coverage-cases.md) bind automated evidence to actual staging source `fe01465`. Baseline #110/#111 is accepted into sprint3-staging; matrix work is tracked in [Issue #112](https://github.com/PhraewaS/event-system/issues/112) pending independent review/integration. Final assessed-version/UAT gaps remain explicit.
+
 The integrated product contains F-01-04 (Sprint 1), F-05A cancellation/reactivation and F-05B owner capacity (Sprint 2), and F-06 check-in/attendance (Sprint 3), including accepted CR-L7-01 daily quota. The [consolidated final-product baseline](docs/sprints/final-product-baseline.md) contains current SRS/feature status, FR/BR/NFR mapping, System SDS, accepted-change lineage, source-specific evidence and remaining final-delivery work. This docs proposal is tracked in [Issue #110](https://github.com/PhraewaS/event-system/issues/110) and still requires its own independent review/integration.
 
 Accepted repository main is `a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181` after reviewed release #109. [Actual main CI](https://github.com/PhraewaS/event-system/actions/runs/47270524931) passed 130 Python deployment checks, 370 application tests and 46 desktop/mobile browser cases plus build/Compose/Docker. Those are existing results for that source; this documentation PR's CI and the final assessed release's verification are separate.

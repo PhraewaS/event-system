@@ -1,0 +1,182 @@
+{
+  "review": "https://github.com/PhraewaS/event-system/pull/113#pullrequestreview-6188297036",
+  "historicalEvidenceUnchanged": true,
+  "changes": [
+    {
+      "kind": "requirement",
+      "id": "FR-03",
+      "added": [
+        "UI-024",
+        "UI-026"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "requirement",
+      "id": "FR-04",
+      "added": [
+        "UI-023",
+        "UI-025"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "requirement",
+      "id": "BR-01",
+      "added": [
+        "APP-366",
+        "UI-023",
+        "UI-025"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "requirement",
+      "id": "BR-03",
+      "added": [
+        "APP-367",
+        "APP-368"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "requirement",
+      "id": "BR-05",
+      "added": [
+        "APP-368"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "requirement",
+      "id": "BR-11",
+      "added": [
+        "APP-254",
+        "APP-255",
+        "APP-256",
+        "APP-257"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "requirement",
+      "id": "NFR-04",
+      "added": [
+        "UI-024",
+        "UI-026"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-08",
+      "added": [
+        "UI-023",
+        "UI-025"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-12-06",
+      "added": [
+        "APP-251",
+        "APP-252",
+        "APP-253"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-12-07",
+      "added": [
+        "UI-023",
+        "UI-024",
+        "UI-025",
+        "UI-026"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-12-08",
+      "added": [
+        "APP-249",
+        "APP-250"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-L7-Q04",
+      "added": [
+        "APP-357",
+        "APP-358"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-L7-Q07",
+      "added": [
+        "APP-359"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-L7-Q12",
+      "added": [
+        "APP-254",
+        "APP-255",
+        "APP-256",
+        "APP-257"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-VER-02",
+      "added": [
+        "UI-023",
+        "UI-025"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "AC-VER-03",
+      "added": [
+        "UI-024",
+        "UI-026"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "S2-A-04",
+      "added": [
+        "APP-368"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "S2-B-01",
+      "added": [
+        "APP-366"
+      ],
+      "removed": []
+    },
+    {
+      "kind": "AC",
+      "id": "S2-B-05",
+      "added": [
+        "APP-367"
+      ],
+      "removed": []
+    }
+  ],
+  "requirementCaseReferences": 725,
+  "acceptanceCaseReferences": 416
+}
