@@ -1,5 +1,7 @@
 # F-06 — Organizer check-in and attendance reporting
 
+> **Current-status overlay (4 December 2026):** [Final product baseline](../sprints/final-product-baseline.md) records completed #102/#103 review/integration and selected cloud acceptance in #9. This contract's sprint2-staging wording describes its original integration; new final work uses protected sprint3-staging. F06-AC01-07/STS and the explicit limits on pre-implementation independent approval are unchanged; final submission remains pending.
+
 1 December 2026 · FR-07; BR-08/09/10; NFR-01–05 · Issue [#9](https://github.com/PhraewaS/event-system/issues/9)
 
 Developer: `guluJa`. Requested independent reviewer: `PhraewaS`. Contract versioned before implementation; implementation review/integration and deployment acceptance remain separate. The existing protected `sprint2-staging` remains the integration branch for the Deliverable 2 candidate, including this explicitly Sprint 3 work. No new unprotected integration branch is introduced.
