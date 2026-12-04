@@ -1,0 +1,44 @@
+{
+  "kind": "historical-pr-ci-evidence",
+  "repository": "PhraewaS/event-system",
+  "pullRequest": 111,
+  "runId": 47280488340,
+  "runUrl": "https://github.com/PhraewaS/event-system/actions/runs/47280488340",
+  "headSha": "c753885a088b4f205a4bee612a7e4a3f05e65318",
+  "baseSha": "a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181",
+  "testedMergeCandidateSha": "52ab64591536d3bf37a179e8414220a116d41a14",
+  "testedMergeCandidateSource": "Record source and submitted commit: Source evidence recorded; commit 52ab64591536d3bf37a179e8414220a116d41a14.",
+  "workflow": "CI & Docker Build",
+  "event": "pull_request",
+  "status": "completed",
+  "conclusion": "success",
+  "completedAtUtc": "2026-12-04T06:23:01Z",
+  "checks": [
+    {"name": "test-and-docker", "conclusion": "success", "jobId": 144864615475},
+    {"name": "build-and-test", "conclusion": "success", "jobId": 144865840055}
+  ],
+  "actualOutputExcerpts": [
+    "Ran 6 tests in 0.012s",
+    "Ran 7 tests in 0.296s",
+    "Ran 14 tests in 0.027s",
+    "Ran 91 tests in 2.083s",
+    "Ran 12 tests in 0.014s",
+    "Test Files 26 passed (26)",
+    "Tests 370 passed (370)",
+    "46 passed (51.3s)"
+  ],
+  "pythonDeploymentTestCount": 130,
+  "applicationTestCount": 370,
+  "browserCaseCount": 46,
+  "verificationCommands": [
+    "gh run view 47280488340 --repo PhraewaS/event-system --log",
+    "gh api repos/PhraewaS/event-system/actions/runs/47280488340",
+    "gh api repos/PhraewaS/event-system/actions/runs/47280488340/jobs"
+  ],
+  "limits": [
+    "Results bind to the initial submitted head and tested merge candidate only",
+    "Any later documentation revision requires its own CI",
+    "Not independent UAT, staging/main integration or deployment acceptance",
+    "Selected plain-text excerpts do not replace the linked full workflow output"
+  ]
+}

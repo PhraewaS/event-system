@@ -1,5 +1,7 @@
 # Sprint 3 — Attendance increment
 
+> **Current status (4 December 2026):** [Final product baseline](final-product-baseline.md) records reviewed F-06 integration/release #102/#103 and selected GCP acceptance in [Issue #9](https://github.com/PhraewaS/event-system/issues/9), plus later F-05 acceptance and deployment-version distinctions. #9 remains open for final evidence/submission; it is not unimplemented. New final work targets sprint3-staging. The dated 1 December plan/status below is historical; its pending review and lifecycle=false statements must not be read as today's configuration.
+
 Status date: 1 December 2026. Feature: F-06; Issue [#9](https://github.com/PhraewaS/event-system/issues/9). Developer: `guluJa`; independent review requested from `PhraewaS`.
 
 This increment implements the remaining Theme 3 check-in and attendance-report workflows together. It is integrated through protected `sprint2-staging` for the Deliverable 2 candidate; the feature remains explicitly Sprint 3. This record does not backdate completion to the 29 November checkpoint.
