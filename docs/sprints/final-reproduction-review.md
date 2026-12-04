@@ -27,9 +27,14 @@ From repository root, Python3.9+ and Git:
 
 ```sh
 python docs/sprints/evidence/final-reproduction/check_reproduction.py
+node docs/sprints/evidence/final-reproduction/check_guide_examples.mjs
 ```
 
 Checks compact step results/limits, exact original runtime/lockfile/test/config hashes against Git3bc030a and current checkout, local guide/reference existence,23-requirement source alignment and documentation-only diff. It does not run the application or product suites, restart anything or access external/cloud systems. Source hashes/results are derivative evidence, not signed attestations. Private .env, database files and session receipts are excluded from Git; do not upload them.
+
+The Node check executes the exact `.env` here-string from the guide with synthetic in-memory file APIs, validates all eight separate entries and isolated database URLs, and rejects a literal-backslash separator. It writes no real files and reads no private configuration. The source audit also recomputes both case identity fingerprints from the accepted 370 application/46 browser catalog instead of accepting recorded matching flags alone. On Windows, use `py` in place of `python` if only the Python launcher is installed.
+
+Author re-review on 4 December2026 independently re-read all 18 retained original log files and matched their recorded SHA256 receipts; extracted 370 unique application identities and 46 unique browser/project identities from the original verbose log/Playwright report and matched both recorded fingerprints. In-memory negative controls changing each recorded fingerprint were rejected by the revised auditor (2/2). All eight PowerShell blocks parsed without syntax errors; the exact environment example emitted eight valid entries without writing real configuration. No local product suites, database, Docker operation or deployment were repeated for this documentation-tool revision. Original tested product commit, runtime outcomes, failures and container limits remain unchanged. Revised-head hosted CI is recorded separately in PR #115 and Issue #114 after completion.
 
 For fresh manual repetition use the guide's exact setup/test commands on an unused local cluster/project, record the full approved docs head, runtime input source and tool versions, capture actual outcomes (including failure/skip), and retain original private-local logs safely. Original staging CI47332674045/3bc030a is historical input evidence; this PR's CI must identify its own submitted head/test-merge. Hosted Docker build/tests do not complete local stalled container commands or final GCP/UAT evidence.
 

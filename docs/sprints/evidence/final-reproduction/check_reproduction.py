@@ -53,6 +53,17 @@ require(d["application"]["passed"] == 370 and d["application"]["files"] == 26 an
 require(d["application"]["sourceCaseSetMatchesAcceptedCatalog"], "Unbound application cases")
 require(d["browser"]["executions"] == 46 and d["browser"]["attemptsPerCase"] == 1 and d["browser"]["sourceCaseProjectSetMatchesAcceptedCatalog"], "Browser cases")
 require(all(d["browser"]["stats"][k] == v for k, v in dict(expected=46, skipped=0, unexpected=0, flaky=0).items()), "Browser failure/skip/retry")
+catalog = json.loads(text(ROOT / "docs/sprints/evidence/final-coverage/staging-results.json"))
+for section, cases, fields in [
+    ("application", "applicationCases", ("file", "title")),
+    ("browser", "browserCases", ("file", "title", "project")),
+]:
+    identities = [tuple(case[field] for field in fields) for case in catalog[cases]]
+    require(len(identities) == len(set(identities)), "Duplicate accepted case identity")
+    expected = digest(json.dumps(sorted(identities), ensure_ascii=False))
+    require(d[section]["fullCaseIdentitySha256"] == expected, "Case identity fingerprint differs: " + section)
+require(d["sourceFileSha256"] == catalog["sourceFileSha256"], "Execution input inventory differs from accepted catalog")
+require(text(ROOT / "docs/sprints/evidence/final-coverage/staging-results.json") == git("show", BASE + ":docs/sprints/evidence/final-coverage/staging-results.json"), "Accepted case catalog altered")
 require(d["hostCapture"]["domainDigest"] == d["hostPersistence"]["domainDigest"], "Host persistence digest differs")
 require(d["hostCapture"]["counts"] == d["hostPersistence"]["counts"] == dict(users=4, events=4, registrations=1, schema_migrations=4), "Host counts")
 require(d["actualRestart"]["oldPid"] != d["actualRestart"]["newPid"], "No actual process replacement recorded")
@@ -93,6 +104,7 @@ for path in [guide, review, ROOT / "README.md", ROOT / "docs/sprints/final-produ
 subprocess.run(["git", "diff", BASE, "--check"], cwd=ROOT, check=True)
 print(json.dumps(dict(result="PASS", testedProductCommit=BASE, criteria=6, steps=12,
                      executionInputHashes=113, applicationPassed=370, browserPassed=46,
+                     caseIdentityFingerprintsVerified=2,
                      localReferences=references, hostInstallRepeatRestart="PASS",
                      containerAuthenticatedRepeatRestart="NOT_VERIFIED",
                      historicalMatrixPreserved=True, finalAssessedVersionAcceptance="INCOMPLETE"), indent=2))
