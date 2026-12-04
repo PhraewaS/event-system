@@ -170,6 +170,10 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "S2-A-12"
       ]
     },
     {
@@ -182,6 +186,10 @@
       "requirements": [
         "FR-01",
         "NFR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-02",
+        "S2-A-12"
       ]
     },
     {
@@ -194,6 +202,11 @@
       "requirements": [
         "FR-01",
         "BR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-03",
+        "AC-12-02",
+        "S2-A-12"
       ]
     },
     {
@@ -206,6 +219,12 @@
       "requirements": [
         "FR-02",
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-03",
+        "AC-04",
+        "AC-12-04",
+        "S2-A-12"
       ]
     },
     {
@@ -217,6 +236,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-04",
+        "AC-12-04",
+        "S2-A-12"
       ]
     },
     {
@@ -228,6 +252,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -239,6 +268,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -250,6 +284,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -261,6 +300,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -272,6 +316,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -283,6 +332,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-12-04",
+        "S2-A-12"
       ]
     },
     {
@@ -296,6 +350,11 @@
         "FR-02",
         "FR-03",
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-04",
+        "AC-PUB-01",
+        "S2-A-12"
       ]
     },
     {
@@ -308,6 +367,12 @@
       "requirements": [
         "FR-02",
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-04",
+        "AC-05",
+        "AC-12-04",
+        "S2-A-12"
       ]
     },
     {
@@ -321,6 +386,11 @@
         "FR-02",
         "BR-01",
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-12-04",
+        "S2-A-12"
       ]
     },
     {
@@ -333,6 +403,11 @@
       "requirements": [
         "FR-04",
         "NFR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-06",
+        "AC-12-05",
+        "S2-A-12"
       ]
     },
     {
@@ -345,6 +420,11 @@
       "requirements": [
         "FR-04",
         "BR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-07",
+        "AC-12-05",
+        "S2-A-12"
       ]
     },
     {
@@ -357,6 +437,12 @@
       "requirements": [
         "FR-04",
         "BR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-08",
+        "AC-12-05",
+        "AC-VER-02",
+        "S2-A-12"
       ]
     },
     {
@@ -369,6 +455,11 @@
       "requirements": [
         "FR-04",
         "BR-10"
+      ],
+      "acceptanceCriteria": [
+        "AC-09",
+        "AC-12-05",
+        "S2-A-12"
       ]
     },
     {
@@ -383,6 +474,12 @@
         "BR-04",
         "BR-10",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-03",
+        "AC-09",
+        "AC-12-05",
+        "S2-A-12"
       ]
     },
     {
@@ -395,6 +492,11 @@
       "requirements": [
         "FR-04",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-07",
+        "AC-12-05",
+        "S2-A-12"
       ]
     },
     {
@@ -409,6 +511,12 @@
         "BR-01",
         "BR-03",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-07",
+        "AC-12-05",
+        "AC-VER-02",
+        "S2-A-12"
       ]
     },
     {
@@ -422,6 +530,12 @@
         "FR-04",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-09",
+        "AC-12-05",
+        "AC-VER-03",
+        "S2-A-12"
       ]
     },
     {
@@ -433,6 +547,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-10",
+        "AC-12-02",
+        "S2-A-12"
       ]
     },
     {
@@ -444,6 +563,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-11",
+        "AC-FOUND-01",
+        "S2-A-12"
       ]
     },
     {
@@ -458,6 +582,11 @@
         "BR-04",
         "BR-10",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-10",
+        "AC-12-02",
+        "S2-A-12"
       ]
     },
     {
@@ -472,6 +601,11 @@
         "BR-10",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-10",
+        "AC-VER-03",
+        "S2-A-12"
       ]
     },
     {
@@ -486,6 +620,11 @@
         "BR-10",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-10",
+        "AC-VER-03",
+        "S2-A-12"
       ]
     },
     {
@@ -499,6 +638,10 @@
         "FR-05",
         "BR-10",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-10",
+        "S2-A-12"
       ]
     },
     {
@@ -512,6 +655,9 @@
         "FR-06",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-02"
       ]
     },
     {
@@ -526,6 +672,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-01"
       ]
     },
     {
@@ -540,6 +689,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-03"
       ]
     },
     {
@@ -554,6 +706,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-04"
       ]
     },
     {
@@ -568,6 +723,9 @@
         "BR-03",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-05"
       ]
     },
     {
@@ -583,6 +741,9 @@
         "BR-07",
         "BR-10",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-06"
       ]
     },
     {
@@ -597,6 +758,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-07"
       ]
     },
     {
@@ -611,6 +775,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-07"
       ]
     },
     {
@@ -625,6 +792,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-07"
       ]
     },
     {
@@ -639,6 +809,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-07"
       ]
     },
     {
@@ -653,6 +826,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-07"
       ]
     },
     {
@@ -667,6 +843,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-07"
       ]
     },
     {
@@ -681,6 +860,9 @@
         "BR-01",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-07"
       ]
     },
     {
@@ -695,6 +877,9 @@
         "BR-03",
         "BR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-05"
       ]
     },
     {
@@ -711,6 +896,10 @@
         "NFR-01",
         "NFR-02",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-05",
+        "S2-B-09"
       ]
     },
     {
@@ -722,7 +911,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -733,7 +923,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -744,7 +935,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -755,7 +947,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -766,7 +959,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -777,7 +971,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -788,7 +983,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -799,7 +995,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -810,7 +1007,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -821,7 +1019,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -832,7 +1031,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -843,7 +1043,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -854,7 +1055,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -865,7 +1067,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -876,7 +1079,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -887,7 +1091,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -898,7 +1103,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -909,7 +1115,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -920,7 +1127,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -931,7 +1139,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -942,7 +1151,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -953,7 +1163,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -964,7 +1175,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -975,7 +1187,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -986,7 +1199,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -997,7 +1211,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1008,7 +1223,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1019,7 +1235,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1030,7 +1247,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1041,7 +1259,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1052,7 +1271,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1063,7 +1283,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1074,7 +1295,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1085,7 +1307,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1096,7 +1319,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1107,7 +1331,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1118,7 +1343,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1129,7 +1355,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1140,7 +1367,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1151,7 +1379,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1162,7 +1391,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1173,7 +1403,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1184,7 +1415,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1195,7 +1427,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1206,7 +1439,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1217,7 +1451,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1228,7 +1463,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1239,7 +1475,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1250,7 +1487,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1261,7 +1499,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1272,7 +1511,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1283,7 +1523,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1294,7 +1535,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1305,7 +1547,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1316,7 +1559,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1327,7 +1571,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1338,7 +1583,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1349,7 +1595,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1360,7 +1607,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1371,7 +1619,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1382,7 +1631,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1393,7 +1643,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1404,7 +1655,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1415,7 +1667,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1426,7 +1679,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1437,7 +1691,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1448,7 +1703,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1459,7 +1715,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-config-readback.test.ts",
@@ -1470,7 +1727,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement-db.test.ts",
@@ -1481,7 +1739,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement-db.test.ts",
@@ -1492,7 +1751,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement-db.test.ts",
@@ -1503,7 +1763,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement-db.test.ts",
@@ -1514,7 +1775,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement-db.test.ts",
@@ -1525,7 +1787,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement-db.test.ts",
@@ -1536,7 +1799,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/registration-lifecycle.test.ts",
@@ -1550,7 +1814,8 @@
         "FR-06",
         "BR-05",
         "NFR-02"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/registration-lifecycle.test.ts",
@@ -1565,6 +1830,9 @@
         "BR-05",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-02"
       ]
     },
     {
@@ -1579,6 +1847,9 @@
         "FR-06",
         "BR-05",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-03"
       ]
     },
     {
@@ -1594,6 +1865,9 @@
         "BR-03",
         "BR-05",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-04"
       ]
     },
     {
@@ -1609,6 +1883,9 @@
         "BR-02",
         "BR-06",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-05"
       ]
     },
     {
@@ -1625,6 +1902,10 @@
         "BR-03",
         "BR-06",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q05",
+        "S2-A-06"
       ]
     },
     {
@@ -1640,6 +1921,13 @@
         "BR-06",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q02",
+        "AC-L7-Q03",
+        "AC-L7-Q09",
+        "AC-L7-Q10",
+        "S2-A-07"
       ]
     },
     {
@@ -1657,6 +1945,9 @@
         "BR-10",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-08"
       ]
     },
     {
@@ -1673,6 +1964,10 @@
         "BR-06",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q08",
+        "S2-A-09"
       ]
     },
     {
@@ -1688,6 +1983,9 @@
         "BR-03",
         "BR-05",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-04"
       ]
     },
     {
@@ -1706,6 +2004,9 @@
         "BR-11",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-11"
       ]
     },
     {
@@ -1719,6 +2020,12 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q01",
+        "AC-L7-Q02",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1732,6 +2039,12 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q03",
+        "AC-L7-Q04",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1745,6 +2058,11 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q05",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1758,6 +2076,11 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q06",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1771,6 +2094,12 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q02",
+        "AC-L7-Q07",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1784,6 +2113,11 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q08",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1797,6 +2131,12 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q05",
+        "AC-L7-Q08",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1810,6 +2150,11 @@
         "FR-04",
         "BR-11",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q09",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1824,6 +2169,11 @@
         "BR-11",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q07",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1838,6 +2188,11 @@
         "BR-11",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q10",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -1849,7 +2204,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1860,7 +2216,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1871,7 +2228,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1882,7 +2240,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1893,7 +2252,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1904,7 +2264,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1915,7 +2276,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1926,7 +2288,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1937,7 +2300,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1948,7 +2312,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1959,7 +2324,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1970,7 +2336,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1981,7 +2348,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -1992,7 +2360,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2003,7 +2372,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2014,7 +2384,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2025,7 +2396,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2036,7 +2408,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2047,7 +2420,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2058,7 +2432,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2069,7 +2444,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2080,7 +2456,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2091,7 +2468,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2102,7 +2480,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2113,7 +2492,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/credential-retirement.test.ts",
@@ -2124,7 +2504,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2135,7 +2516,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2146,7 +2528,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2157,7 +2540,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2168,7 +2552,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2179,7 +2564,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2190,7 +2576,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2201,7 +2588,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2212,7 +2600,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2223,7 +2612,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2234,7 +2624,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2245,7 +2636,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2256,7 +2648,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2267,7 +2660,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2278,7 +2672,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2289,7 +2684,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2300,7 +2696,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2311,7 +2708,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2322,7 +2720,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2333,7 +2732,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2344,7 +2744,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2355,7 +2756,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2366,7 +2768,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2377,7 +2780,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2388,7 +2792,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2399,7 +2804,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2410,7 +2816,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2421,7 +2828,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2432,7 +2840,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2443,7 +2852,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2454,7 +2864,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2465,7 +2876,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2476,7 +2888,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2487,7 +2900,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2498,7 +2912,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2509,7 +2924,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2520,7 +2936,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2531,7 +2948,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2542,7 +2960,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2553,7 +2972,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2564,7 +2984,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2575,7 +2996,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2586,7 +3008,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2597,7 +3020,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2608,7 +3032,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2619,7 +3044,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2630,7 +3056,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2641,7 +3068,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2652,7 +3080,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2663,7 +3092,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2674,7 +3104,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2685,7 +3116,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-readback.test.ts",
@@ -2696,7 +3128,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/attendance.test.ts",
@@ -2710,6 +3143,10 @@
         "BR-08",
         "NFR-01",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC01",
+        "F06-AC02"
       ]
     },
     {
@@ -2724,6 +3161,9 @@
         "FR-07",
         "BR-09",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC05"
       ]
     },
     {
@@ -2737,6 +3177,9 @@
         "FR-07",
         "BR-08",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC03"
       ]
     },
     {
@@ -2750,6 +3193,9 @@
         "FR-07",
         "BR-08",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC03"
       ]
     },
     {
@@ -2763,6 +3209,9 @@
         "FR-07",
         "BR-08",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC03"
       ]
     },
     {
@@ -2776,6 +3225,9 @@
         "FR-07",
         "BR-08",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC03"
       ]
     },
     {
@@ -2792,6 +3244,9 @@
         "BR-09",
         "BR-10",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC04"
       ]
     },
     {
@@ -2807,6 +3262,9 @@
         "BR-10",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC04"
       ]
     },
     {
@@ -2821,6 +3279,9 @@
         "FR-07",
         "BR-09",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC05"
       ]
     },
     {
@@ -2833,6 +3294,9 @@
       "requirements": [
         "FR-07",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC06"
       ]
     },
     {
@@ -2846,6 +3310,10 @@
         "FR-01",
         "BR-04",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-03",
+        "S2-A-12"
       ]
     },
     {
@@ -2859,6 +3327,11 @@
         "FR-01",
         "BR-04",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-03",
+        "S2-A-12"
       ]
     },
     {
@@ -2872,6 +3345,10 @@
         "FR-01",
         "BR-04",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-03",
+        "S2-A-12"
       ]
     },
     {
@@ -2885,6 +3362,11 @@
         "FR-01",
         "BR-04",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-02",
+        "AC-03",
+        "S2-A-12"
       ]
     },
     {
@@ -2899,6 +3381,11 @@
         "BR-04",
         "NFR-02",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-03",
+        "S2-A-12"
       ]
     },
     {
@@ -2913,6 +3400,11 @@
         "BR-04",
         "NFR-01",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-02",
+        "AC-03",
+        "S2-A-12"
       ]
     },
     {
@@ -2927,6 +3419,9 @@
         "BR-02",
         "NFR-01",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-01"
       ]
     },
     {
@@ -2941,6 +3436,9 @@
         "BR-02",
         "NFR-01",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-01"
       ]
     },
     {
@@ -2956,6 +3454,10 @@
         "BR-06",
         "NFR-01",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-01",
+        "S2-A-11"
       ]
     },
     {
@@ -2967,6 +3469,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -2978,6 +3483,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -2989,6 +3497,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3000,6 +3511,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3011,6 +3525,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3022,6 +3539,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3033,6 +3553,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3044,6 +3567,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3055,6 +3581,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3066,6 +3595,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3077,6 +3609,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3088,6 +3623,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-01"
       ]
     },
     {
@@ -3099,6 +3637,10 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-08",
+        "S2-A-12"
       ]
     },
     {
@@ -3110,6 +3652,10 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-08",
+        "S2-A-12"
       ]
     },
     {
@@ -3121,6 +3667,10 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-06",
+        "S2-A-12"
       ]
     },
     {
@@ -3132,6 +3682,10 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-06",
+        "S2-A-12"
       ]
     },
     {
@@ -3144,6 +3698,10 @@
       "requirements": [
         "FR-01",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-06",
+        "S2-A-12"
       ]
     },
     {
@@ -3154,7 +3712,12 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
-        "FR-01"
+        "FR-01",
+        "BR-11"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q12",
+        "S2-A-12"
       ]
     },
     {
@@ -3165,7 +3728,12 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
-        "FR-01"
+        "FR-01",
+        "BR-11"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q12",
+        "S2-A-12"
       ]
     },
     {
@@ -3176,7 +3744,12 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
-        "FR-01"
+        "FR-01",
+        "BR-11"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q12",
+        "S2-A-12"
       ]
     },
     {
@@ -3187,7 +3760,12 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
-        "FR-01"
+        "FR-01",
+        "BR-11"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q12",
+        "S2-A-12"
       ]
     },
     {
@@ -3199,7 +3777,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3210,7 +3789,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3221,7 +3801,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3232,7 +3813,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3243,7 +3825,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3254,7 +3837,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3265,7 +3849,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3276,7 +3861,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3287,7 +3873,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3298,7 +3885,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3309,7 +3897,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3320,7 +3909,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3331,7 +3921,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3342,7 +3933,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3353,7 +3945,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3364,7 +3957,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3375,7 +3969,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3386,7 +3981,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3397,7 +3993,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3408,7 +4005,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3419,7 +4017,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3430,7 +4029,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3441,7 +4041,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3452,7 +4053,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3463,7 +4065,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3474,7 +4077,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3485,7 +4089,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3496,7 +4101,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3507,7 +4113,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3518,7 +4125,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3529,7 +4137,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3540,7 +4149,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3551,7 +4161,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3562,7 +4173,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3573,7 +4185,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3584,7 +4197,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3595,7 +4209,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3606,7 +4221,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3617,7 +4233,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3628,7 +4245,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3639,7 +4257,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3650,7 +4269,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3661,7 +4281,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3672,7 +4293,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3683,7 +4305,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3694,7 +4317,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3705,7 +4329,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3716,7 +4341,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3727,7 +4353,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3738,7 +4365,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3749,7 +4377,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3760,7 +4389,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3771,7 +4401,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3782,7 +4413,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3793,7 +4425,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3804,7 +4437,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3815,7 +4449,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3826,7 +4461,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/execution-reference-review100.test.ts",
@@ -3837,7 +4473,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/security.test.ts",
@@ -3849,6 +4486,9 @@
       "requirements": [
         "FR-01",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-12"
       ]
     },
     {
@@ -3861,6 +4501,10 @@
       "requirements": [
         "FR-01",
         "NFR-02"
+      ],
+      "acceptanceCriteria": [
+        "AC-02",
+        "S2-A-12"
       ]
     },
     {
@@ -3874,6 +4518,10 @@
         "FR-01",
         "NFR-02",
         "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-03",
+        "S2-A-12"
       ]
     },
     {
@@ -3887,6 +4535,9 @@
         "FR-07",
         "NFR-01",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC06"
       ]
     },
     {
@@ -3898,7 +4549,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3909,7 +4561,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3920,7 +4573,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3931,7 +4585,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3942,7 +4597,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3953,7 +4609,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3964,7 +4621,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3975,7 +4633,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3986,7 +4645,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -3997,7 +4657,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4008,7 +4669,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4019,7 +4681,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4030,7 +4693,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4041,7 +4705,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4052,7 +4717,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4063,7 +4729,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4074,7 +4741,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4085,7 +4753,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4096,7 +4765,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4107,7 +4777,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4118,7 +4789,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4129,7 +4801,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4140,7 +4813,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4151,7 +4825,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/release-gate-v2-readback.test.ts",
@@ -4162,7 +4837,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/cloud-run.test.ts",
@@ -4173,6 +4849,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-03"
       ]
     },
     {
@@ -4184,6 +4863,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-03"
       ]
     },
     {
@@ -4195,6 +4877,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-03"
       ]
     },
     {
@@ -4206,6 +4891,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-03"
       ]
     },
     {
@@ -4218,6 +4906,9 @@
       "requirements": [
         "FR-06",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-01"
       ]
     },
     {
@@ -4230,6 +4921,9 @@
       "requirements": [
         "FR-06",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-01"
       ]
     },
     {
@@ -4241,7 +4935,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/live-release-readback.test.ts",
@@ -4252,7 +4947,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/live-release-readback.test.ts",
@@ -4263,7 +4959,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/live-release-readback.test.ts",
@@ -4274,7 +4971,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/live-release-readback.test.ts",
@@ -4285,7 +4983,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     },
     {
       "file": "tests/daily-quota-unit.test.ts",
@@ -4296,6 +4995,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "BR-11"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q04",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4307,6 +5011,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "BR-11"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q04",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4318,6 +5027,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "BR-11"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q07",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4329,6 +5043,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-FOUND-03"
       ]
     },
     {
@@ -4341,6 +5058,10 @@
       "requirements": [
         "NFR-01",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "AC-11",
+        "AC-FOUND-01"
       ]
     },
     {
@@ -4352,6 +5073,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-07"
       ]
     },
     {
@@ -4363,6 +5087,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-07"
       ]
     },
     {
@@ -4374,6 +5101,9 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-07"
       ]
     },
     {
@@ -4386,6 +5116,9 @@
       "requirements": [
         "BR-01",
         "BR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-07"
       ]
     },
     {
@@ -4397,7 +5130,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-06",
+        "BR-01",
         "BR-07"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-01"
       ]
     },
     {
@@ -4409,7 +5146,11 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "FR-06",
+        "BR-03",
         "BR-07"
+      ],
+      "acceptanceCriteria": [
+        "S2-B-05"
       ]
     },
     {
@@ -4420,7 +5161,12 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
-        "FR-06"
+        "FR-06",
+        "BR-03",
+        "BR-05"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-04"
       ]
     },
     {
@@ -4433,6 +5179,9 @@
       "requirements": [
         "FR-06",
         "NFR-05"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-01"
       ]
     },
     {
@@ -4444,7 +5193,8 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-05"
-      ]
+      ],
+      "acceptanceCriteria": []
     }
   ],
   "browserCases": [
@@ -4465,6 +5215,12 @@
         "BR-09",
         "NFR-01",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC01",
+        "F06-AC05",
+        "F06-AC07",
+        "S2-A-12"
       ]
     },
     {
@@ -4483,6 +5239,12 @@
         "BR-08",
         "BR-10",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC03",
+        "F06-AC04",
+        "F06-AC07",
+        "S2-A-12"
       ]
     },
     {
@@ -4502,6 +5264,12 @@
         "BR-09",
         "NFR-01",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC01",
+        "F06-AC05",
+        "F06-AC07",
+        "S2-A-12"
       ]
     },
     {
@@ -4520,6 +5288,12 @@
         "BR-08",
         "BR-10",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "F06-AC03",
+        "F06-AC04",
+        "F06-AC07",
+        "S2-A-12"
       ]
     },
     {
@@ -4535,6 +5309,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q01",
+        "AC-L7-Q11",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4550,6 +5331,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q11",
+        "AC-L7-Q12",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4565,6 +5353,11 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4580,6 +5373,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q04",
+        "AC-L7-Q11",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4595,6 +5395,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q11",
+        "AC-L7-Q12",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4610,6 +5417,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q11",
+        "AC-L7-Q12",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4625,6 +5439,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q01",
+        "AC-L7-Q11",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4640,6 +5461,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q11",
+        "AC-L7-Q12",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4655,6 +5483,11 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4670,6 +5503,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q04",
+        "AC-L7-Q11",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4685,6 +5525,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q11",
+        "AC-L7-Q12",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4700,6 +5547,13 @@
       "requirements": [
         "BR-11",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q11",
+        "AC-L7-Q12",
+        "AC-L7-Q13",
+        "S2-A-07",
+        "S2-A-12"
       ]
     },
     {
@@ -4717,6 +5571,10 @@
         "FR-06",
         "BR-07",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-12",
+        "S2-B-08"
       ]
     },
     {
@@ -4733,6 +5591,9 @@
         "FR-06",
         "BR-07",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-12"
       ]
     },
     {
@@ -4749,6 +5610,9 @@
         "FR-06",
         "BR-07",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-12"
       ]
     },
     {
@@ -4766,6 +5630,10 @@
         "FR-06",
         "BR-07",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-12",
+        "S2-B-08"
       ]
     },
     {
@@ -4782,6 +5650,9 @@
         "FR-06",
         "BR-07",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-12"
       ]
     },
     {
@@ -4798,6 +5669,9 @@
         "FR-06",
         "BR-07",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-12"
       ]
     },
     {
@@ -4811,7 +5685,15 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
+        "FR-04",
+        "BR-01",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-08",
+        "AC-12-07",
+        "AC-VER-02",
+        "S2-A-12"
       ]
     },
     {
@@ -4825,7 +5707,14 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
-        "NFR-03"
+        "FR-03",
+        "NFR-03",
+        "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-07",
+        "AC-VER-03",
+        "S2-A-12"
       ]
     },
     {
@@ -4839,7 +5728,15 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
+        "FR-04",
+        "BR-01",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-08",
+        "AC-12-07",
+        "AC-VER-02",
+        "S2-A-12"
       ]
     },
     {
@@ -4853,7 +5750,14 @@
       "expectedBasis": "Assertions in immutable tested source; executable full title states the scenario/outcome. PASS means assertions held, not a measured latency or final acceptance.",
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
-        "NFR-03"
+        "FR-03",
+        "NFR-03",
+        "NFR-04"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-07",
+        "AC-VER-03",
+        "S2-A-12"
       ]
     },
     {
@@ -4872,6 +5776,10 @@
         "BR-05",
         "BR-06",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -4888,6 +5796,10 @@
         "FR-06",
         "BR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -4904,6 +5816,10 @@
         "FR-06",
         "BR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -4920,6 +5836,10 @@
         "FR-06",
         "BR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -4938,6 +5858,10 @@
         "BR-05",
         "BR-06",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -4954,6 +5878,10 @@
         "FR-06",
         "BR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -4970,6 +5898,10 @@
         "FR-06",
         "BR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -4986,6 +5918,10 @@
         "FR-06",
         "BR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "S2-A-10",
+        "S2-A-12"
       ]
     },
     {
@@ -5001,6 +5937,11 @@
       "requirements": [
         "FR-02",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5015,6 +5956,10 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5031,6 +5976,17 @@
         "FR-02",
         "FR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-06",
+        "AC-12-01",
+        "AC-12-03",
+        "AC-12-04",
+        "AC-12-05",
+        "AC-12-07",
+        "AC-12-08",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5047,6 +6003,14 @@
         "FR-01",
         "BR-04",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-01",
+        "AC-12-02",
+        "AC-12-07",
+        "AC-12-08",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5063,6 +6027,14 @@
         "FR-02",
         "FR-03",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-12-03",
+        "AC-12-04",
+        "AC-12-07",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5077,6 +6049,12 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-06",
+        "AC-12-07",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5092,6 +6070,11 @@
       "requirements": [
         "FR-02",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5106,6 +6089,10 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5122,6 +6109,17 @@
         "FR-02",
         "FR-05",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-06",
+        "AC-12-01",
+        "AC-12-03",
+        "AC-12-04",
+        "AC-12-05",
+        "AC-12-07",
+        "AC-12-08",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5138,6 +6136,14 @@
         "FR-01",
         "BR-04",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-01",
+        "AC-12-02",
+        "AC-12-07",
+        "AC-12-08",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5154,6 +6160,14 @@
         "FR-02",
         "FR-03",
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-05",
+        "AC-12-03",
+        "AC-12-04",
+        "AC-12-07",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     },
     {
@@ -5168,6 +6182,12 @@
       "actual": "CI reports passed; no failure/skip for this recorded case.",
       "requirements": [
         "NFR-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-12-06",
+        "AC-12-07",
+        "AC-L7-Q13",
+        "S2-A-12"
       ]
     }
   ],
@@ -5277,6 +6297,8 @@
         "APP-129",
         "UI-017",
         "UI-020",
+        "UI-024",
+        "UI-026",
         "UI-039",
         "UI-045"
       ],
@@ -5339,7 +6361,9 @@
         "APP-136",
         "APP-137",
         "APP-138",
-        "APP-139"
+        "APP-139",
+        "UI-023",
+        "UI-025"
       ],
       "automatedResult": "PASS_FOR_LISTED_CASES",
       "finalAssessment": "INCOMPLETE",
@@ -5557,7 +6581,10 @@
         "APP-039",
         "APP-040",
         "APP-041",
-        "APP-365"
+        "APP-365",
+        "APP-366",
+        "UI-023",
+        "UI-025"
       ],
       "automatedResult": "PASS_FOR_LISTED_CASES",
       "finalAssessment": "INCOMPLETE",
@@ -5630,7 +6657,9 @@
         "APP-362",
         "APP-363",
         "APP-364",
-        "APP-365"
+        "APP-365",
+        "APP-367",
+        "APP-368"
       ],
       "automatedResult": "PASS_FOR_LISTED_CASES",
       "finalAssessment": "INCOMPLETE",
@@ -5704,6 +6733,7 @@
         "APP-122",
         "APP-126",
         "APP-128",
+        "APP-368",
         "UI-027",
         "UI-028",
         "UI-029",
@@ -5941,6 +6971,10 @@
         "APP-137",
         "APP-138",
         "APP-139",
+        "APP-254",
+        "APP-255",
+        "APP-256",
+        "APP-257",
         "APP-357",
         "APP-358",
         "APP-359",
@@ -6214,7 +7248,9 @@
         "APP-138",
         "APP-139",
         "APP-225",
-        "APP-319"
+        "APP-319",
+        "UI-024",
+        "UI-026"
       ],
       "automatedResult": "PASS_FOR_LISTED_CASES",
       "finalAssessment": "INCOMPLETE",
@@ -6785,7 +7821,9 @@
         "NFR-02"
       ],
       "cases": [
-        "APP-017"
+        "APP-017",
+        "UI-023",
+        "UI-025"
       ],
       "expected": "Two independent API/DB instances race for last seat; one saved winner, one EVENT_FULL",
       "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
@@ -7010,6 +8048,9 @@
         "NFR-03"
       ],
       "cases": [
+        "APP-251",
+        "APP-252",
+        "APP-253",
         "UI-040",
         "UI-046"
       ],
@@ -7031,6 +8072,10 @@
         "NFR-03"
       ],
       "cases": [
+        "UI-023",
+        "UI-024",
+        "UI-025",
+        "UI-026",
         "UI-037",
         "UI-038",
         "UI-039",
@@ -7058,6 +8103,8 @@
         "NFR-03"
       ],
       "cases": [
+        "APP-249",
+        "APP-250",
         "UI-037",
         "UI-038",
         "UI-043",
@@ -7212,6 +8259,8 @@
       ],
       "cases": [
         "APP-131",
+        "APP-357",
+        "APP-358",
         "UI-008",
         "UI-014"
       ],
@@ -7277,7 +8326,8 @@
       ],
       "cases": [
         "APP-134",
-        "APP-138"
+        "APP-138",
+        "APP-359"
       ],
       "expected": "Private validated date aggregate/no writes; remaining floor",
       "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
@@ -7392,6 +8442,10 @@
         "BR-11"
       ],
       "cases": [
+        "APP-254",
+        "APP-255",
+        "APP-256",
+        "APP-257",
         "UI-006",
         "UI-009",
         "UI-010",
@@ -7511,7 +8565,9 @@
       ],
       "cases": [
         "APP-017",
-        "APP-021"
+        "APP-021",
+        "UI-023",
+        "UI-025"
       ],
       "expected": "UI winner/loser/owner/SQL consistency plus real API concurrency",
       "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
@@ -7534,7 +8590,9 @@
       "cases": [
         "APP-022",
         "APP-026",
-        "APP-027"
+        "APP-027",
+        "UI-024",
+        "UI-026"
       ],
       "expected": "Real >200 fixtures and complete caller-scoped continuation; selected no-overflow UI",
       "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
@@ -7808,7 +8866,8 @@
       ],
       "cases": [
         "APP-122",
-        "APP-128"
+        "APP-128",
+        "APP-368"
       ],
       "expected": "Exact deadline boundaries and observed event-lock-wait rejection without writes",
       "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
@@ -8162,7 +9221,8 @@
         "BR-07"
       ],
       "cases": [
-        "APP-030"
+        "APP-030",
+        "APP-366"
       ],
       "expected": "Strict integer1..1,000,000 and payload/UUID/JSON validation no write",
       "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
@@ -8254,7 +9314,8 @@
       ],
       "cases": [
         "APP-033",
-        "APP-042"
+        "APP-042",
+        "APP-367"
       ],
       "expected": "Closed no-op/deadline precedence and DB clock after observed lock wait",
       "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",

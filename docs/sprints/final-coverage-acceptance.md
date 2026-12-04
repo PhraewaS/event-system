@@ -75,7 +75,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [daily-quota-contract.md](../../docs/labs/lab-07/daily-quota-contract.md), [sprint-1.md](../../docs/sprint-1.md)
 - Expected: Two independent API/DB instances race for last seat; one saved winner, one EVENT_FULL
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-017](final-coverage-cases.md#app-017)
+- Cases: [APP-017](final-coverage-cases.md#app-017), [UI-023](final-coverage-cases.md#ui-023), [UI-025](final-coverage-cases.md#ui-025)
 - Remaining: G01, G02
 
 ### AC-09
@@ -156,7 +156,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [sprint-1.md](../../docs/sprint-1.md)
 - Expected: Loading/empty/failure and real expired-session in-app re-login; declared list faults injected only
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [UI-040](final-coverage-cases.md#ui-040), [UI-046](final-coverage-cases.md#ui-046)
+- Cases: [APP-251](final-coverage-cases.md#app-251), [APP-252](final-coverage-cases.md#app-252), [APP-253](final-coverage-cases.md#app-253), [UI-040](final-coverage-cases.md#ui-040), [UI-046](final-coverage-cases.md#ui-046)
 - Remaining: G01, G02, G04
 
 ### AC-12-07
@@ -165,7 +165,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [sprint-1.md](../../docs/sprint-1.md)
 - Expected: Selected390/1440 labels/status/focus/no-overflow journeys, not exhaustive accessibility
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [UI-037](final-coverage-cases.md#ui-037), [UI-038](final-coverage-cases.md#ui-038), [UI-039](final-coverage-cases.md#ui-039), [UI-040](final-coverage-cases.md#ui-040), [UI-043](final-coverage-cases.md#ui-043), [UI-044](final-coverage-cases.md#ui-044), [UI-045](final-coverage-cases.md#ui-045), [UI-046](final-coverage-cases.md#ui-046)
+- Cases: [UI-023](final-coverage-cases.md#ui-023), [UI-024](final-coverage-cases.md#ui-024), [UI-025](final-coverage-cases.md#ui-025), [UI-026](final-coverage-cases.md#ui-026), [UI-037](final-coverage-cases.md#ui-037), [UI-038](final-coverage-cases.md#ui-038), [UI-039](final-coverage-cases.md#ui-039), [UI-040](final-coverage-cases.md#ui-040), [UI-043](final-coverage-cases.md#ui-043), [UI-044](final-coverage-cases.md#ui-044), [UI-045](final-coverage-cases.md#ui-045), [UI-046](final-coverage-cases.md#ui-046)
 - Remaining: G01, G02, G04
 
 ### AC-12-08
@@ -174,7 +174,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [sprint-1.md](../../docs/sprint-1.md)
 - Expected: Concurrent CSRF bootstrap/failure retry/login/logout/re-login
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [UI-037](final-coverage-cases.md#ui-037), [UI-038](final-coverage-cases.md#ui-038), [UI-043](final-coverage-cases.md#ui-043), [UI-044](final-coverage-cases.md#ui-044)
+- Cases: [APP-249](final-coverage-cases.md#app-249), [APP-250](final-coverage-cases.md#app-250), [UI-037](final-coverage-cases.md#ui-037), [UI-038](final-coverage-cases.md#ui-038), [UI-043](final-coverage-cases.md#ui-043), [UI-044](final-coverage-cases.md#ui-044)
 - Remaining: G01, G02, G04
 
 ### AC-FOUND-01
@@ -228,7 +228,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [daily-quota-contract.md](../../docs/labs/lab-07/daily-quota-contract.md)
 - Expected: Thai midnight/UTC-date/offset and browser UTC classification agree
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-131](final-coverage-cases.md#app-131), [UI-008](final-coverage-cases.md#ui-008), [UI-014](final-coverage-cases.md#ui-014)
+- Cases: [APP-131](final-coverage-cases.md#app-131), [APP-357](final-coverage-cases.md#app-357), [APP-358](final-coverage-cases.md#app-358), [UI-008](final-coverage-cases.md#ui-008), [UI-014](final-coverage-cases.md#ui-014)
 - Remaining: G01, G02, G07
 
 ### AC-L7-Q05
@@ -255,7 +255,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [daily-quota-contract.md](../../docs/labs/lab-07/daily-quota-contract.md)
 - Expected: Private validated date aggregate/no writes; remaining floor
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-134](final-coverage-cases.md#app-134), [APP-138](final-coverage-cases.md#app-138)
+- Cases: [APP-134](final-coverage-cases.md#app-134), [APP-138](final-coverage-cases.md#app-138), [APP-359](final-coverage-cases.md#app-359)
 - Remaining: G01, G02, G07
 
 ### AC-L7-Q08
@@ -300,7 +300,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [daily-quota-contract.md](../../docs/labs/lab-07/daily-quota-contract.md)
 - Expected: Switch/logout and late old-account200/401 cannot overwrite new state
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [UI-006](final-coverage-cases.md#ui-006), [UI-009](final-coverage-cases.md#ui-009), [UI-010](final-coverage-cases.md#ui-010), [UI-012](final-coverage-cases.md#ui-012), [UI-015](final-coverage-cases.md#ui-015), [UI-016](final-coverage-cases.md#ui-016)
+- Cases: [APP-254](final-coverage-cases.md#app-254), [APP-255](final-coverage-cases.md#app-255), [APP-256](final-coverage-cases.md#app-256), [APP-257](final-coverage-cases.md#app-257), [UI-006](final-coverage-cases.md#ui-006), [UI-009](final-coverage-cases.md#ui-009), [UI-010](final-coverage-cases.md#ui-010), [UI-012](final-coverage-cases.md#ui-012), [UI-015](final-coverage-cases.md#ui-015), [UI-016](final-coverage-cases.md#ui-016)
 - Remaining: G01, G02, G07
 
 ### AC-L7-Q13
@@ -337,7 +337,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [sprint-1.md](../../docs/sprint-1.md)
 - Expected: UI winner/loser/owner/SQL consistency plus real API concurrency
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-017](final-coverage-cases.md#app-017), [APP-021](final-coverage-cases.md#app-021)
+- Cases: [APP-017](final-coverage-cases.md#app-017), [APP-021](final-coverage-cases.md#app-021), [UI-023](final-coverage-cases.md#ui-023), [UI-025](final-coverage-cases.md#ui-025)
 - Remaining: G01, G02, G04
 
 ### AC-VER-03
@@ -346,7 +346,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [sprint-1.md](../../docs/sprint-1.md)
 - Expected: Real >200 fixtures and complete caller-scoped continuation; selected no-overflow UI
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-022](final-coverage-cases.md#app-022), [APP-026](final-coverage-cases.md#app-026), [APP-027](final-coverage-cases.md#app-027)
+- Cases: [APP-022](final-coverage-cases.md#app-022), [APP-026](final-coverage-cases.md#app-026), [APP-027](final-coverage-cases.md#app-027), [UI-024](final-coverage-cases.md#ui-024), [UI-026](final-coverage-cases.md#ui-026)
 - Remaining: G01, G02, G04
 
 ### F06-AC01
@@ -445,7 +445,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [F-05A-registration-lifecycle.md](../../docs/features/F-05A-registration-lifecycle.md)
 - Expected: Exact deadline boundaries and observed event-lock-wait rejection without writes
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-122](final-coverage-cases.md#app-122), [APP-128](final-coverage-cases.md#app-128)
+- Cases: [APP-122](final-coverage-cases.md#app-122), [APP-128](final-coverage-cases.md#app-128), [APP-368](final-coverage-cases.md#app-368)
 - Remaining: G01, G02, G03, G06
 
 ### S2-A-05
@@ -526,7 +526,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [F-05B-event-capacity.md](../../docs/features/F-05B-event-capacity.md)
 - Expected: Strict integer1..1,000,000 and payload/UUID/JSON validation no write
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-030](final-coverage-cases.md#app-030)
+- Cases: [APP-030](final-coverage-cases.md#app-030), [APP-366](final-coverage-cases.md#app-366)
 - Remaining: G01, G02, G03, G06
 
 ### S2-B-02
@@ -562,7 +562,7 @@ Source/result for all automated rows: immutable `fe014650a26a615640b6798aa3505b0
 - Contract: [F-05B-event-capacity.md](../../docs/features/F-05B-event-capacity.md)
 - Expected: Closed no-op/deadline precedence and DB clock after observed lock wait
 - Actual/status: **AUTOMATED_SUBSET_PASS** — PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.
-- Cases: [APP-033](final-coverage-cases.md#app-033), [APP-042](final-coverage-cases.md#app-042)
+- Cases: [APP-033](final-coverage-cases.md#app-033), [APP-042](final-coverage-cases.md#app-042), [APP-367](final-coverage-cases.md#app-367)
 - Remaining: G01, G02, G03, G06
 
 ### S2-B-06

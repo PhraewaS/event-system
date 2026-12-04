@@ -131,6 +131,27 @@ for ac in bridge:
         require(ac["status"] == "PROCESS_EVIDENCE_PENDING" and not ac["cases"] and "G07" in ac["gaps"], "Process AC mislabeled as automated PASS")
     else:
         require(ac["status"] == "AUTOMATED_SUBSET_PASS" and ac["cases"], "AC automated subset absent")
+by_ac = {ac["id"]: ac for ac in bridge}
+# Reviewer-found omissions: these exact source-bound cases directly support
+# the named UI/bootstrap outcomes. Do not allow a selector rewrite to drop them.
+required_support = {
+    "AC-VER-02": {"APP-017", "APP-021", "UI-023", "UI-025"},
+    "AC-VER-03": {"UI-024", "UI-026"},
+    "AC-12-08": {"APP-249", "APP-250", "UI-037", "UI-038", "UI-043", "UI-044"},
+    "AC-12-06": {"APP-251", "APP-252", "APP-253"},
+    "AC-12-07": {"UI-023", "UI-024", "UI-025", "UI-026"},
+    "AC-L7-Q12": {"APP-254", "APP-255", "APP-256", "APP-257"},
+    "AC-08": {"UI-023", "UI-025"},
+    "AC-L7-Q04": {"APP-357", "APP-358"},
+    "AC-L7-Q07": {"APP-359"},
+    "S2-A-04": {"APP-368"},
+    "S2-B-01": {"APP-366"},
+    "S2-B-05": {"APP-367"},
+}
+for ac, keys in required_support.items():
+    require(keys <= set(by_ac[ac]["cases"]), "Direct AC outcome support missing: " + ac)
+for case in cases:
+    require(case["acceptanceCriteria"] == [ac["id"] for ac in bridge if case["key"] in ac["cases"]], "Reverse AC mapping mismatch")
 
 # Check every recorded execution input both against immutable Git and current
 # checkout. A runtime change must get new evidence rather than inherit old PASS.
@@ -177,6 +198,8 @@ for case in cases:
     if "project" in case:
         header += f"project `{case['project']}` · attempts1 · "
     require(header + ", ".join(case["requirements"]) + "\n" in rendered, "Rendered catalog mapping/result differs")
+    ac_support = ", ".join(case["acceptanceCriteria"]) or "No direct AC assertion allocation; cross-cutting requirement support only."
+    require("- AC support: " + ac_support + "\n" in rendered, "Rendered reverse AC mapping differs")
     require(case["title"].replace("|", "\\|") in rendered, "Rendered catalog title")
     require(f"/blob/{BASE}/{case['file']}" in rendered, "Rendered catalog source differs")
     if "sourceLine" in case:
@@ -212,9 +235,13 @@ if args.ci_log:
     require(re.search(r"46 passed \(", log), "Original browser summary mismatch")
     reported = []
     for line in log.splitlines():
-        if "\tRun unit, API, PostgreSQL and client tests\t" not in line:
+        # gh may render step labels as UNKNOWN STEP. Bind to the actual job,
+        # then parse only verbose Vitest case records; exact ordered identities,
+        # summaries, source marker and original manifest remain mandatory.
+        fields = line.split("\t", 2)
+        if len(fields) != 3 or fields[0] != "test-and-docker":
             continue
-        match = re.search(r"✓\s+(tests/\S+\.test\.ts)\s+>\s+(.+?)\s+\d+(?:\.\d+)?(?:ms|s)\s*$", line)
+        match = re.search(r"✓\s+(tests/\S+\.test\.ts)\s+>\s+(.+?)\s+\d+(?:\.\d+)?(?:ms|s)\s*$", fields[2])
         if match:
             reported.append((match[1], match[2]))
     require(reported == [(c["file"], c["title"]) for c in app], "Original verbose case mismatch")
@@ -241,5 +268,7 @@ print(json.dumps(dict(result="PASS", requirements=23, applicationCases=370, appl
                      pythonChecks=130, inputHashes=len(data["sourceFileSha256"]), requirementCaseReferences=mapping_count,
                      localLinksAndAnchors=links, preservedHistoricalBodies=8, finalAcceptance="INCOMPLETE",
                      gaps=7, acceptanceCriteria=66, processCriteriaWithoutAutomatedPass=1,
+                     acceptanceCaseReferences=sum(len(ac["cases"]) for ac in bridge),
+                     casesWithDirectAcSupport=sum(bool(case["acceptanceCriteria"]) for case in cases),
                      renderedMappingConsistency="PASS", runIdentity="PASS",
                      originalEvidenceReconciliation=original), indent=2))
