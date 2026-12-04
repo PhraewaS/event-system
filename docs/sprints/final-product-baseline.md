@@ -8,6 +8,8 @@ The supplied **CPE 334 Final Project Delivery, project_final_delivery_v1.pdf** (
 
 This is the current consolidated SRS, inventory and System SDS snapshot for accepted source `a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181`. Detailed feature AC/STS remain at the linked versioned contracts; this snapshot does not invent new business rules or replace their review history. Dated proposal/planned/pending passages in older documents describe their original dates. Use this document for present status, and the older records for chronology. A link to a test is coverage evidence, not proof of a new passing execution.
 
+The [validation and second-pass review record](final-baseline-review.md) includes the reproducible static audit command, source checks, initial PR CI identity and remaining review gates.
+
 Status vocabulary: **implemented** means source exists; **reviewed/integrated** requires actual teammate review/merge; **accepted** refers to the recorded scoped acceptance; **final verification pending** means the assessed final-version result still has to be bound and recorded. These states must not be conflated.
 
 ## 2. Product context and actors
@@ -51,7 +53,9 @@ All rows below exist in accepted source; the final-release verification column r
 | F-05B / Sprint 2 / capacity | FR-06: owner changes integer capacity before deadline, never below ACTIVE count; equal count valid, quota unchanged | [S2-B-01-09](../features/F-05B-event-capacity.md), [actual mapping](F-05B-implementation.md); [API](../../tests/event-capacity.test.ts), [UI](../../tests/e2e/event-capacity.spec.ts) | #85 / parent #8 accepted; final cross-feature/access verification pending |
 | F-06 / Sprint 3 / attendance | FR-07: owning Organizer checks in ACTIVE at/after start; repeat/concurrent result preserves first actor/time; private consistent attendance totals | [F06-AC01-07](../features/F-06-attendance.md), [STS](../tests/attendance-sts.md), [review102](F-06-review102.md); [API](../../tests/attendance.test.ts), [upgrade](../../tests/attendance-upgrade.test.ts), [UI](../../tests/e2e/attendance.spec.ts) | #102/#103 reviewed/integrated and selected cloud acceptance recorded; #9 remains open for final submission/evidence status |
 | SYS-DELIVERY / all sprints | NFR-05: reproducible configuration/migrations, reviewed release, CI/Docker and GCP version binding | [Deployment guide](../labs/lab-05/deployment.md), [runbook](../../deploy/lifecycle-release.md), [CI](../../.github/workflows/ci-docker.yml) | Existing scoped evidence available; final assessed deployment/reproduction record pending |
-| SYS-QUALITY / all sprints | NFR-01-04: regression, independent acceptance, persistence, privacy and responsive behavior | Linked suites above; [Lab6 history](../labs/lab-06/BLIND-TEST-TH.md); final work register below | Historical UAT is version-specific; latest affected independent UAT/retests and final DoD remain to be verified |
+| SYS-QUALITY / all sprints | NFR-01-04: regression, independent acceptance, persistence, privacy and responsive behavior | Linked suites above; [actual Lab 6 independent retest/acceptance](https://github.com/PhraewaS/event-system/issues/76#issuecomment-7102627014); final work register below | Historical UAT is version-specific; latest affected independent UAT/retests and final DoD remain to be verified |
+
+Historical independent acceptance is specific: TH-035 (CrustCraft), @meebotsompurin-stack and @poom2548, tested commit `da02edd0258aed2aaf6847f87577a717e8f533e9` / revision `gather-00012-7lx` on 23 November, 20:11:32-20:12:40 +07:00. Three retest/regression/access rows passed; the decision was Accepted with documented minor limitations. It predates quota/lifecycle/attendance changes and does not accept the final version. The [Blind Test guide](../labs/lab-06/BLIND-TEST-TH.md) is exercise setup, not the acceptance result.
 
 ## 5. Current business rules and decision lineage
 
@@ -79,7 +83,11 @@ DEC-01 keeps original rejection/time decisions, with capacity immutability super
 
 ### Components and trust boundaries
 
-React/TypeScript/Vite client -> same-origin Express API -> persistent PostgreSQL (Cloud SQL on GCP). Client state is feedback only; server validates session, role, CSRF, strict payload/UUID/query and record ownership. Parameterized queries derive actors from the session. API responses use no-store; private information is not embedded in public event responses.
+React/TypeScript/Vite client -> same-origin Express API -> persistent PostgreSQL (Cloud SQL on GCP). Client state is feedback only; server validates session, role, CSRF, payload/UUID/query and record ownership. Login/publication/registration/cancellation/capacity/check-in bodies and quota/attendance queries reject extra fields; pagination validates offset but its current Zod object is not strict and strips unknown keys. Do not claim every query rejects extra fields. Parameterized queries derive actors from the session. API responses use no-store; private information is not embedded in public event responses.
+
+Identity uses Argon2id password hashes and PostgreSQL-backed sessions. Cookies are HttpOnly, SameSite=Lax, Path=/, Secure in production, with an eight-hour fixed lifetime; login regenerates session identity/CSRF and logout destroys the session. Every protected request reloads the stored user/role. Login permits 20 failed attempts per IP per 15-minute window using the shared PostgreSQL limiter; successful requests do not consume failed-attempt quota. See [auth implementation](../../server/src/app.ts), [boundary tests](../../tests/auth-boundaries.test.ts) and [shared-counter tests](../../tests/cloud-run.test.ts).
+
+Publication's trimmed title is 3-120 characters, description 10-4,000 and location 2-200; capacity is an integer 1-1,000,000. Start/deadline are timezone-qualified ISO instants, both future at publication, with deadline <= start. Login email is validated/lowercased (<=254 characters); strict login bodies reject extra fields. These are existing [validation.ts](../../server/src/validation.ts) limits, not a scope change.
 
 The application is containerized for Cloud Run and binds PORT on0.0.0.0. PostgreSQL stores sessions, domain state and shared login rate-limit counters. The client receives no server secrets. No upload subsystem exists; no durable domain state is stored in the container filesystem.
 
@@ -116,7 +124,7 @@ Routes and middleware are implemented in [app.ts](../../server/src/app.ts); deta
 | GET /api/organizer/events/:id/attendance | Organizer owner only; deterministic private totals |
 | GET /api/health; GET /api/ready | Actual database-backed probes; database failure503 |
 
-JSON bodies <=16KiB. Paginated list responses <=200 rows with continuation; quota/report aggregates inspect the relevant full data set, not the first page. Anonymous/wrong-role/foreign record failures follow401/403/404; invalid inputs400, business conflicts409 and disabled lifecycle writes503. Returned server eligibility can become stale; backend checks again on mutation.
+JSON bodies <=16KiB. Paginated list responses <=200 rows with continuation; quota/report aggregates inspect the relevant full data set, not the first page. Protected-route anonymous/wrong-role/foreign record failures follow 401/403/404. Validation or malformed JSON returns 400; oversized JSON returns 413 BODY_TOO_LARGE; login throttling returns 429 LOGIN_RATE_LIMIT. Business conflicts return 409, disabled lifecycle writes 503, probe database failures 503, and unexpected errors a generic 500 without internal details. Authentication/CSRF/payload/domain ordering is endpoint-specific and remains defined by its contract. Returned server eligibility can become stale; backend checks again on mutation.
 
 ### UI and deployment design
 
@@ -142,17 +150,17 @@ No invented latency/throughput threshold is introduced. Measure the existing def
 
 Rubric mapping: A35, B15, C20, D20, E10 =100. Supply one self-contained PDF with complete documents/appendices, navigation and internal page references; repository links cannot replace required content.
 
-| Work / proposed follow-up | Responsible party / dependency | Observable completion / target |
-| --- | --- | --- |
-| Accept this baseline / PR1 | Author PhraewaS; independent reviewer guluJa; #110 | Actual docs checks, submitted-head CI and substantive teammate review/integration; target6Dec |
-| Coverage/results matrix / PR2 | Proposed PhraewaS; reviewer guluJa; accepted baseline | All FR/BR/NFR targets mapped to actual files/cases; gaps explicit; target8Dec |
-| Reproduction guide / PR3 | Proposed PhraewaS; reviewer guluJa; current source/config | Fresh setup/Docker/migrate/seed/build/test/deploy procedures verified in appropriate isolated environment; target9Dec |
-| Candidate QA/UAT/defects/DoD / PR4 | Team coordinates; independent cross-team testers execute relevant UAT; testers/availability TBC | Exact candidate/results/tester, severity/fix/retest versions and blockers; target11Dec |
-| Assessed app release / PR5 | Author/reviewer allocated per actual changes; accepted staging | Reviewed staging->main, actual main CI, immutable assessed tag/commit; target11Dec subject to QA |
-| Final release evidence / PR6 | Deployment operator/team TBC; authorized pipeline execution required separately | Bind tag/commit/image/revision; actual post-deploy journeys/access/persistence; target12Dec |
-| Self-contained PDF / PR7 | Both students supply identity/contribution; proposed document author PhraewaS, reviewer guluJa | Full A-E plus SRS/inventory/System SDS/all contracts/AC/STS/trace matrix inside same PDF; target12Dec |
-| Demo/submission audit / PR8 | Both students present together; account/upload owner TBC | Actual running assessed product, saved result, business rule/rejected case; accessible YouTube link/timestamps in PartE; target12Dec |
-| Evidence/docs promotion / PR9 | Actual author and other teammate; completed reviewed assets | Docs-only promotion into main; distinguish assessed app tag from later evidence commit; no silent replacement of assessed version; before13Dec23:59 |
+| Work / proposed follow-up | Achieved status / missing evidence | Owner / dependency / next action | Observable completion / target |
+| --- | --- | --- | --- |
+| Accept this baseline / PR1 | PR #111 open; initial c753885 CI passed; revised-head CI/review/integration still required | Author PhraewaS; reviewer guluJa; #110; inspect revisions and current-head checks | Substantive independent review and accepted staging integration; target 6 Dec |
+| Coverage/results matrix / PR2 | Inventory/source mapping present; complete final case/result/version matrix not yet produced | Proposed PhraewaS, reviewer guluJa; accepted baseline; audit every FR/BR/NFR against executable cases and list gaps | Full matrix with honest result cells; target 8 Dec |
+| Reproduction guide / PR3 | Existing guides/config present; no fresh final-version reproduction recorded here | Proposed PhraewaS, reviewer guluJa; select isolated environment and execute current instructions | Verified setup/Docker/migrate/seed/build/test/deploy procedures; target 9 Dec |
+| Candidate QA/UAT/defects/DoD / PR4 | Earlier regression/UAT available; final candidate/tester/results/DoD outstanding | Team coordinates; independent cross-team testers TBC; allocate testers, run cases, log defects and retest fixes | Exact candidate/results/tester plus severity/fix/retest versions and blockers; target 11 Dec |
+| Assessed app release / PR5 | Existing main accepted; no new assessed final tag selected by this PR | Actual author/other reviewer TBC; accepted staging and QA; prepare reviewed release and record main CI | Immutable assessed tag/commit with successful release checks; target 11 Dec subject to QA |
+| Final release evidence / PR6 | Older version-bound cloud records available; final candidate/post-deploy/persistence proof outstanding | Operator/team TBC; separately authorized pipeline execution; bind versions and perform relevant final checks | Tag/commit/image/revision and actual post-deploy journey/access/restart-persistence evidence; target 12 Dec |
+| Self-contained PDF / PR7 | Required content/checklist identified; final PDF not assembled by PR1 | Both supply verified identity/contribution/theme; proposed author PhraewaS/reviewer guluJa; resolve source confirmations and assemble reviewed evidence | Full A-E/appendices plus readable internal references; target 12 Dec |
+| Demo/submission audit / PR8 | Demo criteria listed; no final recording/link/access/timestamps verified here | Both present together; uploader TBC; record actual assessed app, verify access and audit PDF/video version match | Actual journeys, saved result/rule rejection, YouTube link and Part E timestamps; target 12 Dec |
+| Evidence/docs promotion / PR9 | No final asset promotion performed | Actual author/other reviewer; PR6-8 complete; verify docs-only diff and prepare separate promotion | Assessed app tag distinguished from evidence commit; no silent replacement; before 13 Dec 23:59 |
 
 Targets are proposed coordination dates, not evidence of completion or teammate commitments. Assign unconfirmed operators/testers before dependent work. Defects discovered later get bounded Issues/fix PRs and relevant retests; do not guarantee a fixed PR count or relabel unfinished required features as debt. No unresolved critical blocker is declared absent merely because this audit did not run final QA.
 
@@ -166,7 +174,7 @@ Required evidence selection:
 
 ## 9. Known limits and honest process history
 
-- Lab6 Issue#76 records Accepted with documented minor limitations on its own released version. Current UI still contains the wording "1 places left"; treat it as a minor wording limitation and re-evaluate in final QA, not a completed fix.
+- The [Lab 6 independent acceptance](https://github.com/PhraewaS/event-system/issues/76#issuecomment-7102627014) records Accepted with documented minor limitations on its own released version. Current UI still contains the wording "1 places left"; treat it as a minor wording limitation and re-evaluate in final QA, not a completed fix.
 - Final independent UAT/retest availability/results, final assessed tag, final DoD/PDF/video and grading-access verification are not established by this docs PR. F-06 Issue#9 remains open.
 - Original S1 foundation/auth pre-merge-review gaps and Git initialization after the first RED/GREEN are preserved in [S1 process history](../sprint-1.md). Retrospective checks do not recreate missing pre-merge approval/TDD commits.
 - Historical local Windows browser cleanup/timeouts and Linux CI successes remain separate in feature records; no test run is silently replaced.

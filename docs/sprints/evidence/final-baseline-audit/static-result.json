@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "baseSha": "a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181",
+  "method": "static documentation/path/history inspection",
+  "stableRequirementIdsPresent": 23,
+  "historicalBodiesPreserved": 8,
+  "relativeLinksAndAnchorsChecked": 78,
+  "documentationScopeOnly": true,
+  "hashNormalization": "UTF-8 text with LF newlines",
+  "sourceFileSha256": {
+    "README.md": "bc5a978d3d32da65e7b952579910239f16576ee4d3b5c6c5b6f642df48f1adda",
+    "docs/features/F-05A-registration-lifecycle.md": "90cf92020495fa4007928bbbaa628c78ecdb9a7eb555bbc32db2a9a963337347",
+    "docs/features/F-05B-event-capacity.md": "e8d5aa0ddbc80c19597d2282ce0d521f523b2b668da66eab1db59308fa12c9ff",
+    "docs/features/F-06-attendance.md": "88d318ba5a32631421df87efcfa30fc87f1c98775065b85ebe6ae6c7b3479b5d",
+    "docs/labs/lab-07/README.md": "cf5d8d2bdb2a69f96a87c19d906ef52c1f112e2d1169d58b255ea8169116ac7b",
+    "docs/sprint-1.md": "2b46dee8fd9ebc95b7bacf889d0eebda3a58f40a7fe5a14703a9b1dfa9ad343c",
+    "docs/sprints/final-baseline-review.md": "26a2cae9ad5ed70678a2909758601abc437097601f4720c6404352ad9065ee09",
+    "docs/sprints/final-product-baseline.md": "b9e13634b4bbde1e2be5a7aa8bdd7057f577d7d225fed4e9ab22dac6317de652",
+    "docs/sprints/sprint-2.md": "b71c318bf9d171c5937d0f01aea3934de209c43ead3be66113f2ce1e971bc915",
+    "docs/sprints/sprint-3.md": "0df48fb3650961e466afaa2eb66e8b4b16d06adc9675c88bc6ffdecc56af3ff6"
+  },
+  "limits": [
+    "External URLs and source assertions need human/source review",
+    "No runtime tests, independent UAT or final acceptance inferred"
+  ]
+}
