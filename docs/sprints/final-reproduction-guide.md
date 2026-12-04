@@ -130,10 +130,12 @@ Expected db healthy, migrate exits0, app running; app serves built UI/API with a
 @'
 const {execFileSync}=require('node:child_process');
 execFileSync('docker',['compose','-p','gather-pr3-repro','--env-file','.env',
- 'run','--rm','--no-deps','-T','-e','DEMO_PASSWORD','migrate',
+ 'run','--rm','--no-deps','-T','-e','NODE_ENV=development','-e','DEMO_PASSWORD','migrate',
  'node','dist/server/seed.js'],{env:process.env,stdio:'inherit',timeout:120000});
 '@ | node --env-file=.env
 ```
+
+The runtime image defaults to `NODE_ENV=production`; `migrate` does not override it. The explicit `-e NODE_ENV=development` above applies only to this one-off seed in the isolated local project. Host `.env`/Docker CLI environment alone does not override the container environment. Keep `DEMO_PASSWORD` as a name-only environment pass-through, never a password argument. Do not change the Dockerfile, production seed guard or enable `ALLOW_DEMO_SEED` to follow this local route. The command correction is not evidence of a successful container seed: the recorded authenticated/reseed/restart route remains NOT VERIFIED.
 
 The default Compose service **does not pass REGISTRATION_LIFECYCLE_WRITES_ENABLED**; adding it only to host `.env` does not enable it inside the container. Record this as default false and expect active cancel/reactivation writes503; ordinary registration remains available. A fresh isolated lifecycle-enabled container demonstration would need an explicit reviewed local override setting on `app`; no existing/hosted environment should be enabled from this guide. The lifecycle-enabled browser suite is separate from this default Compose route.
 

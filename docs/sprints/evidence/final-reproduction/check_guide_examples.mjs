@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
 
-const guide = readFileSync(new URL('../../final-reproduction-guide.md', import.meta.url), 'utf8');
+const guide = readFileSync(new URL('../../final-reproduction-guide.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const examples = [...guide.matchAll(/^@'\r?\n([\s\S]*?)\r?\n'@ \| node(?: --env-file=\.env)?\r?$/gm)];
 assert.equal(examples.length, 2, 'Expected environment and Compose seed examples');
 const example = examples.find(([, code]) => code.includes("fs.writeFileSync('.env'"))?.[1];
@@ -59,5 +59,50 @@ execute(example);
 const broken = example.replace(".join('\\n')", ".join('\\\\n')");
 assert.notEqual(broken, example, 'Regression control must change the example');
 assert.throws(() => execute(broken), /eight separate entries/);
+
+const composeExample = examples.find(([, code]) => code.includes("execFileSync('docker'"))?.[1];
+assert(composeExample, 'Missing exact Compose seed example');
+function executeCompose(code) {
+  const password = 'synthetic-in-memory-demo-password';
+  // Host environment deliberately remains production: only the explicit -e
+  // argument may select development inside the one-off container.
+  const env = Object.freeze({NODE_ENV: 'production', DEMO_PASSWORD: password});
+  const output = [];
+  let calls = 0;
+  const fakeChildProcess = {execFileSync(command, args, options) {
+    calls++;
+    assert.equal(command, 'docker');
+    assert(args.some((arg, i) => arg === '-e' && args[i + 1] === 'NODE_ENV=development'),
+      'Explicit local NODE_ENV override required');
+    assert(!args.some(arg => arg.includes(password)), 'Password must not appear in arguments');
+    assert.deepEqual(Array.from(args), ['compose', '-p', 'gather-pr3-repro', '--env-file', '.env',
+      'run', '--rm', '--no-deps', '-T', '-e', 'NODE_ENV=development', '-e', 'DEMO_PASSWORD',
+      'migrate', 'node', 'dist/server/seed.js']);
+    assert.equal(options.env, env, 'Pass synthetic DEMO_PASSWORD via environment');
+    assert.equal(options.stdio, 'inherit');
+    assert.equal(options.timeout, 120000);
+  }};
+  vm.runInNewContext(code, {process: {env}, console: {
+    log: (...args) => output.push(args.join(' ')),
+    error: (...args) => output.push(args.join(' ')),
+  }, require(name) {
+    assert.equal(name, 'node:child_process', 'Only fake child_process is available');
+    return fakeChildProcess;
+  }}, {timeout: 1000});
+  assert.equal(calls, 1);
+  assert(!output.join('\n').includes(password), 'Password must not appear in output');
+  assert.equal(output.length, 0, 'Compose example must not print configuration');
+}
+executeCompose(composeExample);
+const missingOverride = composeExample.replace("'-e','NODE_ENV=development',", '');
+assert.notEqual(missingOverride, composeExample);
+assert.throws(() => executeCompose(missingOverride), /Explicit local NODE_ENV override required/);
+const leakedPassword = composeExample.replace("'-e','DEMO_PASSWORD'", "'-e','DEMO_PASSWORD='+process.env.DEMO_PASSWORD");
+assert.notEqual(leakedPassword, composeExample);
+assert.throws(() => executeCompose(leakedPassword), /Password must not appear in arguments/);
+const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 console.log(JSON.stringify({result: 'PASS', environmentEntries: 8, exactGuideExample: true,
-  rejectsLiteralBackslashSeparator: true, realFilesWritten: 0}));
+  rejectsLiteralBackslashSeparator: true, exactComposeExample: true,
+  rejectsMissingComposeNodeEnv: true, rejectsPasswordArgument: true,
+  composeCallsMocked: 1, realChildProcesses: 0, realFilesWritten: 0,
+  guideSha256: sha(guide), checkerSha256: sha(readFileSync(new URL(import.meta.url), 'utf8').replaceAll('\r\n', '\n'))}));

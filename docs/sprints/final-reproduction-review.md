@@ -38,6 +38,14 @@ Author re-review on 4 December2026 independently re-read all 18 retained origina
 
 For fresh manual repetition use the guide's exact setup/test commands on an unused local cluster/project, record the full approved docs head, runtime input source and tool versions, capture actual outcomes (including failure/skip), and retain original private-local logs safely. Original staging CI47332674045/3bc030a is historical input evidence; this PR's CI must identify its own submitted head/test-merge. Hosted Docker build/tests do not complete local stalled container commands or final GCP/UAT evidence.
 
-## Final work allocation
+## Compose seed review correction — 4 December2026
+
+guluJa requested changes on head0ecd103: the one-off `migrate` seed command inherited the runtime image's production environment and would hit the production seed guard, independently of the recorded Docker CLI timeouts. The guide now explicitly passes `-e NODE_ENV=development` only to that isolated local seed invocation, with name-only DEMO_PASSWORD pass-through. Dockerfile/Compose defaults and the production guard remain unchanged; ALLOW_DEMO_SEED is not enabled.
+
+The expanded Node auditor executes the exact Compose here-string with fake child_process and a synthetic host environment whose NODE_ENV remains production. It checks the project, migrate service, seed command, explicit development argument, password environment pass-through, absence of password arguments/output and bounded timeout. Negative controls removing the override and injecting a password argument must fail. Both guide examples run only in memory, without Docker, DB, cloud, private configuration writes or real child processes. `guide-example-audit.json` binds the saved result to guide/checker SHA256; the Python auditor checks that binding. Earlier checks only covered the environment example and did not validate Compose environment semantics.
+
+Original host/runtime evidence and source binding remain unchanged. Container authenticated journey/reseed/restart remains NOT VERIFIED and project shutdown remains NOT CONFIRMED; this command/example correction does not upgrade either result. Revised-head CI and the response to the request-changes review are tracked in PR #115 / Issue #114; independent re-review is still required.
+
+## Final work allocation (unchanged scope)
 
 The [PR2 gap register](final-coverage-results.md#remaining-measurements-and-acceptance-gaps) remains a versioned snapshot. PR3 supplies actual local clean-install/repeat/restart results supporting G05/G03; it does not select the final assessed release. Final-version reproduction must rebind source and rerun affected checks after release selection. G01 final version, G02 independent UAT/retests, G04 final manual QA, G06 live binding/coordinator/persistence and G07 process/DoD/PDF/video remain separate planned work. Container CLI limitation has a concrete follow-up: rerun the bounded container seed/authenticated journey/repeat/restart route on a responsive engine before claiming that route fully reproduced. No product defect/fix PR is invented solely from the observed local tooling failure.

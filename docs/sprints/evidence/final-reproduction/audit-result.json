@@ -7,6 +7,7 @@
   "applicationPassed": 370,
   "browserPassed": 46,
   "caseIdentityFingerprintsVerified": 2,
+  "guideExamplesVerified": 2,
   "localReferences": 110,
   "hostInstallRepeatRestart": "PASS",
   "containerAuthenticatedRepeatRestart": "NOT_VERIFIED",

@@ -86,6 +86,14 @@ marker = "## Historical Sprint 1 / cloud records"
 require(text(ROOT / "README.md").split(marker, 1)[1] == git("show", BASE + ":README.md").split(marker, 1)[1], "README history changed")
 guide = ROOT / "docs/sprints/final-reproduction-guide.md"
 review = ROOT / "docs/sprints/final-reproduction-review.md"
+example_audit = json.loads(text(HERE / "guide-example-audit.json"))
+require(example_audit == dict(
+    result="PASS", environmentEntries=8, exactGuideExample=True,
+    rejectsLiteralBackslashSeparator=True, exactComposeExample=True,
+    rejectsMissingComposeNodeEnv=True, rejectsPasswordArgument=True,
+    composeCallsMocked=1, realChildProcesses=0, realFilesWritten=0,
+    guideSha256=digest(text(guide)),
+    checkerSha256=digest(text(HERE / "check_guide_examples.mjs"))), "Guide example audit/source binding differs")
 for i in range(1, 7):
     require(f"REP-{i:02}" in text(review), "Missing reviewer criterion")
 for phrase in ["--env-file=.env", "node_modules/vitest/vitest.mjs", "node_modules/@playwright/test/cli.js", "--auth=scram-sha-256", "NOT VERIFIED", "TEST_DATABASE_URL", "without `-v`", "disabled_manually", "#9 remains open"]:
@@ -105,6 +113,7 @@ subprocess.run(["git", "diff", BASE, "--check"], cwd=ROOT, check=True)
 print(json.dumps(dict(result="PASS", testedProductCommit=BASE, criteria=6, steps=12,
                      executionInputHashes=113, applicationPassed=370, browserPassed=46,
                      caseIdentityFingerprintsVerified=2,
+                     guideExamplesVerified=2,
                      localReferences=references, hostInstallRepeatRestart="PASS",
                      containerAuthenticatedRepeatRestart="NOT_VERIFIED",
                      historicalMatrixPreserved=True, finalAssessedVersionAcceptance="INCOMPLETE"), indent=2))
