@@ -58,7 +58,7 @@ def validate(d, catalog):
     require([c['id'] for c in uat['cases']] == [f'CQA-UAT-{i:02}' for i in range(1, 22)], 'UAT case inventory')
     for c in uat['cases']:
         require(c['candidate'] == BASE and c['status'] == 'NOT_VERIFIED', 'Unsupported UAT case status')
-        require(all(c[k] for k in ['origin', 'role', 'steps', 'expected', 'changeImpact']), 'Incomplete UAT oracle')
+        require(all(c[k] for k in ['origin', 'role', 'preconditions', 'steps', 'expected', 'changeImpact']), 'Incomplete UAT oracle')
         require(all(c[k] is None for k in ['actual', 'tester', 'team', 'executedAt', 'retestVersion']) and c['evidence'] == [] and c['defects'] == [], 'Invented current UAT execution')
     require([(h['issue'], h['commit'], h['passed'], h['failed']) for h in d['historicalUat']] == [(75, '7c3f5d82ea72fcdd752c2bb7c049ddaebb63e617', 9, 0), (76, '3b2b7c3cbfef18753c3494ad7e8e6e9566ea85e3', 16, 1), (76, 'da02edd0258aed2aaf6847f87577a717e8f533e9', 3, 0)], 'Historical UAT rebound')
     require([x['id'] for x in d['defects']] == ['CQA-D01', 'CQA-D02', 'CQA-D03', 'CQA-L01'], 'Defect/limitation inventory')
@@ -107,7 +107,7 @@ def main():
     for c in d['independentUat']['cases']:
         require(protocol.count('### ' + c['id'] + '\n') == 1, 'Missing/duplicate rendered UAT case')
         section = protocol.split('### ' + c['id'] + '\n', 1)[1].split('\n### ', 1)[0].split('\n## ', 1)[0]
-        for key in ['origin', 'role', 'steps', 'expected', 'changeImpact', 'candidate']:
+        for key in ['origin', 'role', 'preconditions', 'steps', 'expected', 'changeImpact', 'candidate']:
             require(c[key] in section, 'Rendered UAT mapping differs: ' + c['id'] + '/' + key)
         require('**NOT_VERIFIED**' in section and '**not recorded**' in section, 'Rendered UAT overclaim')
     references = 0
