@@ -7,9 +7,13 @@
   "pythonChecks": 130,
   "inputHashes": 113,
   "requirementCaseReferences": 709,
-  "localLinksAndAnchors": 948,
+  "localLinksAndAnchors": 1416,
   "preservedHistoricalBodies": 8,
   "finalAcceptance": "INCOMPLETE",
   "gaps": 7,
+  "acceptanceCriteria": 66,
+  "processCriteriaWithoutAutomatedPass": 1,
+  "renderedMappingConsistency": "PASS",
+  "runIdentity": "PASS",
   "originalEvidenceReconciliation": "PASS: verbose log + original source manifest + browser JSON reconciled"
 }

@@ -6585,5 +6585,1793 @@
       "proposedOwner": "Both students; source confirmations TBC",
       "nextAction": "Confirm original scope; preserve actual #81-84/#86-109 history and missing pre-code approval limits; PR4/7/8 complete relevant DoD, two sprint chains, PDF/video. Issue9 close criteria remain separate."
     }
+  ],
+  "acceptanceMappings": [
+    {
+      "id": "AC-01",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-01"
+      ],
+      "cases": [
+        "APP-001",
+        "APP-229",
+        "APP-232"
+      ],
+      "expected": "Valid/invalid login and generic errors; hashing/length and role identity",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-02",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-01",
+        "NFR-01"
+      ],
+      "cases": [
+        "APP-002",
+        "APP-231",
+        "APP-233",
+        "APP-318"
+      ],
+      "expected": "Session regeneration/fixed8h expiry/logout/new API persistence and production cookie attributes",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "AC-03",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-01",
+        "BR-04",
+        "NFR-02",
+        "NFR-04"
+      ],
+      "cases": [
+        "APP-003",
+        "APP-004",
+        "APP-019",
+        "APP-228",
+        "APP-229",
+        "APP-230",
+        "APP-231",
+        "APP-232",
+        "APP-233",
+        "APP-319"
+      ],
+      "expected": "Server auth/role/CSRF and spoofed identity; denied actions do not write",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-04",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-02",
+        "BR-04"
+      ],
+      "cases": [
+        "APP-004",
+        "APP-005",
+        "APP-013"
+      ],
+      "expected": "Organizer permission and server-assigned owner; publication boundary payload",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-05",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-02",
+        "BR-01",
+        "BR-03"
+      ],
+      "cases": [
+        "APP-006",
+        "APP-007",
+        "APP-008",
+        "APP-009",
+        "APP-010",
+        "APP-011",
+        "APP-013",
+        "APP-014",
+        "UI-035",
+        "UI-039",
+        "UI-041",
+        "UI-045"
+      ],
+      "expected": "Validated/trimmed text, integer/date/deadline constraints; invalid location no write",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-06",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md",
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-04",
+        "NFR-01"
+      ],
+      "cases": [
+        "APP-015",
+        "UI-037",
+        "UI-043"
+      ],
+      "expected": "Publish/discover/register/persisted personal and owner journey across API/pool/reload",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "AC-07",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md",
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "BR-02",
+        "BR-03",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-016",
+        "APP-020",
+        "APP-021",
+        "APP-362",
+        "APP-363",
+        "APP-364",
+        "APP-365"
+      ],
+      "expected": "Duplicate/full/deadline/absent/forged denials, precedence and post-lock cutoff",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-08",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md",
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "BR-01",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-017"
+      ],
+      "expected": "Two independent API/DB instances race for last seat; one saved winner, one EVENT_FULL",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-09",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "BR-04",
+        "BR-10",
+        "NFR-02",
+        "NFR-04"
+      ],
+      "cases": [
+        "APP-018",
+        "APP-019",
+        "APP-022"
+      ],
+      "expected": "Own-only registration access and complete caller-scoped pagination",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-10",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-05",
+        "BR-04",
+        "BR-10",
+        "NFR-02",
+        "NFR-04"
+      ],
+      "cases": [
+        "APP-023",
+        "APP-025",
+        "APP-026",
+        "APP-027",
+        "APP-028"
+      ],
+      "expected": "Owner/role/changed ownership recheck and complete private events/roster pagination",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-11",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-05",
+        "NFR-05"
+      ],
+      "cases": [
+        "APP-024",
+        "APP-361"
+      ],
+      "expected": "DB constraints, real migration/seed repeatability; selected assertions only",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G05",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-12-01",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-037",
+        "UI-038",
+        "UI-043",
+        "UI-044"
+      ],
+      "expected": "Real identity/login/logout/private sign-in",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-12-02",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "APP-003",
+        "APP-023",
+        "APP-025",
+        "UI-038",
+        "UI-044"
+      ],
+      "expected": "Role navigation/private route and backend ownership denial",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-12-03",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-037",
+        "UI-039",
+        "UI-043",
+        "UI-045"
+      ],
+      "expected": "Discovery/search/no-match/full/closed states",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-12-04",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "APP-004",
+        "APP-005",
+        "APP-011",
+        "APP-012",
+        "APP-013",
+        "APP-014",
+        "UI-037",
+        "UI-039",
+        "UI-043",
+        "UI-045"
+      ],
+      "expected": "Publish confirmation/invalid deadline no write",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-12-05",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "APP-015",
+        "APP-016",
+        "APP-017",
+        "APP-018",
+        "APP-019",
+        "APP-020",
+        "APP-021",
+        "APP-022",
+        "APP-043",
+        "UI-037",
+        "UI-043"
+      ],
+      "expected": "Persisted reservation and consistent owner roster/full rejection",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-12-06",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-040",
+        "UI-046"
+      ],
+      "expected": "Loading/empty/failure and real expired-session in-app re-login; declared list faults injected only",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-12-07",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-037",
+        "UI-038",
+        "UI-039",
+        "UI-040",
+        "UI-043",
+        "UI-044",
+        "UI-045",
+        "UI-046"
+      ],
+      "expected": "Selected390/1440 labels/status/focus/no-overflow journeys, not exhaustive accessibility",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-12-08",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-037",
+        "UI-038",
+        "UI-043",
+        "UI-044"
+      ],
+      "expected": "Concurrent CSRF bootstrap/failure retry/login/logout/re-login",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-FOUND-01",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-01",
+        "NFR-05"
+      ],
+      "cases": [
+        "APP-024",
+        "APP-237",
+        "APP-238",
+        "APP-239",
+        "APP-240",
+        "APP-241",
+        "APP-242",
+        "APP-243",
+        "APP-244",
+        "APP-245",
+        "APP-246",
+        "APP-247",
+        "APP-248",
+        "APP-361"
+      ],
+      "expected": "Real seed/migration/idempotence and independent connection; full final restart remains G03",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G03",
+        "G05",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-FOUND-03",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-05"
+      ],
+      "cases": [
+        "APP-346",
+        "APP-347",
+        "APP-348",
+        "APP-349",
+        "APP-360"
+      ],
+      "expected": "Health/readiness supports environment check; hosted install/build/image are run-level evidence; clean reproduction remains G05",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G03",
+        "G05",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q01",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md",
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "BR-11"
+      ],
+      "cases": [
+        "APP-130",
+        "UI-005",
+        "UI-011"
+      ],
+      "expected": "Two eligible same-day reservations persist, third denied",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q02",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "BR-11"
+      ],
+      "cases": [
+        "APP-125",
+        "APP-130",
+        "APP-134"
+      ],
+      "expected": "Count≥2 including legacy no third write",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q03",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [
+        "APP-125",
+        "APP-131"
+      ],
+      "expected": "Different date and different Participant are independent",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q04",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [
+        "APP-131",
+        "UI-008",
+        "UI-014"
+      ],
+      "expected": "Thai midnight/UTC-date/offset and browser UTC classification agree",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q05",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [
+        "APP-124",
+        "APP-132",
+        "APP-136"
+      ],
+      "expected": "Existing duplicate/deadline/capacity precedence retained",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q06",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [
+        "APP-133"
+      ],
+      "expected": "Auth/role/CSRF/UUID/body/missing-event denials unchanged",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q07",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11",
+        "NFR-04"
+      ],
+      "cases": [
+        "APP-134",
+        "APP-138"
+      ],
+      "expected": "Private validated date aggregate/no writes; remaining floor",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q08",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "BR-11"
+      ],
+      "cases": [
+        "APP-127",
+        "APP-135",
+        "APP-136"
+      ],
+      "expected": "Competing pools allow only one remaining quota slot; last-seat invariant",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q09",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [
+        "APP-125",
+        "APP-137"
+      ],
+      "expected": "Legacy IDs/history/private reads persist after fresh pool; ACTIVE-only extension applies",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q10",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11",
+        "NFR-04"
+      ],
+      "cases": [
+        "APP-125",
+        "APP-139"
+      ],
+      "expected": "Aggregate counts all persisted relevant rows beyond first200, ACTIVE-only extension",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q11",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [
+        "UI-005",
+        "UI-006",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012",
+        "UI-014",
+        "UI-015",
+        "UI-016"
+      ],
+      "expected": "Own quota/detail, disabled/retry/stale409/navigation",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q12",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [
+        "UI-006",
+        "UI-009",
+        "UI-010",
+        "UI-012",
+        "UI-015",
+        "UI-016"
+      ],
+      "expected": "Switch/logout and late old-account200/401 cannot overwrite new state",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q13",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11",
+        "NFR-03"
+      ],
+      "cases": [
+        "APP-006",
+        "APP-007",
+        "APP-008",
+        "APP-009",
+        "APP-010",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012",
+        "UI-013",
+        "UI-014",
+        "UI-015",
+        "UI-016",
+        "UI-035",
+        "UI-036",
+        "UI-037",
+        "UI-038",
+        "UI-039",
+        "UI-040",
+        "UI-041",
+        "UI-042",
+        "UI-043",
+        "UI-044",
+        "UI-045",
+        "UI-046"
+      ],
+      "expected": "390/1440 quota/error UI and retained S1/Lab6 journeys",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04",
+        "G07"
+      ]
+    },
+    {
+      "id": "AC-L7-Q14",
+      "contracts": [
+        "docs/labs/lab-07/daily-quota-contract.md"
+      ],
+      "requirements": [
+        "BR-11"
+      ],
+      "cases": [],
+      "expected": "Actual Issue→contract→meaningful RED/GREEN→independent review→integration/release/deploy chain",
+      "actual": "Historical chain linked; no new automated product-case PASS attributed to this process AC. Final process/assessed-version audit remains G07.",
+      "status": "PROCESS_EVIDENCE_PENDING",
+      "gaps": [
+        "G07",
+        "G01"
+      ],
+      "historicalEvidence": [
+        "https://github.com/PhraewaS/event-system/issues/81",
+        "https://github.com/PhraewaS/event-system/pull/82",
+        "https://github.com/PhraewaS/event-system/pull/83",
+        "https://github.com/PhraewaS/event-system/pull/84"
+      ]
+    },
+    {
+      "id": "AC-PUB-01",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "FR-02",
+        "FR-03"
+      ],
+      "cases": [
+        "APP-012"
+      ],
+      "expected": "Anonymous persisted discovery/detail and pagination without private fields",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "AC-VER-02",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03"
+      ],
+      "cases": [
+        "APP-017",
+        "APP-021"
+      ],
+      "expected": "UI winner/loser/owner/SQL consistency plus real API concurrency",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "AC-VER-03",
+      "contracts": [
+        "docs/sprint-1.md"
+      ],
+      "requirements": [
+        "NFR-03",
+        "NFR-04"
+      ],
+      "cases": [
+        "APP-022",
+        "APP-026",
+        "APP-027"
+      ],
+      "expected": "Real >200 fixtures and complete caller-scoped continuation; selected no-overflow UI",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G04"
+      ]
+    },
+    {
+      "id": "F06-AC01",
+      "contracts": [
+        "docs/features/F-06-attendance.md"
+      ],
+      "requirements": [
+        "FR-07",
+        "BR-08",
+        "NFR-01"
+      ],
+      "cases": [
+        "APP-218",
+        "UI-001",
+        "UI-003"
+      ],
+      "expected": "Owner started ACTIVE200 persists first actor/time/ID and preserves allocation",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "F06-AC02",
+      "contracts": [
+        "docs/features/F-06-attendance.md"
+      ],
+      "requirements": [
+        "FR-07",
+        "BR-08",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-218"
+      ],
+      "expected": "Repeated/concurrent owner calls preserve first mark and one row",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "id": "F06-AC03",
+      "contracts": [
+        "docs/features/F-06-attendance.md"
+      ],
+      "requirements": [
+        "FR-07",
+        "BR-08"
+      ],
+      "cases": [
+        "APP-220",
+        "APP-221",
+        "APP-222",
+        "APP-223",
+        "UI-002",
+        "UI-004"
+      ],
+      "expected": "Before-start/CANCELLED409 no write plus exact PostgreSQL microsecond boundary",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "id": "F06-AC04",
+      "contracts": [
+        "docs/features/F-06-attendance.md"
+      ],
+      "requirements": [
+        "FR-05",
+        "FR-07",
+        "BR-04",
+        "BR-10",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-224",
+        "APP-225",
+        "UI-002",
+        "UI-004"
+      ],
+      "expected": "401/403/404, CSRF and strict IDs/body/report query protect private state",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "id": "F06-AC05",
+      "contracts": [
+        "docs/features/F-06-attendance.md"
+      ],
+      "requirements": [
+        "FR-05",
+        "FR-07",
+        "BR-09"
+      ],
+      "cases": [
+        "APP-219",
+        "APP-226",
+        "UI-001",
+        "UI-003"
+      ],
+      "expected": "ACTIVE3/checked1/not2/33.33 then66.67, empty denominator0",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "id": "F06-AC06",
+      "contracts": [
+        "docs/features/F-06-attendance.md"
+      ],
+      "requirements": [
+        "FR-07",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "cases": [
+        "APP-227",
+        "APP-320"
+      ],
+      "expected": "Populated003→004 preserves history/NULL marks, actorFK and paired/ACTIVE constraints/replay",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G05",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "F06-AC07",
+      "contracts": [
+        "docs/features/F-06-attendance.md"
+      ],
+      "requirements": [
+        "FR-05",
+        "FR-07",
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-004"
+      ],
+      "expected": "Owner real check-in/report persists on reload, future disabled and Participant denied in both viewports",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G04"
+      ]
+    },
+    {
+      "id": "S2-A-01",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "cases": [
+        "APP-234",
+        "APP-235",
+        "APP-236",
+        "APP-350",
+        "APP-351",
+        "APP-369"
+      ],
+      "expected": "Populated upgrade/old-new API coexistence/state-aware rollback and local fencing/config; no new live cutover",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G05",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "S2-A-02",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-05"
+      ],
+      "cases": [
+        "APP-120"
+      ],
+      "expected": "Cancel own ACTIVE releases one seat/quota and preserves saved row",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-03",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-05"
+      ],
+      "cases": [
+        "APP-121"
+      ],
+      "expected": "Repeated CANCELLED remains unchanged including after cutoff/gatefalse",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-04",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-03",
+        "BR-05"
+      ],
+      "cases": [
+        "APP-122",
+        "APP-128"
+      ],
+      "expected": "Exact deadline boundaries and observed event-lock-wait rejection without writes",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-05",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-06",
+        "BR-02",
+        "BR-06"
+      ],
+      "cases": [
+        "APP-123"
+      ],
+      "expected": "Reactivate200 same ID/createdAt, new activation fields; normal insert201",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-06",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-06",
+        "BR-02",
+        "BR-03",
+        "BR-06"
+      ],
+      "cases": [
+        "APP-124"
+      ],
+      "expected": "Duplicate→deadline→capacity→quota and no rejected writes",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-07",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-06",
+        "BR-11"
+      ],
+      "cases": [
+        "APP-125",
+        "APP-130",
+        "APP-131",
+        "APP-132",
+        "APP-133",
+        "APP-134",
+        "APP-135",
+        "APP-136",
+        "APP-137",
+        "APP-138",
+        "APP-139",
+        "APP-357",
+        "APP-358",
+        "APP-359",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012",
+        "UI-013",
+        "UI-014",
+        "UI-015",
+        "UI-016"
+      ],
+      "expected": "ACTIVE-only Thai-date/person aggregate beyond200, legacy retained",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "S2-A-08",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-04",
+        "BR-05",
+        "BR-10",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-126"
+      ],
+      "expected": "Auth/role/foreign owner/CSRF/UUID/strict-body denial no write",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-09",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-04",
+        "FR-06",
+        "BR-02",
+        "BR-06",
+        "BR-11",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-127"
+      ],
+      "expected": "Concurrent cancel/reactivate/quota serialized through independent pools",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06",
+        "G07"
+      ]
+    },
+    {
+      "id": "S2-A-10",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-027",
+        "UI-028",
+        "UI-029",
+        "UI-030",
+        "UI-031",
+        "UI-032",
+        "UI-033",
+        "UI-034"
+      ],
+      "expected": "Cancel/reload/reactivate plus stale deadline, clock and navigation behavior in both viewports",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-11",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-05",
+        "FR-06",
+        "BR-06",
+        "NFR-04"
+      ],
+      "cases": [
+        "APP-129",
+        "APP-236"
+      ],
+      "expected": "Owner/public/own/quota agree; disabled active mutations503 without changing persisted state",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-A-12",
+      "contracts": [
+        "docs/features/F-05A-registration-lifecycle.md"
+      ],
+      "requirements": [
+        "FR-06"
+      ],
+      "cases": [
+        "APP-001",
+        "APP-002",
+        "APP-003",
+        "APP-004",
+        "APP-005",
+        "APP-006",
+        "APP-007",
+        "APP-008",
+        "APP-009",
+        "APP-010",
+        "APP-011",
+        "APP-012",
+        "APP-013",
+        "APP-014",
+        "APP-015",
+        "APP-016",
+        "APP-017",
+        "APP-018",
+        "APP-019",
+        "APP-020",
+        "APP-021",
+        "APP-022",
+        "APP-023",
+        "APP-024",
+        "APP-025",
+        "APP-026",
+        "APP-027",
+        "APP-028",
+        "APP-130",
+        "APP-131",
+        "APP-132",
+        "APP-133",
+        "APP-134",
+        "APP-135",
+        "APP-136",
+        "APP-137",
+        "APP-138",
+        "APP-139",
+        "APP-228",
+        "APP-229",
+        "APP-230",
+        "APP-231",
+        "APP-232",
+        "APP-233",
+        "APP-249",
+        "APP-250",
+        "APP-251",
+        "APP-252",
+        "APP-253",
+        "APP-254",
+        "APP-255",
+        "APP-256",
+        "APP-257",
+        "APP-317",
+        "APP-318",
+        "APP-319",
+        "APP-357",
+        "APP-358",
+        "APP-359",
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012",
+        "UI-013",
+        "UI-014",
+        "UI-015",
+        "UI-016",
+        "UI-017",
+        "UI-018",
+        "UI-019",
+        "UI-020",
+        "UI-021",
+        "UI-022",
+        "UI-023",
+        "UI-024",
+        "UI-025",
+        "UI-026",
+        "UI-027",
+        "UI-028",
+        "UI-029",
+        "UI-030",
+        "UI-031",
+        "UI-032",
+        "UI-033",
+        "UI-034",
+        "UI-035",
+        "UI-036",
+        "UI-037",
+        "UI-038",
+        "UI-039",
+        "UI-040",
+        "UI-041",
+        "UI-042",
+        "UI-043",
+        "UI-044",
+        "UI-045",
+        "UI-046"
+      ],
+      "expected": "Inherited S1/Lab6/Lab7 automated regression; no retrospective RED/GREEN or independent approval implied",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-01",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-01",
+        "BR-07"
+      ],
+      "cases": [
+        "APP-030"
+      ],
+      "expected": "Strict integer1..1,000,000 and payload/UUID/JSON validation no write",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-02",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-07"
+      ],
+      "cases": [
+        "APP-029"
+      ],
+      "expected": "Owner increases/decreases without changing registrations/quota",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-03",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-01",
+        "BR-07"
+      ],
+      "cases": [
+        "APP-031"
+      ],
+      "expected": "Equal ACTIVE count/no-op and minimum capacity preserve history",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-04",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-01",
+        "BR-07"
+      ],
+      "cases": [
+        "APP-032"
+      ],
+      "expected": "Below ACTIVE409 CAPACITY_BELOW_ACTIVE_COUNT with exact unchanged snapshot",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-05",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-03",
+        "BR-07"
+      ],
+      "cases": [
+        "APP-033",
+        "APP-042"
+      ],
+      "expected": "Closed no-op/deadline precedence and DB clock after observed lock wait",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-06",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-04",
+        "BR-07",
+        "BR-10",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-034"
+      ],
+      "expected": "Visitor/Participant/foreign owner/CSRF/absent private event denied",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-07",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-01",
+        "BR-07",
+        "NFR-02"
+      ],
+      "cases": [
+        "APP-035",
+        "APP-036",
+        "APP-037",
+        "APP-038",
+        "APP-039",
+        "APP-040",
+        "APP-041"
+      ],
+      "expected": "Independent-pool races and all6 legal serial reduction/cancel/reactivate orders",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-08",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-03",
+        "FR-06",
+        "BR-07",
+        "NFR-03"
+      ],
+      "cases": [
+        "UI-017",
+        "UI-020"
+      ],
+      "expected": "Real form/reload/public/participant/owner counts and unchanged quota",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G06"
+      ]
+    },
+    {
+      "id": "S2-B-09",
+      "contracts": [
+        "docs/features/F-05B-event-capacity.md"
+      ],
+      "requirements": [
+        "FR-06",
+        "BR-07",
+        "NFR-01",
+        "NFR-05"
+      ],
+      "cases": [
+        "APP-043"
+      ],
+      "expected": "Fresh app/pool reads saved capacity and unchanged lifecycle data",
+      "actual": "PASS for the listed assertions at fe01465 / CI47316993379 only; final acceptance remains incomplete.",
+      "status": "AUTOMATED_SUBSET_PASS",
+      "gaps": [
+        "G01",
+        "G02",
+        "G03",
+        "G05",
+        "G06",
+        "G07"
+      ]
+    }
   ]
 }

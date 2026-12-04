@@ -49,15 +49,21 @@ def anchors(text):
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--ci-log", type=Path)
 parser.add_argument("--artifact-dir", type=Path)
+parser.add_argument("--snapshot", type=Path, default=HERE / "staging-results.json",
+                    help="Audit a supplied derivative snapshot against the same immutable source")
 args = parser.parse_args()
 require(bool(args.ci_log) == bool(args.artifact_dir), "Supply both original-evidence paths")
-data = json.loads(normalized(HERE / "staging-results.json"))
+data = json.loads(normalized(args.snapshot))
 require(data["testedCommit"] == BASE, "Recorded tested source changed")
 require(data["testedTree"] == git("rev-parse", BASE + "^{tree}").strip(), "Tested tree mismatch")
 require(data["event"] == "push" and data["branch"] == "sprint3-staging", "Wrong CI event/base")
 require(data["runId"] == 47316993379 and data["runAttempt"] == 1, "Wrong recorded run/attempt")
 require(data["runUrl"] == "https://github.com/PhraewaS/event-system/actions/runs/47316993379", "Run URL mismatch")
 require(data["artifactUrl"] == data["runUrl"] + "/artifacts/15831477639", "Artifact URL mismatch")
+run = json.loads(normalized(HERE / "staging-run.json"))
+require(run == dict(id=data["runId"], run_attempt=data["runAttempt"], event=data["event"],
+                    head_sha=BASE, head_branch=data["branch"], status="completed",
+                    conclusion="success", html_url=data["runUrl"]), "Original run identity mismatch")
 require(data["checks"] == {"test-and-docker": "SUCCESS", "build-and-test": "SUCCESS"}, "Failed checks")
 require(data["counts"] == dict(python=130, application=370, applicationFiles=26, browser=46), "Counts mismatch")
 require(sum(data["pythonUnittestGroups"]) == 130, "Python groups mismatch")
@@ -104,13 +110,27 @@ for row in requirements:
         require((ROOT / path).is_file(), "Missing contract " + path)
         texts.append(normalized(ROOT / path))
     for ac in row["acceptanceCriteria"]:
-        require(any(ac in text for text in texts), row["id"] + " missing AC " + ac)
+        require(any(re.search(r"(?<![\w-])" + re.escape(ac) + r"(?![\w-])", text) for text in texts), row["id"] + " missing exact AC " + ac)
     mapping_count += len(row["cases"])
 for case in cases:
     require(case["result"] == "PASS" and case["actual"] and case["expectedBasis"], "Unverified case")
     require(case["file"] in data["sourceFileSha256"], "Missing case source hash")
     require(case["requirements"] == [r["id"] for r in requirements if case["key"] in r["cases"]], "Reverse mapping mismatch")
     require(case["requirements"], "Unallocated automated support case")
+
+bridge = data["acceptanceMappings"]
+declared_acs = {ac for row in requirements for ac in row["acceptanceCriteria"]}
+require(len(bridge) == 66 and {ac["id"] for ac in bridge} == declared_acs, "AC bridge completeness")
+for ac in bridge:
+    require(ac["requirements"] == [row["id"] for row in requirements if ac["id"] in row["acceptanceCriteria"]], "AC requirement mismatch")
+    require(ac["contracts"] and ac["expected"] and ac["actual"] and set(ac["gaps"]) <= gaps, "AC detail incomplete")
+    for path in ac["contracts"]:
+        require(re.search(r"(?<![\w-])" + re.escape(ac["id"]) + r"(?![\w-])", normalized(ROOT / path)), "AC contract identity mismatch")
+    require(len(ac["cases"]) == len(set(ac["cases"])) and set(ac["cases"]) <= by_key.keys(), "AC unresolved case")
+    if ac["id"] == "AC-L7-Q14":
+        require(ac["status"] == "PROCESS_EVIDENCE_PENDING" and not ac["cases"] and "G07" in ac["gaps"], "Process AC mislabeled as automated PASS")
+    else:
+        require(ac["status"] == "AUTOMATED_SUBSET_PASS" and ac["cases"], "AC automated subset absent")
 
 # Check every recorded execution input both against immutable Git and current
 # checkout. A runtime change must get new evidence rather than inherit old PASS.
@@ -128,11 +148,50 @@ marker = "## Historical Sprint 1 / cloud records"
 require(normalized(ROOT / "README.md").split(marker, 1)[1] == git("show", BASE + ":README.md").split(marker, 1)[1].replace("\r\n", "\n"), "README historical tail changed")
 matrix_text, catalog_text = normalized(MATRIX), normalized(CATALOG)
 require(set(re.findall(r"^### ((?:FR|BR|NFR)-\d{2})$", matrix_text, re.M)) == expected_ids, "Rendered matrix incomplete")
+
+
+def section(text, heading, marker):
+    require(text.count(marker + heading + "\n") == 1, "Duplicate/missing section " + heading)
+    return text.split(marker + heading + "\n", 1)[1].split("\n### ", 1)[0].split("\n## ", 1)[0]
+
+
+def case_links(text):
+    pairs = re.findall(r"\[((?:APP|UI)-\d{3})\]\(final-coverage-cases.md#((?:app|ui)-\d{3})\)", text)
+    require(all(key.lower() == anchor for key, anchor in pairs), "Case link label/anchor mismatch")
+    return [key for key, _ in pairs]
+
+
+for row in requirements:
+    rendered = section(matrix_text, row["id"], "### ")
+    require(row["statement"] in rendered and "- Preconditions / actor: " + row["preconditions"] in rendered, "Rendered requirement meaning/actor differs")
+    require("- Expected: " + row["expected"] in rendered, "Rendered expected result differs")
+    require("- AC: " + ", ".join(row["acceptanceCriteria"]) + "\n" in rendered, "Rendered AC list differs")
+    require(all("](../../" + path + ")" in rendered for path in row["contracts"]), "Rendered requirement contract differs")
+    require(case_links(rendered) == row["cases"], "Rendered requirement case mapping differs")
+    require(re.findall(r"\[(G\d{2})\]\(#g\d{2}\)", rendered) == row["remainingGaps"], "Rendered gaps differ")
+    require(f"**PASS_FOR_LISTED_CASES**, {len(row['cases'])} recorded cases" in rendered and "**Final: INCOMPLETE.**" in rendered, "Rendered result/count differs")
 for case in cases:
     require(f'<a id="{case["key"].lower()}"></a>' in catalog_text, "Rendered catalog key")
-    require(case["title"].replace("|", "\\|") in catalog_text, "Rendered catalog title")
+    rendered = catalog_text.split(f'<a id="{case["key"].lower()}"></a>', 1)[1].split('<a id="', 1)[0]
+    header = f"**{case['key']} — PASS** · "
+    if "project" in case:
+        header += f"project `{case['project']}` · attempts1 · "
+    require(header + ", ".join(case["requirements"]) + "\n" in rendered, "Rendered catalog mapping/result differs")
+    require(case["title"].replace("|", "\\|") in rendered, "Rendered catalog title")
+    require(f"/blob/{BASE}/{case['file']}" in rendered, "Rendered catalog source differs")
+    if "sourceLine" in case:
+        require(f"#L{case['sourceLine']})" in rendered, "Rendered browser source line differs")
+ac_text = normalized(ROOT / "docs/sprints/final-coverage-acceptance.md")
+require(set(re.findall(r"^### (\S+)$", ac_text, re.M)) == declared_acs, "Rendered AC bridge incomplete")
+for ac in bridge:
+    rendered = section(ac_text, ac["id"], "### ")
+    require("- Requirements: " + ", ".join(ac["requirements"]) + "\n" in rendered, "Rendered AC requirements differ")
+    require("- Expected: " + ac["expected"] + "\n" in rendered and ac["actual"] in rendered, "Rendered AC expected/actual differs")
+    require("**" + ac["status"] + "**" in rendered and case_links(rendered) == ac["cases"], "Rendered AC status/cases differ")
+    require("- Remaining: " + ", ".join(ac["gaps"]) + "\n" in rendered, "Rendered AC gaps differ")
+    require(all("](../../" + path + ")" in rendered for path in ac["contracts"]), "Rendered AC contract differs")
 links = 0
-for path in [MATRIX, CATALOG, ROOT / "README.md", ROOT / "docs/sprints/final-product-baseline.md", ROOT / "docs/sprints/final-coverage-review.md"]:
+for path in [MATRIX, CATALOG, ROOT / "docs/sprints/final-coverage-acceptance.md", ROOT / "README.md", ROOT / "docs/sprints/final-product-baseline.md", ROOT / "docs/sprints/final-coverage-review.md"]:
     for target in re.findall(r"\]\(([^)]+)\)", normalized(path)):
         if re.match(r"[a-z]+://", target):
             continue
@@ -148,6 +207,9 @@ original = "NOT_REQUESTED; derivative consistency only"
 if args.ci_log:
     log = normalized(args.ci_log)
     log = re.sub(r"\x1b\[[0-9;]*m|\^\[\[[0-9;]*m", "", log)
+    require(re.findall(r"Source evidence recorded; commit ([0-9a-f]{40})\.", log) == [BASE], "Original log belongs to another tested source")
+    require(re.search(r"Test Files\s+26 passed\s+\(26\)", log) and re.search(r"Tests\s+370 passed\s+\(370\)", log), "Original application summary mismatch")
+    require(re.search(r"46 passed \(", log), "Original browser summary mismatch")
     reported = []
     for line in log.splitlines():
         if "\tRun unit, API, PostgreSQL and client tests\t" not in line:
@@ -178,4 +240,6 @@ if args.ci_log:
 print(json.dumps(dict(result="PASS", requirements=23, applicationCases=370, applicationFiles=26, browserCases=46,
                      pythonChecks=130, inputHashes=len(data["sourceFileSha256"]), requirementCaseReferences=mapping_count,
                      localLinksAndAnchors=links, preservedHistoricalBodies=8, finalAcceptance="INCOMPLETE",
-                     gaps=7, originalEvidenceReconciliation=original), indent=2))
+                     gaps=7, acceptanceCriteria=66, processCriteriaWithoutAutomatedPass=1,
+                     renderedMappingConsistency="PASS", runIdentity="PASS",
+                     originalEvidenceReconciliation=original), indent=2))

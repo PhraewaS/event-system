@@ -16,6 +16,8 @@ This matrix has all23 stable requirements and an exact416-case automated catalog
 
 All rows: listed automated subset PASS at the above commit/run; **final requirement result INCOMPLETE**. Role/fixtures, expected result and outstanding work are explicit. Referenced AC lists retain their exact contracts, including dated planned wording as historical chronology.
 
+The [AC-to-case bridge](final-coverage-acceptance.md) expands all66 AC IDs referenced here with bounded expected/actual outcomes and exact case membership. Q14 is explicitly PROCESS_EVIDENCE_PENDING, with no automated PASS; source-bound regression cannot establish its process/review/deployment chain. The [original run metadata](evidence/final-coverage/staging-run.json) binds the recorded run ID/attempt/event/branch/source/conclusion separately from a case count.
+
 ### FR-01
 
 Seeded login/logout/current identity; durable server session and CSRF

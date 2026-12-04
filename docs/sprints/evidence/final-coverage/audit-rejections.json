@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "method": "Author-side negative evidence-integrity probes; not product tests or independent review",
+  "probes": [
+    {
+      "probe": "missing referenced AC",
+      "expectedRejection": "AC bridge completeness",
+      "result": "PASS"
+    },
+    {
+      "probe": "process AC falsely PASS",
+      "expectedRejection": "Process AC mislabeled as automated PASS",
+      "result": "PASS"
+    },
+    {
+      "probe": "wrong original run ID",
+      "expectedRejection": "Wrong recorded run/attempt",
+      "result": "PASS"
+    },
+    {
+      "probe": "valid but wrong rendered case anchor",
+      "expectedRejection": "Case link label/anchor mismatch",
+      "result": "PASS"
+    },
+    {
+      "probe": "same cases from wrong tested source",
+      "expectedRejection": "Original log belongs to another tested source",
+      "result": "PASS"
+    }
+  ],
+  "restoredLocalMatrixExactly": true
+}
