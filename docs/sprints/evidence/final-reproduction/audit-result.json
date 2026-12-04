@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "testedProductCommit": "3bc030a9cd0eba43edd031248ceec79746f90828",
+  "criteria": 6,
+  "steps": 12,
+  "executionInputHashes": 113,
+  "applicationPassed": 370,
+  "browserPassed": 46,
+  "caseIdentityFingerprintsVerified": 2,
+  "guideExamplesVerified": 2,
+  "localReferences": 110,
+  "hostInstallRepeatRestart": "PASS",
+  "containerAuthenticatedRepeatRestart": "NOT_VERIFIED",
+  "historicalMatrixPreserved": true,
+  "finalAssessedVersionAcceptance": "INCOMPLETE"
+}

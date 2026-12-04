@@ -1,5 +1,7 @@
 # Final product baseline - Gather
 
+> **PR3 navigation update, 4 December2026:** #112/#113 coverage matrix is accepted into staging3bc030a. The [reproduction guide](final-reproduction-guide.md) and [verification/limits](final-reproduction-review.md), tracked by #114 pending independent review/integration, provide local installation/repeat/restart evidence. Older proposed statuses/dates below remain historical; final assessed-version/cloud/UAT/PDF/video work is not declared complete.
+
 > **PR2 navigation update, 4 December 2026:** baseline #110 is completed after guluJa merged #111 into sprint3-staging at `fe014650a26a615640b6798aa3505b093e7e5ad8` and push CI47316993379 passed. The [coverage/results matrix](final-coverage-results.md) and [case catalog](final-coverage-cases.md), tracked by #112 pending review/integration, record exact source-bound automated evidence and remaining final gaps. The original snapshot and proposed work dates below are preserved as chronology; no assessed release/deployment/UAT completion is inferred.
 
 Status snapshot: **4 December 2026 (Asia/Bangkok)**. Documentation contract: [Issue #110](https://github.com/PhraewaS/event-system/issues/110). Proposed for independent review through `codex/final-product-baseline` -> `sprint3-staging`; this document is not itself an accepted final release.

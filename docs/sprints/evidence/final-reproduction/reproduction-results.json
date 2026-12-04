@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "issue": 114,
+  "testedProductCommit": "3bc030a9cd0eba43edd031248ceec79746f90828",
+  "branch": "codex/final-reproduction-guide",
+  "productScope": "Runtime/lockfile/tests/configuration unchanged from accepted staging input; documentation/helper additions get their own PR head/CI",
+  "environment": {
+    "os": "Windows x64",
+    "shell": "PowerShell7.6.9",
+    "node": "v24.19.0",
+    "npm": "11.17.0",
+    "postgres": "17.11 x86_64-windows",
+    "dockerClient": "29.9.3",
+    "dockerEngine": "29.9.3",
+    "compose": "v5.7.0",
+    "hostPort": 3173,
+    "localPostgresPort": 55473,
+    "browserServerPort": 3100,
+    "composeAppPort": 3000,
+    "databases": [
+      "pr3_reproduction_dev",
+      "pr3_reproduction_test"
+    ],
+    "isolation": "New own loopback PostgreSQL cluster; fresh lockfile install; separate new Compose project gather-pr3-repro; no user/shared/cloud DB used"
+  },
+  "steps": [
+    {
+      "criterion": "REP-01",
+      "id": "freshInstall",
+      "command": "npm ci --no-audit --no-fund",
+      "actual": "213 packages; no existing node_modules; lockfile unchanged",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-02",
+      "id": "migrate",
+      "command": "npm run db:migrate",
+      "actual": "001_initial.sql,002_login_rate_limits.sql,003_registration_lifecycle.sql,004_attendance.sql applied on fresh isolated dev DB",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-02",
+      "id": "seed",
+      "command": "npm run db:seed",
+      "actual": "4 synthetic accounts/3 seeded events; explicit local seed, no startup seed",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-02",
+      "id": "build",
+      "command": "npm run build",
+      "actual": "TypeScript API/UI and Vite build; actual output in local log",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-02",
+      "id": "hostRuntime",
+      "command": "npm run start; npm run smoke -- http://127.0.0.1:3173",
+      "actual": "health/readiness/built UI/same-origin JavaScript asset",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-02",
+      "id": "hostJourney",
+      "command": "node docs/sprints/evidence/final-reproduction/verify_local.mjs capture",
+      "actual": "Real owner publication201/Participant registration201/saved personal read/owner roster and401/403/404 denial reads",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-03",
+      "id": "repeatAndRestart",
+      "command": "npm run db:migrate; npm run db:seed; actual app PID stop/start; verify_local.mjs verify",
+      "actual": "Full domain/ledger/password hashes and existing signed sessions unchanged after actual app process replacement",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-04",
+      "id": "application",
+      "command": "node --env-file=.env node_modules/vitest/vitest.mjs run --reporter=verbose",
+      "actual": "Sequential26files/370assertions; all complete and zero failed; no product/assertion/timeout changes",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-04",
+      "id": "browser",
+      "command": "npx playwright install chromium; node --env-file=.env node_modules/@playwright/test/cli.js test",
+      "actual": "Sequential46 desktop/mobile,0skip/0unexpected/0flaky,1attempt each; matching Chromium download",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-05",
+      "id": "composeConfigBuildStart",
+      "command": "docker compose -p gather-pr3-repro --env-file .env config --quiet; up --build -d",
+      "actual": "New isolated project and volume; build/up completed,db healthy,migrate exited,app started per actual up log",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-05",
+      "id": "composeSmoke",
+      "command": "npm run smoke -- http://127.0.0.1:3000",
+      "actual": "Readiness/db/built UI/asset served by new local Compose app",
+      "result": "PASS"
+    },
+    {
+      "criterion": "REP-05",
+      "id": "composeSeedAndRestart",
+      "command": "bounded compose status/inspect/run seed; authenticated login check",
+      "actual": "Status/inspect/seed CLI timed out; login401; no successful container authenticated journey/reseed/restart claimed",
+      "result": "NOT_VERIFIED"
+    }
+  ],
+  "hostCapture": {
+    "result": "PASS",
+    "mode": "capture",
+    "localOnly": true,
+    "checks": [
+      "health",
+      "readiness",
+      "built UI",
+      "three synthetic role logins",
+      "publish201",
+      "register201",
+      "saved personal detail",
+      "owner roster",
+      "401/403/404 access no domain writes"
+    ],
+    "counts": {
+      "users": 4,
+      "events": 4,
+      "registrations": 1,
+      "schema_migrations": 4
+    },
+    "migrations": [
+      "001_initial.sql",
+      "002_login_rate_limits.sql",
+      "003_registration_lifecycle.sql",
+      "004_attendance.sql"
+    ],
+    "domainDigest": "ea5fbb64637d1912a2e3e8094c2d89e8d85ece1dda79561e7cfca1e2e349abb5",
+    "limits": "One synthetic HTTP journey, not browser accessibility/UAT/final cloud acceptance. Private cookies remain in ignored .local only."
+  },
+  "hostPersistence": {
+    "result": "PASS",
+    "mode": "verify",
+    "localOnly": true,
+    "domainRowsLedgerPasswordHashesUnchanged": true,
+    "existingSessionAndRolesPreserved": true,
+    "savedRegistrationAndRosterPersisted": true,
+    "counts": {
+      "users": 4,
+      "events": 4,
+      "registrations": 1,
+      "schema_migrations": 4
+    },
+    "domainDigest": "ea5fbb64637d1912a2e3e8094c2d89e8d85ece1dda79561e7cfca1e2e349abb5",
+    "limits": "Operator must actually restart the process/container between capture and verify; probe does not assert a restart merely from successful reads."
+  },
+  "actualRestart": {
+    "time": "2026-12-04T12:37:20.1596690Z",
+    "method": "Stopped verified own app PID on3173; restarted same build/.env/DB/session secret after local auth setup",
+    "oldPid": 46448,
+    "newPid": 43540
+  },
+  "application": {
+    "result": "PASS",
+    "files": 26,
+    "passed": 370,
+    "failed": 0,
+    "sourceCaseSetMatchesAcceptedCatalog": true,
+    "fullCaseIdentitySha256": "660e04005f51b667f75ec83fc3b96a2e50416dde09732c4584a5cc319919bbef"
+  },
+  "browser": {
+    "result": "PASS",
+    "stats": {
+      "startTime": "2026-12-04T12:41:33.959Z",
+      "duration": 236031.948,
+      "expected": 46,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "executions": 46,
+    "attemptsPerCase": 1,
+    "sourceCaseProjectSetMatchesAcceptedCatalog": true,
+    "fullCaseIdentitySha256": "38aed3a151f9a215c1f9b010e3e5a7138fe02a7ce9a42b342b685ad438cff59d"
+  },
+  "sourceFileSha256": {
+    ".dockerignore": "b7ed56efb6dbfb863e7abf36daad331e115c0fb985f9211347015679595376be",
+    ".env.example": "6f6c2fd9ec2d7998643fa9c216119b73a63f0d1e5704549c2b152a339ccc48a6",
+    ".github/workflows/ci-docker.yml": "bb927f5263f13ca244ee744542d8f14954809ff61c53a7810bdb36a063a33985",
+    ".github/workflows/deploy.yml": "e2e217c8dada35c50826a7ef289ef0a37bbd4af74e051aad246d786d9ff3f063",
+    "Dockerfile": "e559b29756dfb12d60360de87f4df46800ec47a38e2d555e129c6e2e2763b1be",
+    "client/index.html": "ee36d7b374625771e5904e73ba25e9282dc54f60ec82a425824dae65aa591242",
+    "client/src/App.tsx": "60426b8a640313debf354ab62a63f525cd6ac03a3ecefed751190615bc854dfb",
+    "client/src/api.ts": "b75411d88754a1cdb4f618d777e185a628b107340ae941599bd3a15ee926886e",
+    "client/src/event-day.ts": "71b4f2bb547c171fcf8133af2b15a9ffe05505c26c1634aae45a873e4472fe17",
+    "client/src/main.tsx": "9199bfba8182fe6921f500d9a9eb35618abb637bd2b6fa2829539a0dc5af554c",
+    "client/src/styles.css": "eb9dfa0e8028461d571b5a9dab4bf1fc62838278c57f9d164deb8336fa71b831",
+    "client/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "client/tsconfig.json": "616104aea4a1a306f790b558f7d08893ba4ceddf44b5c3d054802c356788fee7",
+    "compose.lab6.yaml": "0d755b3212117dfb61d04f4057eb2db6dde61593619b787d1e7fd659c275cfd6",
+    "compose.yaml": "334d06598438f90f72e52acb734ca69f623d5584d9ebc0a2914332958aff631a",
+    "deploy/cloudsql-credential-retirement.mjs": "646a763287060cde67b91ee452998b80dc531e045852e6191b7d4cd1f9264271",
+    "deploy/credential-fence-postgres.mjs": "aa2d3d76d24a09cd572bcc6226602632d361d7077ca170fee103c979e96b8ace",
+    "deploy/deploy.sh": "24305d51d87b6976bae723e1c12cdc83266e6de1edadaa2349c38040786a9d5c",
+    "deploy/fence-legacy-db.mjs": "1a955643eb93b4a14ee33256f37f2aebc74909a87a89823e6978bbc038e1562a",
+    "deploy/inspect_live_release.py": "99252fbde9e2346c06cb70ab0512199fb539b1e15353c652f7c4904dd6c57e5b",
+    "deploy/lifecycle-role-preflight.sql": "fbcb25e3b571a5801a2bb55f13fb8187158ce978c14c5831e3b6252dc1280c5e",
+    "deploy/live_release_client.py": "c87a8e4f44964edee2165c9a7f59844d49cac8ad2fefd6c893869ce3e07032df",
+    "deploy/live_release_gate.py": "8e51563960b315ca53f1436cfcfe13224bf0d4e027c844fbc5e43b389f45bddc",
+    "deploy/read-cloud-configuration.mjs": "9a4cb966ce927c364bab31c30500d129fab68212fa30c32f56963086ef7109f1",
+    "deploy/read-cloud-for-release.mjs": "6e97ed64994f005564c270c1c372244a5552eee34a02de26f9e27d0ff8eaeae7",
+    "deploy/release.sh": "299de54d4cd4c7f58e35ff8e9a3d3c4aa5df80e3df78f96211092eea20dc6c5a",
+    "deploy/release_proof_v2.py": "26cafc50c0af9bc3d78732b1a5bb2fb58b8d475e2af076c2e3fc7a4f60b76340",
+    "deploy/requirements-live-release.txt": "16a03c01c29914734204d844bf21adfcfc22a4d3476c467c4147340cb8bbb5e4",
+    "deploy/reset-demo-passwords.sh": "b50140a3daf69f25917e0b7b8511967b042447e2f2ff25b8ba0864e1dd0ad2b3",
+    "deploy/smoke_test.py": "ba32560ceb457da19dca3e5ec82ddc9084c04ba0117373f731e28bd915db0ebd",
+    "deploy/teardown.sh": "88b47fc52c9f577663b0bea2f22948f016c8a6e4c9d60e156aff6debe6c4f0a5",
+    "deploy/tests/test_cloudsql_credential_gate.py": "33cfb3028fc680e585f1e6599c0c09c3914d6f1cecb1a32578244dd623ac1616",
+    "deploy/tests/test_credential_proof.py": "09b56d8b6e46ec933e6b29293631b0127e08e8195a63a450c48e59e25a55e761",
+    "deploy/tests/test_deploy_stub.sh": "2fe892a083d3ae4d674542186ab17b297c8868577eb8393a6a8e2aee80041f03",
+    "deploy/tests/test_lifecycle_release.py": "cfd3f5f788707c3429cb33e9bf15292e6026dc57c53682c3bef85d753ea5bff1",
+    "deploy/tests/test_live_release_client.py": "756c88469e4e61c5c21e7ce6e1bade443ce74055268dbd081e7d852c45d6900d",
+    "deploy/tests/test_live_release_db.py": "b3041427c1c1bb08aea4e59716a15c4077efd0d84cadaadc62e4d6d52259df14",
+    "deploy/tests/test_live_release_fence_scope.py": "3cbf707ee0ec70a5cf445753e29237e71d174a289ca28f8824a99edf82df0d09",
+    "deploy/tests/test_live_release_gate.py": "a54317f5d9698bb6722d7c1116fe61e1d99f7cfd72ff7ea1dc521b568dc495f2",
+    "deploy/tests/test_live_release_inspect.py": "d0f210420e8462c783c76b5bc4734e6e09409b1bd9ea047f9bcb6fb0471b27d0",
+    "deploy/tests/test_live_release_postcheck.py": "e28caeb090ee883ac6e0a31b5dbbf3095d4cff6a7e634064239a9141823e6096",
+    "deploy/tests/test_live_release_review96.py": "d3fd5ab6250340d66610ec114feb98cbe44f60648a309329aedba10f88950cd1",
+    "deploy/tests/test_live_release_review98.py": "6b62d2aab1483be6efbcba44630cc90ef2c0adc5b3a7ce36a46d9c0cb43cfa71",
+    "deploy/tests/test_live_release_v2.py": "58e234b19678b40eaa502ad615d8d59c85d4fa5c45beea24580c18031bbd8338",
+    "deploy/tests/test_release_stub.sh": "f6768a6772befc02f43ac3ca86f028f9564a27b77512bf9c88b36d9927984c7c",
+    "deploy/tests/test_smoke.py": "759ce9d98569c36d94a0812a25a83fd1e98a5a457e32b0a9736a6a588f8bae4e",
+    "deploy/tests/test_teardown_stub.sh": "e665b90a35b99f4fed76705cf4cc9890d40bd8d0a56a3c5896b13c0ba5e26d6e",
+    "deploy/tests/test_wif_workflow.py": "7a019e4660a8c003fff91b2c87491a8f477cb1ce32357071ca67021f6cfcceb5",
+    "deploy/verify_credential_fence.py": "7963d2ddea76fa1d710e0ee0ae0a87734f2f5d5369a4494bcd845716c290e576",
+    "deploy/verify_lifecycle_release.py": "fe6e15f17f0e70bab673b836bb1f6e865bb30aa8d0985841f60bdb4c5d2b12e2",
+    "package-lock.json": "87bfd404f19cd6b2b0cd5a15b15fc72ed1dae14bdce5bad69ffd19ca162590bb",
+    "package.json": "4d4e6203ec3b4ca78457890973b3e5dd45b34fcb2505d5b10f408c01984cd014",
+    "playwright.config.ts": "d17b9673626cacabd1981ce358bcb30384ba76a7887ec7e58e21b3df364e6614",
+    "scripts/evidence.mjs": "e872575091848121ab981d78db3c65b47e6fcc8462f1526ed39729988a5e6a2a",
+    "server/.env.example": "a5310f08123866952ef1255aa4c46f5bccd5b7e1e24cf6d9c00a08c5f5dc1f11",
+    "server/migrations/001_initial.sql": "ddbbecae46feaeef8d97da2ad32991f7c7e22980f72ab7f1fd2ff1abd6d1efa3",
+    "server/migrations/002_login_rate_limits.sql": "a8f918bd0f95d7c5215954554ef97e4fd135b55081691f46a0d0e4d3c574e314",
+    "server/migrations/003_registration_lifecycle.sql": "f5c8b20b9495cb4f0fb49713d8554e6809a921177c34b3fd51f88cd3169bce6d",
+    "server/migrations/004_attendance.sql": "dc1f46915a7985d4da7645687172292825737db3514e781c9d58ea41bb3c7d26",
+    "server/scripts/migrate.ts": "14240825019d48d1891b7eb7ad292613e29e499f628d7b0fbd92e5426762838c",
+    "server/scripts/seed.ts": "20fe0650a52bc1cac4f21c4f397ac22d835bf7e0a389b0980581e9db5d4dc8d8",
+    "server/src/app.ts": "91a01e2bab686b71808b058823265b56d38eca9603284d6ccb134f51afa174f9",
+    "server/src/attendance.ts": "3033e29ad376597ddfdc649231c94b4642ddb05f4eb279332c5fe58e0736f374",
+    "server/src/capacity.ts": "d2247b8a4ee32c121bbe3d4707df04797a6cbdb12294d9c62bc37fc81ee637a0",
+    "server/src/db.ts": "4c4201a135b0eba65ca0b604d826baf89b44509cf5006ae6e3688d1662ecdbd9",
+    "server/src/demo-credentials.ts": "3aefd5e298152248674f2fd945db404a6468b30dd22130d0d303ea1bb32233f6",
+    "server/src/errors.ts": "4e1538fa9e78c142803f4262505c82551e5b289248835ba4df7bd0fab03e61a4",
+    "server/src/events.ts": "fb67ec34967a6008b0b6b60e9e674688b99ac22c292ffb2d569e5c0013bf1764",
+    "server/src/index.ts": "a56e36807d2dac52170d64494b01e637f9a5e10ff74d09c7fcce04b9448c1e63",
+    "server/src/lifecycle.ts": "789da3337c3d4eb75348893a73e2689b242e85e9ffe70e6cb0fcc225482ffc22",
+    "server/src/migrate.ts": "96b8b6b0d470e35bde26d48a7d942e0ad1467022e829f1461c3b3c0bde6e5c32",
+    "server/src/quota.ts": "0f9f91bb1b17bfd5bc1acb8a072275968bb25552124d8adbd2aa64f5f27c9137",
+    "server/src/rate-limit-store.ts": "e8ba24ab74ad91cb25a0060ccbe95b2baef8e234695fd0efc4f520c2a6f5b082",
+    "server/src/registrations.ts": "b8fcdfedabe1091f6668dda2ef839bd54cc52fe7d5d3f02f3fef042a296fb93c",
+    "server/src/reset-demo-passwords.ts": "b36fedea739d4f5e246cd8fb9760d674b4013dcf0e5f4381a239303682842778",
+    "server/src/seed.ts": "b68d2230efb141446a5275ad4b93b27016b27d4d65bde75d5bc69065bb91089a",
+    "server/src/validation.ts": "280b67a75534194242710a03960a3a063e83fda12bfebc0b7814175daf5e4c27",
+    "server/tsconfig.json": "674df5d0db59fa5da6d213e68631c766d1ac153a367890147961276d68873c8c",
+    "tests/attendance-upgrade.test.ts": "04abfb6c5e2c68290346eb639433445a5685529b812463181d48669bcf8fba6a",
+    "tests/attendance.test.ts": "d120f25c51c00bbf0df6691807bbad26ba768fb28c42519c94f43f52c0a84cff",
+    "tests/auth-boundaries.test.ts": "5c2a871e70582699bf83201c9d5f3144c11ddaf5f14ae0d4b2b25c3470c3ce07",
+    "tests/client-csrf.test.ts": "d0d11fcadfce4fa7cf4464dd885969e4bcd7fd29d5ee9743b0e24bdf5442c0a6",
+    "tests/cloud-config-readback.test.ts": "d4e3043f54262f1bc431361b185ba2b50b79af46758af0255821040915b9c1f8",
+    "tests/cloud-run.test.ts": "ac2d38009a1a58fef5e9cc53e9a45d5beb1cd1dba0988130286a0497ab78d123",
+    "tests/credential-retirement-db.test.ts": "c5fb682e47e22325b57eb0e84620df990340cfdb0d483e9e7e1e9c5c2c0fdcdb",
+    "tests/credential-retirement.test.ts": "f75a1b0a1e2400a862835aa13951dde0c10253ffb8608f200c3f08d25f68772e",
+    "tests/daily-quota-unit.test.ts": "7fb2f4d66d5e2cca79a1d82f200096e8509e42189f1a80e1e942ce1d8927c659",
+    "tests/daily-quota.test.ts": "c03555ae76f3b24e080b1e533c2a7094f989058b8f99e55b9a976b1832a8f655",
+    "tests/demo-credentials.test.ts": "f7b2f06cc032d6602eab622e0b55d3a21cfae936a7aea021d1a14bf76cb7ac07",
+    "tests/e2e/attendance.spec.ts": "15eee5f098abfd1206b869c1de64cbd951f82d883422835a7ab97228864a086e",
+    "tests/e2e/daily-quota.spec.ts": "35da685bd0ae381e4f612b08cdb126c26ea796b56faffa6baf0d5e894812057b",
+    "tests/e2e/event-capacity.spec.ts": "c1ddbb17d40040c62d00ac8a7df0ed04af24aaab38155c88c3e37f2a699c202b",
+    "tests/e2e/integration.spec.ts": "c76bcb6727b3c5e1268d16cf9d0b83208c7ac1b674582bfd88d97bbacf96e364",
+    "tests/e2e/registration-lifecycle.spec.ts": "fe35f8fce1a89a4a06c2663a689f532c01bc81e31d09b82836775ff66c72093f",
+    "tests/e2e/ui-review.spec.ts": "1b882b4830bb296499a45ccff6fc9758bf837bfc47023c46955183244125265e",
+    "tests/event-capacity-unit.test.ts": "da96509322c703b82cc780f7682aa42f1690322ca5ee1a536c5723a4c0b218b8",
+    "tests/event-capacity.test.ts": "655e3d2c6ae0b8eda78a9c1747c4b7de830c20f0ddf267e6019a6471955da46f",
+    "tests/execution-reference-readback.test.ts": "2010248d077e0604b2c72d74a5a43cac5d164518e3f14c33ec9eb8d0351bffff",
+    "tests/execution-reference-review100.test.ts": "ebbf272322ce1b76cb572481ccb9a90ea8cddd1ac8a08bb311b7fde4d1284167",
+    "tests/fixtures/cloud-config-readback.ts": "f4d3c6c8bdf968c7f4dd99315f1069a62ee6a4842840b835a4806cde3e2cb542",
+    "tests/foundation.test.ts": "b13c51d9d3fe8f83898e8ce315efabc1d5168d8494c250119c70441fc47d2766",
+    "tests/lifecycle-db-fence.test.ts": "bc72111f2934e97b3201ee60c43be08b68208dbd9ce57c73b3f0126cb45263e9",
+    "tests/live-release-readback.test.ts": "8571831a9d41952b24eeb358e7ab90ff515548cced1e5848ce266b427ca466c4",
+    "tests/migration-owner-profile.test.ts": "2f23f08dd758f5620c2480b924641cc6161cdbc62605b382742f8bdf6d38708f",
+    "tests/registration-lifecycle-unit.test.ts": "728cde575397541c140d74fd44c4f988273ab9b29defc9b5e43903f3ba282e1d",
+    "tests/registration-lifecycle-upgrade.test.ts": "a71218962178d42b552eac68675e0ba9a4c2a5c2e4316b162d43be867f576cd5",
+    "tests/registration-lifecycle.test.ts": "2b9ceaa7e61ec26d8a419b60a0d3ff676c061b4057d9d511c7b46da841217e34",
+    "tests/release-gate-v2-readback.test.ts": "3ffb56eb11dabd3195e57e9bbc99e26c53328033a7720556af98b3b6644676c5",
+    "tests/rules.test.ts": "6eccca11815cabec6ba3b4224f8487d5d43654c8bcef267c297f6fbaecd1f199",
+    "tests/security.test.ts": "089c54801f6cde47dc785cec2a803cc9b71f4c40cf4fc7018542727b070105d6",
+    "tests/sprint1.test.ts": "38163df026249d91d7939349eb8005e172612fb20f4720537064b56565a96687",
+    "vite.config.ts": "e1847fe00988bf56b019844f2bb1027ecd8217b60744d75c3791fc06a46b6509",
+    "vitest.config.ts": "68029de1c492e1b8db351eb26ab7bc360741e5239306e5e32654663bf1c4f62e"
+  },
+  "localLogSha256": {
+    "pr3-npm-ci.log": "569d1315d1f4cca22731b86bc210d019acbfb9ee0dcc054361e0591c9a100806",
+    "pr3-initdb.log": "ce48532e5795a2ed5367b3e8af9d03c30140f1496d6bf09c0051f9d799e53730",
+    "pr3-secure-initdb.log": "da11317195bb05f47542b7a7c6c135e357af166f52a2b878574c5c8d42498b51",
+    "pr3-db-migrate.log": "7271384f3ed43ed6ca5b23f85a7944ce17b84c9fd0708a61da09d1a25d1b5164",
+    "pr3-db-seed.log": "7e0b6822b210f711c4a85b303e2078aed6b0462494f54a2f06189918d738cbbc",
+    "pr3-build.log": "9e345e7140c72e040fe981868bbd29eb2c78e230f92a008d009555186f63f80c",
+    "pr3-migrate-repeat.log": "7271384f3ed43ed6ca5b23f85a7944ce17b84c9fd0708a61da09d1a25d1b5164",
+    "pr3-seed-repeat.log": "7e0b6822b210f711c4a85b303e2078aed6b0462494f54a2f06189918d738cbbc",
+    "pr3-application-tests.log": "552092e0d6175a621f2ea647bb1bd6e455670bebf1b165fe29bbb5bf97f9d1ce",
+    "pr3-application-tests-corrected.log": "cf18ff943eb21782beffb6e3d9911e8ef03a6936c681f2bd2565845142feb6be",
+    "pr3-application-tests-sequential.log": "21259b822da33734d7b92432856d214dc0c532ca865731e2ecbd8ab94bff4480",
+    "pr3-browser-install.log": "12847a89402195161399ede23a62e8b59271c8c796a9d3a9dab9e0ef3048a768",
+    "pr3-browser-tests.log": "db75032c8d94ab2d27940e9e32059c8a0484669699781986cd9a339e5c32a1c2",
+    "pr3-browser-tests-sequential.log": "ab477f6d89b6bb1d966fc7fd4c3e75d51124c451c8398f6dedef9ea3afc33eb3",
+    "pr3-compose-up.log": "8f7e915b16ba4091d2a729171f0da2de7f7c89820bb326ecbfdf0def740d5742",
+    "pr3-compose-status-seed.log": "ec4eab8b18303b87ebf3c43d025e202f034613617d8fe42b5cf96f8e7d9055ea",
+    "pr3-compose-seed.log": "80703e292d3a84fa9c9b88106b337e3f8464238e3f580489dff6272293f368b8",
+    "pr3-host-persistence.log": "837d10b6693f037da9b722821dfacf17d070a48fb406cb4a681025b9103cff21"
+  },
+  "initialAttempts": [
+    {
+      "command": "npm test -- --reporter=verbose",
+      "result": "FAIL",
+      "actual": "24/26files pass;367pass/1fail assertions,one file fails import due missing env; empty-password admin rejected in credential fixture",
+      "cause": "Environment not preloaded at module evaluation and passwordless trust admin URL",
+      "resolution": "Early Node --env-file and password/SCRAM in own isolated cluster; no test changes"
+    },
+    {
+      "command": "API run while first browser launched",
+      "result": "FAIL",
+      "actual": "370 passing assertions;25passed/1failed file due afterAll upgrade cleanup timeout; browser attempt interrupted/incomplete",
+      "resolution": "Stop interrupted browser/leftover own worker; run API then browser sequentially; unchanged30s hook timeout"
+    },
+    {
+      "command": "new local helper verify",
+      "result": "CORRECTED_HELPER",
+      "actual": "New helper expected eventId but existing detail returns event.id; fixed helper only. Local app old blank-password pool returned503 during SCRAM setup; restarted with new private local config",
+      "resolution": "Same captured domain digest/session survives actual restarted app; no product API change"
+    }
+  ],
+  "secureBootstrap": {
+    "result": "PASS",
+    "method": "Additional new cluster55474 initdb --auth=scram-sha-256 --pwfile, start, createdb/authenticated SELECT and stop; final guide uses this direct secure route rather than initial trust bootstrap",
+    "separateClusterStopped": true
+  },
+  "limits": [
+    "Local developer reproduction is not independent UAT/final assessed-version acceptance.",
+    "Docker config/build/start/smoke pass; status/inspect/seed timed out; container authenticated/reseed/restart NOT VERIFIED.",
+    "Historical PR2 matrix remains source-bound; final G01/G02/G04/G06/G07 and assessed-version G03/G05 still follow-up.",
+    "No real credentials, cookies, password hashes, database rows or private URLs published; only aggregate digests/counts.",
+    "No cloud/main merge/deploy/activation/fence/UAT executed manually by PR3; standard product suites use isolated synthetic fixture code."
+  ],
+  "shutdown": {
+    "hostAppStopped": true,
+    "ownPostgres55473Stopped": true,
+    "secureBootstrap55474Stopped": true,
+    "devDataUnaffectedAfterTestSuites": true,
+    "composeShutdown": "NOT_CONFIRMED: own project down command timed out after20s; project data volume retained; no other project/Desktop stopped",
+    "followUp": "Stop only gather-pr3-repro in Docker Desktop or rerun its down command when engine control responds; do not remove volumes or stop other projects"
+  }
+}

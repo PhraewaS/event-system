@@ -2,6 +2,8 @@
 
 ## Current product baseline - 4 December 2026
 
+PR3 documentation: [current reproduction guide](docs/sprints/final-reproduction-guide.md) and [actual verification/limits](docs/sprints/final-reproduction-review.md) are tracked in [Issue #114](https://github.com/PhraewaS/event-system/issues/114). PR2 #112/#113 is accepted into sprint3-staging at3bc030a; local setup evidence and current review status are separate from final assessed-version/UAT/deployment acceptance.
+
 PR2 documentation: the [requirement coverage/results matrix](docs/sprints/final-coverage-results.md) and [full recorded case catalog](docs/sprints/final-coverage-cases.md) bind automated evidence to actual staging source `fe01465`. Baseline #110/#111 is accepted into sprint3-staging; matrix work is tracked in [Issue #112](https://github.com/PhraewaS/event-system/issues/112) pending independent review/integration. Final assessed-version/UAT gaps remain explicit.
 
 The integrated product contains F-01-04 (Sprint 1), F-05A cancellation/reactivation and F-05B owner capacity (Sprint 2), and F-06 check-in/attendance (Sprint 3), including accepted CR-L7-01 daily quota. The [consolidated final-product baseline](docs/sprints/final-product-baseline.md) contains current SRS/feature status, FR/BR/NFR mapping, System SDS, accepted-change lineage, source-specific evidence and remaining final-delivery work. This docs proposal is tracked in [Issue #110](https://github.com/PhraewaS/event-system/issues/110) and still requires its own independent review/integration.
