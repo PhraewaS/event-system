@@ -1,0 +1,10 @@
+{
+  "scope": "REFERENCES_ONLY_NO_FENCE_OR_UAT_RERUN",
+  "references": {
+    "liveCancellationReactivation": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7390377845",
+    "historicalManualRecovery": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7385892220",
+    "selectedF06OwnerCompletion": "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347907935",
+    "normalJourneyOwnerCapacityPersistence": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055",
+    "stagingReleaseCiEvidence": "https://github.com/PhraewaS/event-system/blob/3a418f0811ad49fa531ccacc43d1ba7fbd8b9e97/docs/sprints/evidence/release109-integration-20261204/INTEGRATION-RESULT.json"
+  }
+}

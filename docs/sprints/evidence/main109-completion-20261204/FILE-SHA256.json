@@ -1,0 +1,11 @@
+{
+  "main-ci.json": "21b88243eb931cb04ba34e4c6564283441443254019d1a095db61fb3e7b6f2ed",
+  "main-ci-selected-output.txt": "0a86fe6c970dfa3e2d1734263e7947466f0d6b8c87f9797d1345653e399f73b1",
+  "deploy-workflow-state.json": "574a55166423740b15191c119c2ec8edb9e690e601f85a5ae5efe80f3b6edcc2",
+  "runtime-build-input-equivalence.json": "8420bfae2aca489bcd77a11c1a4a7edf55486fd2904725ca9eab566d3e250fbc",
+  "deployment-metadata-readonly.json": "9396496488fc16169036d9d889479bec863c749e0a04f99a4321f1292ee7eabb",
+  "release-review-and-main-merge.json": "cb72a2016313524c556207df2a6ca6c40c51b82e23c68497cadfc30f3c933560",
+  "reused-historical-evidence.json": "27d247deb99be1ce43df6e060d0edb1ebcf6b60aa00d8875a3b8ebeb2d02bbc0",
+  "F05-COMPLETION-READINESS.json": "f28cb8be5c14a18a65a3c8b3f9ed7e34805f6caa5c37d739f49f97727742f6e8",
+  "DELIVERABLE2-NEXT-STEPS.txt": "84870653891b3ea5d83188d858cd04afa274c4655a794d429c429f689866a875"
+}

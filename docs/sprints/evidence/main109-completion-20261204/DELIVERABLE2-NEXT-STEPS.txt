@@ -1,0 +1,13 @@
+Deliverable 2 evidence handoff - 4 December 2026
+
+Identifiers: accepted repository main a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181; existing deployed application source 89d0d065dddfe015c74c001c76da47981ceb4bf1, revision gather-00017-6hd, image digest 37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62. No new deployment. Explicit Docker build input Git objects are unchanged; the new main SHA adds reviewed operator-tool correction and records, and must not be presented as an already deployed image label.
+
+A (Sprint1 continuity): select existing normal-journey, role/ownership, Location/Description and Lab7 quota evidence. Summarize accepted baseline and change register. Do not replay historical UAT.
+B (Sprint2): include full F05A/F05B contracts, AC/STS/DoD and current completion table. Use the existing owner capacity/persistence evidence plus the real 4 December cancel/reload/reactivate/SQL result. Retain two meaningful TDD/review chains; avoid dumping every operational approval into the PDF.
+C (Sprint3): include F06 attendance contract and STS, actual automated check-in/report tests, selected candidate Organizer/Participant/owner persistence and access evidence, and the remaining hardening/final-demonstration plan. Do not label the whole final project complete from this checkpoint.
+D (current baseline): consolidate the complete SRS, feature inventory, System-Level SDS and FR/BR/NFR-to-AC-to-actual-test/result/version matrix from main docs and accepted addenda. Resolve historical pending snapshots in the report's current-status table without rewriting the original history. Mark automated-only versus selected live evidence accurately.
+E (integrated release): use actual main review/merge/CI from this packet, prior release attempt1 timeout plus attempt2 success, and existing deployment/digest/revision and workflow evidence. Distinguish accepted repository main, PR test-merge candidate and deployed app version. Include concise setup and private account handoff; never include actual credentials.
+
+Next work: compile one self-contained Deliverable2 PDF with member/student IDs, page navigation A-E, complete required documents and selected readable evidence. Include two short real test excerpts (domain/cross-feature and access) and two selected Issue/PR chains. Check every screenshot/table at normal viewing size. No additional product PR, Cloud audit, maintenance, deploy or activation is required merely to assemble this report.
+
+Owners: guluJa prepares the report and evidence; PhraewaS reviews content/version bindings. Final project follow-up remains bounded hardening/targeted defect verification, video and release plan through 13 December; preserve actual completion dates and do not invent reviewer results.

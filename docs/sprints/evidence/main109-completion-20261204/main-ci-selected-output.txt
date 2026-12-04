@@ -1,0 +1,9 @@
+test-and-docker	Check deployment scripts without accessing GCP	2026-12-04T04:59:54.0182148Z Ran 6 tests in 0.011s
+test-and-docker	Check deployment scripts without accessing GCP	2026-12-04T04:59:55.1248614Z Ran 7 tests in 0.310s
+test-and-docker	Check deployment scripts without accessing GCP	2026-12-04T04:59:55.3411563Z Ran 14 tests in 0.023s
+test-and-docker	Check deployment scripts without accessing GCP	2026-12-04T04:59:57.6004585Z Ran 91 tests in 2.046s
+test-and-docker	Check deployment scripts without accessing GCP	2026-12-04T04:59:57.8352261Z Ran 12 tests in 0.011s
+test-and-docker	Run unit, API, PostgreSQL and client tests	2026-12-04T05:00:25.6675171Z  Test Files  26 passed (26)
+test-and-docker	Run unit, API, PostgreSQL and client tests	2026-12-04T05:00:25.6675679Z       Tests  370 passed (370)
+test-and-docker	Run desktop and mobile browser tests	2026-12-04T05:01:35.9811373Z   46 passed (53.5s)
+test-and-docker	Record source and submitted commit	2026-12-04T05:01:46.1116348Z Source evidence recorded; commit a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181.

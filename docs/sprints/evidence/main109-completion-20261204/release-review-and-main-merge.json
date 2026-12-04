@@ -1,0 +1,51 @@
+{
+  "pr": 109,
+  "url": "https://github.com/PhraewaS/event-system/pull/109",
+  "author": "guluJa",
+  "independentReview": {
+    "id": 6183562204,
+    "node_id": "PRR_kwDOVb1VNM8AAAABcJGr3A",
+    "user": {
+      "login": "PhraewaS",
+      "id": 265047184,
+      "node_id": "U_kgDOD8xMkA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/265047184?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhraewaS",
+      "html_url": "https://github.com/PhraewaS",
+      "followers_url": "https://api.github.com/users/PhraewaS/followers",
+      "following_url": "https://api.github.com/users/PhraewaS/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhraewaS/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhraewaS/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhraewaS/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhraewaS/orgs",
+      "repos_url": "https://api.github.com/users/PhraewaS/repos",
+      "events_url": "https://api.github.com/users/PhraewaS/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhraewaS/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "จ้าคะ แพรตรวจ CI attempt 2 และหลักฐาน integration แล้วค่ะ\n\n**APPROVED สำหรับ release code review ของ PR #109** ที่ head `19685ee7f5a13d639052989f1084635168b10a02` เทียบ main `89d0d065dddfe015c74c001c76da47981ceb4bf1` ค่ะ\n\nยืนยันจาก log จริงว่า CI run `47266686179` attempt 2 ทดสอบบน merge candidate `5d272daf93c8376d7950a08ef31d93813a4fe9e8` โดย Python deployment 130, application 370 และ desktop/mobile browser 46 ข้อผ่านครบ รวม build/Compose/Docker และ required checks ทั้งสองผ่านค่ะ\n\nหลักฐานตาม manifest 10 ไฟล์มี hash ตรงครบ เก็บผล timeout ของ attempt 1 ไว้ตามจริง และ head/implementation ยังตรงกับที่ตรวจรับรองแล้ว ไม่มีจุดที่ขอให้แก้โค้ดเพิ่มเติมค่ะ\n\nตรวจพบว่า Deploy demo ยังเป็น `disabled_manually` การรับรองนี้เป็น code review เท่านั้น ไม่อนุมัติเปิด workflow, dispatch, deploy หรือ activation เพิ่ม และไม่ได้สั่งให้ merge จากคอมเมนต์นี้ค่ะ\n\nหลังรวมภายใต้ขอบเขตที่ตกลงกันแล้ว รบกวนเก็บ accepted main SHA และ main CI พร้อมสรุป final release acceptance ก่อนปิด Issue #8 ค่ะ โดยคงประวัติ `MANUAL_RECOVERY_VERIFIED_ENABLED` และผล targeted live acceptance ตามขอบเขตเดิม ไม่อ้างว่า corrected coordinator รันผ่านบน production แล้วค่ะ",
+    "state": "APPROVED",
+    "html_url": "https://github.com/PhraewaS/event-system/pull/109#pullrequestreview-6183562204",
+    "pull_request_url": "https://api.github.com/repos/PhraewaS/event-system/pulls/109",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/PhraewaS/event-system/pull/109#pullrequestreview-6183562204"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/PhraewaS/event-system/pulls/109"
+      }
+    },
+    "submitted_at": "2026-12-04T04:58:29Z",
+    "commit_id": "19685ee7f5a13d639052989f1084635168b10a02"
+  },
+  "mergedBy": "PhraewaS",
+  "mergedAt": "2026-12-04T04:59:26Z",
+  "stagingHead": "19685ee7f5a13d639052989f1084635168b10a02",
+  "acceptedMainSha": "a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181"
+}
