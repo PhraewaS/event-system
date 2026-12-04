@@ -55,6 +55,7 @@ class Review96(unittest.TestCase):
         template={'containers':[{'image':'approved','env':[{'name':'REGISTRATION_LIFECYCLE_WRITES_ENABLED','value':'false'}]}],
                   'serviceAccount':t['runtime_service_account'],'volumes':[]}
         c.baseline_service={'uid':'uid','template':copy.deepcopy(template)}
+        c.baseline_serving=copy.deepcopy(template)
         c.freeze_cursor=Mock();c.freeze_cursor.fetchone.return_value=(6,)
         c.mutation_may_have_started=True
         false={'uid':'uid','template':template,'latestReadyRevision':'disabled','latestCreatedRevision':'disabled',
@@ -114,10 +115,12 @@ class Review96(unittest.TestCase):
     def test_R9603_operation_receipt_survives_poll_failure_and_cannot_be_reused(self):
         b,_,_=inputs();t=b['request'];c=GoogleLiveReleaseClient();op=t['service'].split('/services/')[0]+'/operations/attempt-96'
         old={'etag':'etag','uid':'uid','template':{'containers':[{'env':[{'name':'REGISTRATION_LIFECYCLE_WRITES_ENABLED','value':'false'}]}]}}
-        c.request=Mock(side_effect=[old,{'name':op,'done':False},ValueError('poll unavailable')])
+        old['latestReadyRevision']=t['service']+'/revisions/old'
+        old_revision={'name':old['latestReadyRevision'],**copy.deepcopy(old['template']),'conditions':[{'type':'Ready','state':'CONDITION_SUCCEEDED'}]}
+        c.request=Mock(side_effect=[old,old_revision,{'name':op,'done':False},ValueError('poll unavailable')])
         with patch('live_release_client.time.sleep'):
             with self.assertRaisesRegex(ValueError,'poll unavailable'):
-                c.activate(t,{'observed':{'serviceEtag':'etag','serviceUid':'uid'}},authorize_now=lambda:None)
+                c.activate(t,{'observed':{'serviceEtag':'etag','serviceUid':'uid','servingRevision':old['latestReadyRevision']}},authorize_now=lambda:None)
         self.assertEqual(c.activation_operation,op)
         self.assertFalse(c.activation_operation_settled)
         self.assertEqual(c.request.call_args_list[-1].args[0],'https://run.googleapis.com/v2/'+op)
