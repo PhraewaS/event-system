@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "requirements": 23,
+  "applicationCases": 370,
+  "applicationFiles": 26,
+  "browserCases": 46,
+  "pythonChecks": 130,
+  "inputHashes": 113,
+  "requirementCaseReferences": 709,
+  "localLinksAndAnchors": 948,
+  "preservedHistoricalBodies": 8,
+  "finalAcceptance": "INCOMPLETE",
+  "gaps": 7,
+  "originalEvidenceReconciliation": "PASS: verbose log + original source manifest + browser JSON reconciled"
+}
