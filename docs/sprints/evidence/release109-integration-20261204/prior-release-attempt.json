@@ -1,0 +1,14 @@
+{
+  "runId": 47266686179,
+  "attempt": 1,
+  "url": "https://github.com/PhraewaS/event-system/actions/runs/47266686179/attempts/1",
+  "conclusion": "cancelled",
+  "headSha": "19685ee7f5a13d639052989f1084635168b10a02",
+  "timeoutStep": "Install browser",
+  "pythonDeploymentPassed": 130,
+  "applicationPassed": 370,
+  "browserTestsRun": false,
+  "composeAndDockerCompleted": false,
+  "retryReason": "15-minute job timeout while installing browser dependencies; slow Ubuntu font-package downloads visible in log",
+  "assertionsOrWorkflowChanged": false
+}

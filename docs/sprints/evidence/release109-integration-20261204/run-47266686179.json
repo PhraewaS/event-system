@@ -1,0 +1,30 @@
+{
+  "runId": 47266686179,
+  "runAttempt": 2,
+  "url": "https://github.com/PhraewaS/event-system/actions/runs/47266686179/attempts/2",
+  "event": "pull_request",
+  "reportedHeadSha": "19685ee7f5a13d639052989f1084635168b10a02",
+  "actualCheckoutSha": "5d272daf93c8376d7950a08ef31d93813a4fe9e8",
+  "createdAt": "2026-12-04T04:27:18Z",
+  "updatedAt": "2026-12-04T04:50:43Z",
+  "conclusion": "success",
+  "pythonDeploymentTests": 130,
+  "applicationTests": 370,
+  "browserTests": 46,
+  "jobs": [
+    {
+      "name": "test-and-docker",
+      "conclusion": "success",
+      "started_at": "2026-12-04T04:47:43Z",
+      "completed_at": "2026-12-04T04:50:36Z",
+      "html_url": "https://github.com/PhraewaS/event-system/actions/runs/47266686179/job/144827192301"
+    },
+    {
+      "name": "build-and-test",
+      "conclusion": "success",
+      "started_at": "2026-12-04T04:50:39Z",
+      "completed_at": "2026-12-04T04:50:42Z",
+      "html_url": "https://github.com/PhraewaS/event-system/actions/runs/47266686179/job/144828342813"
+    }
+  ]
+}

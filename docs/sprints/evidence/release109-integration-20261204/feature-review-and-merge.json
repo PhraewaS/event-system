@@ -1,0 +1,50 @@
+{
+  "featurePR": 108,
+  "author": "guluJa",
+  "review": {
+    "id": 6182808436,
+    "node_id": "PRR_kwDOVb1VNM8AAAABcIYrdA",
+    "user": {
+      "login": "PhraewaS",
+      "id": 265047184,
+      "node_id": "U_kgDOD8xMkA",
+      "avatar_url": "https://avatars.githubusercontent.com/u/265047184?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/PhraewaS",
+      "html_url": "https://github.com/PhraewaS",
+      "followers_url": "https://api.github.com/users/PhraewaS/followers",
+      "following_url": "https://api.github.com/users/PhraewaS/following{/other_user}",
+      "gists_url": "https://api.github.com/users/PhraewaS/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/PhraewaS/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/PhraewaS/subscriptions",
+      "organizations_url": "https://api.github.com/users/PhraewaS/orgs",
+      "repos_url": "https://api.github.com/users/PhraewaS/repos",
+      "events_url": "https://api.github.com/users/PhraewaS/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/PhraewaS/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "จ้าคะ แพรตรวจ PR #108 ที่ head `f603e15b6eebe2d6663823156977bb0b48366298` เทียบ base `072b0179741d2c2f0e3604e7987ad45ec195ed1c` แล้วค่ะ\n\n**APPROVED สำหรับรวม head นี้เข้า sprint2-staging** ไม่พบข้อบกพร่องที่ต้องแก้ใน diff ที่ตรวจค่ะ\n\nการแยก baseline ของ Service.template กับ Revision แก้สาเหตุเดิมได้ โดยยังเก็บทุก field ของ container รวมชื่อที่ระบบสร้าง และตรวจ image/secret references/identity/volumes ตาม baseline เดิม การตรวจ recovery ยังคงต้องรอ operation สิ้นสุด สถานะ lifecycle=false ที่ตรวจสอบแล้ว และ locks ครบ ไม่มีการเพิ่ม automatic retry หรือ recovery write ค่ะ\n\nแพรรันทดสอบ Python ทั้งชุดได้ 125 ผ่าน ข้าม 5 ข้อที่ต้องใช้ dedicated local PostgreSQL และตรวจ log CI run `47190197078` แล้วว่า Python 130 ข้อรวม PostgreSQL ทั้ง 5 ข้อผ่านครบ พร้อม application tests 370 และ browser tests 46 ผ่านค่ะ\n\nตรวจ RED กับโค้ดเดิมและจำลองรูปแบบข้อมูลจากเหตุการณ์เดิมเพิ่มเติมแล้ว โค้ดใหม่ตรวจผ่านโดยส่ง PATCH จำลองเพียงครั้งเดียว และไม่เพิ่ม generated container name ลงใน PATCH ค่ะ\n\nหลักฐาน cancel/reactivate ที่เอกสารอ้างถึงสอดคล้องกัน โดยเป็น targeted developer verification บน main `89d0d06` / revision `gather-00017-6hd` ไม่ใช่ผลรัน corrected coordinator บน production ประวัติเดิมยังคงเป็น `MANUAL_RECOVERY_VERIFIED_ENABLED` ตามจริงค่ะ\n\nหลังรวมเข้า staging รบกวนเก็บ merge SHA และผล CI พร้อมอัปเดตสถานะ integration ที่ยัง pending จากนั้นส่ง PR ไป main ให้ตรวจ commit และ CI ของ candidate จริงอีกครั้ง เพื่อเก็บหลักฐาน reviewed integration/release ตาม Deliverable 2 ค่ะ\n\nคง Issue #8 เปิดไว้จนบันทึกการรวมและ acceptance ครบ การรับรองนี้เป็น code review เท่านั้น ไม่ได้อนุมัติ deploy หรือ activation เพิ่ม และไม่ต้องทำ historical fence/UAT ซ้ำเพื่อรวม tooling fix นี้ค่ะ",
+    "state": "APPROVED",
+    "html_url": "https://github.com/PhraewaS/event-system/pull/108#pullrequestreview-6182808436",
+    "pull_request_url": "https://api.github.com/repos/PhraewaS/event-system/pulls/108",
+    "author_association": "OWNER",
+    "is_copilot_code_review": false,
+    "copilot_code_review_effort": null,
+    "_links": {
+      "html": {
+        "href": "https://github.com/PhraewaS/event-system/pull/108#pullrequestreview-6182808436"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/PhraewaS/event-system/pulls/108"
+      }
+    },
+    "submitted_at": "2026-12-04T03:44:50Z",
+    "commit_id": "f603e15b6eebe2d6663823156977bb0b48366298"
+  },
+  "mergedBy": "PhraewaS",
+  "mergedAt": "2026-12-04T04:24:54Z",
+  "featureHead": "f603e15b6eebe2d6663823156977bb0b48366298",
+  "mergeCommit": "19685ee7f5a13d639052989f1084635168b10a02"
+}

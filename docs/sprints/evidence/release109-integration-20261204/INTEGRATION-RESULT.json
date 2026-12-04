@@ -1,0 +1,79 @@
+{
+  "observedAt": "2026-12-04T04:51:28.327599+00:00",
+  "state": "REVIEWED_STAGING_INTEGRATION_AND_RELEASE_CANDIDATE_CI_PASSED",
+  "featurePR": 108,
+  "releasePR": 109,
+  "mainBaseline": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "stagingMergeSha": "19685ee7f5a13d639052989f1084635168b10a02",
+  "releaseTestMergeCandidate": "5d272daf93c8376d7950a08ef31d93813a4fe9e8",
+  "ci": [
+    {
+      "runId": 47266397884,
+      "runAttempt": 1,
+      "url": "https://github.com/PhraewaS/event-system/actions/runs/47266397884/attempts/1",
+      "event": "push",
+      "reportedHeadSha": "19685ee7f5a13d639052989f1084635168b10a02",
+      "actualCheckoutSha": "19685ee7f5a13d639052989f1084635168b10a02",
+      "createdAt": "2026-12-04T04:24:57Z",
+      "updatedAt": "2026-12-04T04:27:59Z",
+      "conclusion": "success",
+      "pythonDeploymentTests": 130,
+      "applicationTests": 370,
+      "browserTests": 46,
+      "jobs": [
+        {
+          "name": "test-and-docker",
+          "conclusion": "success",
+          "started_at": "2026-12-04T04:25:01Z",
+          "completed_at": "2026-12-04T04:27:51Z",
+          "html_url": "https://github.com/PhraewaS/event-system/actions/runs/47266397884/job/144817955438"
+        },
+        {
+          "name": "build-and-test",
+          "conclusion": "success",
+          "started_at": "2026-12-04T04:27:54Z",
+          "completed_at": "2026-12-04T04:27:58Z",
+          "html_url": "https://github.com/PhraewaS/event-system/actions/runs/47266397884/job/144819136835"
+        }
+      ]
+    },
+    {
+      "runId": 47266686179,
+      "runAttempt": 2,
+      "url": "https://github.com/PhraewaS/event-system/actions/runs/47266686179/attempts/2",
+      "event": "pull_request",
+      "reportedHeadSha": "19685ee7f5a13d639052989f1084635168b10a02",
+      "actualCheckoutSha": "5d272daf93c8376d7950a08ef31d93813a4fe9e8",
+      "createdAt": "2026-12-04T04:27:18Z",
+      "updatedAt": "2026-12-04T04:50:43Z",
+      "conclusion": "success",
+      "pythonDeploymentTests": 130,
+      "applicationTests": 370,
+      "browserTests": 46,
+      "jobs": [
+        {
+          "name": "test-and-docker",
+          "conclusion": "success",
+          "started_at": "2026-12-04T04:47:43Z",
+          "completed_at": "2026-12-04T04:50:36Z",
+          "html_url": "https://github.com/PhraewaS/event-system/actions/runs/47266686179/job/144827192301"
+        },
+        {
+          "name": "build-and-test",
+          "conclusion": "success",
+          "started_at": "2026-12-04T04:50:39Z",
+          "completed_at": "2026-12-04T04:50:42Z",
+          "html_url": "https://github.com/PhraewaS/event-system/actions/runs/47266686179/job/144828342813"
+        }
+      ]
+    }
+  ],
+  "priorReleaseAttempt": "attempt1 cancelled during browser installation; preserved, not counted as full verification",
+  "deployWorkflowState": "disabled_manually",
+  "releaseMerged": false,
+  "releaseReviewPending": true,
+  "deployPerformed": false,
+  "activationPerformed": false,
+  "fenceOrUatRepeated": false,
+  "scope": "INTEGRATION_AND_RELEASE_PREPARATION_ONLY"
+}

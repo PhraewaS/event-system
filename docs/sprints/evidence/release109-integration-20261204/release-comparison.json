@@ -1,0 +1,75 @@
+{
+  "mainBaseline": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "stagingHead": "19685ee7f5a13d639052989f1084635168b10a02",
+  "testMergeCandidate": "5d272daf93c8376d7950a08ef31d93813a4fe9e8",
+  "aheadBy": 3,
+  "behindBy": 1,
+  "files": [
+    {
+      "filename": "deploy/live_release_client.py",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 4
+    },
+    {
+      "filename": "deploy/tests/test_live_release_client.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2
+    },
+    {
+      "filename": "deploy/tests/test_live_release_postcheck.py",
+      "status": "added",
+      "additions": 153,
+      "deletions": 0
+    },
+    {
+      "filename": "deploy/tests/test_live_release_review96.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2
+    },
+    {
+      "filename": "deploy/tests/test_live_release_review98.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 3
+    },
+    {
+      "filename": "docs/sprints/F-05A-implementation.md",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 0
+    },
+    {
+      "filename": "docs/sprints/activation-postcheck-20261204.md",
+      "status": "added",
+      "additions": 59,
+      "deletions": 0
+    },
+    {
+      "filename": "evidence/sprint-2/activation-postcheck/ALL-PYTHON.txt",
+      "status": "added",
+      "additions": 185,
+      "deletions": 0
+    },
+    {
+      "filename": "evidence/sprint-2/activation-postcheck/GREEN.txt",
+      "status": "added",
+      "additions": 14,
+      "deletions": 0
+    },
+    {
+      "filename": "evidence/sprint-2/activation-postcheck/RED.txt",
+      "status": "added",
+      "additions": 100,
+      "deletions": 0
+    },
+    {
+      "filename": "evidence/sprint-2/activation-postcheck/REGRESSION.txt",
+      "status": "added",
+      "additions": 112,
+      "deletions": 0
+    }
+  ]
+}

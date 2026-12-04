@@ -1,0 +1,16 @@
+test-and-docker	Install browser	2026-12-04T04:28:44.5358006Z The following NEW packages will be installed:
+test-and-docker	Install browser	2026-12-04T04:28:44.5358853Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+test-and-docker	Install browser	2026-12-04T04:28:44.5375907Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+test-and-docker	Install browser	2026-12-04T04:28:44.5376800Z   xfonts-utils
+test-and-docker	Install browser	2026-12-04T04:28:44.5384441Z The following packages will be upgraded:
+test-and-docker	Install browser	2026-12-04T04:28:44.5393659Z   libasound2-data libasound2t64
+test-and-docker	Install browser	2026-12-04T04:28:44.5618352Z 2 upgraded, 9 newly installed, 0 to remove and 51 not upgraded.
+test-and-docker	Install browser	2026-12-04T04:28:44.5619207Z Need to get 21.5 MB of archives.
+test-and-docker	Install browser	2026-12-04T04:28:44.5620043Z After this operation, 79.5 MB of additional disk space will be used.
+test-and-docker	Install browser	2026-12-04T04:28:44.5620894Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+test-and-docker	Install browser	2026-12-04T04:28:45.0211676Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+test-and-docker	Install browser	2026-12-04T04:31:12.9403935Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+test-and-docker	Install browser	2026-12-04T04:35:13.2508110Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+test-and-docker	Install browser	2026-12-04T04:35:18.0111676Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+test-and-docker	Install browser	2026-12-04T04:37:27.1817176Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+test-and-docker	Install browser	2026-12-04T04:42:34.6307069Z ##[error]The operation was canceled.
