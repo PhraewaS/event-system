@@ -1,0 +1,2 @@
+# Preserve original/projection JSON bytes; allow original CRLF as line terminators.
+originals/*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

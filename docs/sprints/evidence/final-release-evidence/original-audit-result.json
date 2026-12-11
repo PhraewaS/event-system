@@ -1,0 +1,20 @@
+{
+  "result": "PASS",
+  "assessedTag": "v1.0.0",
+  "assessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+  "imageSource": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "dockerInputs": 37,
+  "changedOutsideInputs": 57,
+  "currentRuntimeInputs": 113,
+  "immutableGitRecords": 5,
+  "originalGitRecordsChecked": 5,
+  "commentRecords": 10,
+  "originalCommentsChecked": 10,
+  "reuseRows": 8,
+  "localReferences": 42,
+  "negativeControlsRejected": 11,
+  "originalEvidenceMode": "PASS: immutable original Git records reconciled",
+  "currentLiveMetadata": "NOT_RECHECKED",
+  "registryBuildProvenance": "NOT_REQUERIED",
+  "finalCloudAcceptance": "INCOMPLETE"
+}

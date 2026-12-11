@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "issue": 123,
+  "recordedDate": "2026-12-11",
+  "stagingBase": "6132b2e2c972bee3da8662a572ba8fecfb2f4f95",
+  "assessed": {
+    "tag": "v1.0.0",
+    "tagObject": "5ef8268440238a1d5e18ad511dcec34375bd3155",
+    "commit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+    "tagRuleset": 29280945,
+    "mainCi": 48786127128,
+    "mainArtifact": 16524220681
+  },
+  "deployment": {
+    "imageSource": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "imageUri": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "recordedRevision": "gather-00017-6hd",
+    "metadataObservedAt": "2026-12-04T05:06:45.907398+00:00",
+    "serviceUrls": [
+      "https://gather-297614851283.asia-southeast1.run.app",
+      "https://gather-75thi3dqbq-as.a.run.app"
+    ],
+    "recordedLifecycle": true,
+    "recordedTraffic": 100,
+    "recordedReady": true,
+    "exactTagBuiltOrDeployed": false,
+    "lineage": "RECORDED_IMAGE_SOURCE_AND_DOCKER_INPUT_EQUIVALENCE",
+    "currentLiveMetadata": "NOT_RECHECKED",
+    "currentRegistryAndCloudBuild": "NOT_REQUERIED",
+    "newDeployment": false
+  },
+  "dockerInputs": {
+    ".dockerignore": "b7ed56efb6dbfb863e7abf36daad331e115c0fb985f9211347015679595376be",
+    "Dockerfile": "e559b29756dfb12d60360de87f4df46800ec47a38e2d555e129c6e2e2763b1be",
+    "client/index.html": "ee36d7b374625771e5904e73ba25e9282dc54f60ec82a425824dae65aa591242",
+    "client/src/App.tsx": "60426b8a640313debf354ab62a63f525cd6ac03a3ecefed751190615bc854dfb",
+    "client/src/api.ts": "b75411d88754a1cdb4f618d777e185a628b107340ae941599bd3a15ee926886e",
+    "client/src/event-day.ts": "71b4f2bb547c171fcf8133af2b15a9ffe05505c26c1634aae45a873e4472fe17",
+    "client/src/main.tsx": "9199bfba8182fe6921f500d9a9eb35618abb637bd2b6fa2829539a0dc5af554c",
+    "client/src/styles.css": "eb9dfa0e8028461d571b5a9dab4bf1fc62838278c57f9d164deb8336fa71b831",
+    "client/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "client/tsconfig.json": "616104aea4a1a306f790b558f7d08893ba4ceddf44b5c3d054802c356788fee7",
+    "package-lock.json": "87bfd404f19cd6b2b0cd5a15b15fc72ed1dae14bdce5bad69ffd19ca162590bb",
+    "package.json": "4d4e6203ec3b4ca78457890973b3e5dd45b34fcb2505d5b10f408c01984cd014",
+    "server/.env.example": "a5310f08123866952ef1255aa4c46f5bccd5b7e1e24cf6d9c00a08c5f5dc1f11",
+    "server/migrations/001_initial.sql": "ddbbecae46feaeef8d97da2ad32991f7c7e22980f72ab7f1fd2ff1abd6d1efa3",
+    "server/migrations/002_login_rate_limits.sql": "a8f918bd0f95d7c5215954554ef97e4fd135b55081691f46a0d0e4d3c574e314",
+    "server/migrations/003_registration_lifecycle.sql": "f5c8b20b9495cb4f0fb49713d8554e6809a921177c34b3fd51f88cd3169bce6d",
+    "server/migrations/004_attendance.sql": "dc1f46915a7985d4da7645687172292825737db3514e781c9d58ea41bb3c7d26",
+    "server/scripts/migrate.ts": "14240825019d48d1891b7eb7ad292613e29e499f628d7b0fbd92e5426762838c",
+    "server/scripts/seed.ts": "20fe0650a52bc1cac4f21c4f397ac22d835bf7e0a389b0980581e9db5d4dc8d8",
+    "server/src/app.ts": "91a01e2bab686b71808b058823265b56d38eca9603284d6ccb134f51afa174f9",
+    "server/src/attendance.ts": "3033e29ad376597ddfdc649231c94b4642ddb05f4eb279332c5fe58e0736f374",
+    "server/src/capacity.ts": "d2247b8a4ee32c121bbe3d4707df04797a6cbdb12294d9c62bc37fc81ee637a0",
+    "server/src/db.ts": "4c4201a135b0eba65ca0b604d826baf89b44509cf5006ae6e3688d1662ecdbd9",
+    "server/src/demo-credentials.ts": "3aefd5e298152248674f2fd945db404a6468b30dd22130d0d303ea1bb32233f6",
+    "server/src/errors.ts": "4e1538fa9e78c142803f4262505c82551e5b289248835ba4df7bd0fab03e61a4",
+    "server/src/events.ts": "fb67ec34967a6008b0b6b60e9e674688b99ac22c292ffb2d569e5c0013bf1764",
+    "server/src/index.ts": "a56e36807d2dac52170d64494b01e637f9a5e10ff74d09c7fcce04b9448c1e63",
+    "server/src/lifecycle.ts": "789da3337c3d4eb75348893a73e2689b242e85e9ffe70e6cb0fcc225482ffc22",
+    "server/src/migrate.ts": "96b8b6b0d470e35bde26d48a7d942e0ad1467022e829f1461c3b3c0bde6e5c32",
+    "server/src/quota.ts": "0f9f91bb1b17bfd5bc1acb8a072275968bb25552124d8adbd2aa64f5f27c9137",
+    "server/src/rate-limit-store.ts": "e8ba24ab74ad91cb25a0060ccbe95b2baef8e234695fd0efc4f520c2a6f5b082",
+    "server/src/registrations.ts": "b8fcdfedabe1091f6668dda2ef839bd54cc52fe7d5d3f02f3fef042a296fb93c",
+    "server/src/reset-demo-passwords.ts": "b36fedea739d4f5e246cd8fb9760d674b4013dcf0e5f4381a239303682842778",
+    "server/src/seed.ts": "b68d2230efb141446a5275ad4b93b27016b27d4d65bde75d5bc69065bb91089a",
+    "server/src/validation.ts": "280b67a75534194242710a03960a3a063e83fda12bfebc0b7814175daf5e4c27",
+    "server/tsconfig.json": "674df5d0db59fa5da6d213e68631c766d1ac153a367890147961276d68873c8c",
+    "vite.config.ts": "e1847fe00988bf56b019844f2bb1027ecd8217b60744d75c3791fc06a46b6509"
+  },
+  "changedOutsideDockerInputs": [
+    "README.md",
+    "deploy/live_release_client.py",
+    "deploy/tests/test_live_release_client.py",
+    "deploy/tests/test_live_release_postcheck.py",
+    "deploy/tests/test_live_release_review96.py",
+    "deploy/tests/test_live_release_review98.py",
+    "docs/features/F-05A-registration-lifecycle.md",
+    "docs/features/F-05B-event-capacity.md",
+    "docs/features/F-06-attendance.md",
+    "docs/labs/lab-07/README.md",
+    "docs/sprint-1.md",
+    "docs/sprints/F-05A-implementation.md",
+    "docs/sprints/activation-postcheck-20261204.md",
+    "docs/sprints/evidence/final-baseline-audit/check_baseline.py",
+    "docs/sprints/evidence/final-baseline-audit/pr111-initial-ci.json",
+    "docs/sprints/evidence/final-baseline-audit/static-result.json",
+    "docs/sprints/evidence/final-candidate/audit-result.json",
+    "docs/sprints/evidence/final-candidate/candidate-results.json",
+    "docs/sprints/evidence/final-candidate/check_candidate.py",
+    "docs/sprints/evidence/final-candidate/f06-attendance-desktop.png",
+    "docs/sprints/evidence/final-candidate/f06-attendance-mobile.png",
+    "docs/sprints/evidence/final-candidate/original-audit-result.json",
+    "docs/sprints/evidence/final-candidate/s2-cancelled-desktop.png",
+    "docs/sprints/evidence/final-candidate/s2-cancelled-mobile.png",
+    "docs/sprints/evidence/final-coverage/audit-rejections.json",
+    "docs/sprints/evidence/final-coverage/audit-result.json",
+    "docs/sprints/evidence/final-coverage/check_matrix.py",
+    "docs/sprints/evidence/final-coverage/review-mapping-corrections.json",
+    "docs/sprints/evidence/final-coverage/review-regressions.json",
+    "docs/sprints/evidence/final-coverage/staging-results.json",
+    "docs/sprints/evidence/final-coverage/staging-run.json",
+    "docs/sprints/evidence/final-release/audit-result.json",
+    "docs/sprints/evidence/final-release/check_release.py",
+    "docs/sprints/evidence/final-release/release-packet.json",
+    "docs/sprints/evidence/final-reproduction/audit-result.json",
+    "docs/sprints/evidence/final-reproduction/check_guide_examples.mjs",
+    "docs/sprints/evidence/final-reproduction/check_reproduction.py",
+    "docs/sprints/evidence/final-reproduction/guide-example-audit.json",
+    "docs/sprints/evidence/final-reproduction/reproduction-results.json",
+    "docs/sprints/evidence/final-reproduction/verify_local.mjs",
+    "docs/sprints/final-assessed-app-release.md",
+    "docs/sprints/final-baseline-review.md",
+    "docs/sprints/final-candidate-qa.md",
+    "docs/sprints/final-candidate-uat.md",
+    "docs/sprints/final-coverage-acceptance.md",
+    "docs/sprints/final-coverage-cases.md",
+    "docs/sprints/final-coverage-results.md",
+    "docs/sprints/final-coverage-review.md",
+    "docs/sprints/final-product-baseline.md",
+    "docs/sprints/final-reproduction-guide.md",
+    "docs/sprints/final-reproduction-review.md",
+    "docs/sprints/sprint-2.md",
+    "docs/sprints/sprint-3.md",
+    "evidence/sprint-2/activation-postcheck/ALL-PYTHON.txt",
+    "evidence/sprint-2/activation-postcheck/GREEN.txt",
+    "evidence/sprint-2/activation-postcheck/RED.txt",
+    "evidence/sprint-2/activation-postcheck/REGRESSION.txt"
+  ],
+  "sourceRecords": [
+    {
+      "file": "originals/deployment-20261204.json",
+      "sourceCommit": "d262dbb45de9cde1e71928879063d3967b99907a",
+      "sourcePath": "docs/sprints/evidence/main109-completion-20261204/deployment-metadata-readonly.json",
+      "sourceUrl": "https://github.com/PhraewaS/event-system/blob/d262dbb45de9cde1e71928879063d3967b99907a/docs/sprints/evidence/main109-completion-20261204/deployment-metadata-readonly.json",
+      "originalSha256": "9396496488fc16169036d9d889479bec863c749e0a04f99a4321f1292ee7eabb",
+      "localSha256": "9396496488fc16169036d9d889479bec863c749e0a04f99a4321f1292ee7eabb",
+      "kind": "raw"
+    },
+    {
+      "file": "originals/runtime-equivalence-20261204.json",
+      "sourceCommit": "d262dbb45de9cde1e71928879063d3967b99907a",
+      "sourcePath": "docs/sprints/evidence/main109-completion-20261204/runtime-build-input-equivalence.json",
+      "sourceUrl": "https://github.com/PhraewaS/event-system/blob/d262dbb45de9cde1e71928879063d3967b99907a/docs/sprints/evidence/main109-completion-20261204/runtime-build-input-equivalence.json",
+      "originalSha256": "8420bfae2aca489bcd77a11c1a4a7edf55486fd2904725ca9eab566d3e250fbc",
+      "localSha256": "8420bfae2aca489bcd77a11c1a4a7edf55486fd2904725ca9eab566d3e250fbc",
+      "kind": "raw"
+    },
+    {
+      "file": "originals/f05-readiness-20261204.json",
+      "sourceCommit": "d262dbb45de9cde1e71928879063d3967b99907a",
+      "sourcePath": "docs/sprints/evidence/main109-completion-20261204/F05-COMPLETION-READINESS.json",
+      "sourceUrl": "https://github.com/PhraewaS/event-system/blob/d262dbb45de9cde1e71928879063d3967b99907a/docs/sprints/evidence/main109-completion-20261204/F05-COMPLETION-READINESS.json",
+      "originalSha256": "f28cb8be5c14a18a65a3c8b3f9ed7e34805f6caa5c37d739f49f97727742f6e8",
+      "localSha256": "f28cb8be5c14a18a65a3c8b3f9ed7e34805f6caa5c37d739f49f97727742f6e8",
+      "kind": "raw"
+    },
+    {
+      "file": "originals/manual-recovery-projection.json",
+      "sourceCommit": "88c8e97120b14268ff8b2d863d50b0ef6d685507",
+      "sourcePath": "docs/sprints/evidence/activation-manual-recovery-result-20261203/manual-recovery-outcome.json",
+      "sourceUrl": "https://github.com/PhraewaS/event-system/blob/88c8e97120b14268ff8b2d863d50b0ef6d685507/docs/sprints/evidence/activation-manual-recovery-result-20261203/manual-recovery-outcome.json",
+      "originalSha256": "b60c2771fed1f7a12ed52f913ee75e79d5ecf913accc0fefd8b6f70dd7ac9333",
+      "localSha256": "3265862b5a0729322835e86c0b226c8f4ed7f1c34295f7aac716f11ce221cd77",
+      "kind": "recovery_projection"
+    },
+    {
+      "file": "originals/lifecycle-20261204.json",
+      "sourceCommit": "d943e09bb69a6ed8072f81aa1346b82b088c7b8d",
+      "sourcePath": "docs/sprints/evidence/lifecycle-acceptance-20261204/LIVE-RESULT.json",
+      "sourceUrl": "https://github.com/PhraewaS/event-system/blob/d943e09bb69a6ed8072f81aa1346b82b088c7b8d/docs/sprints/evidence/lifecycle-acceptance-20261204/LIVE-RESULT.json",
+      "originalSha256": "455622298742aa4854653a5dfabe09c0d50d873e50813a13881c49d3c24d4b40",
+      "localSha256": "455622298742aa4854653a5dfabe09c0d50d873e50813a13881c49d3c24d4b40",
+      "kind": "raw"
+    }
+  ],
+  "commentSnapshotSha256": "1762ccc14c6e40043ceed0fbb3a93fe0c07e721b242dae2d5a0faa8d7e24c9d7",
+  "reuse": [
+    {
+      "id": "REUSE-01",
+      "area": "Release identity / main regression",
+      "source": "v1.0.0 / d3911aa / main CI48786127128",
+      "recorded": "2026-12-11",
+      "result": "PASS_SOURCE_BOUND_RELEASE",
+      "evidence": [
+        "https://github.com/PhraewaS/event-system/issues/121#issuecomment-7621317269"
+      ],
+      "expected": "Annotated protected tag resolves to actual reviewed main with successful main CI.",
+      "actual": "tag object5ef8268 → d3911aa;113 runtime hashes and370/46case identities verified in main CI.",
+      "remaining": "No cloud deployment inferred."
+    },
+    {
+      "id": "REUSE-02",
+      "area": "Existing image / revision17 metadata",
+      "source": "89d0d06 / gather-00017-6hd",
+      "recorded": "2026-12-04T05:06:45.907398+00:00",
+      "result": "HISTORICAL_METADATA_SUPPORT",
+      "evidence": [
+        "originals/deployment-20261204.json"
+      ],
+      "expected": "Recorded service/revision/image/traffic/flag identity must agree.",
+      "actual": "Full digest37dd0a...dee62,Ready,100%,lifecycle=true,public ingress in dated owner metadata.",
+      "remaining": "Current Cloud Run/registry state NOT_RECHECKED; not a deployment from the v1.0.0 tag."
+    },
+    {
+      "id": "REUSE-03",
+      "area": "F05 cancel/reactivate + independent SQL connection",
+      "source": "89d0d06 / gather-00017-6hd / lifecycle=true",
+      "recorded": "2026-12-04 00:07–00:14 +07",
+      "result": "HISTORICAL_SELECTED_PASS",
+      "evidence": [
+        "originals/lifecycle-20261204.json"
+      ],
+      "expected": "Cancel/reactivate persist same id/createdAt;counts/quota/place correct.",
+      "actual": "POST200 cancel → reloadCANCELLED → POST200 reactivate → reload/SQL ACTIVE;one pair row andsame id/createdAt.",
+      "remaining": "Targeted developer result, not independent UAT or a new execution."
+    },
+    {
+      "id": "REUSE-04",
+      "area": "F06 owner check-in/report/reload + SQL",
+      "source": "89d0d06 / gather-00016-wvx / lifecycle=false",
+      "recorded": "2026-12-02",
+      "result": "HISTORICAL_SELECTED_PASS",
+      "evidence": [
+        "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347314194"
+      ],
+      "expected": "Owner check-in/report/SQL state plus selected validation/access/responsive checks.",
+      "actual": "Owner200/check-in persisted actor/time,1/1/0/100;empty0/0/0/0;future UI disabled;selected401/400/404 and1440/390 views.",
+      "remaining": "Do not relabel as revision17/lifecycle=true or full F06 cloud acceptance;repeat/concurrency/exact boundaries remain automated support."
+    },
+    {
+      "id": "REUSE-05",
+      "area": "Participant/owner access and private persisted record",
+      "source": "89d0d06 / gather-00016-wvx / lifecycle=false",
+      "recorded": "2026-12-02",
+      "result": "HISTORICAL_SELECTED_PASS",
+      "evidence": [
+        "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347703999",
+        "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055"
+      ],
+      "expected": "Participant403 private organizer endpoints,foreign record404;own201/reload/SQL andowner200readback.",
+      "actual": "Recorded matching synthetic registration12007d79 andowner roster/report1/0/1/0.",
+      "remaining": "Role/source-specific historical support;not every negative/current live result."
+    },
+    {
+      "id": "REUSE-06",
+      "area": "Migration001–004 / selected upgrade",
+      "source": "89d0d06 / gather-00016-wvx",
+      "recorded": "2026-12-02",
+      "result": "REPORTED_HISTORICAL_SUPPORT",
+      "evidence": [
+        "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347314194"
+      ],
+      "expected": "Recorded successful migration/ledger/checksum andsame SQL migration sources.",
+      "actual": "Original report says gather-migrate-xl2kr SUCCESS,001–004 match;Cloud Build51948ace-de31-4586-87ee-aa4e696693a5 SUCCESS.",
+      "remaining": "Raw Cloud Build/registry provenance not independently re-fetched;no production migration replay."
+    },
+    {
+      "id": "REUSE-07",
+      "area": "Cross-revision persisted ID versus controlled restart",
+      "source": "revision16 historical record → revision17 historical record",
+      "recorded": "2026-12-02 → 2026-12-04",
+      "result": "HISTORICAL_CROSS_RECORD_ID_SUPPORT",
+      "evidence": [
+        "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347907935",
+        "originals/lifecycle-20261204.json"
+      ],
+      "expected": "Same original synthetic registration id remains visible across dated records.",
+      "actual": "registration12007d79 recorded before andafter revision17 recovery;after record retains createdAt2026-12-02.",
+      "remaining": "Not a controlled same-DB restart/redeploy test;final deployed restart/persistence NOT_VERIFIED."
+    },
+    {
+      "id": "REUSE-08",
+      "area": "Independent UAT and manual recovery scope",
+      "source": "UAT f9f824f local / recovery89d0d06 revision17",
+      "recorded": "UAT2026-12-09–10 / recovery2026-12-04",
+      "result": "SCOPED_ACCEPTANCE_WITH_LIMITS",
+      "evidence": [
+        "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181",
+        "originals/manual-recovery-projection.json"
+      ],
+      "expected": "Preserve independent-versus-developer andmanual-versus-automatic distinctions.",
+      "actual": "Independent local6sets accepted with documented limits;historical recovery MANUAL_RECOVERY_VERIFIED_ENABLED withcoreAutomaticVerificationPassed=false.",
+      "remaining": "R2duplicate images,R5.2NOT_MANUALLY_TESTED,R6limited UI/focus;local Node+DockerPG is not cloud UAT or full product Compose."
+    }
+  ],
+  "limits": {
+    "currentCloudAuthorizationInterface": "No GCP connector or gcloud executable found in current session;no new credentials/config requested.",
+    "registryBuildProvenance": "Source/image association attributed to dated owner record and original Cloud Build report;no fresh registry pull/label/attestation verification.",
+    "baseImage": "Dockerfile node:24-bookworm-slim base tag is mutable;input equality is not bit-for-bit reproducible rebuild proof.",
+    "activationOutcome": "MANUAL_RECOVERY_VERIFIED_ENABLED",
+    "automaticCoordinatorVerified": false,
+    "controlledFinalRestartPersistence": "NOT_VERIFIED",
+    "fullProductCompose": "NOT_VERIFIED",
+    "originalProjectShutdown": "NOT_CONFIRMED",
+    "newIndependentCloudUat": "NOT_EXECUTED",
+    "newProductOrCloudExecution": false,
+    "finalCloudAcceptance": "INCOMPLETE"
+  },
+  "followupIssue": 118,
+  "featureIssueMustStayOpen": 9
+}
