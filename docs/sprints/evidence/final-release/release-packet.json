@@ -7,7 +7,7 @@
   "acceptedStaging": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
   "uatTestedCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
   "branch": "codex/final-assessed-app-release",
-  "targetBranch": "main",
+  "targetBranch": "sprint3-staging",
   "promotionCommitCount": 14,
   "promotionFiles": [
     "README.md",
@@ -297,10 +297,35 @@
       "state": "disabled_manually"
     },
     "observedDate": "2026-12-11",
-    "provenance": "Read-only authenticated GitHub API snapshots; recheck live state before teammate promotion, not a durable deployment lock."
+    "provenance": "Read-only authenticated GitHub API snapshots; recheck live state before teammate promotion, not a durable deployment lock.",
+    "futureMainProtection": {
+      "requiredApprovals": 1,
+      "dismissStaleReviews": true,
+      "strictChecks": true,
+      "checks": [
+        "build-and-test"
+      ],
+      "conversationResolution": true,
+      "enforceAdmins": true,
+      "allowForcePush": false,
+      "allowDelete": false
+    },
+    "targetBranch": "sprint3-staging"
   },
   "followupIssue": 118,
   "featureIssueMustStayOpen": 9,
-  "ciPolicy": "PR exact head/test-merge run and artifact recorded in PR/Issue after head exists; historical staging CI is not PR CI. Actual main push CI and tag disposition remain post-merge work.",
-  "actionsPerformed": "Documentation/evidence preparation and read-only audits only; no product execution claimed by this packet."
+  "ciPolicy": "PR120 first targets sprint3-staging. Revised exact-head CI must bind synthetic merge parents [acceptedStaging, revised PR head]; old main-target CI48762018549 is historical only. Actual staging merge CI and future separate main promotion CI remain distinct post-merge records.",
+  "actionsPerformed": "Documentation/evidence preparation and read-only audits only; no product execution claimed by this packet.",
+  "futureReleaseTarget": "main",
+  "promotionOrder": [
+    "sprint3-staging",
+    "main through a separate reviewed promotion after staging acceptance"
+  ],
+  "prScopeFiles": [
+    "README.md",
+    "docs/sprints/final-assessed-app-release.md",
+    "docs/sprints/evidence/final-release/release-packet.json",
+    "docs/sprints/evidence/final-release/check_release.py",
+    "docs/sprints/evidence/final-release/audit-result.json"
+  ]
 }

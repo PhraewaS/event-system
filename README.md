@@ -2,7 +2,7 @@
 
 ## Proposed assessed app release — 11 December 2026
 
-[PR5 assessment and source/QA binding](docs/sprints/final-assessed-app-release.md), tracked in [#119](https://github.com/PhraewaS/event-system/issues/119), proposes main promotion of accepted staging f9f824f. All 113 product inputs equal current main a34e2a0; changes are documentation/evidence only. [#116 scoped independent acceptance](https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181) is accepted with documented limitations; proposed tag v1.0.0 and actual final main release remain pending. No merge/tag/deploy is performed by this proposal. [#118](https://github.com/PhraewaS/event-system/issues/118) tracks remaining final work; #9 remains open.
+[PR5 assessment and source/QA binding](docs/sprints/final-assessed-app-release.md), tracked in [#119](https://github.com/PhraewaS/event-system/issues/119), prepares the assessed release into sprint3-staging first, based on accepted f9f824f; a separate reviewed main promotion follows staging acceptance. All 113 product inputs equal current main a34e2a0; changes are documentation/evidence only. [#116 scoped independent acceptance](https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181) is accepted with documented limitations; proposed tag v1.0.0 and actual final main release remain pending. No merge/tag/deploy is performed by this proposal. [#118](https://github.com/PhraewaS/event-system/issues/118) tracks remaining final work; #9 remains open.
 
 The dated snapshots below preserve earlier statuses; current local-UAT disposition is in the assessment above, separate from incomplete final release/cloud acceptance.
 
