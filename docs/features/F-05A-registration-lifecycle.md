@@ -1,5 +1,7 @@
 # F-05A — ยกเลิกและกลับมาลงทะเบียน
 
+> **Current-status overlay (4 December 2026):** [Final product baseline](../sprints/final-product-baseline.md) records completed F-05 acceptance in #8 and the exact main/deployed-version distinction. The business/API/AC/STS clauses below remain the versioned contract; proposed/pending and gate=false passages describe contract-time sequence or disabled-path requirements, not current production configuration. This overlay changes no rule or historical approval.
+
 > CP-v1 deployment-contract amendment acceptedใน PR #93 (1407833); [local/mocked implementation และสถานะactualcloud](../sprints/cloudsql-credential-retirement-implementation.md) ไม่เปลี่ยน business AC เดิม และยังไม่ยืนยันCloudcutover/activation
 
 > Acceptance record: PhraewaS APPROVED contract9477808 ใน PR #86 วันที่25/11/2026 16:13:03น. UTC+7; mergeเข้าsprint2-stagingเป็นbb5aeccเวลา16:14:08 ก่อน test-first e5cf5c1 และ implementation a5bed71 ข้อความ proposal/planned ด้านล่างคง snapshot ก่อนเริ่ม code; ผล implementation แยกใน [evidence/status](../sprints/F-05A-implementation.md)

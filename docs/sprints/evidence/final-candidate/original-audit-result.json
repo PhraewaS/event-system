@@ -1,0 +1,19 @@
+{
+  "result": "PASS",
+  "candidateCommit": "7a986794008beeebdc5759c2d3f52f1d38c7dd18",
+  "criteria": 7,
+  "runtimeInputHashes": 113,
+  "applicationCases": 370,
+  "browserCases": 46,
+  "catalogKeys": 416,
+  "currentUatNotVerified": 21,
+  "historicalUatReports": 3,
+  "defectsAndLimits": 4,
+  "dodRows": 8,
+  "selectedVisualObservations": 4,
+  "localReferences": 52,
+  "negativeControlsRejected": 3,
+  "originalEvidenceReconciliation": "PASS",
+  "finalAcceptance": "INCOMPLETE",
+  "releaseDecision": "BLOCKED_PENDING_INDEPENDENT_UAT_AND_FINAL_RELEASE_EVIDENCE"
+}

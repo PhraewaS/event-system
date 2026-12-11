@@ -1,0 +1,51 @@
+{
+  "result": "PASS",
+  "review": "https://github.com/PhraewaS/event-system/pull/113#pullrequestreview-6188297036",
+  "downloadCommand": "gh run view 47316993379 --repo PhraewaS/event-system --log",
+  "actualDownloadContainedUnknownStep": false,
+  "formatVariant": "UNKNOWN STEP variant changes step labels only in the actual downloaded log; case records/timestamps/source markers are retained",
+  "historicalTestedCommit": "fe014650a26a615640b6798aa3505b093e7e5ad8",
+  "probes": [
+    {
+      "probe": "fresh actual gh download",
+      "result": "PASS",
+      "outcome": "370 ordered application identities +46 browser +130 Python +source/run/113 hashes verified"
+    },
+    {
+      "probe": "UNKNOWN STEP labels only; same downloaded records",
+      "result": "PASS",
+      "outcome": "370 ordered application identities +46 browser +130 Python +source/run/113 hashes verified"
+    },
+    {
+      "probe": "UNKNOWN STEP with wrong source",
+      "result": "PASS",
+      "outcome": "Rejected: Original log belongs to another tested source"
+    },
+    {
+      "probe": "UNKNOWN STEP with one case removed",
+      "result": "PASS",
+      "outcome": "Rejected: Original verbose case mismatch"
+    },
+    {
+      "probe": "UNKNOWN STEP case from another job",
+      "result": "PASS",
+      "outcome": "Rejected: Original verbose case mismatch"
+    },
+    {
+      "probe": "remove direct AC-VER-02 support",
+      "result": "PASS",
+      "outcome": "Rejected: Direct AC outcome support missing: AC-VER-02"
+    },
+    {
+      "probe": "remove direct AC-VER-03 support",
+      "result": "PASS",
+      "outcome": "Rejected: Direct AC outcome support missing: AC-VER-03"
+    },
+    {
+      "probe": "remove direct AC-12-08 support",
+      "result": "PASS",
+      "outcome": "Rejected: Direct AC outcome support missing: AC-12-08"
+    }
+  ],
+  "limits": "Documentation auditor checks only; no new product/fence/UAT/deploy/activation execution"
+}

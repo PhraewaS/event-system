@@ -1,0 +1,14 @@
+{
+  "result": "PASS",
+  "mode": "read-only packet/source consistency; GitHub snapshots attributed, live CI separate",
+  "runtimeInputs": 113,
+  "unchangedInheritedEvidence": 41,
+  "historicalMainToStagingFiles": 42,
+  "historicalMainToStagingCommits": 14,
+  "prTarget": "sprint3-staging",
+  "prPreparationFiles": 5,
+  "uat": "ACCEPTED_WITH_DOCUMENTED_LIMITATIONS",
+  "negativeControlsRejected": 8,
+  "release": "PROPOSED_PENDING_REVIEW_AND_TEAMMATE_MERGE",
+  "finalAcceptance": "INCOMPLETE_FINAL_RELEASE_EVIDENCE"
+}

@@ -1,5 +1,7 @@
 # Sprint 2 — core expansion
 
+> **Current status (4 December 2026):** [Final product baseline](final-product-baseline.md) supersedes present-status claims in the dated snapshots below. F-05A/B are implemented/reviewed/integrated; [Issue #8 acceptance](https://github.com/PhraewaS/event-system/issues/8#issuecomment-7402093601) is completed at accepted main a34e2a0. Existing deployed app89d0d06/revision00017 has lifecycle=true per the recorded evidence. Final-version QA/UAT/PDF/video remain separate. Preserve all proposal/pending statements below at their original dates; do not reopen historical gates or rewrite original results.
+
 อัปเดต26 พฤศจิกายน 2026 · **F-05A/B ผ่าน review และ staging integration; release #89 เข้า main/GCP ยัง pending** ส่วน proposal25/11และผลรอบก่อนคงไว้เป็นประวัติ ดูสถานะปัจจุบันใน §10
 
 เจ้าของงาน: `guluJa` · ผู้รีวิว: `PhraewaS`
