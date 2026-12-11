@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "issue": 125,
+  "plan": "PR7",
+  "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65",
+  "assessedTag": "v1.0.0",
+  "assessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+  "tagObject": "5ef8268440238a1d5e18ad511dcec34375bd3155",
+  "rubricSha256": "4f1a85c65c9d2d84ba4bd5ff38d820eb06e62aebd6b19367f86959071665c62d",
+  "rubricPages": 6,
+  "sources": [
+    {
+      "id": "APP-01",
+      "path": "docs/sprints/final-product-baseline.md",
+      "sha256": "df12e83e6748d6e9e520169d6522360f5892aa3c9b4d9152ed22dcba32d89438",
+      "title": "Final product baseline - Gather",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-02",
+      "path": "docs/sprint-1.md",
+      "sha256": "2b46dee8fd9ebc95b7bacf889d0eebda3a58f40a7fe5a14703a9b1dfa9ad343c",
+      "title": "Sprint 1 engineering baseline and feature contracts",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-03",
+      "path": "docs/labs/lab-07/CR-L7-01.md",
+      "sha256": "4597eb53d2a5dee8fd30525106d387c0ce5f23879adb483fd49bfd65ac50ebf2",
+      "title": "CR-L7-01: จำกัดการลงทะเบียนไม่เกิน 2 กิจกรรมต่อวันจัดกิจกรรมต่อ Participant",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-04",
+      "path": "docs/labs/lab-07/daily-quota-contract.md",
+      "sha256": "78737e9823301d3d062ed38ea78e5c2e1b91892c97656d6705d3ad50046df7ce",
+      "title": "CR-L7-01: revised engineering contract — daily registration quota",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-05",
+      "path": "docs/features/F-05A-cloudsql-credential-retirement.md",
+      "sha256": "e4b08760db8f4d183d3e67edc9e3f7357fbe75a6343d75ff3b682f04d71ee8ff",
+      "title": "F-05A / CP-v1 — Cloud SQL credential retirement",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-06",
+      "path": "docs/features/F-05A-registration-lifecycle.md",
+      "sha256": "90cf92020495fa4007928bbbaa628c78ecdb9a7eb555bbc32db2a9a963337347",
+      "title": "F-05A — ยกเลิกและกลับมาลงทะเบียน",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-07",
+      "path": "docs/features/F-05A-release-gate-v2.md",
+      "sha256": "7d2573635e5fd240141f9cff388b5bdc448e14d4a89af020f8b4f10bccfbfddd",
+      "title": "F-05A — Release gate amendment RG-v2",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-08",
+      "path": "docs/features/F-05B-event-capacity.md",
+      "sha256": "e8d5aa0ddbc80c19597d2282ce0d521f523b2b668da66eab1db59308fa12c9ff",
+      "title": "F-05B — เจ้าของกิจกรรมปรับความจุ",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-09",
+      "path": "docs/features/F-06-attendance.md",
+      "sha256": "88d318ba5a32631421df87efcfa30fc87f1c98775065b85ebe6ae6c7b3479b5d",
+      "title": "F-06 — Organizer check-in and attendance reporting",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-10",
+      "path": "docs/tests/attendance-sts.md",
+      "sha256": "abc978440abc501e2a54c0db2255482c7b079c4485234f17af7ad96c28f35685",
+      "title": "F-06 Software Test Specification",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-11",
+      "path": "docs/tests/cloud-config-readback-sts.md",
+      "sha256": "64cc621e8ddc6bac9eb4a210170d71f0a9c8878341d36de5ea6bb6a4ea9f7453",
+      "title": "Cloud config readback — test design before implementation",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-12",
+      "path": "docs/tests/cloudsql-credential-retirement-sts.md",
+      "sha256": "fc77a5b2ee1d04dc62a0b7016bdbbbb778062fa0b5337329e6542e31729c0de0",
+      "title": "CP-v1 STS — credential fence ก่อน lifecycle activation",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-13",
+      "path": "docs/tests/release-gate-v2-sts.md",
+      "sha256": "7f5a408a02577cc2fc4b263ba53686e0a9c8944a99174035e9552eb9010be10f",
+      "title": "RG-v2 STS — service identity and historical/current proof",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-14",
+      "path": "docs/sprints/final-coverage-results.md",
+      "sha256": "456f85ecf1bd076d08d1a50f6c49fae8ea2f3cee5ea8d6644c37d3d594ed17ac",
+      "title": "Final requirement coverage and recorded results",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-15",
+      "path": "docs/sprints/final-coverage-acceptance.md",
+      "sha256": "c013482bbf4620b781b4194f8719bdafebf020436aa1e5957d79b084338511b7",
+      "title": "Acceptance criteria to recorded cases",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-16",
+      "path": "docs/sprints/final-coverage-cases.md",
+      "sha256": "37199bfc40d11011d605902621482cb0914aee7b3dbf73537b9f2eb20e0f2d5b",
+      "title": "Recorded automated case catalog",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-17",
+      "path": "docs/sprints/final-reproduction-guide.md",
+      "sha256": "4e74c25b2cc847e0e99230907884b1ff32ad4349d24891194bb52d0760595768",
+      "title": "Reproduction guide — current Gather source",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-18",
+      "path": "docs/sprints/final-reproduction-review.md",
+      "sha256": "632641501b595fee7354a133653bb354ed329b5cea57f1b520d091b78e5c81e2",
+      "title": "PR3 reproduction verification and review gates",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-19",
+      "path": "docs/sprints/final-candidate-qa.md",
+      "sha256": "b6de2693d6739a915a502fe91b4b749d25ad79059e04f3e65d37296b197225f0",
+      "title": "Candidate QA, defects and Product DoD assessment",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-20",
+      "path": "docs/sprints/final-candidate-uat.md",
+      "sha256": "2461b900554ebc03300cbd0c3f00f8bed5df178a31873d24eda7e65310549469",
+      "title": "Current candidate independent UAT protocol",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "APP-21",
+      "path": "docs/sprints/final-release-evidence.md",
+      "sha256": "c421a3f512f552df333c32fd64cd335ad5856df53968295b26c063076cc67afe",
+      "title": "Final release evidence — v1.0.0 / PR6",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    },
+    {
+      "id": "TDD-EVIDENCE",
+      "path": "docs/labs/lab-07/implementation-evidence.md",
+      "sha256": "acfab4c946e1c7b734f774d9bf6f445fec5b5dbdef2b0e7c66e5494e6336b4b4",
+      "title": "Quota implementation RED/GREEN evidence",
+      "include": "COMPLETE_DOCUMENT",
+      "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65"
+    }
+  ],
+  "figures": [
+    {
+      "id": "FIG-A1",
+      "path": "assets/R1-S02-E01-P1-R1C-quota-blocked.png",
+      "sha256": "637648d4609c98c805c254dfba30e465b14e9f4e5889fd9c9eac74ffa1634db1",
+      "originalPath": "evidence-10-12-26/R1-quota/R1-S02-E01-P1-R1C-quota-blocked.png",
+      "title": "Daily quota rejection / FR-04,BR-11,AC-L7-Q01-02",
+      "rolePreconditionsSteps": "Participant P1; two ACTIVE registrations already exist on the same Bangkok event day. Attempt R1-C.",
+      "expected": "UI must block a third same-day reservation; backend must deny without writes.",
+      "actual": "Image shows the quota block. Independent report states409 DAILY_REGISTRATION_LIMIT and zero new rows; those API/DB assertions are report-attributed, not visible in PNG.",
+      "testedCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
+      "environment": "Independent local Node24 + Docker PostgreSQL17; 9-10December2026; not cloud/full product Compose",
+      "report": "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7559373977"
+    },
+    {
+      "id": "FIG-A2",
+      "path": "assets/R2-S01-E02-P1-cancelled-reloaded.png",
+      "sha256": "e5ab336018e7fdd8b4e9236f090213e7130726b732094ed03140d518d772162a",
+      "originalPath": "evidence-10-12-26/R2-lifecycle/R2-S01-E02-P1-cancelled-reloaded.png",
+      "title": "Cancellation and retrieval / FR-06,BR-05-06,S2-A-02/05",
+      "rolePreconditionsSteps": "Participant P1 has an ACTIVE synthetic registration before cutoff. Cancel and reload private history.",
+      "expected": "Saved CANCELLED state remains retrievable; seat and quota released.",
+      "actual": "Image supports CANCELLED UI state. Separate re-login/reactivation and id/createdAt invariance rely on the signed report; two duplicate image pairs do not prove distinct steps.",
+      "testedCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
+      "environment": "Independent local Node24 + Docker PostgreSQL17; 9-10December2026; not cloud/full product Compose",
+      "report": "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7559373977"
+    },
+    {
+      "id": "FIG-A3",
+      "path": "assets/R3-S01-E02-O1-cap-updated-to-3.png",
+      "sha256": "3de26d879ff44424eb801a83028fa79bf078aaee56a3ef7fd330bfbd53c6f1a1",
+      "originalPath": "evidence-10-12-26/R3-capacity/R3-S01-E02-O1-cap-updated-to-3.png",
+      "title": "Owner capacity / FR-06,BR-07,S2-B-01/03",
+      "rolePreconditionsSteps": "Owning Organizer O1, capacity4 with two ACTIVE rows; edit capacity to3.",
+      "expected": "Capacity updates and existing reservations remain.",
+      "actual": "Image supports owner capacity3 and registered2. Independent report states200 and unchanged registration IDs; below-active and ownership denials are reported/automated evidence.",
+      "testedCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
+      "environment": "Independent local Node24 + Docker PostgreSQL17; 9-10December2026; not cloud/full product Compose",
+      "report": "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7559373977"
+    },
+    {
+      "id": "FIG-A4",
+      "path": "assets/R3-S03-E02-loser-event-full.png",
+      "sha256": "7167225f2b866c140657bddfa8f694d900e078eb6f997d9909bc5db7fb7e278e",
+      "originalPath": "evidence-10-12-26/R3-capacity/R3-S03-E02-loser-event-full.png",
+      "title": "Competing last seat / BR-01,INT-UI-01",
+      "rolePreconditionsSteps": "Two Participants compete for one remaining place. Inspect losing participant.",
+      "expected": "One winner; loser sees fully booked; no overbooking.",
+      "actual": "Image shows loser/full state. One201 plus one409 and DB active1 are assertions in the independent report, corroborated by automated cases, not raw API traces in the ZIP.",
+      "testedCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
+      "environment": "Independent local Node24 + Docker PostgreSQL17; 9-10December2026; not cloud/full product Compose",
+      "report": "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7559373977"
+    },
+    {
+      "id": "FIG-A5",
+      "path": "assets/R4-S02-E02-after-first-checkin-reloaded.png",
+      "sha256": "779142c936474272cccad11a9519f7a922197e970e6eb432726edbb79cebf2f5",
+      "originalPath": "evidence-10-12-26/R4-attendance/R4-S02-E02-after-first-checkin-reloaded.png",
+      "title": "Attendance persistence / FR-07,F06-AC01/05",
+      "rolePreconditionsSteps": "Owning Organizer after real event start, one ACTIVE registration. Check in then reload roster/report.",
+      "expected": "Checked-in1/not-checked-in0/attendance100%; repeated action preserves first actor/time.",
+      "actual": "Image shows checked-in/report state after reload. Repeat timestamp/actor and forbidden-role API results are attributed to independent report plus automated access excerpt in PartD.",
+      "testedCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
+      "environment": "Independent local Node24 + Docker PostgreSQL17; 9-10December2026; not cloud/full product Compose",
+      "report": "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7559373977"
+    },
+    {
+      "id": "FIG-A6",
+      "path": "assets/R6-S04-attendance-checked-in-mobile-390x844.png",
+      "sha256": "ac9de59260ee0593964189a1140bff29eb8ad57831be3e2f950dac5f7f22b453",
+      "originalPath": "evidence-10-12-26/R6-ui/R6-S04-attendance-checked-in-mobile-390x844.png",
+      "title": "Changed mobile UI / NFR-03,CQA16",
+      "rolePreconditionsSteps": "390px mobile layout after check-in. Inspect layout and basic focus.",
+      "expected": "No horizontal page overflow and usable changed controls within inspected scope.",
+      "actual": "Mobile image supports inspected layout; DOM width equality/basic Tab checks are in the signed report. Not exhaustive accessibility or screen-reader acceptance.",
+      "testedCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
+      "environment": "Independent local Node24 + Docker PostgreSQL17; 9-10December2026; not cloud/full product Compose",
+      "report": "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7559373977"
+    }
+  ],
+  "identity": {
+    "status": "USER_CONFIRMED_IMAGE",
+    "image": "assets/identity-roster.png",
+    "sha256": "14a8ec8166305f6253066f3c44ba43da839c26edae7efcf1ec0a9fc88cb62c84",
+    "students": [
+      {
+        "studentId": "67070507213",
+        "github": "PhraewaS",
+        "nameSource": "Supplied Thai roster row1, embedded verbatim"
+      },
+      {
+        "studentId": "67070507201",
+        "github": "guluJa",
+        "nameSource": "Supplied Thai roster row2, embedded verbatim"
+      }
+    ],
+    "theme": "Gather / Event registration product context verified in repository; official assigned-theme wording not separately supplied"
+  },
+  "historicalUat": {
+    "zipSha256": "f842c92091fa48de71df58ee35dd42cbffebc56f97ac2a31a17db3c8a22d7b0e",
+    "images": 30,
+    "uniqueImages": 28,
+    "duplicatePairs": 2
+  },
+  "requirements": [
+    "FR-01",
+    "FR-02",
+    "FR-03",
+    "FR-04",
+    "FR-05",
+    "FR-06",
+    "FR-07",
+    "BR-01",
+    "BR-02",
+    "BR-03",
+    "BR-04",
+    "BR-05",
+    "BR-06",
+    "BR-07",
+    "BR-08",
+    "BR-09",
+    "BR-10",
+    "BR-11",
+    "NFR-01",
+    "NFR-02",
+    "NFR-03",
+    "NFR-04",
+    "NFR-05"
+  ],
+  "acceptanceCriteria": [
+    "AC-01",
+    "AC-02",
+    "AC-03",
+    "AC-04",
+    "AC-05",
+    "AC-06",
+    "AC-07",
+    "AC-08",
+    "AC-09",
+    "AC-10",
+    "AC-11",
+    "AC-12-01",
+    "AC-12-02",
+    "AC-12-03",
+    "AC-12-04",
+    "AC-12-05",
+    "AC-12-06",
+    "AC-12-07",
+    "AC-12-08",
+    "AC-FOUND-01",
+    "AC-FOUND-03",
+    "AC-L7-Q01",
+    "AC-L7-Q02",
+    "AC-L7-Q03",
+    "AC-L7-Q04",
+    "AC-L7-Q05",
+    "AC-L7-Q06",
+    "AC-L7-Q07",
+    "AC-L7-Q08",
+    "AC-L7-Q09",
+    "AC-L7-Q10",
+    "AC-L7-Q11",
+    "AC-L7-Q12",
+    "AC-L7-Q13",
+    "AC-L7-Q14",
+    "AC-PUB-01",
+    "AC-VER-02",
+    "AC-VER-03",
+    "F06-AC01",
+    "F06-AC02",
+    "F06-AC03",
+    "F06-AC04",
+    "F06-AC05",
+    "F06-AC06",
+    "F06-AC07",
+    "S2-A-01",
+    "S2-A-02",
+    "S2-A-03",
+    "S2-A-04",
+    "S2-A-05",
+    "S2-A-06",
+    "S2-A-07",
+    "S2-A-08",
+    "S2-A-09",
+    "S2-A-10",
+    "S2-A-11",
+    "S2-A-12",
+    "S2-B-01",
+    "S2-B-02",
+    "S2-B-03",
+    "S2-B-04",
+    "S2-B-05",
+    "S2-B-06",
+    "S2-B-07",
+    "S2-B-08",
+    "S2-B-09"
+  ],
+  "applicationCases": 370,
+  "browserCases": 46,
+  "automatedSource": {
+    "assessedMainRun": 48786127128,
+    "actualStagingRun": 48804189195,
+    "actualStagingArtifact": 16531927353,
+    "runtimeInputHashes": 113,
+    "applicationIdentity": "660e04005f51b667f75ec83fc3b96a2e50416dde09732c4584a5cc319919bbef",
+    "browserIdentity": "38aed3a151f9a215c1f9b010e3e5a7138fe02a7ce9a42b342b685ad438cff59d"
+  },
+  "video": {
+    "status": "PENDING_PR8",
+    "url": null,
+    "timestamps": null,
+    "maxMinutes": 4,
+    "rule": "Rubricp2 says10min; specific PartEp4 says4min. Plan<=4min satisfies both."
+  },
+  "submissionReadiness": "INCOMPLETE",
+  "limits": {
+    "currentCloudAuthorizationInterface": "No GCP connector or gcloud executable found in current session;no new credentials/config requested.",
+    "registryBuildProvenance": "Source/image association attributed to dated owner record and original Cloud Build report;no fresh registry pull/label/attestation verification.",
+    "baseImage": "Dockerfile node:24-bookworm-slim base tag is mutable;input equality is not bit-for-bit reproducible rebuild proof.",
+    "activationOutcome": "MANUAL_RECOVERY_VERIFIED_ENABLED",
+    "automaticCoordinatorVerified": false,
+    "controlledFinalRestartPersistence": "NOT_VERIFIED",
+    "fullProductCompose": "NOT_VERIFIED",
+    "originalProjectShutdown": "NOT_CONFIRMED",
+    "newIndependentCloudUat": "NOT_EXECUTED",
+    "newProductOrCloudExecution": false,
+    "finalCloudAcceptance": "INCOMPLETE"
+  },
+  "followups": [
+    9,
+    118
+  ],
+  "historySha256": "763b5bfa5d9cca345b71971caa589813222bc18cc952fa86cbc88b5e67e12d90",
+  "sourceRosterIncludesExactThaiSpelling": true
+}
