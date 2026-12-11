@@ -39,7 +39,7 @@ This supports reuse of unchanged application-source behavior with explicit runti
 
 ## Original-evidence audit and reproduction
 
-[Checker](evidence/final-release-evidence/check_evidence.py) is read-only/no network/no DB/credential access. [Default audit](evidence/final-release-evidence/audit-result.json) checks source/derivative consistency and11 in-memory rejected controls. [Original audit](evidence/final-release-evidence/original-audit-result.json) additionally reconciles5 immutable Git-source records and10 authenticated GitHub comment snapshots. These audits do not execute historical operational instructions.
+[Checker](evidence/final-release-evidence/check_evidence.py) is read-only/no network/no DB/credential access. [Default audit](evidence/final-release-evidence/audit-result.json) checks source/derivative consistency and15 in-memory rejected controls. [Original audit](evidence/final-release-evidence/original-audit-result.json) additionally reconciles5 immutable Git-source records and10 authenticated GitHub comment snapshots. These audits do not execute historical operational instructions.
 
 ```powershell
 py docs/sprints/evidence/final-release-evidence/check_evidence.py --self-test
