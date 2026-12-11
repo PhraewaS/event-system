@@ -1,0 +1,234 @@
+{
+  "zipSha256": "f842c92091fa48de71df58ee35dd42cbffebc56f97ac2a31a17db3c8a22d7b0e",
+  "images": 30,
+  "counts": {
+    "R1-quota": 5,
+    "R2-lifecycle": 5,
+    "R3-capacity": 5,
+    "R4-attendance": 3,
+    "R5-session": 3,
+    "R6-ui": 9
+  },
+  "files": [
+    {
+      "path": "evidence-10-12-26/R1-quota/R1-S01-E01-P1-R1A-reserved.png",
+      "sha256": "33088c89bddb4e02681d3fe188f9871c5620e35cf17cc3262bd3d37c441d6083",
+      "width": 1440,
+      "height": 1307,
+      "bytes": 98467
+    },
+    {
+      "path": "evidence-10-12-26/R1-quota/R1-S01-E02-P1-R1B-reserved.png",
+      "sha256": "cc493a2a7900452607c5742b55878deabb1f6423f252278634e7ed44e0bd675b",
+      "width": 1440,
+      "height": 1532,
+      "bytes": 113664
+    },
+    {
+      "path": "evidence-10-12-26/R1-quota/R1-S02-E01-P1-R1C-quota-blocked.png",
+      "sha256": "637648d4609c98c805c254dfba30e465b14e9f4e5889fd9c9eac74ffa1634db1",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 83616
+    },
+    {
+      "path": "evidence-10-12-26/R1-quota/R1-S03-E01-P1-nextday-reserved.png",
+      "sha256": "57571877efa44c78a2265fbeb2afaf22a105ad6e831f5fc6389632db428576ef",
+      "width": 1440,
+      "height": 1756,
+      "bytes": 130477
+    },
+    {
+      "path": "evidence-10-12-26/R1-quota/R1-S03-E02-P2-R1C-reserved.png",
+      "sha256": "30e200ff27b2f6c54f7397b59ea280f3948d842955ba48ee4b8076c195c1fb69",
+      "width": 1440,
+      "height": 1081,
+      "bytes": 82711
+    },
+    {
+      "path": "evidence-10-12-26/R2-lifecycle/R2-S01-E01-P1-reserved.png",
+      "sha256": "ce10f59edad234ef51240b2d761ac012e1943bff403f1713ed9cbdfb2b7cc89a",
+      "width": 1440,
+      "height": 1981,
+      "bytes": 146572
+    },
+    {
+      "path": "evidence-10-12-26/R2-lifecycle/R2-S01-E02-P1-cancelled-reloaded.png",
+      "sha256": "e5ab336018e7fdd8b4e9236f090213e7130726b732094ed03140d518d772162a",
+      "width": 1440,
+      "height": 1907,
+      "bytes": 144926
+    },
+    {
+      "path": "evidence-10-12-26/R2-lifecycle/R2-S02-E01-P1-relogin-cancelled.png",
+      "sha256": "e5ab336018e7fdd8b4e9236f090213e7130726b732094ed03140d518d772162a",
+      "width": 1440,
+      "height": 1907,
+      "bytes": 144926
+    },
+    {
+      "path": "evidence-10-12-26/R2-lifecycle/R2-S02-E02-P1-reactivated.png",
+      "sha256": "ce10f59edad234ef51240b2d761ac012e1943bff403f1713ed9cbdfb2b7cc89a",
+      "width": 1440,
+      "height": 1981,
+      "bytes": 146572
+    },
+    {
+      "path": "evidence-10-12-26/R2-lifecycle/R2-S04-E01-P1-cancel-cutoff-closed.png",
+      "sha256": "46357b8c274bf75593308a83c46bc696b03b8484a5ac0d73be33083543405ceb",
+      "width": 1440,
+      "height": 2086,
+      "bytes": 156190
+    },
+    {
+      "path": "evidence-10-12-26/R3-capacity/R3-S01-E01-O1-initial-cap4.png",
+      "sha256": "50b70ed22db94f251e3814d0cfb8027ed8c3c063fe1cdc8a280bb018cefa7d42",
+      "width": 1440,
+      "height": 1339,
+      "bytes": 81468
+    },
+    {
+      "path": "evidence-10-12-26/R3-capacity/R3-S01-E02-O1-cap-updated-to-3.png",
+      "sha256": "3de26d879ff44424eb801a83028fa79bf078aaee56a3ef7fd330bfbd53c6f1a1",
+      "width": 1440,
+      "height": 1339,
+      "bytes": 81421
+    },
+    {
+      "path": "evidence-10-12-26/R3-capacity/R3-S03-E01-O1-last-seat-result.png",
+      "sha256": "a18318138b774e689e93a42a0168113bfd5008a22a633efdf2d30aa2dcd64164",
+      "width": 1440,
+      "height": 1228,
+      "bytes": 73845
+    },
+    {
+      "path": "evidence-10-12-26/R3-capacity/R3-S03-E02-loser-event-full.png",
+      "sha256": "7167225f2b866c140657bddfa8f694d900e078eb6f997d9909bc5db7fb7e278e",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 82021
+    },
+    {
+      "path": "evidence-10-12-26/R3-capacity/R3-S04-E01-O1-capacity-cutoff-closed.png",
+      "sha256": "345b4aa212f8eae220ef9efc038127971df424973134577c121d3ea8707abe3a",
+      "width": 1440,
+      "height": 1332,
+      "bytes": 79602
+    },
+    {
+      "path": "evidence-10-12-26/R4-attendance/R4-S01-E01-prestart-owner-view.png",
+      "sha256": "f1a852f4da5b9570e70cb6f9ec7758136af8ad91d3befdecd7ebb594b906787f",
+      "width": 1440,
+      "height": 1228,
+      "bytes": 75353
+    },
+    {
+      "path": "evidence-10-12-26/R4-attendance/R4-S02-E01-started-before-checkin.png",
+      "sha256": "4d4421e3fb40b029173c963b1c505af3e31087633bae1db1f663e1040a499cc1",
+      "width": 1440,
+      "height": 1236,
+      "bytes": 76876
+    },
+    {
+      "path": "evidence-10-12-26/R4-attendance/R4-S02-E02-after-first-checkin-reloaded.png",
+      "sha256": "779142c936474272cccad11a9519f7a922197e970e6eb432726edbb79cebf2f5",
+      "width": 1440,
+      "height": 1210,
+      "bytes": 75955
+    },
+    {
+      "path": "evidence-10-12-26/R5-session/R5-S01-E01-P1-logged-in.png",
+      "sha256": "5a18dec9837a5c09ddaeb34a512546fd0353daed96cbae6762462ca0137f11f6",
+      "width": 1440,
+      "height": 2134,
+      "bytes": 160803
+    },
+    {
+      "path": "evidence-10-12-26/R5-session/R5-S01-E02-P2-after-switch.png",
+      "sha256": "f8162c00746aa0f80935aecfa65d9f4b2967f0ac7796614eb22a3b6b80440e7c",
+      "width": 1440,
+      "height": 1234,
+      "bytes": 96934
+    },
+    {
+      "path": "evidence-10-12-26/R5-session/R5-S02-E01-O1-role-switch.png",
+      "sha256": "267ac0eb24c888b282f60d74a5e58cd8144b46cc37f0ad4702f66ca5dfd6ca9e",
+      "width": 1440,
+      "height": 2816,
+      "bytes": 350285
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S01-quota-desktop-1440x1000.png",
+      "sha256": "cf8101d0a21410b96a867319e19fcd3b9f7a91dab505781450650bd4b17e1ddc",
+      "width": 1440,
+      "height": 1000,
+      "bytes": 83809
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S01-quota-mobile-390x844.png",
+      "sha256": "068456370a327e333b68c6a42e61ecb17279d9d18b3ebc09a72b1ba6141b5a31",
+      "width": 390,
+      "height": 1510,
+      "bytes": 61324
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S02-history-desktop-1440x1000.png",
+      "sha256": "15dc5ef8f428140f8d230143fe0af9e4fcea0524bc6619a6e3a478a90242326b",
+      "width": 1440,
+      "height": 2134,
+      "bytes": 160853
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S02-history-mobile-390x844.png",
+      "sha256": "7c1e24c423c94d31a32dc8d3559539aee6b0dd41c632eb73d7d1db3218c269c6",
+      "width": 390,
+      "height": 2455,
+      "bytes": 127777
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S03-capacity-desktop-1440x1000.png",
+      "sha256": "dc2ad34d1f4f59d798ca834945b58b80a652fcbe6f164e4d7305fb43bb72fe90",
+      "width": 1440,
+      "height": 1339,
+      "bytes": 82612
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S03-capacity-mobile-390x844.png",
+      "sha256": "1690dc0830836f4a8a183c48e54383e1f772b7224a3b9828a7277602ce88a201",
+      "width": 390,
+      "height": 1788,
+      "bytes": 67283
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S04-attendance-checked-in-mobile-390x844.png",
+      "sha256": "ac9de59260ee0593964189a1140bff29eb8ad57831be3e2f950dac5f7f22b453",
+      "width": 390,
+      "height": 1478,
+      "bytes": 58580
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S04-attendance-desktop-1440x1000.png",
+      "sha256": "bceadf880f15c4938a1897c3856beeacabffee416b2ec47f666ef31d08437866",
+      "width": 1440,
+      "height": 1228,
+      "bytes": 76435
+    },
+    {
+      "path": "evidence-10-12-26/R6-ui/R6-S04-attendance-mobile-390x844.png",
+      "sha256": "87070d615359c64a4dd2c1b95ecf611fbae572959438a2fc27a2d6f60e10d0c8",
+      "width": 390,
+      "height": 1509,
+      "bytes": 58291
+    }
+  ],
+  "byteIdenticalGroups": [
+    [
+      "evidence-10-12-26/R2-lifecycle/R2-S01-E01-P1-reserved.png",
+      "evidence-10-12-26/R2-lifecycle/R2-S02-E02-P1-reactivated.png"
+    ],
+    [
+      "evidence-10-12-26/R2-lifecycle/R2-S01-E02-P1-cancelled-reloaded.png",
+      "evidence-10-12-26/R2-lifecycle/R2-S02-E01-P1-relogin-cancelled.png"
+    ]
+  ]
+}

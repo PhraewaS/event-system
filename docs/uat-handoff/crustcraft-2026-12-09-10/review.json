@@ -1,0 +1,39 @@
+{
+  "reviewDate": "2026-12-11",
+  "type": "received-evidence reconciliation; no new product execution",
+  "productCommit": "f9f824f8af4247cb4dd2fe4d38c9b199b905779e",
+  "reportedSource": "https://github.com/PhraewaS/event-system/issues/116#issuecomment-7559373977",
+  "sourceBinding": "Tested SHA, execution method and time attributed to independent report. Images correlate fixture names and registration IDs; no independently verifiable Git SHA or capture timestamp in screenshots.",
+  "zipSha256": "f842c92091fa48de71df58ee35dd42cbffebc56f97ac2a31a17db3c8a22d7b0e",
+  "files": 30,
+  "uniqueImageHashes": 28,
+  "byteIdenticalGroups": [
+    [
+      "evidence-10-12-26/R2-lifecycle/R2-S01-E01-P1-reserved.png",
+      "evidence-10-12-26/R2-lifecycle/R2-S02-E02-P1-reactivated.png"
+    ],
+    [
+      "evidence-10-12-26/R2-lifecycle/R2-S01-E02-P1-cancelled-reloaded.png",
+      "evidence-10-12-26/R2-lifecycle/R2-S02-E01-P1-relogin-cancelled.png"
+    ]
+  ],
+  "observations": {
+    "R1-quota": "P1 R1-A/B confirmed; R1-C blocked at daily quota 2/2; next-day confirmed; P2 R1-C confirmed. Prefix f59a4f and visible registration IDs agree with report.",
+    "R2-lifecycle": "Lifecycle registration 4e4e5bf9 shown Confirmed and Cancelled. Post-cutoff registration 1416c705 remains Confirmed without its cancel button. Two byte-identical pairs cannot independently establish separate re-login/reactivation steps or createdAt invariance.",
+    "R3-capacity": "Owner registered 2/capacity 4 then registered 2/capacity 3. Last seat has Riley Chen as sole registration, 0/1 remaining; loser sees Fully booked. Cutoff retains capacity 4 and displays closed state.",
+    "R4-attendance": "Fixture 098513: before start check-in disabled; after start enabled; after check-in/reload checked-in 1, not-checked-in 0, attendance 100%.",
+    "R5-session": "P1 Sam Taylor, then P2 Riley Chen with different private history, then O1 Alex Morgan with Organizer navigation. Visible identities supported; cookie invalidation and delayed response timing not established by images.",
+    "R6-ui": "Desktop and 390px-wide mobile quota/history/capacity/attendance captures; visible focus outlines on inspected controls. Post-check-in mobile shows 100%. Full-page heights exceed viewport height by design; images do not measure DOM scrollWidth or establish exhaustive accessibility."
+  },
+  "integrity": "ZIP inventory/CRC and all PNG chunk CRCs/hashes PASS; no text/EXIF PNG metadata; original bytes preserved.",
+  "visualReview": "28 distinct contents inspected and two additional files verified byte-identical to inspected images. No visible passwords/tokens/cookies; synthetic demo accounts observed.",
+  "decision": "Testers reported Accepted with documented limitations. Receipt and visible UI reconciliation complete; reviewer acceptance and issue closure not asserted.",
+  "limitations": [
+    "R5.2 remains NOT_MANUALLY_TESTED, automated support only.",
+    "R6 only inspected layouts/basic focus.",
+    "R2 duplicates are not separate action/provenance proof.",
+    "ZIP has no raw API/DB trace or source receipt; HTTP codes, id/createdAt invariance, access denials, concurrency, repeat check-in remain attributed report-level assertions.",
+    "Local Node plus Docker PostgreSQL does not establish product Compose or cloud/deployed acceptance.",
+    "Historical candidate-results and audits preserved; historical NOT_VERIFIED results not overwritten."
+  ]
+}

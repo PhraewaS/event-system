@@ -1,5 +1,7 @@
 # Download-only UAT handoff package / Issue116
 
+Evidence update (11 December 2026): [received independent UAT images and review](crustcraft-2026-12-09-10/README.md). Preparation status below is historical and predates the tester report.
+
 This support branch distributes the operator preparation kit. **Do not run the product from this support branch.** Clone/check out the exact product SHA below and extract the ZIP into that checkout's ignored `artifacts/uat-kit/` directory.
 
 - Product tested checkout: `f9f824f8af4247cb4dd2fe4d38c9b199b905779e`
