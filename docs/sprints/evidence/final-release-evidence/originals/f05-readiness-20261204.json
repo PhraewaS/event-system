@@ -1,0 +1,32 @@
+{
+  "observedAt": "2026-12-04T05:06:45.910413+00:00",
+  "state": "EVIDENCE_READY_PENDING_OWNER_FINAL_ACCEPTANCE_AND_CLOSURE_AUTHORIZATION",
+  "scope": "Factual main integration and verification record only; not final owner acceptance, issue closure or whole Deliverable2/project completion",
+  "acceptedMainSha": "a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181",
+  "mainCiRun": 47270524931,
+  "f05a": "IMPLEMENTED_REVIEWED_INTEGRATED_WITH_RECORDED_TARGETED_LIVE_RESULT",
+  "f05b": "IMPLEMENTED_REVIEWED_INTEGRATED_WITH_RECORDED_LIVE_CAPACITY_RESULT",
+  "operatorPostcheckCorrection": "INDEPENDENTLY_REVIEWED_IN_MAIN_AND_REGRESSION_PASSED_NOT_EXECUTED_IN_PRODUCTION",
+  "activationHistoricalOutcome": "MANUAL_RECOVERY_VERIFIED_ENABLED",
+  "deployment": {
+    "appSourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+    "revision": "gather-00017-6hd",
+    "lifecycle": true,
+    "trafficPercent": 100,
+    "runtimeBuildInputsEqualAcceptedMain": true,
+    "newDeployment": false
+  },
+  "independentUatRerunClaimed": false,
+  "references": {
+    "liveCancellationReactivation": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7390377845",
+    "historicalManualRecovery": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7385892220",
+    "selectedF06OwnerCompletion": "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347907935",
+    "normalJourneyOwnerCapacityPersistence": "https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055",
+    "stagingReleaseCiEvidence": "https://github.com/PhraewaS/event-system/blob/3a418f0811ad49fa531ccacc43d1ba7fbd8b9e97/docs/sprints/evidence/release109-integration-20261204/INTEGRATION-RESULT.json"
+  },
+  "remaining": {
+    "issue8": "Remain OPEN pending owner final acceptance/explicit closure authorization",
+    "deliverable2Pdf": "Compile current complete engineering documents and selected evidence into one self-contained PDF",
+    "sprint3": "F06 meaningful tested progress already recorded; final hardening/demo/release plan remains a separate completion task"
+  }
+}
