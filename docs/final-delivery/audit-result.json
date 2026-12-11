@@ -15,7 +15,11 @@
   "independentHistoryChains": 2,
   "pdfLinks": 2257,
   "pdfBookmarks": true,
-  "negativeControlsRejected": 8,
+  "tocRowsChecked": 31,
+  "pdfDestinationBindings": 37,
+  "renderedSubmissionReadiness": "INCOMPLETE",
+  "renderedVideo": "PENDING_PR8",
+  "negativeControlsRejected": 12,
   "video": "PENDING_PR8",
   "finalCloudAcceptance": "INCOMPLETE",
   "followupsOpen": [

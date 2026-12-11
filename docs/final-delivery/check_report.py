@@ -37,7 +37,16 @@ def validate(d,texts,mapping):
  need(set(actual)==set(ids) and mapping==actual,'PDF section/page map missing or drifted')
  need(all(1<=p<=len(texts) for p in mapping.values()),'Page index bounds')
  whole='\n'.join(texts);flat=compact(whole);alpha=words(whole)
- nav=texts[mapping['NAVIGATION']-1];need('TBD' not in nav and all(str(mapping[k]) in nav for k in ids if not k.startswith('FIG-') and k!='NAVIGATION'),'Navigation incomplete')
+ nav=texts[mapping['NAVIGATION']-1];need('TBD' not in nav,'Navigation incomplete')
+ for key in ids:
+  if key.startswith('FIG-') or key=='NAVIGATION':continue
+  row=re.findall(r'(?m)^'+re.escape(key)+r'\s+.+?\s+(\d+)\s*$',nav)
+  need(len(row)==1 and int(row[0])==mapping[key],'Rendered navigation row/page differs: '+key)
+ def section(key):
+  start=mapping[key];end=min((v for v in mapping.values() if v>start),default=len(texts)+1)
+  return words('\n'.join(texts[start-1:end-1]))
+ need(words('Submission readiness: INCOMPLETE.') in section('COVER'),'Unsupported rendered submission readiness')
+ need(words('Status: PENDING_PR8. Actual video not supplied/recorded by this report.') in section('PART-E'),'Unsupported rendered video status')
  coverage=json.loads(raw('docs/sprints/evidence/final-coverage/staging-results.json'))
  need(d['requirements']==[r['id'] for r in coverage['requirements']] and len(d['requirements'])==23,'Requirement inventory')
  need(d['acceptanceCriteria']==[a['id'] for a in coverage['acceptanceMappings']] and len(d['acceptanceCriteria'])==66,'AC inventory')
@@ -65,10 +74,24 @@ def validate(d,texts,mapping):
   if p.suffix not in ['.md','.json','.mjs','.py']:continue
   need(not re.search(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}',p.read_bytes()),'Private-key/token-shaped material')
  return actual
+def validate_destinations(destinations,mapping):
+ expected=set(mapping)-{'NAVIGATION'}
+ need(set(destinations)==expected,'PDF named destination inventory differs')
+ need(all(destinations[key]==mapping[key] for key in expected),'PDF named destination resolves to wrong actual page')
+
 def main():
  parser=argparse.ArgumentParser();parser.add_argument('--record',action='store_true');parser.add_argument('--self-test',action='store_true');a=parser.parse_args()
  d=read(HERE/'report-packet.json');reader=PdfReader(HERE/'final-delivery-report.pdf');texts=[p.extract_text() or '' for p in reader.pages];mapping=read(HERE/'page-map.json');validate(d,texts,mapping)
  need(bool(reader.outline),'PDF bookmarks absent');links=sum(len(p.get('/Annots',[])) for p in reader.pages);need(links>40,'PDF internal/source links absent')
+ destinations={str(key).lstrip('/'):reader.get_destination_page_number(value)+1 for key,value in reader.named_destinations.items()}
+ validate_destinations(destinations,mapping)
+ toc_targets={str(a.get_object().get('/Dest','')).lstrip('/') for a in reader.pages[mapping['NAVIGATION']-1].get('/Annots',[])}
+ need((set(mapping)-{'NAVIGATION'}-{f['id'] for f in d['figures']})<=toc_targets,'Rendered TOC row lacks internal destination')
+ for page in reader.pages:
+  for ref in page.get('/Annots',[]):
+   item=ref.get_object();target=item.get('/Dest');action=item.get('/A',{});action=action.get_object() if hasattr(action,'get_object') else action
+   if isinstance(target,str):need(str(target).lstrip('/') in destinations,'Unresolved PDF internal destination')
+   if action.get('/S')=='/URI':need(not str(action.get('/URI','')).startswith(('about:','file:')),'Unresolved PDF local URI')
  n=0
  if a.self_test:
   for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE)]:
@@ -80,10 +103,19 @@ def main():
   try:validate(d,texts,bad)
   except ValueError:n+=1
   else:raise ValueError('Negative control accepted wrong internal page')
+  for key,old,new in [('NAVIGATION','PART-C C - Final specification and traceability '+str(mapping['PART-C']),'PART-C C - Final specification and traceability '+str(mapping['PART-C']+1)),('COVER','Submission readiness: INCOMPLETE.','Submission readiness: COMPLETE.'),('PART-E','Status: PENDING_PR8.','Status: COMPLETE.')]:
+   bad=list(texts);i=mapping[key]-1;need(old in bad[i],'Rendered negative-control fixture not applied');bad[i]=bad[i].replace(old,new,1)
+   try:validate(d,bad,mapping)
+   except ValueError:n+=1
+   else:raise ValueError('Negative control accepted false rendered page/status')
+  bad=dict(destinations);bad['PART-C']+=1
+  try:validate_destinations(bad,mapping)
+  except ValueError:n+=1
+  else:raise ValueError('Negative control accepted wrong PDF destination')
  receipt=dict(inputs=inputs(),pdfSha256=sha((HERE/'final-delivery-report.pdf').read_bytes()),htmlSha256=sha(norm(HERE/'final-delivery-report.html')),pageMapSha256=sha(norm(HERE/'page-map.json')))
  if a.record:(HERE/'report-inputs.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
  else:need(read(HERE/'report-inputs.json')==receipt,'Saved build input/PDF/HTML receipt differs')
- result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=[9,118],pdfSha256=receipt['pdfSha256'])
+ result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=[9,118],pdfSha256=receipt['pdfSha256'])
  print(json.dumps(result,indent=2))
  if a.record:(HERE/'audit-result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 if __name__=='__main__':

@@ -8,7 +8,7 @@
     "assets/R3-S03-E02-loser-event-full.png": "7167225f2b866c140657bddfa8f694d900e078eb6f997d9909bc5db7fb7e278e",
     "assets/R4-S02-E02-after-first-checkin-reloaded.png": "779142c936474272cccad11a9519f7a922197e970e6eb432726edbb79cebf2f5",
     "assets/R6-S04-attendance-checked-in-mobile-390x844.png": "ac9de59260ee0593964189a1140bff29eb8ad57831be3e2f950dac5f7f22b453",
-    "check_report.py": "64d4a70fd9b88eb782fdaecf8ddb734e5bd468ce89195f674bdf26e4ad8a5d79",
+    "check_report.py": "818e279640f69c3c7864aa343e44cf99f03b3868ff0d63576ba8f2fba1362875",
     "execution-receipt.md": "859953385f1522b1fa4f6e13ade5a43fc5cdeeaa28ab3d316a1011e916ba8377",
     "history-receipts.md": "e6464999859aca7164269937caddb60d3f4f643bc1a870b0a2de1edc4ec07d6b",
     "history-snapshots.json": "763b5bfa5d9cca345b71971caa589813222bc18cc952fa86cbc88b5e67e12d90",
@@ -19,7 +19,7 @@
     "part-d.md": "98267e3f8d0ac2998557cb7d1ce97b983ec3e007991cecefde4c9fed716ff5d8",
     "part-e.md": "797b7bf53bf2501cba600f291ba7cdcd5074926b177ff9f1622761dd99e44606",
     "qa-signoff.md": "0556206e7e1b3711e8306185d029fd52c0df6c07678c7649a0c3d7907159dad1",
-    "README.md": "b1055c13d891a7a1cea121a2c70af40f9d33a7dc281ad2727beb650f42c450e3",
+    "README.md": "950a833e22c7b0e2dbd0c21d06bbe841b070a5b81ad7d4cab402837fdbac32bc",
     "render_report.mjs": "7f7c908988ba67984402a405fff266fcdb398f8b12f9f8501d3b21f07130a6af",
     "report-packet.json": "9ef46d333fb87d6570bfa43219bc67bc27b9c653d373f221248a296bd2e07567",
     "report.md": "2c9d9e3445073677ee743740bf53912d4c58e074d9a40bdc9e9549ef6a57d4ab"

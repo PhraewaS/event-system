@@ -34,13 +34,24 @@ For pagination after content changes: run the renderer once, run `index_pages.py
 & $reportPython docs/final-delivery/index_pages.py --record
 node docs/final-delivery/render_report.mjs --tool-modules (Join-Path $reportTools 'node_modules') --page-map
 & $reportPython docs/final-delivery/index_pages.py
+# Inspect the rendered pages before recording the intentional rebuild's verified bytes.
+& $reportPython docs/final-delivery/check_report.py --self-test --record
+```
+
+To verify the unchanged packaged report, do not render or rewrite receipts; run:
+
+```powershell
 & $reportPython docs/final-delivery/check_report.py --self-test
 ```
 
-This offline check verifies source hashes, complete document inventory, actual416case titles/23requirements/66ACs in PDF,113 unchanged runtime/test inputs, source test excerpts, roster/figure hashes, internal page markers/map, PDF bookmarks/links, limitations and8negative controls. Saved build receipts bind current source inputs/PDF/HTML. For an intentional rebuild, use --record only after visual page review and source/audit success; it records the newly verified bytes, not a new execution of historical tests.
+This offline check verifies source hashes, complete document inventory, actual416case titles/23requirements/66ACs in PDF,113 unchanged runtime/test inputs, source test excerpts, roster/figure hashes, internal page markers/map, PDF bookmarks/links, limitations and12negative controls. Saved build receipts bind current source inputs/PDF/HTML. For an intentional rebuild, use --record only after visual page review and source/audit success; it records the newly verified bytes, not a new execution of historical tests.
 
 The PDF's creation timestamp/byte hash may differ across browser/platform rebuilds; source manifests and substantive content must match. This is not bit-for-bit binary reproducibility. Reviewer should inspect front matter, all source/traceability content, original/attributed evidence boundaries, PartE pending status, page navigation and current CI separately.
 
 ## Acceptance boundary
 
 PR7 compiles a self-contained review report; it does not accept missing final deployed behavior, publish a video, make a course submission, or authorize main merge/deploy. User-supplied roster is included for the required team identity; confirm official assigned-theme wording and final contribution statements with both students. The independent human review/teammate integration/post-merge gate in #125 remains pending. Keep #9/#118 open; no automatic-closing keyword.
+
+## Author re-review: rendered PDF checks
+
+The re-review reproduced three false passes in memory: a wrong displayed TOC page, a false COMPLETE video label and a false COMPLETE submission label while the JSON retained pending limits. The checker now binds each of31 TOC rows to its actual page, verifies all37 named PDF destinations against the page map and existing internal links, and checks pending/incomplete status in the actual cover/PartE PDF sections. Four additional controls (including a wrong named destination) bring the total to12. The original PDF content/hash, historical source and product results remain unchanged. Rebuild instructions now explicitly record the intentionally rebuilt PDF after semantic/visual checks; ordinary verification checks the unchanged package without re-rendering. This prevents an expected creation-metadata/hash difference from being mistaken for a failed unchanged-artifact verification.
