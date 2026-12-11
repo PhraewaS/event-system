@@ -28,7 +28,7 @@ def local(name):
  p=(HERE/name).resolve();need(p.is_relative_to(HERE) and p.is_file(),'Missing/foreign evidence path');return p
 def project_recovery(raw):
  d=json.loads(raw);keys=['state','observedAt','manualRecovery','coreAutomaticVerificationPassed','coordinatorSuccessClaimed','lifecycle','revision','traffic','ingress','http','lifecyclePatchRetried','sqlSessionTerminationUsed','businessDataTestsRun'];o={k:d[k] for k in keys};o['serviceIdentity']={k:d['service'][k] for k in ['name','uid','uri','urls','latestReadyRevision']};o['image']=d['service']['template']['containers'][0]['image'];return o
-def validate(d):
+def validate(d, report_override=None):
  need(d['issue']==123 and d['stagingBase']==STAGE,'Issue/base binding')
  a=d['assessed'];need(a==dict(tag='v1.0.0',tagObject=TAG,commit=RELEASE,tagRuleset=29280945,mainCi=48786127128,mainArtifact=16524220681),'Assessed tag/commit/CI binding')
  need(git('rev-parse','v1.0.0').decode().strip()==TAG and git('rev-parse','v1.0.0^{commit}').decode().strip()==RELEASE,'Local immutable tag object/target')
@@ -51,11 +51,12 @@ def validate(d):
  limits=d['limits'];need(limits['activationOutcome']==recovery['state']=='MANUAL_RECOVERY_VERIFIED_ENABLED' and limits['automaticCoordinatorVerified'] is False and recovery['coreAutomaticVerificationPassed'] is False and recovery['coordinatorSuccessClaimed'] is False,'Manual recovery relabeled automatic')
  need(limits['controlledFinalRestartPersistence']=='NOT_VERIFIED' and limits['fullProductCompose']=='NOT_VERIFIED' and limits['originalProjectShutdown']=='NOT_CONFIRMED' and limits['newIndependentCloudUat']=='NOT_EXECUTED' and limits['newProductOrCloudExecution'] is False and limits['finalCloudAcceptance']=='INCOMPLETE','Unsupported final PASS')
  need(life['sourceSha']==APP and life['revision']=='gather-00017-6hd' and life['lifecycle'] is True and life['checks']['sameRegistrationIdAndCreatedAt'] and life['checks']['reactivatedStatePersistedAfterReloadAndIndependentSqlConnection'],'Lifecycle original binding')
- need(len(d['sourceRecords'])==5,'Original record inventory')
+ need(len(d['sourceRecords'])==5 and {r['file'] for r in d['sourceRecords']}=={'originals/'+n for n in SOURCES},'Unique complete original record inventory')
  for row in d['sourceRecords']:
   name=Path(row['file']).name;need(name in SOURCES and row['file']=='originals/'+name,'Original local name')
   commit,path,kind=SOURCES[name];need(row['sourceCommit']==commit and row['sourcePath']==path and row['sourceUrl']=='https://github.com/PhraewaS/event-system/blob/'+commit+'/'+path and row['kind']==kind,'Immutable source reference drift')
   need(sha(local(row['file']).read_bytes())==row['localSha256'] and re.fullmatch('[0-9a-f]{64}',row['originalSha256']),'Evidence derivative hash')
+  if kind=='raw':need(row['originalSha256']==row['localSha256'],'Raw original/derivative hash mismatch')
  comments=read(local('originals/comments.json'));need([c['id'] for c in comments]==COMMENT_IDS and sha(local('originals/comments.json').read_bytes())==d['commentSnapshotSha256'],'Comment inventory/hash')
  for c in comments:
   issue=9 if c['id'] in [7347314194,7347716197,7347907935] else 8
@@ -64,12 +65,26 @@ def validate(d):
  rows=d['reuse'];need([x['id'] for x in rows]==[f'REUSE-{i:02}' for i in range(1,9)],'Reuse matrix inventory')
  need(rows[3]['source']=='89d0d06 / gather-00016-wvx / lifecycle=false' and rows[4]['source']=='89d0d06 / gather-00016-wvx / lifecycle=false','Revision16 checks silently promoted')
  need(rows[6]['result']=='HISTORICAL_CROSS_RECORD_ID_SUPPORT' and 'Not a controlled' in rows[6]['remaining'] and 'R5.2NOT_MANUALLY_TESTED' in rows[7]['remaining'],'Reuse/persistence/UAT limits')
- report=(ROOT/'docs/sprints/final-release-evidence.md').read_text(encoding='utf-8-sig')
+ report=(ROOT/'docs/sprints/final-release-evidence.md').read_text(encoding='utf-8-sig') if report_override is None else report_override
+ evidence_by_row=[
+  ['https://github.com/PhraewaS/event-system/issues/121#issuecomment-7621317269'],
+  ['originals/deployment-20261204.json'],
+  ['originals/lifecycle-20261204.json'],
+  ['https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347314194'],
+  ['https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347703999','https://github.com/PhraewaS/event-system/issues/8#issuecomment-7347893055'],
+  ['https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347314194'],
+  ['https://github.com/PhraewaS/event-system/issues/9#issuecomment-7347907935','originals/lifecycle-20261204.json'],
+  ['https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181','originals/manual-recovery-projection.json']]
+ need(all(row['evidence']==expected for row,expected in zip(rows,evidence_by_row)), 'Reuse evidence source mapping differs')
  need('**Current live metadata NOT_RECHECKED; final cloud acceptance INCOMPLETE.**' in report,'Rendered acceptance boundary')
  for row in rows:
   rendered=next((line for line in report.splitlines() if line.startswith('| '+row['id']+' ')), '')
   expected='| '+row['id']+' '+row['area']+' | '+row['source']+'; '+row['recorded']+' | **'+row['result']+'**. Expected: '+row['expected']+' Actual: '+row['actual']
   need(rendered.startswith(expected) and rendered.endswith('| '+row['remaining']+' |'),'Rendered reuse row differs: '+row['id'])
+  links=re.findall(r'\]\(([^)]+)\)',rendered)
+  need(links==[e if e.startswith('https://') else 'evidence/final-release-evidence/'+e for e in row['evidence']],'Rendered evidence link differs: '+row['id'])
+  for evidence in row['evidence']:
+   if not evidence.startswith('https://'):local(evidence)
  need(d['followupIssue']==118 and d['featureIssueMustStayOpen']==9,'Open followups')
  for p in (HERE/'originals').glob('*.json'):
   need(not re.search(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}',p.read_bytes()),'Private-key/token-shaped evidence')
@@ -92,11 +107,17 @@ def main():
    raw=read(args.comment_snapshot_dir/(str(c['id'])+'.json'));need(raw['id']==c['id'] and raw['html_url']==c['url'] and raw['user']['login']==c['author'] and raw['body']==c['body'] and raw['updated_at']==c['updatedAt'],'Original authenticated comment snapshot differs');comment_count+=1
  n=0
  if args.self_test:
-  for mutate in [lambda x:x['assessed'].update(commit=APP),lambda x:x['deployment'].update(imageDigest='sha256:'+'0'*64),lambda x:x['deployment'].update(imageSource=RELEASE),lambda x:x['deployment'].update(currentLiveMetadata='PASS'),lambda x:x['reuse'][3].update(source='89d0d06 / gather-00017-6hd / lifecycle=true'),lambda x:x['sourceRecords'][0].update(sourceUrl='https://github.com/PhraewaS/event-system/blob/'+APP+'/wrong.json'),lambda x:x['dockerInputs'].pop('Dockerfile'),lambda x:x['limits'].update(activationOutcome='AUTOMATIC_VERIFIED'),lambda x:x['limits'].update(controlledFinalRestartPersistence='PASS'),lambda x:x.update(commentSnapshotSha256='0'*64),lambda x:x['reuse'][0].update(actual='All production journeys PASS on v1.0.0')]:
+  for mutate in [lambda x:x['assessed'].update(commit=APP),lambda x:x['deployment'].update(imageDigest='sha256:'+'0'*64),lambda x:x['deployment'].update(imageSource=RELEASE),lambda x:x['deployment'].update(currentLiveMetadata='PASS'),lambda x:x['reuse'][3].update(source='89d0d06 / gather-00017-6hd / lifecycle=true'),lambda x:x['sourceRecords'][0].update(sourceUrl='https://github.com/PhraewaS/event-system/blob/'+APP+'/wrong.json'),lambda x:x['dockerInputs'].pop('Dockerfile'),lambda x:x['limits'].update(activationOutcome='AUTOMATIC_VERIFIED'),lambda x:x['limits'].update(controlledFinalRestartPersistence='PASS'),lambda x:x.update(commentSnapshotSha256='0'*64),lambda x:x['reuse'][0].update(actual='All production journeys PASS on v1.0.0'),lambda x:x['sourceRecords'].__setitem__(1,copy.deepcopy(x['sourceRecords'][0])),lambda x:x['reuse'][0].update(evidence=['https://github.com/PhraewaS/event-system/issues/99999#issuecomment-0']),lambda x:x['sourceRecords'][0].update(originalSha256='0'*64)]:
    bad=copy.deepcopy(d);mutate(bad)
    try:validate(bad)
    except ValueError:n+=1
    else:raise ValueError('Negative control accepted fabricated evidence')
+  report=(ROOT/'docs/sprints/final-release-evidence.md').read_text(encoding='utf-8-sig')
+  bad_report=report.replace('[source report](https://github.com/PhraewaS/event-system/issues/121#issuecomment-7621317269)','[source report](https://github.com/PhraewaS/event-system/issues/99999#issuecomment-0)')
+  need(bad_report!=report,'Rendered link negative control was not applied')
+  try:validate(d,report_override=bad_report)
+  except ValueError:n+=1
+  else:raise ValueError('Negative control accepted substituted rendered evidence link')
  print(json.dumps(dict(result='PASS',assessedTag='v1.0.0',assessedCommit=RELEASE,imageSource=APP,dockerInputs=37,changedOutsideInputs=57,currentRuntimeInputs=113,immutableGitRecords=5,originalGitRecordsChecked=raw_count,commentRecords=10,originalCommentsChecked=comment_count,reuseRows=8,localReferences=refs,negativeControlsRejected=n,originalEvidenceMode=original,currentLiveMetadata='NOT_RECHECKED',registryBuildProvenance='NOT_REQUERIED',finalCloudAcceptance='INCOMPLETE'),indent=2))
 if __name__=='__main__':
  try:main()

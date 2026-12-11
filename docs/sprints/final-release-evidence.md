@@ -45,13 +45,37 @@ This supports reuse of unchanged application-source behavior with explicit runti
 py docs/sprints/evidence/final-release-evidence/check_evidence.py --self-test
 ```
 
-For original Git mode, first fetch the immutable source commits referenced in release-evidence.json if absent (d262dbb,88c8e97,d943e09), then run:
+For a fresh full clone, check out this PR branch and fetch the protected tag and immutable evidence commits below. These fetches read GitHub and add local Git objects only; they do not merge, move an existing tag, deploy, or execute historical scripts. Run from the repository root (Python3.11+ and Git required; use `python3` instead of `py` on Linux):
+
+```powershell
+git switch codex/final-release-evidence
+git fetch origin tag v1.0.0
+git fetch --no-tags origin d262dbb45de9cde1e71928879063d3967b99907a
+git fetch --no-tags origin 88c8e97120b14268ff8b2d863d50b0ef6d685507
+git fetch --no-tags origin d943e09bb69a6ed8072f81aa1346b82b088c7b8d
+```
+
+Then run original Git mode:
 
 ```powershell
 py docs/sprints/evidence/final-release-evidence/check_evidence.py --self-test --original-evidence
 ```
 
-To independently recheck source comments, save authenticated `gh api repos/PhraewaS/event-system/issues/comments/<id>` JSONs as `<id>.json` in an ignored folder for the10 IDs listed in originals/comments.json, and add `--comment-snapshot-dir <folder>`. Mode output distinguishes Git-original checks and comment-snapshot checks from default consistency. No credentials/config or private .env must be shared.
+To independently recheck all10 source comments with an already authenticated GitHub CLI, save the public-source responses in a temporary folder and run the combined mode. The folder holds comment JSON only; do not share credentials/config or private .env:
+
+```powershell
+$snapshotDir = Join-Path $env:TEMP 'event-system-pr124-comment-snapshots'
+New-Item -ItemType Directory -Force -Path $snapshotDir | Out-Null
+$comments = Get-Content -Raw docs/sprints/evidence/final-release-evidence/originals/comments.json | ConvertFrom-Json
+foreach ($comment in $comments) {
+    $response = gh api "repos/PhraewaS/event-system/issues/comments/$($comment.id)"
+    if ($LASTEXITCODE -ne 0) { throw "Cannot read original comment $($comment.id)" }
+    $response | Set-Content -Encoding utf8 -LiteralPath (Join-Path $snapshotDir "$($comment.id).json")
+}
+py docs/sprints/evidence/final-release-evidence/check_evidence.py --self-test --original-evidence --comment-snapshot-dir $snapshotDir
+```
+
+Mode output distinguishes original Git checks and authenticated comment-snapshot checks from default consistency. Both saved audits have15 negative controls: the initial11 plus duplicate/missing original inventory, substituted matrix evidence URL, inconsistent raw-original hash, and substituted rendered evidence link. The complete5-record inventory, all8 row-to-source mappings and their rendered links are checked; no network request is made by the checker itself.
 
 Raw original file SHA256, immutable source URLs and local derivative hashes are stored per record. Four selected JSON records preserve original bytes; manual recovery uses an explicit projection removing human emails/full configuration/secret references, while retaining the raw-source hash and Git reference. Original mode reconstructs that projection and compares it to the raw immutable record. Old evidence states such as Issue8 pending at capture remain history, superseded by the later owner acceptance comment; no historical results are rewritten.
 
@@ -68,3 +92,7 @@ Keep #9/#118 OPEN. [#118 FD-02–10](https://github.com/PhraewaS/event-system/is
 ## PR workflow
 
 This evidence branch begins at accepted staging6132b2e and does not change protected app tag v1.0.0 or main d3911aa. New PR head CI/synthetic merge/artifact are recorded in Issue123/PR after they exist; do not substitute assessed-main CI for new PR CI. No app/schema/dependency/test/deploy workflow/guard change. Independent documentation review, teammate staging merge and post-merge verification remain pending. Kanban access limitation remains explicit; no board update claimed.
+
+## Author re-review before independent review
+
+The [author review record](evidence/final-release-evidence/review-readiness.json) records two reproduced checker gaps and their fixes: complete unique original inventory/raw hashes, and source-bound packet/rendered evidence links. Both offline audits now reject15 negative controls. Explicit original Git/comment retrieval commands above make the same checks reproducible. Independent review and actual staging integration remain pending; final operational acceptance is still INCOMPLETE. Exact revised-head CI and original artifact reconciliation are recorded in Issue123/PR124, separate from the earlier a247d3c CI.
