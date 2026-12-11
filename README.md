@@ -1,5 +1,11 @@
 # Gather - Event registration
 
+## Proposed assessed app release — 11 December 2026
+
+[PR5 assessment and source/QA binding](docs/sprints/final-assessed-app-release.md), tracked in [#119](https://github.com/PhraewaS/event-system/issues/119), proposes main promotion of accepted staging f9f824f. All 113 product inputs equal current main a34e2a0; changes are documentation/evidence only. [#116 scoped independent acceptance](https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181) is accepted with documented limitations; proposed tag v1.0.0 and actual final main release remain pending. No merge/tag/deploy is performed by this proposal. [#118](https://github.com/PhraewaS/event-system/issues/118) tracks remaining final work; #9 remains open.
+
+The dated snapshots below preserve earlier statuses; current local-UAT disposition is in the assessment above, separate from incomplete final release/cloud acceptance.
+
 ## Current product baseline - 4 December 2026
 
 PR4: [candidate QA/defects/DoD](docs/sprints/final-candidate-qa.md) and [independent UAT history/retest protocol](docs/sprints/final-candidate-uat.md), tracked in [Issue #116](https://github.com/PhraewaS/event-system/issues/116), bind new isolated local verification to staging `7a98679`. PR1–3 are accepted; final independent UAT/release acceptance remains incomplete. The QA packet does not authorize main merge or deployment.

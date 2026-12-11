@@ -1,0 +1,12 @@
+{
+  "result": "PASS",
+  "mode": "read-only packet/source consistency; GitHub snapshots attributed, live CI separate",
+  "runtimeInputs": 113,
+  "unchangedInheritedEvidence": 41,
+  "promotedFiles": 42,
+  "promotedCommits": 14,
+  "uat": "ACCEPTED_WITH_DOCUMENTED_LIMITATIONS",
+  "negativeControlsRejected": 4,
+  "release": "PROPOSED_PENDING_REVIEW_AND_TEAMMATE_MERGE",
+  "finalAcceptance": "INCOMPLETE_FINAL_RELEASE_EVIDENCE"
+}
