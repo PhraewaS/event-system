@@ -4,7 +4,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 
 - [บทและ shot list ภาษาไทย](demo-script.md): proposed 3:50-minute joint demo; ยังไม่ใช่วิดีโอจริง
 - [Video index](demo-index.json): actual URL/duration/timestamps คงเป็น null/empty จนมีผลจริง
-- [Contributions วิเคราะห์จาก GitHub ทั้งหมด](contribution-review.md) และ [source inventory](contribution-evidence.json)
+- [ตาราง contribution และคำชี้แจง AI-use สำหรับ Part B](contribution-review.md): ใช้เฉพาะส่วน “ข้อความสำหรับรายงาน Final — Part B” ใน PDF; ประวัติ PR เป็นหลักฐานประกอบใน repository [Source inventory](contribution-evidence.json)
 - [FD-02 pre/post receipt template](fd02-round-template.json): operation และผลยังเป็น null
 - [Final defect disposition draft](final-defect-disposition.md): แยก historical fix/re-test และ known limits จาก final acceptance
 - [Remaining-work/current-status overlay](final-handoff-register.md): งานเดิมที่รับแล้ว งานที่ต้องทำ และ dated board receipt
@@ -12,3 +12,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 [guluJa reviewed exact head fb51b48](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6313922968) with no blocking finding in the preparation scope (COMMENTED). This follow-up applies the suggested account names and spacing; that review does not approve a later head or final delivery.
 
 Human recording/presentation/contribution confirmation, approved cloud/local operations, final PDF assembly and later docs promotion remain separate gates. No product files, accepted PDF snapshot, tag, deploy workflow, DB, runtime config or credentials are changed by this packet. No fabricated PASS, video or human sign-off. Keep PR #128 Draft and #118/#127 open until real acceptance.
+
+## การนำข้อความไปใช้ใน PDF
+
+PR #128 เป็นชุดเตรียมงาน จึงยังไม่เปลี่ยน approved PDF snapshot โดยอัตโนมัติ ในการจัด Final PDF revision ให้ใช้ตาราง contribution สองแถวและย่อหน้า AI-use จากส่วนที่กำหนดแทน B3 เดิมเพียงจุดเดียว พร้อมปรับหน้าอ้างอิงตามผล render จริง ไม่เพิ่มประวัติ PR ทั้งชุด บทสนทนา แบบตอบ หรือคำอธิบายเครื่องมือหลายย่อหน้าในส่วนนี้ ผลปฏิบัติการและวิดีโอให้บันทึกผลจริงในส่วนที่เกี่ยวข้องก่อนส่ง ไม่ลบข้อจำกัดของหลักฐานเพื่อเปลี่ยนสถานะงานให้ดูผ่าน

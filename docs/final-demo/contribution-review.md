@@ -1,86 +1,25 @@
-# Contributions จากหลักฐาน GitHub ทั้งโครงการ — รอยืนยันถ้อยคำ Final
+# การมีส่วนร่วมของสมาชิกและการใช้เครื่องมือ AI
 
-ผู้ใช้ขอวิเคราะห์จากงานทั้งหมดใน GitHub วันที่ 12 ธันวาคม 2026 รายการนี้อ่าน **84 PR ก่อนเริ่ม PR8** แบบครบทุกหน้าของ API พร้อม formal reviews/ผู้ merge และ commit ที่เข้าถึงได้จาก accepted staging ca6d988 แยกการเป็นผู้เขียน PR ผู้ review และผู้ merge ไม่ถือว่าผู้เปิด PR เขียนทุกบรรทัดเอง
+## ข้อความสำหรับรายงาน Final — Part B
 
-## สรุปหน้าที่ที่มีหลักฐานรองรับ
-
-| บัญชี GitHub | ผลงานที่สังเกตจากประวัติ | ตัวอย่างหลักฐาน |
+| สมาชิก | งานที่รับผิดชอบและมีส่วนร่วม | หลักฐานอ้างอิง |
 | --- | --- | --- |
-| **PhraewaS** | Sprint 1: โครงสร้าง/ฐานข้อมูล/authentication, publish/discovery, capacity-safe registration, private records/owner roster, UI/browser checks และแก้ account switch; Lab 5: Docker/GCP readiness/CI/WIF/deploy workflow และหลักฐาน persistence; Final: baseline/matrix/reproduction/QA/main-tag release/evidence/PDF และรวบรวม UAT กับ workflow; ทำ independent review และ merge งาน Sprint 2–3 ของ guluJa | PR 14–21, 28/29, 39/40, 50/52, 57/59/65/68/72, 111/113/115/117/120/122/124/126; formal reviews ของ PR 87/88/94/98/102/108 |
-| **guluJa** | Lab 6: แก้ Location validation และ overflow พร้อม severity/retest workflow; Lab 7/Sprint 2: quota, lifecycle/cancel-reactivate/capacity, credential retirement/contracts/readback/release gates และแก้ operator postcheck; Sprint 3: check-in/attendance/aggregate และ release; ทำ independent review/merge งาน Sprint 1, Lab 5 และ Final ของ PhraewaS รวม review FD-02 image binding ใน Issue #118 | PR 77–80, 82–84, 86–109 โดยเฉพาะ 87/88/93–100/102–103/106/108; reviews PR 28/39/50/65/111/113/115/117/120/122/124/126; Issue #118 comment 7651277803 |
+| **PhraewaS** | พัฒนาระบบหลักใน Sprint 1 ได้แก่ ฐานข้อมูล การยืนยันตัวตนและสิทธิ์ การเผยแพร่และค้นหากิจกรรม การลงทะเบียน และรายชื่อผู้เข้าร่วม เตรียม Docker, CI/CD และการส่งมอบบน GCP ทบทวนและรวมงานของสมาชิกอีกคน พร้อมรวบรวมข้อกำหนด ผลทดสอบ หลักฐาน QA และรายงาน Final | PR #14–21, #28–29, #39–40, #50–74, #111, #113, #115, #117, #120, #122, #124, #126 และประวัติ review งาน Sprint 2–3 |
+| **guluJa** | แก้ข้อบกพร่องจาก Lab 6 พัฒนากฎโควต้ารายวัน การยกเลิกและกลับมาลงทะเบียน การปรับความจุกิจกรรม และเครื่องมือตรวจความพร้อม release ใน Sprint 2 พัฒนาการเช็กชื่อและรายงานการเข้าร่วมใน Sprint 3 พร้อมทบทวนงานของสมาชิกอีกคน ตรวจผล CI และตรวจรับหลักฐานการส่งมอบ | Issue #76, PR #77–80, #82–84, #86–109 โดยเฉพาะ #87–88 และ #102–103 รวมถึงประวัติ review งาน Sprint 1, Lab 5 และ Final |
 
-รายละเอียด review states/commit/วันที่และ URL อยู่ใน [source inventory](contribution-evidence.json) และตารางครบทุก PR ด้านล่าง ตัวอย่างข้างต้นคัดตาม account author และหัวข้อจริง ไม่เพิ่มบทบาท UAT ของทีม CrustCraft ให้เป็นงานของทั้งสองคน ไม่อ้าง automatic-coordinator success จาก manual recovery
+**การใช้เครื่องมือ AI:** ทีมใช้ Codex ช่วยวิเคราะห์ข้อกำหนด พัฒนาและปรับปรุงโค้ดกับชุดทดสอบ ตรวจสอบ source และผล CI ตลอดจนเรียบเรียงเอกสารและรายงาน ผลงานได้รับการตรวจสอบกับข้อกำหนด ผลทดสอบ และการทบทวนของสมาชิกอีกคนตามหลักฐาน Issue/PR โดยทีมรับผิดชอบความถูกต้องของงานและการนำเสนอ ส่วนผล UAT อิสระอ้างอิงผู้ทดสอบและรุ่นที่ระบุในรายงานผลของทีม CrustCraft
 
-## ตัวเลขเพื่อบอกขอบเขตข้อมูลเท่านั้น
+## หลักฐานประกอบใน repository
 
-| Account | PR author | Distinct PR ที่มี formal review | PR ที่เป็นผู้ merge |
-| --- | ---: | ---: | ---: |
-| PhraewaS | 53 | 33 | 35 |
-| guluJa | 31 | 48 | 44 |
+ส่วนนี้ใช้ตรวจย้อนกลับประกอบตารางข้างต้น ให้ใช้เฉพาะตารางผลงานและย่อหน้า AI-use ใน Part B ของ PDF ไม่คัดลอกบันทึกการเตรียมงาน รายการ PR ทั้งหมด หรือข้อความรอยืนยันลงในย่อหน้า contribution ของรายงาน
 
-Commit ที่เข้าถึงได้จาก staging ที่รับแล้ว: 274 รายการ (รวม merge commits); GitHub author mapping: guluJa=43, PhraewaS=130, UNMAPPED=99, poom2548=1, meebotsompurin-stack=1. จำนวนเหล่านี้ **ไม่ใช่สัดส่วน effort/คะแนน/เวลาทำงาน** และ formal review รวม COMMENTED/DISMISSED ด้วย ต้องอ่าน state/commit เมื่ออ้าง acceptance
-
-## ถ้อยคำ contribution เสนอสำหรับรายงาน
-
-**PhraewaS:** รับผิดชอบการพัฒนาและตรวจระบบหลัก Sprint 1 งานเตรียม container/cloud delivery และ CI รวบรวม baseline/traceability/reproduction/QA/evidence/final report ตลอดจน review และ integration งาน Sprint 2–3 ของ guluJa ตาม Issue/PR ที่อ้าง
-
-**guluJa:** รับผิดชอบการแก้ defect จาก Lab 6 การพัฒนากฎ quota/lifecycle/capacity และเครื่องมือตรวจ release ใน Sprint 2 งาน check-in/attendance/report ใน Sprint 3 พร้อม review และ integration งานของ PhraewaS และตรวจรับหลักฐาน Final ตาม Issue/PR ที่อ้าง
-
-ทั้งสองคนมีบทบาทเขียนงานและตรวจงานของอีกฝ่าย ข้อมูลบัญชี GitHub เป็น account attribution ไม่ยืนยันเวลาแรงงาน/ผู้พิมพ์โค้ดรายบรรทัดหรือความเข้าใจส่วนบุคคล ให้ทั้งสองคนตรวจถ้อยคำก่อน final human contribution/report sign-off
-
-## AI-use declaration ที่ยืนยันได้ / ข้อจำกัด
-
-ใน session ส่งมอบนี้ใช้ Codex ช่วยตรวจและเรียบเรียงเอกสาร จัด matrix/evidence ตรวจ hash สร้าง PDF draft/เครื่องมือตรวจและร่าง workflow/ข้อความ ตามที่มีบันทึกจริง มนุษย์รับผิดชอบ review/sign-off/การนำเสนอและส่งงาน ไม่อ้าง AI เป็นผู้ทดสอบอิสระ ไม่อ้างว่า AI ทำ UAT แทน CrustCraft
-
-GitHub history เพียงอย่างเดียว **พิสูจน์ไม่ได้** ว่าแต่ละคนใช้ AI กับงานใดบ่อยเท่าใด/สัดส่วนเท่าไร จึงไม่แต่ง individual AI declaration หรือเซ็นยืนยันแทน ทั้งสองคนต้องยืนยันข้อมูลส่วนนี้ก่อนส่ง Final
-
-## PhraewaS: contribution และ AI-use จากแชทและหลักฐานงาน
-
-**จัดทำตามคำขอของ PhraewaS ในแชทวันที่ 12 ธันวาคม 2026 ให้ใช้ประวัติงานที่ทำร่วมกับ Codex เรียบเรียงส่วนของตนเอง** ส่วนนี้เป็นข้อความสำหรับรายงานที่มีหลักฐานรองรับ ไม่ใช่ลายเซ็นหรือ final report sign-off และไม่ยืนยันแทน guluJa
-
-### บทบาทและงานที่รับผิดชอบ
-
-PhraewaS มีบทบาทพัฒนาและตรวจระบบ Sprint 1 ซึ่งครอบคลุมโครงสร้าง/ฐานข้อมูล การยืนยันตัวตนและสิทธิ์ การเผยแพร่และค้นหากิจกรรม การลงทะเบียนตามความจุ รายการส่วนตัว และรายชื่อผู้ลงทะเบียนของผู้จัด พร้อมงาน UI/browser verification และการแก้ account switch ตามประวัติ PR ที่อ้างในตารางข้างต้น
-
-ในงานส่งมอบ มีบทบาทเตรียม Docker/CI/GCP และหลักฐาน deployment/persistence ใน Lab 5 รวมถึงประสานตรวจหลักฐาน GCP/WIF และทบทวนงาน Sprint 2–3 ของ guluJa ตามขอบเขตแต่ละรอบ ส่วน Final รวบรวม baseline/ข้อกำหนด/สถานะทั้งสามสปรินต์, requirement coverage, คู่มือทำซ้ำ, Candidate QA/UAT และ DoD, การเตรียมรุ่นส่งประเมิน, release/tag evidence, PDF และชุดเตรียม demo/contributions ตลอดจนติดตาม Issue/PR และแก้ตามข้อเสนอแนะของผู้ review
-
-การระบุข้างต้นอ้างบัญชีและบทบาทตามหลักฐาน ไม่ได้หมายความว่า PhraewaS พิมพ์ทุกบรรทัดด้วยตนเอง หรือเป็นผู้ทดสอบอิสระของงานตนเอง ผู้ใช้เป็นผู้กำหนดขอบเขตและข้อจำกัด ขอให้ตรวจ/แก้หรือหยุดการดำเนินการ และประสานการตรวจรับกับเพื่อนตามข้อความในแชท
-
-### การใช้ AI ที่มีบันทึกรองรับ
-
-ใช้ **Codex** เป็นผู้ช่วยในงานต่อไปนี้:
-
-- อ่านข้อกำหนดและ repository เพื่อวิเคราะห์งานค้าง วางขอบเขต branch/PR และจัดลำดับงาน Final
-- ช่วยตรวจและเรียบเรียง baseline, coverage/traceability, reproduction guide, QA/UAT/defect/DoD records, release evidence, ร่างรายงาน PDF และบท/shot list ของ demo
-- ช่วยตรวจ source และผลจาก tests/CI/logs/artifacts โดยผูกกับ commit, test identities และ file hashes; ช่วยทำหรือรันเครื่องมือตรวจเอกสาร/หลักฐานตามที่มีบันทึก
-- ช่วยอ่านและเทียบข้อมูล GCP/SQL/WIF และหลักฐานการปฏิบัติการตามสิทธิ์และคำสั่งของผู้ใช้ในแต่ละรอบ รวมทั้งแยกผลย้อนหลังจากผลปัจจุบัน
-- ช่วยร่างคำอธิบาย PR/Issue คอมเมนต์ตอบ review และ workflow/checklist; ใน PR #128 ช่วยแก้ชื่อบัญชี/เว้นวรรค ตรวจ JSON/links/diff และติดตามผล CI
-
-วิธีตรวจผลที่มีหลักฐานคือเทียบข้อกำหนดกับ source และ expected/actual, ตรวจผล CI ต้นฉบับกับ commit/artifact/source hashes, ใช้ audit และ negative controls ที่บันทึกไว้ และนำงานเข้าสู่การ review/acceptance ของเพื่อนตามขอบเขตจริง การตรวจด้วยเครื่องมือหรือ Codex ระบุเป็น assistant/author verification ไม่เปลี่ยนให้เป็นผล manual ของ PhraewaS หรือ independent UAT
-
-ไม่รายงานเปอร์เซ็นต์การใช้ AI/สัดส่วนแรงงานหรือจำนวนบรรทัดที่เขียนเอง เพราะแชทและประวัติ GitHub ไม่รองรับตัวเลขดังกล่าว ไม่อนุมานเครื่องมือ AI อื่นหรือวิธีใช้ AI ของ guluJa และไม่ใช้ AI แทนผู้ present หรือผู้ยืนยันรายงานฉบับสุดท้าย ผล UAT ของ CrustCraft และ review ของ guluJa คง attribution ตามผู้ทดสอบ/ผู้ review และรุ่นเดิม
-
-### แหล่งและขอบเขตของข้อความนี้
-
-ใช้แชทปัจจุบันและแชท event-system ที่เข้าถึงได้เกี่ยวกับแผน Final, การ review Lab 7 และการตรวจ GCP/WIF ประกอบกับ [inventory ก่อน PR8](contribution-evidence.json), [PR #111](https://github.com/PhraewaS/event-system/pull/111), [#113](https://github.com/PhraewaS/event-system/pull/113), [#115](https://github.com/PhraewaS/event-system/pull/115), [#117](https://github.com/PhraewaS/event-system/pull/117), [#120](https://github.com/PhraewaS/event-system/pull/120), [#122](https://github.com/PhraewaS/event-system/pull/122), [#124](https://github.com/PhraewaS/event-system/pull/124), [#126](https://github.com/PhraewaS/event-system/pull/126) และ [review หัว 4a611c7](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6314049805) ไม่อ้างว่าได้อ่านทุกข้อความในทุก session และไม่เผยแพร่ raw private chats หรือข้อมูลรับรองการเข้าใช้
-
-Inventory 84 PR/141 formal reviews/274 commits เป็น snapshot ก่อน PR8 เดิม ไม่เพิ่ม PR #128 เข้าไปแล้วอ้างว่าเป็น inventory ชุดเดิม
-
-## guluJa: ส่วนที่ยังรอข้อมูลจากเจ้าตัว
-
-บทบาทที่สรุปจาก GitHub อยู่ในตารางข้างต้น การ review ชุดเตรียมไม่ถือเป็นคำยืนยัน individual AI use หรือ final contribution declaration ให้เจ้าตัวตอบตามงานจริงโดยใช้แบบข้อความนี้:
-
-```text
-บัญชี: guluJa
-บทบาทตาม contribution-review.md: ยืนยัน / ขอแก้เป็น ...
-งานที่ต้องเพิ่มหรือผู้ร่วมทำที่ควรระบุ พร้อม Issue/PR: ...
-AI ที่ใช้จริง และงานที่ใช้ช่วย (หรือระบุว่าไม่ใช้): ...
-วิธีตรวจผลจาก AI/ทดสอบ/review: ...
-ขอบเขตคำยืนยันนี้: contribution/AI-use ของตนเอง
-วันที่และลิงก์คำตอบของเจ้าตัว: ...
-```
-
-สถานะ guluJa: **PENDING_SELF_DECLARATION**; เวลา/สถานที่ถ่ายร่วมกันและ final report sign-off ของทั้งสองคนยังไม่บันทึกว่าตกลงแล้ว
+- [Source inventory](contribution-evidence.json) บันทึก 84 PR ก่อน PR8, 141 formal reviews และ 274 commits ที่เข้าถึงได้จาก accepted staging ca6d988 เป็น snapshot เดิม ไม่รวม PR #128
+- ข้อมูลระบุบัญชีผู้เปิด PR ผู้ review และผู้ merge ตามหลักฐาน ไม่ใช้จำนวนงานแทนสัดส่วนแรงงาน และไม่ถือว่าผู้เปิด PR พิมพ์ทุกบรรทัดเอง
+- PhraewaS: 53 authored / 33 reviewed / 35 merged PRs; guluJa: 31 authored / 48 reviewed / 44 merged PRs Formal reviews รวม COMMENTED/DISMISSED จึงต้องดูสถานะและ reviewed commit เมื่ออ้าง approval
+- Commit attribution: PhraewaS 130, guluJa 43, UNMAPPED 99, poom2548 1 และ meebotsompurin-stack 1 รวม merge commits ไม่ใช่การประเมินเวลา แรงงาน หรือผู้เขียนโค้ดรายบรรทัด
+- ข้อความ AI-use เรียบเรียงจากงานที่มีบันทึกในแชทและหลักฐานที่ตรวจ ไม่เพิ่มเครื่องมืออื่น เปอร์เซ็นต์ หรือการทดสอบด้วยมือที่ไม่มีหลักฐาน และไม่เปลี่ยน assistant-assisted verification เป็น independent UAT
+- ฉบับนี้ปรับถ้อยคำตามคำขอ guluJa วันที่ 13 ธันวาคม 2026 ให้เหมาะกับรายงานส่งอาจารย์ ไม่ใช่การรับรองผลปฏิบัติการ วิดีโอ หรือ final report sign-off ของทั้งสองคน
+- หลักฐานเพิ่มเติม: [Issue #118 image-binding review](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651277803) และ [PR #128 preparation review](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6314187641)
 
 ## รายการ PR ที่ตรวจครบ
 
