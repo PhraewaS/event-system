@@ -1,0 +1,31 @@
+{
+  "inputs": {
+    ".gitattributes": "7eb6c96cb9d3e6f62473fd0dd24286b3c535951a18be46ba0c64612b4cc289be",
+    "assets/identity-roster.png": "14a8ec8166305f6253066f3c44ba43da839c26edae7efcf1ec0a9fc88cb62c84",
+    "assets/R1-S02-E01-P1-R1C-quota-blocked.png": "637648d4609c98c805c254dfba30e465b14e9f4e5889fd9c9eac74ffa1634db1",
+    "assets/R2-S01-E02-P1-cancelled-reloaded.png": "e5ab336018e7fdd8b4e9236f090213e7130726b732094ed03140d518d772162a",
+    "assets/R3-S01-E02-O1-cap-updated-to-3.png": "3de26d879ff44424eb801a83028fa79bf078aaee56a3ef7fd330bfbd53c6f1a1",
+    "assets/R3-S03-E02-loser-event-full.png": "7167225f2b866c140657bddfa8f694d900e078eb6f997d9909bc5db7fb7e278e",
+    "assets/R4-S02-E02-after-first-checkin-reloaded.png": "779142c936474272cccad11a9519f7a922197e970e6eb432726edbb79cebf2f5",
+    "assets/R6-S04-attendance-checked-in-mobile-390x844.png": "ac9de59260ee0593964189a1140bff29eb8ad57831be3e2f950dac5f7f22b453",
+    "check_report.py": "da06086d9c8018f7779133cb2ed3ef34bcebcfd1315ec2c507dae680eb4e9a06",
+    "execution-receipt.md": "859953385f1522b1fa4f6e13ade5a43fc5cdeeaa28ab3d316a1011e916ba8377",
+    "history-receipts.md": "e6464999859aca7164269937caddb60d3f4f643bc1a870b0a2de1edc4ec07d6b",
+    "history-snapshots.json": "763b5bfa5d9cca345b71971caa589813222bc18cc952fa86cbc88b5e67e12d90",
+    "index_pages.py": "c397995d70e095d9e68baf935edacb99e344f410ff6cac31676f740745585133",
+    "part-a.md": "2d9a65b0cb5bb70b78a6654d92695d81e8be2ed65b0fe3edb72e1800bfc9d5a2",
+    "part-b.md": "8f37de4c4b3074150fe587b6d6f90d5fc406c8267742d78dd81a4f14ee3ed329",
+    "part-c.md": "18feaf0789c6a6f2e120757e1a06aa4fd44ddd8f92aef2e43e864cff54750a51",
+    "part-d.md": "fb9398ec0eb0ce17028c21c8047e41985cf137cb2054300a43fd7b7f1d665e51",
+    "part-e.md": "797b7bf53bf2501cba600f291ba7cdcd5074926b177ff9f1622761dd99e44606",
+    "qa-signoff.md": "0556206e7e1b3711e8306185d029fd52c0df6c07678c7649a0c3d7907159dad1",
+    "README.md": "893f350605196c23309b3ca8a1bb4c7a4a5a3e197d5fea5a845b61652b65a7c8",
+    "render_report.mjs": "6fa86bb3e7102a792e1239e27a9976a8db8758116d81f2833438f40209c10c03",
+    "report-packet.json": "39f01fcc7ce769cf932bb38abfb38a6e7891a41bd648dee40829316eb65dbcfd",
+    "report.md": "0461f271b831d1030d24338bc2689f6c0b62442fb08c2d2a414b090a8b881629",
+    "theme-source.json": "412d71bec91bc2a6d86c75eb8b7668877ed731ae35afecb4ef8b3eb6558fe047"
+  },
+  "pdfSha256": "c677b29e64af43a6ed58dc6b51c88e79a4dfdb98ecc0876a48037500d4b7a3ed",
+  "htmlSha256": "a64be7d4d84856d9aa579a2f9cdcb3ecca6506f6216e8f045e7541d56ffb87d9",
+  "pageMapSha256": "437ac3cbe704b22f9719701c6df44c1a8de3d789a0c5b92ef06d11bdb92b9bcd"
+}
