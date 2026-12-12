@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "parentIssue": 118,
+  "status": "PLANNED_NOT_EXECUTED",
+  "plan": "https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651489182",
+  "assessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+  "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+  "operator": null,
+  "tester": null,
+  "approvedOperationRequestHash": null,
+  "operationApprovalUrl": null,
+  "expectedAllowedDiff": null,
+  "before": {"observedAt": null, "serviceUid": null, "revisionUid": null, "dbIdentityHash": null, "semanticConfigHash": null, "records": [], "authenticationChecks": [], "attendanceActorReadProof": null},
+  "operation": {"id": null, "method": null, "startedAt": null, "completedAt": null, "newProcessOrRevisionEvidence": null},
+  "after": {"observedAt": null, "serviceUid": null, "revisionUid": null, "dbIdentityHash": null, "semanticConfigHash": null, "records": [], "authenticationChecks": [], "attendanceActorReadProof": null},
+  "comparison": null,
+  "independentAcceptance": null,
+  "privacy": "No credentials, cookies, tokens, raw HAR, production PII or secret payloads in public receipt",
+  "requiredRecordFields": ["id", "createdAt", "registeredAt", "status", "cancelledAt", "eventCapacity", "checkedInAt", "checkedInBy", "activeRegistered", "checkedIn", "notCheckedIn", "attendancePercent"],
+  "limits": ["Backend roster GET does not expose checkedInBy; authorized scoped read-only SQL proof is separate", "Authentication creates session/rate-limit side effects; this template does not authorize business writes or cloud operation", "No fabricated operation or comparison results"]
+}
