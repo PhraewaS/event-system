@@ -10,9 +10,9 @@ Approved old PDF/PR6 snapshots retain old OPEN/NOT_RECHECKED wording as dated hi
 
 ## PR8 preparation review and next step
 
-[guluJa review](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6313922968), submitted 12 December 2026 at 23:00:13 Asia/Bangkok, covers exact head `fb51b488cacff01a619d94e5ecd82235f47a7dc9` against staging ca6d988. It is COMMENTED, with no blocking finding in the preparation scope; it is not an approval or final delivery acceptance. [CI 48992149900](https://github.com/PhraewaS/event-system/actions/runs/48992149900) passed for that reviewed head.
+[guluJa reviewed exact head 4a611c74162c1e0263f4d799c0f51b3d72b410a4](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6314049805) on 12 December 2026 at 23:27:06 Asia/Bangkok. State: COMMENTED; the requested wording corrections were accepted with no additional blocking finding in the preparation scope. [CI 48995613817](https://github.com/PhraewaS/event-system/actions/runs/48995613817) passed both jobs for that head. This completes the follow-up preparation review; it is not final video/operational/report acceptance or approval to merge.
 
-This follow-up applies the suggested account names and spacing to the preparation copy. The review and CI above remain evidence for fb51b48, not a claim of independent review/CI for a later head. Actual video, human contribution/AI confirmation, final operational results and final Part E/PDF acceptance remain pending. Keep PR #128 Draft and #118/#127 OPEN. No product/UAT/fence re-run is required by this editorial review; normal required PR CI remains in force.
+This next revision adds PhraewaS's contribution/AI-use wording from accessible project chats and evidence at the user's request, plus a response template for guluJa. The review/CI above remain tied to 4a611c7 and do not certify this successor revision. The source inventory, video index, FD-02 results and approved PDF remain unchanged. Actual video, guluJa's own declaration, final shared-product disposition, operational results and final report sign-off remain pending. Keep PR #128 Draft and #118/#127 OPEN.
 
 | FD | Current | Remaining/owner action |
 | --- | --- | --- |
@@ -22,17 +22,23 @@ This follow-up applies the suggested account names and spacing to the preparatio
 | 04 | HOUSEKEEPING_NOT_CONFIRMED | Host Docker engine API unavailable on 12 December at 19:18 +07; do not infer project/volume absent; do not start/stop/delete without authorized scope |
 | 05 | COMPLETE_SCOPED_R6 | Retain inspected layouts/basic focus limits; not exhaustive WCAG |
 | 06 | PR7_DRAFT_ACCEPTED; FINAL_PENDING | Latest FD-02 receipts/remaining results, actual video for Part E, contributions and human report confirmation; one final PDF revision with audit/render/CI |
-| 07 | PREPARATION_REVIEWED_FB51B48; VIDEO_NOT_RECORDED | Planned 230-second script and evidence inventory reviewed; account names/spacing addressed in follow-up. [Demo script](demo-script.md) and [index](demo-index.json) still await actual footage/link/times/access check and human confirmation |
+| 07 | PREPARATION_REVIEWED_4A611C7; VIDEO_NOT_RECORDED | Planned 230-second script/evidence and wording follow-up reviewed. PhraewaS contribution/AI-use copy drafted from chats/evidence at user request; guluJa self-declaration pending. [Demo script](demo-script.md) and [index](demo-index.json) still await actual footage/link/times/access check and human confirmation |
 | 08 | PENDING_FINAL_DOCS_PROMOTION | After actual results/video/PDF are ready, docs-only promotion review; no auto-merge/main/deploy |
 | 09 | BOARD_RECEIPT_2026_12_12; FOLLOW_UP_IN_PROGRESS | Last successful Project 3 readback at 19:56 +07: #118/#127/PR #128 Started; PR #128 Draft. Earlier 19:49 receipt: #9/#110/#112/#114/#116/#117/#119/#121/#123/#125/#126 Done. [Board](https://github.com/users/PhraewaS/projects/3). Follow-up CLI read lacked read:project scope; no fresh board observation or transition claimed |
 | 10 | HISTORY_ACCEPTED; SHARED_FINAL_DISPOSITION_PENDING | Review [defect disposition draft](final-defect-disposition.md) with human review; no invented fix or zero-defect claim |
 
 ## Batch completion path
 
-1. Confirm human contribution/individual AI wording and the final defect disposition. The preparation review above is complete for fb51b48. Operator/time/exact FD-02 supported operation request still must be concrete and separately authorized; disabled Deploy demo/default release.sh must not be used blindly because it contains migration/activation paths.
+1. Confirm human contribution/individual AI wording and the final defect disposition. The preparation review above is complete for 4a611c7; the new contribution copy remains a separate delta. Operator/time/exact FD-02 supported operation request still must be concrete and separately authorized; disabled Deploy demo/default release.sh must not be used blindly because it contains migration/activation paths.
 2. One cloud session for authenticated availability + final persistence and selected screenshots when authorized; one local session for FD-03/04; video/contribution review can be prepared in parallel. No CrustCraft full-UAT re-run without impact. This follow-up does not authorize those operations.
 3. Record the actual joint demo, verify YouTube viewing, incorporate actual results into one final PDF revision and audit it. Draft PR8 remains Draft until actual acceptance criteria are met. Later PR9 docs-only promotion/teammate review/post-merge/user-directed closure remain separate.
 
 ## Submission finish line
 
 The Final Delivery brief requests one self-contained PDF (A–E + complete appendices + actual versioned evidence) and a YouTube link through LEB2 by 13 December 2026 at 23:59. Preserve app access during grading. No actual upload/submission receipt is claimed here. Both humans review contribution wording/AI declaration and the final report; public PR author/reviewer data is observed account activity, not an effort percentage.
+
+## Read-only local prerequisite check for FD-03/04
+
+At the start of this next step, Docker context was `desktop-linux`. Both the project-filtered container query and project-filtered volume query failed because `dockerDesktopLinuxEngine` was unavailable. This is a fresh inability to observe resources, not proof that containers are stopped or volumes absent. No engine start, Compose execution, shutdown or cleanup was performed. `gcloud` was not available on the current command path; no new GCP metadata, authenticated application result or operation is claimed from this local check.
+
+For FD-02, the [existing integrated plan](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651489182) remains the protocol. Operator/tester/window, exact supported operation path/request, fresh DB/config identity and existing record/attendance actor baseline remain unresolved. No restart/deploy is authorized by the instruction to start the next step.
