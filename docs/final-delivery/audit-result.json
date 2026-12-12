@@ -3,7 +3,7 @@
   "scope": "Draft report compilation/source audit; final submission remains INCOMPLETE",
   "sourceCommit": "d5d153b18f68353b301d760b1b8caa5fba6bbe65",
   "assessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
-  "pages": 219,
+  "pages": 215,
   "completeSourceDocuments": 22,
   "selectedOriginalFigures": 6,
   "requirements": 23,
@@ -13,18 +13,21 @@
   "runtimeInputs": 113,
   "actualTestExcerpts": 2,
   "independentHistoryChains": 2,
-  "pdfLinks": 2257,
+  "pdfLinks": 2291,
   "pdfBookmarks": true,
   "tocRowsChecked": 31,
   "pdfDestinationBindings": 37,
+  "themeTitle": "Event Registration and Attendance System",
+  "themeSourcePage": 5,
+  "summaryRequirementRows": 23,
   "renderedSubmissionReadiness": "INCOMPLETE",
   "renderedVideo": "PENDING_PR8",
-  "negativeControlsRejected": 12,
+  "negativeControlsRejected": 17,
   "video": "PENDING_PR8",
   "finalCloudAcceptance": "INCOMPLETE",
   "followupsOpen": [
     9,
     118
   ],
-  "pdfSha256": "d55404d6df93006e00840ec37434ee92e2291621b1c506c4060ab0e1b62bdb92"
+  "pdfSha256": "c677b29e64af43a6ed58dc6b51c88e79a4dfdb98ecc0876a48037500d4b7a3ed"
 }

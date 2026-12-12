@@ -282,7 +282,14 @@
         "nameSource": "Supplied Thai roster row2, embedded verbatim"
       }
     ],
-    "theme": "Gather / Event registration product context verified in repository; official assigned-theme wording not separately supplied"
+    "theme": "Event Registration and Attendance System",
+    "themeSource": {
+      "path": "theme-source.json",
+      "pdfSha256": "ec2476f85df139cab5bd78b937364149baf5b16f5f16adb2a27e1030451cda6b",
+      "page": 5,
+      "item": 3,
+      "teamAllocationConfirmed": false
+    }
   },
   "historicalUat": {
     "zipSha256": "f842c92091fa48de71df58ee35dd42cbffebc56f97ac2a31a17db3c8a22d7b0e",
@@ -419,5 +426,369 @@
     118
   ],
   "historySha256": "763b5bfa5d9cca345b71971caa589813222bc18cc952fa86cbc88b5e67e12d90",
-  "sourceRosterIncludesExactThaiSpelling": true
+  "sourceRosterIncludesExactThaiSpelling": true,
+  "featureAcceptance": {
+    "issue": 9,
+    "commentId": 7646796246,
+    "author": "guluJa",
+    "url": "https://github.com/PhraewaS/event-system/issues/9#issuecomment-7646796246",
+    "assessedTag": "v1.0.0",
+    "assessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+    "decision": "ACCEPTED_WITH_DOCUMENTED_LIMITATIONS",
+    "scope": "F-06 implementation/AC verification/feature handoff; not whole-report or final cloud acceptance",
+    "issueRemainsOpen": true
+  },
+  "requirementSummary": [
+    {
+      "id": "FR-01",
+      "targets": [
+        "AC-01",
+        "AC-02",
+        "AC-03"
+      ],
+      "representatives": [
+        "APP-001"
+      ]
+    },
+    {
+      "id": "FR-02",
+      "targets": [
+        "AC-04",
+        "AC-05",
+        "AC-PUB-01"
+      ],
+      "representatives": [
+        "APP-005"
+      ]
+    },
+    {
+      "id": "FR-03",
+      "targets": [
+        "AC-PUB-01",
+        "AC-06",
+        "S2-A-11",
+        "S2-B-08"
+      ],
+      "representatives": [
+        "APP-012"
+      ]
+    },
+    {
+      "id": "FR-04",
+      "targets": [
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "S2-A-05",
+        "S2-A-06",
+        "S2-A-09",
+        "AC-L7-Q01",
+        "AC-L7-Q02",
+        "AC-L7-Q08"
+      ],
+      "representatives": [
+        "APP-015"
+      ]
+    },
+    {
+      "id": "FR-05",
+      "targets": [
+        "AC-10",
+        "AC-11",
+        "S2-A-11",
+        "F06-AC04",
+        "F06-AC05",
+        "F06-AC07"
+      ],
+      "representatives": [
+        "APP-023"
+      ]
+    },
+    {
+      "id": "FR-06",
+      "targets": [
+        "S2-A-01",
+        "S2-A-02",
+        "S2-A-03",
+        "S2-A-04",
+        "S2-A-05",
+        "S2-A-06",
+        "S2-A-07",
+        "S2-A-08",
+        "S2-A-09",
+        "S2-A-10",
+        "S2-A-11",
+        "S2-A-12",
+        "S2-B-01",
+        "S2-B-02",
+        "S2-B-03",
+        "S2-B-04",
+        "S2-B-05",
+        "S2-B-06",
+        "S2-B-07",
+        "S2-B-08",
+        "S2-B-09"
+      ],
+      "representatives": [
+        "APP-120",
+        "APP-029"
+      ]
+    },
+    {
+      "id": "FR-07",
+      "targets": [
+        "F06-AC01",
+        "F06-AC02",
+        "F06-AC03",
+        "F06-AC04",
+        "F06-AC05",
+        "F06-AC06",
+        "F06-AC07"
+      ],
+      "representatives": [
+        "APP-218"
+      ]
+    },
+    {
+      "id": "BR-01",
+      "targets": [
+        "AC-05",
+        "AC-08",
+        "S2-B-01",
+        "S2-B-03",
+        "S2-B-04",
+        "S2-B-07"
+      ],
+      "representatives": [
+        "APP-030",
+        "APP-017"
+      ]
+    },
+    {
+      "id": "BR-02",
+      "targets": [
+        "AC-07",
+        "S2-A-05",
+        "S2-A-06",
+        "S2-A-09"
+      ],
+      "representatives": [
+        "APP-123"
+      ]
+    },
+    {
+      "id": "BR-03",
+      "targets": [
+        "AC-05",
+        "AC-07",
+        "S2-A-04",
+        "S2-A-06",
+        "S2-B-05"
+      ],
+      "representatives": [
+        "APP-122"
+      ]
+    },
+    {
+      "id": "BR-04",
+      "targets": [
+        "AC-03",
+        "AC-04",
+        "AC-09",
+        "AC-10",
+        "S2-A-08",
+        "S2-B-06",
+        "F06-AC04"
+      ],
+      "representatives": [
+        "APP-224"
+      ]
+    },
+    {
+      "id": "BR-05",
+      "targets": [
+        "S2-A-02",
+        "S2-A-03",
+        "S2-A-04",
+        "S2-A-08"
+      ],
+      "representatives": [
+        "APP-120"
+      ]
+    },
+    {
+      "id": "BR-06",
+      "targets": [
+        "S2-A-05",
+        "S2-A-06",
+        "S2-A-07",
+        "S2-A-09",
+        "S2-A-11"
+      ],
+      "representatives": [
+        "APP-123"
+      ]
+    },
+    {
+      "id": "BR-07",
+      "targets": [
+        "S2-B-01",
+        "S2-B-02",
+        "S2-B-03",
+        "S2-B-04",
+        "S2-B-05",
+        "S2-B-06",
+        "S2-B-07",
+        "S2-B-08",
+        "S2-B-09"
+      ],
+      "representatives": [
+        "APP-029"
+      ]
+    },
+    {
+      "id": "BR-08",
+      "targets": [
+        "F06-AC01",
+        "F06-AC02",
+        "F06-AC03"
+      ],
+      "representatives": [
+        "APP-218"
+      ]
+    },
+    {
+      "id": "BR-09",
+      "targets": [
+        "F06-AC05"
+      ],
+      "representatives": [
+        "APP-219"
+      ]
+    },
+    {
+      "id": "BR-10",
+      "targets": [
+        "AC-09",
+        "AC-10",
+        "S2-A-08",
+        "S2-B-06",
+        "F06-AC04"
+      ],
+      "representatives": [
+        "APP-224"
+      ]
+    },
+    {
+      "id": "BR-11",
+      "targets": [
+        "AC-L7-Q01",
+        "AC-L7-Q02",
+        "AC-L7-Q03",
+        "AC-L7-Q04",
+        "AC-L7-Q05",
+        "AC-L7-Q06",
+        "AC-L7-Q07",
+        "AC-L7-Q08",
+        "AC-L7-Q09",
+        "AC-L7-Q10",
+        "AC-L7-Q11",
+        "AC-L7-Q12",
+        "AC-L7-Q13",
+        "AC-L7-Q14",
+        "S2-A-07",
+        "S2-A-09"
+      ],
+      "representatives": [
+        "APP-357"
+      ]
+    },
+    {
+      "id": "NFR-01",
+      "targets": [
+        "AC-FOUND-01",
+        "AC-02",
+        "AC-06",
+        "S2-A-01",
+        "S2-B-09",
+        "F06-AC01",
+        "F06-AC06"
+      ],
+      "representatives": [
+        "APP-320"
+      ]
+    },
+    {
+      "id": "NFR-02",
+      "targets": [
+        "AC-03",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "S2-A-08",
+        "S2-A-09",
+        "S2-B-06",
+        "S2-B-07",
+        "F06-AC02",
+        "F06-AC04"
+      ],
+      "representatives": [
+        "APP-224"
+      ]
+    },
+    {
+      "id": "NFR-03",
+      "targets": [
+        "AC-12-01",
+        "AC-12-02",
+        "AC-12-03",
+        "AC-12-04",
+        "AC-12-05",
+        "AC-12-06",
+        "AC-12-07",
+        "AC-12-08",
+        "AC-VER-02",
+        "AC-VER-03",
+        "S2-A-10",
+        "S2-B-08",
+        "F06-AC07",
+        "AC-L7-Q13"
+      ],
+      "representatives": [
+        "UI-001"
+      ]
+    },
+    {
+      "id": "NFR-04",
+      "targets": [
+        "AC-03",
+        "AC-09",
+        "AC-10",
+        "AC-VER-03",
+        "AC-L7-Q07",
+        "AC-L7-Q10",
+        "S2-A-11"
+      ],
+      "representatives": [
+        "UI-024"
+      ]
+    },
+    {
+      "id": "NFR-05",
+      "targets": [
+        "AC-FOUND-01",
+        "AC-FOUND-03",
+        "AC-11",
+        "S2-A-01",
+        "S2-B-09",
+        "F06-AC06"
+      ],
+      "representatives": [
+        "APP-044",
+        "APP-320"
+      ]
+    }
+  ]
 }

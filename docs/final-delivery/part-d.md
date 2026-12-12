@@ -69,17 +69,19 @@ All30PNG/28unique contents were reviewed; selected originals appear in PartA. R2
 |FINAL-LIVE|Missing required final delivery evidence: current cloud/restart/pipeline acceptance|Do not call unfinished required evidence technical debt; retain #118 action and operator authorization gate.|
 |FINAL-VIDEO|Actual joint demo/link/access/timestamps absent|PR8 must supply actual running assessed product, both students presenting together, public-with-link access.|
 
+F-06 current disposition: guluJa accepted CLOSE-01/02/04 with documented limitations on 12December2026; [original scoped decision](https://github.com/PhraewaS/event-system/issues/9#issuecomment-7646796246). CLOSE-03 local UAT remains accepted. This is not PR126 approval, current-cloud acceptance or permission to close #9/#118. Historical source statuses below/in appendices retain their capture dates.
+
 ## D6. Product DoD and remaining debt
 
 |DoD item|Evidence-based status|
 |---|---|
-|Required integrated implementation and reviewed source|Source present/reviewed; final delivery #9 remains open.|
+|Required integrated implementation and reviewed source|F-06 accepted with documented limitations at v1.0.0/d3911aa; #9 remains open by instruction. Whole-report/final operational acceptance remains separate.|
 |Automated build/regression and source binding|PASS at assessed main/current staging with exact case identities; not all final operational acceptance.|
 |Independent acceptance/retests|Scoped local accepted with documented limitations; historical Lab6 kept separate.|
 |Deployment/version/current availability|INCOMPLETE; recorded source/image equivalence and old Ready/traffic are dated evidence only.|
 |Durable data after expected final cloud restart/redeploy|NOT_VERIFIED; host restart/SQL reload do not replace it.|
 |Container reproduction/cleanup|Full product Compose NOT_VERIFIED; original project shutdown NOT_CONFIRMED.|
-|Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; official theme wording/final human report signoff still require confirmation.|
+|Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; final contribution/human report signoff still require confirmation.|
 |Video/submission|PENDING_PR8 and teamLEB2 action; PDF review draft is not final submission.|
 
 No specific architecture compromise is invented as technical debt. Known wording and evidence gaps are disclosed with impact/next action. The separate remaining-work register #118 retains FD02-10; report assembly does not check those outcomes complete.

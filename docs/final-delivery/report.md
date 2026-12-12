@@ -1,4 +1,7 @@
-# Gather - Final delivery report
+# Gather
+## Event Registration and Attendance System
+
+Final delivery report
 
 **Review draft, 12 December 2026. Submission readiness: INCOMPLETE.**
 
@@ -19,10 +22,10 @@ The following roster, supplied by the user for this report, preserves the exact 
 |67070507213|PhraewaS|User-supplied roster, row1|
 |67070507201|guluJa|User-supplied roster, row2|
 
-Product context: **Gather / Event registration**. The official assigned-theme wording has not been separately supplied; confirm it before submission. Both students must confirm the final report and participation account.
+Theme source: *Group Work Specifications v1* (`group_work_specs_v1.pdf`), p.5, item3; original PDF/archive SHA256 recorded in `theme-source.json`. The title does not separately confirm team allocation. Both students must confirm the final report and participation account.
 
 ## Submission boundary and navigation
 
 The six-page instructor brief requires one self-contained PDF, full engineering documents in the same PDF, versioned selected evidence, both students' contributions, and an actual joint demo. Parts A-E and appendices below are embedded; external links supplement them. Page navigation is generated from the rendered PDF, not guessed. The submission deadline in the brief is13December2026 23:59 throughLEB2.
 
-**Unfinished requirements are not technical debt.** Current GCP/registry/build readback, controlled final cloud restart/persistence, complete product Compose verification, official theme confirmation, videoURL/timestamps/access verification and actual course submission remain open. #9 and #118 remain OPEN. Do not present this review draft as complete final acceptance.
+**Unfinished requirements are not technical debt.** Current GCP/registry/build readback, controlled final cloud restart/persistence, complete product Compose verification, final human report/contribution sign-off, videoURL/timestamps/access verification and actual course submission remain open. #9 and #118 remain OPEN. Do not present this review draft as complete final acceptance.

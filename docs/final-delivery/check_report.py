@@ -48,6 +48,23 @@ def validate(d,texts,mapping):
  need(words('Submission readiness: INCOMPLETE.') in section('COVER'),'Unsupported rendered submission readiness')
  need(words('Status: PENDING_PR8. Actual video not supplied/recorded by this report.') in section('PART-E'),'Unsupported rendered video status')
  coverage=json.loads(raw('docs/sprints/evidence/final-coverage/staging-results.json'))
+ theme='Event Registration and Attendance System'
+ need(d['identity']['theme']==theme and words(theme) in section('COVER'),'Standard theme absent or changed in packet/cover')
+ theme_source=read(HERE/'theme-source.json');binding=d['identity']['themeSource']
+ need(theme_source['title']==theme and theme_source['page']==binding['page']==5 and theme_source['item']==binding['item']==3 and binding['path']=='theme-source.json' and binding['teamAllocationConfirmed'] is False,'Theme source page/item or allocation claim')
+ need(theme_source['pdfSha256']==binding['pdfSha256']=='ec2476f85df139cab5bd78b937364149baf5b16f5f16adb2a27e1030451cda6b','Original theme source hash')
+ summaries=d['requirementSummary'];case_by_key={c['key']:c for c in coverage['applicationCases']+coverage['browserCases']}
+ need([r['id'] for r in summaries]==[r['id'] for r in coverage['requirements']],'C2 summary must retain exactly23 requirement rows')
+ core=section('PART-C')
+ for summary,original in zip(summaries,coverage['requirements']):
+  need(summary['targets']==original['acceptanceCriteria'] and 1<=len(summary['representatives'])<=2,'C2 requirement/AC target binding')
+  need(words(summary['id']) in core,'Rendered C2 requirement row missing '+summary['id'])
+  for key in summary['representatives']:
+   need(key in original['cases'] and case_by_key[key]['result']=='PASS','C2 representative not a passing mapped case '+key)
+   need(words(key) in core and words(case_by_key[key]['file']) in core,'Rendered C2 actual case/file missing '+key)
+ feature=d['featureAcceptance']
+ need(feature['commentId']==7646796246 and feature['author']=='guluJa' and feature['decision']=='ACCEPTED_WITH_DOCUMENTED_LIMITATIONS' and feature['assessedCommit']==RELEASE and feature['issueRemainsOpen'] is True,'F06 scoped acceptance binding')
+ need(words('not PR126 approval') in section('PART-D') or words('not approve this entire report') in core,'Feature versus whole-report acceptance boundary')
  need(d['requirements']==[r['id'] for r in coverage['requirements']] and len(d['requirements'])==23,'Requirement inventory')
  need(d['acceptanceCriteria']==[a['id'] for a in coverage['acceptanceMappings']] and len(d['acceptanceCriteria'])==66,'AC inventory')
  for ident in d['requirements']+d['acceptanceCriteria']:need(compact(ident) in flat,'Missing requirement/AC '+ident)
@@ -94,7 +111,7 @@ def main():
    if action.get('/S')=='/URI':need(not str(action.get('/URI','')).startswith(('about:','file:')),'Unresolved PDF local URI')
  n=0
  if a.self_test:
-  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE)]:
+  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6)]:
    bad=copy.deepcopy(d);mutate(bad)
    try:validate(bad,texts,mapping)
    except ValueError:n+=1
@@ -108,6 +125,12 @@ def main():
    try:validate(d,bad,mapping)
    except ValueError:n+=1
    else:raise ValueError('Negative control accepted false rendered page/status')
+  bad=list(texts);start=mapping['PART-C']-1;end=mapping['PART-D']-1
+  need(any('FR-01' in t for t in bad[start:end]),'C2 rendered negative-control fixture absent')
+  for i in range(start,end):bad[i]=bad[i].replace('FR-01','FR-99')
+  try:validate(d,bad,mapping)
+  except ValueError:n+=1
+  else:raise ValueError('Negative control accepted missing rendered C2 row')
   bad=dict(destinations);bad['PART-C']+=1
   try:validate_destinations(bad,mapping)
   except ValueError:n+=1
@@ -115,7 +138,7 @@ def main():
  receipt=dict(inputs=inputs(),pdfSha256=sha((HERE/'final-delivery-report.pdf').read_bytes()),htmlSha256=sha(norm(HERE/'final-delivery-report.html')),pageMapSha256=sha(norm(HERE/'page-map.json')))
  if a.record:(HERE/'report-inputs.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
  else:need(read(HERE/'report-inputs.json')==receipt,'Saved build input/PDF/HTML receipt differs')
- result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=[9,118],pdfSha256=receipt['pdfSha256'])
+ result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),themeTitle=d['identity']['theme'],themeSourcePage=5,summaryRequirementRows=len(d['requirementSummary']),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=[9,118],pdfSha256=receipt['pdfSha256'])
  print(json.dumps(result,indent=2))
  if a.record:(HERE/'audit-result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
 if __name__=='__main__':

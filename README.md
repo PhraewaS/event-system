@@ -2,7 +2,7 @@
 
 ## Final delivery report - review draft
 
-[PR7 self-contained PDF and editable report](docs/final-delivery/README.md), tracked in [#125](https://github.com/PhraewaS/event-system/issues/125), compiles PartsA-E and22 complete source appendices from accepted evidence staging d5d153b. Assessed app remains v1.0.0/main d3911aa. The report includes the user-confirmed roster, selected independent-local-UAT images, complete requirement/case mapping and source-bound CI/history. **Submission readiness INCOMPLETE:** actual PartE video is pending PR8; final cloud/persistence/Compose and official-theme/final human confirmation limits remain explicit. #9/#118 stay open. No merge/deploy or new product/UAT/cloud execution is performed by report assembly.
+[PR7 self-contained PDF and editable report](docs/final-delivery/README.md), tracked in [#125](https://github.com/PhraewaS/event-system/issues/125), compiles PartsA-E and22 complete source appendices from accepted evidence staging d5d153b. Assessed app remains v1.0.0/main d3911aa. The report includes the user-confirmed roster, selected independent-local-UAT images, complete requirement/case mapping and source-bound CI/history. **Submission readiness INCOMPLETE:** actual PartE video is pending PR8; final cloud/persistence/Compose and final human confirmation limits remain explicit. #9/#118 stay open. No merge/deploy or new product/UAT/cloud execution is performed by report assembly.
 
 ## Final release evidence — v1.0.0
 

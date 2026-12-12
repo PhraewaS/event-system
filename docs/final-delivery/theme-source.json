@@ -1,0 +1,12 @@
+{
+  "document": "Group Work Specifications v1",
+  "file": "group_work_specs_v1.pdf",
+  "pdfSha256": "ec2476f85df139cab5bd78b937364149baf5b16f5f16adb2a27e1030451cda6b",
+  "page": 5,
+  "item": 3,
+  "title": "Event Registration and Attendance System",
+  "providedArchive": "group_project_spec_files.zip",
+  "archiveSha256": "e8b9177010fc7667d81e89af5f0c601807cfc0175186f957dcd2141593834072",
+  "scope": "Standard theme title and stakeholder brief only; no separate team-allocation confirmation is inferred",
+  "review": "https://github.com/PhraewaS/event-system/pull/126#pullrequestreview-6311530087"
+}
