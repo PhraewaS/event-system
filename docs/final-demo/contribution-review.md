@@ -1,15 +1,15 @@
-# Contributions จากหลักฐาน GitHub ทั้งโครงการ — รอตรวจถ้อยคำ Final
+# Contributions จากหลักฐาน GitHub ทั้งโครงการ — รอยืนยันถ้อยคำ Final
 
-ผู้ใช้ขอวิเคราะห์จากงานทั้งหมดใน GitHub วันที่12ธันวาคม2026 รายการนี้อ่าน **84 PR ก่อนเริ่ม PR8** แบบครบทุกหน้าของ API พร้อม formal reviews/ผู้ merge และ commit ที่เข้าถึงได้จาก accepted staging ca6d988 แยกการเป็นผู้เขียนPR ผู้review และผู้merge ไม่ถือว่าผู้เปิดPRเขียนทุกบรรทัดเอง
+ผู้ใช้ขอวิเคราะห์จากงานทั้งหมดใน GitHub วันที่ 12 ธันวาคม 2026 รายการนี้อ่าน **84 PR ก่อนเริ่ม PR8** แบบครบทุกหน้าของ API พร้อม formal reviews/ผู้ merge และ commit ที่เข้าถึงได้จาก accepted staging ca6d988 แยกการเป็นผู้เขียน PR ผู้ review และผู้ merge ไม่ถือว่าผู้เปิด PR เขียนทุกบรรทัดเอง
 
 ## สรุปหน้าที่ที่มีหลักฐานรองรับ
 
-| คน | ผลงานที่สังเกตจากประวัติ | ตัวอย่างหลักฐาน |
+| บัญชี GitHub | ผลงานที่สังเกตจากประวัติ | ตัวอย่างหลักฐาน |
 | --- | --- | --- |
-| **แพร / PhraewaS** | Sprint1: โครงสร้าง/ฐานข้อมูล/authentication, publish/discovery, capacity-safe registration, private records/owner roster, UI/browser checks และแก้account-switch; Lab5: Docker/GCP-readiness/CI/WIF/deployworkflowและหลักฐานpersistence; Final: baseline/matrix/reproduction/QA/main-tag release/evidence/PDF และรวบรวมUATกับworkflow; ทำindependentreviewและmergeงานSprint2–3ของจ้า | PR14–21,28/29,39/40,50/52,57/59/65/68/72,111/113/115/117/120/122/124/126; formalreviewsของPR87/88/94/98/102/108 |
-| **จ้า / guluJa** | Lab6: แก้Locationvalidationและoverflow พร้อมseverity/retestworkflow; Lab7/Sprint2: quota, lifecycle/cancel-reactivate/capacity, credential-retirement/contracts/readback/releasegates และแก้operatorpostcheck; Sprint3: check-in/attendance/aggregateและrelease; ทำindependentreview/mergeงานSprint1,Lab5และFinalของแพร รวมreviewFD02imagebindingในIssue118 | PR77–80,82–84,86–109โดยเฉพาะ87/88/93–100/102–103/106/108; reviews PR28/39/50/65/111/113/115/117/120/122/124/126; Issue118comment7651277803 |
+| **PhraewaS** | Sprint 1: โครงสร้าง/ฐานข้อมูล/authentication, publish/discovery, capacity-safe registration, private records/owner roster, UI/browser checks และแก้ account switch; Lab 5: Docker/GCP readiness/CI/WIF/deploy workflow และหลักฐาน persistence; Final: baseline/matrix/reproduction/QA/main-tag release/evidence/PDF และรวบรวม UAT กับ workflow; ทำ independent review และ merge งาน Sprint 2–3 ของ guluJa | PR 14–21, 28/29, 39/40, 50/52, 57/59/65/68/72, 111/113/115/117/120/122/124/126; formal reviews ของ PR 87/88/94/98/102/108 |
+| **guluJa** | Lab 6: แก้ Location validation และ overflow พร้อม severity/retest workflow; Lab 7/Sprint 2: quota, lifecycle/cancel-reactivate/capacity, credential retirement/contracts/readback/release gates และแก้ operator postcheck; Sprint 3: check-in/attendance/aggregate และ release; ทำ independent review/merge งาน Sprint 1, Lab 5 และ Final ของ PhraewaS รวม review FD-02 image binding ใน Issue #118 | PR 77–80, 82–84, 86–109 โดยเฉพาะ 87/88/93–100/102–103/106/108; reviews PR 28/39/50/65/111/113/115/117/120/122/124/126; Issue #118 comment 7651277803 |
 
-รายละเอียดreviewstates/commit/วันที่และURLอยู่ใน [source inventory](contribution-evidence.json) และตารางครบทุกPRด้านล่าง ตัวอย่างข้างต้นคัดตามaccountauthorและหัวข้อจริง ไม่เพิ่มบทบาทUATของทีมCrustCraftให้เป็นงานของทั้งสองคน ไม่อ้าง automatic-coordinator successจากmanualrecovery
+รายละเอียด review states/commit/วันที่และ URL อยู่ใน [source inventory](contribution-evidence.json) และตารางครบทุก PR ด้านล่าง ตัวอย่างข้างต้นคัดตาม account author และหัวข้อจริง ไม่เพิ่มบทบาท UAT ของทีม CrustCraft ให้เป็นงานของทั้งสองคน ไม่อ้าง automatic-coordinator success จาก manual recovery
 
 ## ตัวเลขเพื่อบอกขอบเขตข้อมูลเท่านั้น
 
@@ -18,23 +18,23 @@
 | PhraewaS | 53 | 33 | 35 |
 | guluJa | 31 | 48 | 44 |
 
-Commit ที่เข้าถึงได้จาก staging ที่รับแล้ว: 274 รายการ (รวม merge commits); GitHub author mapping: guluJa=43, PhraewaS=130, UNMAPPED=99, poom2548=1, meebotsompurin-stack=1. จำนวนเหล่านี้ **ไม่ใช่สัดส่วนeffort/คะแนน/เวลาทำงาน** และ formal review รวมCOMMENTED/DISMISSEDด้วย ต้องอ่านstate/commitเมื่ออ้างacceptance
+Commit ที่เข้าถึงได้จาก staging ที่รับแล้ว: 274 รายการ (รวม merge commits); GitHub author mapping: guluJa=43, PhraewaS=130, UNMAPPED=99, poom2548=1, meebotsompurin-stack=1. จำนวนเหล่านี้ **ไม่ใช่สัดส่วน effort/คะแนน/เวลาทำงาน** และ formal review รวม COMMENTED/DISMISSED ด้วย ต้องอ่าน state/commit เมื่ออ้าง acceptance
 
 ## ถ้อยคำ contribution เสนอสำหรับรายงาน
 
-**PhraewaS:** รับผิดชอบการพัฒนาและตรวจระบบหลักSprint1 งานเตรียมcontainer/clouddeliveryและCI รวบรวมbaseline/traceability/reproduction/QA/evidence/finalreport ตลอดจนreviewและintegrationงานSprint2–3ของเพื่อน ตามIssue/PRที่อ้าง
+**PhraewaS:** รับผิดชอบการพัฒนาและตรวจระบบหลัก Sprint 1 งานเตรียม container/cloud delivery และ CI รวบรวม baseline/traceability/reproduction/QA/evidence/final report ตลอดจน review และ integration งาน Sprint 2–3 ของ guluJa ตาม Issue/PR ที่อ้าง
 
-**guluJa:** รับผิดชอบการแก้defectจากLab6 การพัฒนากฎquota/lifecycle/capacityและเครื่องมือตรวจreleaseในSprint2 งานcheck-in/attendance/reportในSprint3 พร้อมreviewและintegrationงานของแพรและตรวจรับหลักฐานFinal ตามIssue/PRที่อ้าง
+**guluJa:** รับผิดชอบการแก้ defect จาก Lab 6 การพัฒนากฎ quota/lifecycle/capacity และเครื่องมือตรวจ release ใน Sprint 2 งาน check-in/attendance/report ใน Sprint 3 พร้อม review และ integration งานของ PhraewaS และตรวจรับหลักฐาน Final ตาม Issue/PR ที่อ้าง
 
-ทั้งสองคนมีบทบาทเขียนงานและตรวจงานของอีกฝ่าย ข้อมูลบัญชีGitHubเป็นaccountattribution ไม่ยืนยันเวลาแรงงาน/ผู้พิมพ์โค้ดรายบรรทัดหรือความเข้าใจส่วนบุคคล ให้ทั้งสองคนตรวจถ้อยคำก่อนfinalhumancontribution/reportsign-off
+ทั้งสองคนมีบทบาทเขียนงานและตรวจงานของอีกฝ่าย ข้อมูลบัญชี GitHub เป็น account attribution ไม่ยืนยันเวลาแรงงาน/ผู้พิมพ์โค้ดรายบรรทัดหรือความเข้าใจส่วนบุคคล ให้ทั้งสองคนตรวจถ้อยคำก่อน final human contribution/report sign-off
 
 ## AI-use declaration ที่ยืนยันได้ / ข้อจำกัด
 
-ในsessionส่งมอบนี้ใช้Codexช่วยตรวจและเรียบเรียงเอกสาร จัดmatrix/evidence ตรวจhash สร้างPDFdraft/เครื่องมือตรวจและร่างworkflow/ข้อความ ตามที่มีบันทึกจริง มนุษย์รับผิดชอบreview/sign-off/การนำเสนอและส่งงาน ไม่อ้างAIเป็นผู้ทดสอบอิสระ ไม่อ้างว่าAIทำUATแทนCrustCraft
+ใน session ส่งมอบนี้ใช้ Codex ช่วยตรวจและเรียบเรียงเอกสาร จัด matrix/evidence ตรวจ hash สร้าง PDF draft/เครื่องมือตรวจและร่าง workflow/ข้อความ ตามที่มีบันทึกจริง มนุษย์รับผิดชอบ review/sign-off/การนำเสนอและส่งงาน ไม่อ้าง AI เป็นผู้ทดสอบอิสระ ไม่อ้างว่า AI ทำ UAT แทน CrustCraft
 
-GitHubhistoryเพียงอย่างเดียว **พิสูจน์ไม่ได้** ว่าแต่ละคนใช้AIกับงานใดบ่อยเท่าใด/สัดส่วนเท่าไร จึงไม่แต่งindividualAIdeclarationหรือเซ็นยืนยันแทน ทั้งสองคนต้องยืนยันข้อมูลส่วนนี้ก่อนส่งFinal
+GitHub history เพียงอย่างเดียว **พิสูจน์ไม่ได้** ว่าแต่ละคนใช้ AI กับงานใดบ่อยเท่าใด/สัดส่วนเท่าไร จึงไม่แต่ง individual AI declaration หรือเซ็นยืนยันแทน ทั้งสองคนต้องยืนยันข้อมูลส่วนนี้ก่อนส่ง Final
 
-## รายการ PR ที่ตรวจครบ
+รายการ PR ที่ตรวจครบ
 
 | PR | Author | Merged by | Formal reviewers / states | หัวข้อ |
 | --- | --- | --- | --- | --- |

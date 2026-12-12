@@ -18,13 +18,13 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127) · parent [#11
 
 | เวลาบท | ผู้พูด/ภาพ | คำพูดเสนอและการกระทำจริง |
 | --- | --- | --- |
-| 0:00–0:20 | แพรและจ้าอยู่ร่วมกัน;title/versioncard+URLจริง | แพร: “พวกเราเสนอ Gather ระบบลงทะเบียนและเช็กชื่อกิจกรรม รุ่นที่ประเมินคือ v1.0.0 commit d3911aa ค่ะ” จ้า: “ครอบคลุมการจัดกิจกรรม การลงทะเบียน โควต้า ยกเลิก–ลงทะเบียนใหม่ ปรับความจุ และรายงานผู้เข้าร่วมครับ/ค่ะ” |
-| 0:20–1:00 | แพร;O1/P1contexts | “ผู้จัดสร้างกิจกรรมตามเงื่อนไขความจุและเวลา ผู้เข้าร่วมค้นหาและเปิดรายละเอียดกิจกรรมได้ค่ะ” แสดงpublish/discoverจริงตามsynthetictransactionที่อนุมัติ หรือpreparedactualeventและกล่าวตรงว่าบันทึกไว้แล้ว ไม่ใช้slideแทนexecution |
-| 1:00–1:35 | แพร;P1myregistrations+refresh | “เมื่อลงทะเบียนแล้ว ระบบแสดงรายการส่วนตัวจากbackend พร้อมสถานะและวันเวลาเดิมค่ะ” แสดงsavedID/createdAt,ACTIVE/CANCELLEDที่มีอยู่;สาธิตcancel/reactivateเฉพาะเมื่ออนุมัติbusinesswritesและdeadlineยังเปิด ห้ามบอกว่าได้กดทำถ้าแสดงเฉพาะข้อมูลเดิม |
-| 1:35–2:10 | จ้า;domainruleผลจริง | “กฎสำคัญคือป้องกันการจองเกินความจุ/เกินสองกิจกรรมต่อวัน ระบบปฏิเสธด้วยข้อความและAPIerrorโดยไม่เพิ่มรายการครับ/ค่ะ” เลือกหนึ่งruleที่fixtureพร้อม แสดงactualUI+filteredAPIstatusตามผลจริง ไม่สมมติโค้ด/ผลรัน;ไม่นับ403role-denialแทนdomainbusinessrule |
-| 2:10–2:50 | จ้า;O1roster+attendance | “เฉพาะเจ้าของกิจกรรมเห็นรายชื่อและรายงานเช็กชื่อ ผลนับเฉพาะACTIVE และคงเวลาเช็กชื่อครั้งแรกครับ/ค่ะ” แสดงreportactualcounts;check-inwriteเฉพาะเมื่อได้รับอนุญาตและeligible ถ้าแสดงexistingattendanceให้บอกตรงว่าเป็นผลที่บันทึกแล้ว |
-| 2:50–3:20 | จ้า;wrongrole/foreignownerGETและnegativecase | “การซ่อนปุ่มอย่างเดียวไม่พอ backendปฏิเสธParticipant403 และผู้จัดคนอื่น404ครับ/ค่ะ” แสดงactualprotectedGET/errorที่ไม่เผยprivatebody ไม่ใช้invalidUUID400แทนownership |
-| 3:20–3:40 | แพร;FD02before/afterreceipt+sameIDreadback | หลังมีreceiptจริงจึงกล่าว: “หลังoperationที่บันทึกไว้บนDBเดิม เรายังอ่านID เวลา สถานะ และattendanceเดิมได้ค่ะ” แสดงcondensedpre/postreceipt+liveexistingrecord ไม่ต้องทำoperationใหม่เพื่อถ่าย;หากยังไม่มีผลให้บอกpendingและยังไม่ประกาศคลิปพร้อมส่ง |
+| 0:00–0:20 | PhraewaS และ guluJa อยู่ร่วมกัน; title/version card + URL จริง | PhraewaS: “พวกเราเสนอ Gather ระบบลงทะเบียนและเช็กชื่อกิจกรรม รุ่นที่ประเมินคือ v1.0.0 commit d3911aa ค่ะ” guluJa: “ครอบคลุมการจัดกิจกรรม การลงทะเบียน โควต้า ยกเลิก–ลงทะเบียนใหม่ ปรับความจุ และรายงานผู้เข้าร่วมครับ/ค่ะ” |
+| 0:20–1:00 | PhraewaS;O1/P1contexts | “ผู้จัดสร้างกิจกรรมตามเงื่อนไขความจุและเวลา ผู้เข้าร่วมค้นหาและเปิดรายละเอียดกิจกรรมได้ค่ะ” แสดงpublish/discoverจริงตามsynthetictransactionที่อนุมัติ หรือpreparedactualeventและกล่าวตรงว่าบันทึกไว้แล้ว ไม่ใช้slideแทนexecution |
+| 1:00–1:35 | PhraewaS;P1myregistrations+refresh | “เมื่อลงทะเบียนแล้ว ระบบแสดงรายการส่วนตัวจากbackend พร้อมสถานะและวันเวลาเดิมค่ะ” แสดงsavedID/createdAt,ACTIVE/CANCELLEDที่มีอยู่;สาธิตcancel/reactivateเฉพาะเมื่ออนุมัติbusinesswritesและdeadlineยังเปิด ห้ามบอกว่าได้กดทำถ้าแสดงเฉพาะข้อมูลเดิม |
+| 1:35–2:10 | guluJa;domainruleผลจริง | “กฎสำคัญคือป้องกันการจองเกินความจุ/เกินสองกิจกรรมต่อวัน ระบบปฏิเสธด้วยข้อความและAPIerrorโดยไม่เพิ่มรายการครับ/ค่ะ” เลือกหนึ่งruleที่fixtureพร้อม แสดงactualUI+filteredAPIstatusตามผลจริง ไม่สมมติโค้ด/ผลรัน;ไม่นับ403role-denialแทนdomainbusinessrule |
+| 2:10–2:50 | guluJa;O1roster+attendance | “เฉพาะเจ้าของกิจกรรมเห็นรายชื่อและรายงานเช็กชื่อ ผลนับเฉพาะACTIVE และคงเวลาเช็กชื่อครั้งแรกครับ/ค่ะ” แสดงreportactualcounts;check-inwriteเฉพาะเมื่อได้รับอนุญาตและeligible ถ้าแสดงexistingattendanceให้บอกตรงว่าเป็นผลที่บันทึกแล้ว |
+| 2:50–3:20 | guluJa;wrongrole/foreignownerGETและnegativecase | “การซ่อนปุ่มอย่างเดียวไม่พอ backendปฏิเสธParticipant403 และผู้จัดคนอื่น404ครับ/ค่ะ” แสดงactualprotectedGET/errorที่ไม่เผยprivatebody ไม่ใช้invalidUUID400แทนownership |
+| 3:20–3:40 | PhraewaS;FD02before/afterreceipt+sameIDreadback | หลังมีreceiptจริงจึงกล่าว: “หลังoperationที่บันทึกไว้บนDBเดิม เรายังอ่านID เวลา สถานะ และattendanceเดิมได้ค่ะ” แสดงcondensedpre/postreceipt+liveexistingrecord ไม่ต้องทำoperationใหม่เพื่อถ่าย;หากยังไม่มีผลให้บอกpendingและยังไม่ประกาศคลิปพร้อมส่ง |
 | 3:40–3:50 | ทั้งคู่ในภาพ | “เราใช้CIและindependentUATตามรุ่นที่ระบุ และเปิดเผยข้อจำกัดไว้ในรายงาน ขอบคุณค่ะ/ครับ” ไม่กล่าวว่าไม่มีdefectทั้งระบบ หรือautomaticcoordinatorผ่าน หากมีเพียงmanualrecovery |
 
 ## รายการไฟล์/ภาพที่ต้องถ่ายจริง
@@ -38,4 +38,4 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127) · parent [#11
 | S05 | durabledatareceiptและsame-recordliveview | FD02acceptedreceipt/operationID/date/pre-postIDs |
 | S06 | limitationsและclosingร่วมกัน | ข้อจำกัดตรงfinalPDF |
 
-หลังถ่าย: บันทึกfileSHA256/duration/actualtimestamps,ตรวจเสียง/อ่านหน้าจอได้,ตรวจว่าpresentร่วมกัน,อัปโหลดYouTubeผ่านบัญชีทีมตามคำอนุญาต,ตรวจviewpermissionจากผู้มีลิงก์,อัปเดตdemo-indexและPDFPartE จ้าตรวจexacthead/CIก่อนReady ไม่tickDEMO02/03จากบทนี้
+หลังถ่าย: บันทึกfileSHA256/duration/actualtimestamps,ตรวจเสียง/อ่านหน้าจอได้,ตรวจว่าpresentร่วมกัน,อัปโหลดYouTubeผ่านบัญชีทีมตามคำอนุญาต,ตรวจviewpermissionจากผู้มีลิงก์,อัปเดตdemo-indexและPDFPartE guluJa ตรวจ exact head/CI ก่อน Ready ไม่tickDEMO02/03จากบทนี้
