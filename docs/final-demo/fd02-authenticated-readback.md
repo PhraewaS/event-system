@@ -1,6 +1,6 @@
 # FD-02 authenticated readback - 13 December 2026
 
-Parent #118. **Actual scoped readback observed; independent acceptance and final cloud acceptance remain pending.** This is a new evidence supplement to the [reviewed preparation head0bba0db](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6318882036), not a request to repeat that review. [Structured receipt](fd02-authenticated-readback.json) records observations and limits. No password, cookie, token or Secret payload is included.
+Parent #118. **[Reported scoped authenticated availability accepted by guluJa](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319004004); final cloud acceptance remains INCOMPLETE.** The structured receipt retains its original pre-review status as a dated capture. This is a new evidence supplement to the [reviewed preparation head0bba0db](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6318882036), not a request to repeat that review. [Structured receipt](fd02-authenticated-readback.json) records observations and limits. No password, cookie, token or Secret payload is included.
 
 ## Where the deployed test accounts are
 
@@ -32,7 +32,7 @@ At16:05:40+07, Cloud Run Console showed healthy gather/revision `gather-00017-6h
 
 ## What remains in #118
 
-- FD-02: scoped authenticated availability/owner roster-report and Participant readback now have actual evidence. Independent review of this new supplement remains separate. Same-DB/config/record/attendance-actor baseline and one authorized persistence operation/comparison are still missing. No operation is performed under the current no-restart/no-deploy instruction.
+- FD-02: scoped authenticated availability/owner roster-report and Participant readback now have actual evidence. Review6319004004 accepts this reported evidence within its scope; no new login or repeated readback is needed merely to record acceptance. Same-DB/config/record/attendance-actor baseline and one authorized persistence operation/comparison are still missing. No operation is performed under the current no-restart/no-deploy instruction.
 - FD-03/04: project-filtered Docker reads failed because the engine pipe was unavailable. Full Compose remains NOT_VERIFIED and resource/retained-volume state NOT_CONFIRMED. No engine/container start-stop/restart/delete occurred.
 - FD-06/07: use the existing reviewed230-second [script](demo-script.md) and the two observed fixture candidates to prepare the session. Domain rejection, new business transactions, eligible check-in and persistence claims still need their actual authorized evidence. No actual joint footage/YouTube/access/duration/timestamps is available from this readback. Final PDF/sign-off remain pending.
 - FD-08/09/10: keep existing reviewed history and scoped decisions; later final docs promotion remains pending. No new defect or full-UAT/fence replay is inferred from this readback.

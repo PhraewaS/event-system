@@ -4,11 +4,11 @@
   "date": "2026-12-13",
   "timezone": "Asia/Bangkok",
   "patchBase": "208441b61f7566f6385a9d92069754310f3213b0",
-  "patchSha256": "9ebe2117aea28d0711d57140dbedc3f42f8fc7bd6594e77517007f79e6213a38",
+  "patchSha256": "da3216bceb76db77b0d511036370f1b71d00cc4d44dcab3ac895d7f30d39df20",
   "patchAppliedToApprovedSnapshot": false,
   "patchAppliesCleanly": true,
   "approvedPdfSha256": "c677b29e64af43a6ed58dc6b51c88e79a4dfdb98ecc0876a48037500d4b7a3ed",
-  "previewPdfSha256": "acfdaa0a83ab7fa1a5f3de5fba11322b833c183b6d8b321f37bf15cc7dab778a",
+  "previewPdfSha256": "61192bd7e864fad90a51f79372836e76da36366b8ff7c032562db1b6a9b269eb",
   "previewAudit": {
     "result": "PASS",
     "scope": "Draft report compilation/source audit; final submission remains INCOMPLETE",
@@ -24,7 +24,7 @@
     "runtimeInputs": 113,
     "actualTestExcerpts": 2,
     "independentHistoryChains": 2,
-    "pdfLinks": 2294,
+    "pdfLinks": 2295,
     "pdfBookmarks": true,
     "tocRowsChecked": 31,
     "pdfDestinationBindings": 37,
@@ -33,7 +33,7 @@
     "summaryRequirementRows": 23,
     "renderedSubmissionReadiness": "INCOMPLETE",
     "renderedVideo": "PENDING_PR8",
-    "negativeControlsRejected": 24,
+    "negativeControlsRejected": 27,
     "video": "PENDING_PR8",
     "finalCloudAcceptance": "INCOMPLETE",
     "followupsOpen": [
@@ -48,7 +48,9 @@
     "contributionConfirmation": "BOTH_B3_PERSONALLY_CONFIRMED",
     "guluJaConfirmationComment": 7668655938,
     "sharedLimitationDisposition": "SCOPED_CONFIRMED",
-    "pdfSha256": "acfdaa0a83ab7fa1a5f3de5fba11322b833c183b6d8b321f37bf15cc7dab778a"
+    "authenticatedReadback": "REVIEWER_ACCEPTED_SCOPED",
+    "readbackReview": 6319004004,
+    "pdfSha256": "61192bd7e864fad90a51f79372836e76da36366b8ff7c032562db1b6a9b269eb"
   },
   "pageMap": {
     "COVER": 1,
@@ -91,37 +93,41 @@
     "EXECUTION-RECEIPT": 214
   },
   "previewInputsSha256": {
-    "report.md": "dd786a02e20dc79d199912a97072a91d140bbd17a12a3068aa0aa2d14de77af1",
+    "report.md": "57e6262faa54605bbd77bfb26cae7a20e9796d61978694a03a6c98fe44827627",
     "part-a.md": "87c3e29bcbc6f9116a197716e41405dead9282c19676563ba6430586d21b3b5e",
     "part-b.md": "cde288cf0037d67c7b002249db2121865ca21b7a0f631600a33963303f5134ad",
-    "part-d.md": "e16dd9f40b3031cb93e11c1c78ee4eed61fad865e3cf84e7d49bee2ab7ad5a73",
-    "README.md": "073ad8d060c519e9381b90cedb6a2cfbe1423239f3cc4a84d6d8252e84177ed4",
-    "report-packet.json": "ce66f8f5a051f5c71f76dc6c7d342ba0ba5048853614312d557e9e3738bc96dd",
-    "check_report.py": "e3d2ffe8f932a12294b2037b2a7428f8ad7b1e5256a37a9003a2701955fb21b6",
+    "part-d.md": "1eb1fdee9744a507fb0e0178a051518c91a33f7d6b5759f330f5d903eca83fab",
+    "README.md": "fb000723c1edb1f27777728397258f59cdcb6fba6bd023e90e9ae824688dd236",
+    "report-packet.json": "49dbb6f858d14ff2fe8c7971654369a1455eacc20138f03e05d40fae6eeaaaa2",
+    "check_report.py": "282f168eae3646523114e8c4a28af658d19681f455289dd58b2e4fd4429c181f",
     "render_report.mjs": "01e5133e0c615358526d7ade98030e0f7d2011deb52a6bef6e4b60517e84c618"
   },
   "visualReview": {
-    "method": "Assistant inspected changed PDF pages rendered as PNG; not human final report acceptance",
+    "method": "Assistant inspected updated cover/navigation and Part D pages as PNG; not human final report sign-off",
     "finalPagesInspected": [
-      11,
+      1,
+      2,
+      16,
+      18,
       19
     ],
-    "finding": "Both personal B3 confirmations and pending human final report sign-off are readable with no clipping/overlap",
+    "finding": "Scoped accepted readback and remaining persistence/Compose/Final boundaries readable; reference-only overflow corrected by shortening repeated synopsis",
     "pageMapStable": true
   },
   "pending": [
-    "human final report sign-off",
-    "independent report-preview delta review",
+    "independent review of this new report-synopsis and SQL-preparation delta",
+    "fresh same-DB/config/record/actor baseline",
+    "one separately authorized targeted persistence operation/comparison",
+    "full-product Compose and retained-resource status",
     "actual joint video/link/access/timestamps",
-    "authenticated final availability",
-    "authorized final persistence and full Compose results",
-    "eventual final PDF assembly and its own audit/CI/integration"
+    "human final report sign-off",
+    "eventual final PDF assembly/audit/CI/integration"
   ],
   "operationsPerformed": [],
   "previousPreview": {
-    "commit": "f6af22348ee01a5a66b999caa8aacdc8ca5de14f",
-    "pdfSha256": "52ec1982cc02e395555d7cb566118b3366c5efdf54f12b22d7f3500fa56f623d",
-    "receiptUrl": "https://github.com/PhraewaS/event-system/blob/f6af22348ee01a5a66b999caa8aacdc8ca5de14f/docs/final-demo/report-preview/preview-receipt.json"
+    "commit": "566439136fee7dfdafa79db801b0050480f9e043",
+    "pdfSha256": "acfdaa0a83ab7fa1a5f3de5fba11322b833c183b6d8b321f37bf15cc7dab778a",
+    "receiptUrl": "https://github.com/PhraewaS/event-system/blob/566439136fee7dfdafa79db801b0050480f9e043/docs/final-demo/report-preview/preview-receipt.json"
   },
   "confirmationReceipt": "../human-confirmation.json",
   "confirmationReceiptSha256": "42993690c08f850e419a92fa9a09ea287ac54c530c8b8eb25a06aad1dfe1186f",
@@ -137,5 +143,33 @@
     "containerOperationsPerformed": false,
     "limit": "Failed reads cannot prove stopped containers or absent retained volumes; no cloud observation performed in this follow-up"
   },
-  "b3PersonalConfirmations": "BOTH_RECORDED"
+  "b3PersonalConfirmations": "BOTH_RECORDED",
+  "authenticatedReadbackAcceptance": {
+    "status": "REVIEWER_ACCEPTED_SCOPED",
+    "reviewId": 6319004004,
+    "head": "566439136fee7dfdafa79db801b0050480f9e043",
+    "scope": "Reported assistant UI authenticated availability only",
+    "newLoginOrExecutionInThisFollowup": false
+  },
+  "baselinePreparation": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "sqlPath": "../fd02-baseline-readonly.sql",
+    "sqlSha256": "590e6b8bb1f0496da2c3720bae972af52fe51ad8c8dab63f55869c1c2faeb25b",
+    "sourceSchema": "migrations001_initial/003_registration_lifecycle/004_attendance and migration ledger",
+    "cloudSqlUiObservationDate": "2026-12-13",
+    "exactUiTimeCaptured": false,
+    "instanceObserved": "gather-pg",
+    "instanceStateObserved": "Runnable",
+    "databaseVersionObserved": "PostgreSQL17.12",
+    "connectionNameObserved": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "sqlStudioNavigationOpened": true,
+    "blocker": "Local browser access became unavailable before inspecting a DB session or running SQL",
+    "dbConnectionOrPrivilegeCreated": false,
+    "queryExecuted": false,
+    "databaseIdentityObtained": false,
+    "rawRecordOrActorValuesObtained": false,
+    "dockerQueryResult": "ENGINE_PIPE_UNAVAILABLE",
+    "resourceState": "NOT_CONFIRMED",
+    "restartMergeDeployPerformed": false
+  }
 }
