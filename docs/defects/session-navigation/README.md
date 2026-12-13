@@ -34,3 +34,7 @@ This change is isolated on `codex/fix-session-navigation`, based on PR #128 head
 For recording on the currently deployed build, use one account per browser context and reload an already open page after changing accounts. Edge windows within one profile share cookies; normal Chrome windows within one profile share cookies; all Chrome Incognito windows share their own context. This is a workaround, not the permanent source fix.
 
 Before changing the assessed public release, review this small code diff and agree on the target image/commit, CI result, one deployment operation, and post-deploy account/navigation checks. An assessed-version change also requires updating version/evidence references honestly; existing persistence receipts must not be relabeled as evidence for a new image.
+
+## Hosted CI follow-up
+
+Exact cb2de5c hosted CI run 49151938354 passed the application/API suite but found an expiry-notice regression in UI-REVIEW-04 on desktop and mobile: revalidation removed expired identity before a private request could emit the old expiry event, so the expected notice was absent. No Cloud image build or deployment had occurred. Added a failing regression for that transition, then restored the existing notice only for authenticated→anonymous revalidation, with negative controls for anonymous startup and intentional logout. Existing browser assertions were retained unchanged. This minimal follow-up stays within the authorized session-navigation patch; deploy only after the new exact head passes hosted CI.

@@ -5,6 +5,7 @@ type Callbacks = {
   onIdentity: (identity: User | null, changed: boolean) => void;
   onChecking: (checking: boolean) => void;
   onError: (error: unknown) => void;
+  onExpired?: () => void;
 };
 
 // Cookies are shared by tabs; React state and CSRF tokens are not.
@@ -44,6 +45,7 @@ export function createSessionSync(callbacks: Callbacks) {
           next = null;
         }
         if (!current()) return;
+        const expired = !!identity && next === null;
         const changed = !same(next);
         if (changed) {
           callbacks.onChecking(true);
@@ -51,6 +53,7 @@ export function createSessionSync(callbacks: Callbacks) {
           identity = next;
         }
         callbacks.onIdentity(next, changed);
+        if (expired) callbacks.onExpired?.();
         if (changed && next) await bootstrap();
       } catch (error) {
         if (current() && !(error instanceof ApiError && error.code === 'STALE_SESSION_RESPONSE'))

@@ -1034,6 +1034,7 @@ export function App() {
         }
       },
       onChecking(checking) { setReady(!checking); },
+      onExpired() { setAuthError("Your session has expired. Sign in again to continue."); },
       onError(error) {
         setUser(null);
         setAuthError(message(error));

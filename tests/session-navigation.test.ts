@@ -103,3 +103,23 @@ test('disposing the app ignores late identity results',async()=>{
   const pending=sync.refresh(true);sync.dispose();release(Response.json({data:participant}));await pending;
   expect(applied).not.toHaveBeenCalled();
 });
+
+test('revalidation of a genuinely expired identity preserves the session-expired notice',async()=>{
+  const server=backend(participant);
+  const {createSessionSync}=await import('../client/src/session-sync.js');
+  const expired=vi.fn();
+  const sync=createSessionSync({onIdentity:vi.fn(),onChecking:vi.fn(),onError:vi.fn(),onExpired:expired});
+  await sync.refresh(true);expect(expired).not.toHaveBeenCalled();
+  server.change(null);await sync.refresh(true);
+  expect(expired).toHaveBeenCalledTimes(1);
+  await sync.refresh();expect(expired).toHaveBeenCalledTimes(1);
+});
+test('anonymous startup and intentional logout do not claim unexpected expiry',async()=>{
+  const server=backend(null);
+  const {createSessionSync}=await import('../client/src/session-sync.js');
+  const expired=vi.fn();
+  const sync=createSessionSync({onIdentity:vi.fn(),onChecking:vi.fn(),onError:vi.fn(),onExpired:expired});
+  await sync.refresh(true);
+  sync.accept(participant);sync.accept(null);server.change(null);await sync.refresh(true);
+  expect(expired).not.toHaveBeenCalled();
+});
