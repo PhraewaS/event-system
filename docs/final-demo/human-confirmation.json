@@ -17,8 +17,19 @@
       "sourceCommentId": 7668655938
     },
     "PhraewaS": {
-      "status": "AWAITING_PERSONAL_FINAL_WORDING_CONFIRMATION",
-      "scope": "Prepared from user-authorized evidence; no personal final wording sign-off inferred"
+      "status": "PERSONALLY_CONFIRMED",
+      "scope": "Own contribution and AI-use wording in B3 only; whole Final report explicitly not approved",
+      "source": {
+        "type": "DIRECT_USER_CHAT_STATEMENT",
+        "author": "PhraewaS",
+        "confirmationDate": "2026-12-13",
+        "timezone": "Asia/Bangkok",
+        "referencedHead": "f6af22348ee01a5a66b999caa8aacdc8ca5de14f",
+        "statementSummary": "User confirms PhraewaS B3 contribution/AI-use is accurate and explicitly withholds whole Final report sign-off",
+        "recordedAt": "2026-12-13T15:30:17.880812+07:00",
+        "url": null,
+        "githubCommentId": null
+      }
     }
   },
   "limitationDisposition": {
@@ -66,5 +77,6 @@
     "restart": false,
     "merge": false,
     "deploy": false
-  }
+  },
+  "b3PersonalConfirmations": "BOTH_RECORDED"
 }

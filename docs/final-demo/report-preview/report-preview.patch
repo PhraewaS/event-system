@@ -52,7 +52,7 @@
 +
 +**การใช้เครื่องมือ AI:** ทีมใช้ Codex ช่วยวิเคราะห์ข้อกำหนด พัฒนาและปรับปรุงโค้ดกับชุดทดสอบ ตรวจสอบผล CI และเรียบเรียงเอกสาร ผลงานได้รับการตรวจสอบกับข้อกำหนด ผลทดสอบ และการทบทวนของสมาชิกอีกคนตามประวัติ Issue/PR โดยทีมรับผิดชอบความถูกต้องของงานและการนำเสนอ ผล UAT อิสระระบุผู้ทดสอบและรุ่นตามรายงานของทีม CrustCraft
 +
-+Contribution/AI-use confirmation: [guluJa personally confirmed their own wording and Codex use](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938); PhraewaS personal final wording confirmation and human final report sign-off remain pending.
++B3 contribution/AI-use: [guluJa](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938) and PhraewaS have each personally confirmed their own statements. Human final report sign-off remains pending.
 --- a/docs/final-delivery/part-d.md
 +++ b/docs/final-delivery/part-d.md
 @@ -6,6 +6,8 @@
@@ -92,7 +92,7 @@
  |Durable data after expected final cloud restart/redeploy|NOT_VERIFIED; host restart/SQL reload do not replace it.|
  |Container reproduction/cleanup|Full product Compose NOT_VERIFIED; original project shutdown NOT_CONFIRMED.|
 -|Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; final contribution/human report signoff still require confirmation.|
-+|Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; guluJa contribution/AI-use confirmed; PhraewaS personal final wording and human final report sign-off pending.|
++|Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; Both members personally confirmed own B3 contribution/AI-use; human final report sign-off remains pending.|
  |Video/submission|PENDING_PR8 and teamLEB2 action; PDF review draft is not final submission.|
 
  No specific architecture compromise is invented as technical debt. Known wording and evidence gaps are disclosed with impact/next action. The separate remaining-work register #118 retains FD02-10; report assembly does not check those outcomes complete.
@@ -128,7 +128,7 @@
 +
 +## Current confirmation boundary
 +
-+guluJa personally confirmed own contribution/AI use and named limitations in PR128 comment7668655938. PhraewaS personal final wording confirmation, human final report sign-off and actual video/operational results remain pending. This isolated revision keeps source appendices and accepted original PDF historical.
++guluJa personally confirmed own contribution/AI use and named limitations in PR128 comment7668655938. PhraewaS also directly confirmed own B3 contribution/AI use in chat on13December2026. Both personal B3 confirmations are recorded; human final report sign-off and actual video/operational results remain pending. This isolated revision keeps source appendices and accepted original PDF historical.
 --- a/docs/final-delivery/report-packet.json
 +++ b/docs/final-delivery/report-packet.json
 @@ -422,8 +422,8 @@
@@ -142,7 +142,7 @@
    ],
    "historySha256": "763b5bfa5d9cca345b71971caa589813222bc18cc952fa86cbc88b5e67e12d90",
    "sourceRosterIncludesExactThaiSpelling": true,
-@@ -790,5 +790,41 @@
+@@ -790,5 +790,47 @@
          "APP-320"
        ]
      }
@@ -159,7 +159,7 @@
 +      127
 +    ],
 +    "reportIntegrationCommit": "ca6d98801b5d27da68f12bf879aa15aa43dd9ab1",
-+    "contributionConfirmation": "PARTIAL_CONFIRMED",
++    "contributionConfirmation": "BOTH_B3_PERSONALLY_CONFIRMED",
 +    "humanFinalReportSignoff": "PENDING",
 +    "contributionConfirmations": {
 +      "guluJa": {
@@ -170,7 +170,13 @@
 +        "referencedHead": "8e9806c895f552f0d1ca65f851442467372dc5d9"
 +      },
 +      "PhraewaS": {
-+        "status": "PENDING_PERSONAL_FINAL_WORDING_CONFIRMATION"
++        "status": "PERSONALLY_CONFIRMED",
++        "sourceType": "DIRECT_USER_CHAT_STATEMENT",
++        "author": "PhraewaS",
++        "date": "2026-12-13",
++        "referencedHead": "f6af22348ee01a5a66b999caa8aacdc8ca5de14f",
++        "scope": "OWN_B3_ONLY",
++        "wholeFinalReportApproved": false
 +      }
 +    },
 +    "sharedLimitationDisposition": {
@@ -204,12 +210,12 @@
 + need(d['followups']==[118,127],'Remaining-work scope')
 + current=d['currentStatus']
 + need(current['closedScoped']==[9,125] and current['open']==[118,127] and current['reportIntegrationCommit']=='ca6d98801b5d27da68f12bf879aa15aa43dd9ab1','Current versus historical issue/integration scope')
-+ need(current['contributionConfirmation']=='PARTIAL_CONFIRMED' and current['humanFinalReportSignoff']=='PENDING','Unsupported human sign-off')
++ need(current['contributionConfirmation']=='BOTH_B3_PERSONALLY_CONFIRMED' and current['humanFinalReportSignoff']=='PENDING','Unsupported human sign-off')
 + people=current['contributionConfirmations'];person=people['guluJa'];decision=current['sharedLimitationDisposition']
 + need(person['status']=='PERSONALLY_CONFIRMED' and person['commentId']==7668655938 and person['author']=='guluJa' and person['url']=='https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938' and person['referencedHead']=='8e9806c895f552f0d1ca65f851442467372dc5d9','Personal confirmation provenance')
-+ need(people['PhraewaS']['status']=='PENDING_PERSONAL_FINAL_WORDING_CONFIRMATION','Unconfirmed personal signature')
++ need(people['PhraewaS']=={'status':'PERSONALLY_CONFIRMED','sourceType':'DIRECT_USER_CHAT_STATEMENT','author':'PhraewaS','date':'2026-12-13','referencedHead':'f6af22348ee01a5a66b999caa8aacdc8ca5de14f','scope':'OWN_B3_ONLY','wholeFinalReportApproved':False},'Owner B3 confirmation scope/provenance')
 + need(decision=={'status':'SCOPED_CONFIRMED','commentId':7668655938,'manualRecovery':'MANUAL_RECOVERY_VERIFIED_ENABLED','automaticCoreVerification':'NOT_ESTABLISHED','requiredEvidencePending':['FD-02','FD-03']},'Limitation acceptance exceeds scope')
-+ need(words('guluJa personally confirmed their own wording and Codex use') in section('PART-B') and words('PhraewaS personal final wording confirmation and human final report sign-off remain pending') in section('PART-B'),'Rendered personal confirmation boundary')
++ need(words('guluJa and PhraewaS have each personally confirmed their own statements') in section('PART-B') and words('Human final report sign-off remains pending') in section('PART-B'),'Rendered personal confirmation boundary')
 + need(words('MANUAL_RECOVERY_VERIFIED_ENABLED') in section('PART-D') and words('automatic coordinator/core verification is not established') in section('PART-D'),'Rendered limitation scope')
 + need(words('#9 and #125 are completed only for their accepted feature/report-compilation scopes; #118/#127 remain OPEN') in section('COVER'),'Rendered current issue scope missing')
   for p in HERE.rglob('*'):
@@ -220,7 +226,7 @@
   n=0
   if a.self_test:
 -  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6)]:
-+  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6),lambda x:x.update(followups=[9,118]),lambda x:x['currentStatus'].update(open=[]),lambda x:x['currentStatus'].update(contributionConfirmation='CONFIRMED'),lambda x:x['currentStatus']['contributionConfirmations']['PhraewaS'].update(status='PERSONALLY_CONFIRMED'),lambda x:x['currentStatus']['contributionConfirmations']['guluJa'].update(commentId=0),lambda x:x['currentStatus']['sharedLimitationDisposition'].update(automaticCoreVerification='PASS')]:
++  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6),lambda x:x.update(followups=[9,118]),lambda x:x['currentStatus'].update(open=[]),lambda x:x['currentStatus'].update(contributionConfirmation='CONFIRMED'),lambda x:x['currentStatus']['contributionConfirmations']['PhraewaS'].update(sourceType='INFERRED_FROM_PR_COUNTS'),lambda x:x['currentStatus']['contributionConfirmations']['guluJa'].update(commentId=0),lambda x:x['currentStatus']['sharedLimitationDisposition'].update(automaticCoreVerification='PASS'),lambda x:x['currentStatus'].update(humanFinalReportSignoff='APPROVED')]:
     bad=copy.deepcopy(d);mutate(bad)
     try:validate(bad,texts,mapping)
     except ValueError:n+=1
