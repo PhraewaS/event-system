@@ -7,6 +7,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 - [ตาราง contribution และคำชี้แจง AI-use สำหรับ Part B](contribution-review.md): ใช้เฉพาะส่วน “B3. การมีส่วนร่วมของสมาชิกและการใช้เครื่องมือ AI” ใน PDF; ประวัติ PR เป็นหลักฐานประกอบใน repository [Source inventory](contribution-evidence.json)
 - [FD-02 actual authenticated readback and account locator](fd02-authenticated-readback.md): Organizer/Participant reported UI reads accepted in review6319004004; persistence/Compose/final acceptance still pending
 - [FD-02 read-only SQL baseline packet](fd02-baseline-readonly.md): source-prepared only, not executed; Cloud SQL access blocker recorded
+- [FD-02 database access follow-up](fd02-access-check.json): Studio login reached via native Chrome; existing psql17.11 available, but no verified DB session/profile or SQL execution
 - [FD-02 pre/post receipt template](fd02-round-template.json): operation และผลยังเป็น null
 - [Final defect disposition draft](final-defect-disposition.md): แยก historical fix/re-test และ known limits จาก final acceptance
 - [Offline report preview and reproducible patch](report-preview/README.md): ตรวจร่างแยกแล้ว โดย approved PDF เดิมยังไม่เปลี่ยนและ human/video/operation gates ยัง pending

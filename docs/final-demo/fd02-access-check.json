@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "parentIssue": 118,
+  "status": "ACCESS_CHECKED_DATABASE_LOGIN_REQUIRED",
+  "recordedAt": "2026-12-13T16:53:44+07:00",
+  "timeScope": "Follow-up record time; individual UI and CLI observation times were not captured.",
+  "operator": "assistant via existing user-authorized desktop/CLI session",
+  "preparedSqlHead": "5041b4253cc9283c86e61a3451594c6444a43a6d",
+  "reviewRequest": "https://github.com/PhraewaS/event-system/pull/128#issuecomment-7670020981",
+  "target": {
+    "project": "cpe334-omega-3",
+    "region": "asia-southeast1",
+    "instance": "gather-pg"
+  },
+  "browser": {
+    "structuredBrowserAccess": "UNAVAILABLE_FOR_THIS_CHAT",
+    "fallback": "Existing Chrome window via native accessibility; separate task tab opened",
+    "studioUrl": "https://console.cloud.google.com/sql/instances/gather-pg/studio?project=cpe334-omega-3",
+    "observedPage": "Log in to your database",
+    "databaseSelected": false,
+    "userSelected": false,
+    "passwordEntered": false,
+    "builtInAuthentication": "SELECTED",
+    "iamAuthentication": "DISABLED_IN_OBSERVED_DIALOG",
+    "authenticateSubmitted": false,
+    "databaseSessionInspected": false
+  },
+  "localCli": {
+    "psqlOnPath": false,
+    "installedClientVersion": "psql (PostgreSQL) 17.11",
+    "versionCheck": "SUCCESS; existing PostgreSQL 17 installation bin/psql.exe",
+    "otherExistingClientBinaries": [
+      "PostgreSQL 16 bin/psql.exe",
+      "PostgreSQL 15 bin/psql.exe"
+    ],
+    "gcloudOnPath": false,
+    "cloudSqlProxyOnPath": false,
+    "standardGcloudLauncherChecks": "Not found in the two checked per-user/Program Files (x86) Cloud SDK locations",
+    "standardProfileChecks": {
+      "postgresqlPgpass": "NOT_FOUND",
+      "postgresqlPgService": "NOT_FOUND",
+      "postgresqlDotPgService": "NOT_FOUND",
+      "userHomeDotPgService": "NOT_FOUND",
+      "pgAdminConfigurationDb": "NOT_FOUND",
+      "gcloudDefaultConfiguration": "NOT_FOUND"
+    },
+    "pgOrCloudsdkEnvironmentVariableNames": [],
+    "scope": "PATH, listed standard locations and environment-variable names only; not an exhaustive disk/profile inventory. No credential contents read; no DB connection attempted."
+  },
+  "databaseResult": {
+    "sqlStatus": "PREPARED_NOT_EXECUTED",
+    "connectedDatabaseIdentity": null,
+    "records": [],
+    "attendanceActorProof": null,
+    "persistenceComparison": null
+  },
+  "nextPrerequisite": "An authorized operator must establish the existing verified database session/profile targeting the serving database. Do not create roles/profiles, grant permissions or reset credentials to unblock this packet.",
+  "preservedReviewScopes": [
+    "preparation at 0bba0db",
+    "authenticated UI readback at 5664391"
+  ],
+  "unchangedPendingReview": "Only the PDF-preview/SQL-preparation delta at 5041b42; this access receipt is additional follow-up evidence, not reviewer acceptance.",
+  "actionsNotPerformed": [
+    "SQL execution",
+    "business writes",
+    "Secret payload read",
+    "credential entry or reset",
+    "profile creation",
+    "permission changes",
+    "software installation",
+    "Docker engine/container operations",
+    "restart",
+    "merge",
+    "deploy"
+  ],
+  "limits": [
+    "Console login availability is not database connectivity or same-DB proof.",
+    "The disabled IAM option is a dated UI observation, not a complete IAM privilege audit.",
+    "Installed psql is not a verified remote profile or route.",
+    "No new Docker observation was made in this follow-up; prior engine-pipe blocker remains historical.",
+    "No operation, before/after result, video or human Final sign-off was produced."
+  ]
+}

@@ -8,6 +8,20 @@ Cloud SQL Console showed gather-pg Runnable/PostgreSQL17.12 and connection name 
 
 The next operator with the **existing verified** SQL Studio/profile may inspect [fd02-baseline-readonly.sql](fd02-baseline-readonly.sql). The file is source preparation only. It uses a single REPEATABLE READ READ ONLY transaction, bounded query time, synthetic account aliases O1/O2/P1/P2, allowlisted registration/event/attendance fields, a migration-ledger SELECT and ROLLBACK. It contains no connection string, credential or data-changing statement. It does not create a role/profile, grant permission, seed fixtures or perform the persistence operation.
 
+## Access follow-up - 13 December 2026
+
+The [dated access receipt](fd02-access-check.json) supersedes the earlier browser-only blocker for this follow-up: structured browser access still reported unavailable, but native Chrome navigation reached **Log in to your database** at the existing gather-pg Studio URL. Database/user fields were empty; built-in authentication was selected and IAM authentication was disabled in that dialog. No credentials were entered, Authenticate was not submitted and no database session/query was inspected. This shows the Console route is available; it does not establish DB access or prove an IAM policy defect.
+
+| Existing channel | Actual check | Remaining prerequisite |
+| --- | --- | --- |
+| Cloud SQL Studio | Login dialog reached in the existing authorized Console session | Authorized operator signs in to the existing verified database; no role/password reset or new grant |
+| Local PostgreSQL client | Existing PostgreSQL17 client reports psql17.11; also found15/16 binaries, none on PATH | Existing verified target/profile and authentication; installing a client is not needed for this route |
+| Local profile/tool defaults | No PG/CLOUDSDK variable names, profile files at the listed standard paths, gcloud/proxy on PATH or Cloud SDK launchers at the two checked locations | Obtain the existing private handoff/profile location; these bounded checks do not prove none exists anywhere |
+
+After an authorized operator establishes the existing verified connection, verify project/instance/database binding and SELECT privileges before handing the session back. For a pre-existing psql profile, use the installed client with `-X` (ignore psql startup files), `--no-password` (fail instead of prompting), `--set=ON_ERROR_STOP=on` and `--file=docs/final-demo/fd02-baseline-readonly.sql`; keep the connection/credential configuration private and already verified. **This command shape is prepared guidance, not a connection or query that was executed.** Do not run a bare psql invocation that could silently choose localhost, create a connection profile or alter networking to get past the blocker. A session that cannot preserve the single transaction is unsuitable.
+
+The SQL file and isolated PDF patch/receipt from head5041b42 are unchanged by this access follow-up, so the outstanding review request still refers to that exact prepared set. Do not replay accepted UI readback, B3 declarations or old preparation review. No fresh Docker/product/Secret observation was made here. FD02/03/04 and Final submission remain incomplete; a successful future SELECT baseline would still not authorize restart/deploy or prove persistence.
+
 ## Before executing or publishing output
 
 1. Verify the existing profile targets project cpe334-omega-3, region asia-southeast1, Cloud SQL gather-pg and the database used by the serving revision. An existing role must already have SELECT access. If unavailable, stop and record the gap; do not grant access or retrieve unrelated Secret payloads under this packet.
