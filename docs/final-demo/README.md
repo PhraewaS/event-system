@@ -12,7 +12,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 
 [guluJa reviewed exact head fb51b48](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6313922968) with no blocking finding in the preparation scope (COMMENTED). The review applies to its recorded head; current contribution text summarizes responsibilities, engineering changes and verification with source references.
 
-Human recording/presentation/contribution confirmation, approved cloud/local operations, final PDF assembly and later docs promotion remain separate gates. No product files, accepted PDF snapshot, tag, deploy workflow, DB, runtime config or credentials are changed by this packet. No fabricated PASS, video or human sign-off. Keep PR #128 Draft and #118/#127 open until real acceptance.
+[guluJa has confirmed their own contribution/AI use and named limitation decisions](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938); see [confirmation receipt](human-confirmation.json). PhraewaS personal final wording confirmation, actual joint video, operational results and human final report sign-off remain pending. Final PDF assembly and later reviewed docs promotion remain separate gates. No product files, accepted PDF snapshot, tag, deploy workflow, DB, runtime config or credentials are changed by this packet. No fabricated PASS, video or human sign-off. Keep PR #128 Draft and #118/#127 open until real acceptance.
 
 ## การนำข้อความไปใช้ใน PDF
 

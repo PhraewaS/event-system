@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "url": "https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938",
+    "commentId": 7668655938,
+    "author": "guluJa",
+    "createdAt": "2026-12-13T08:04:32Z",
+    "updatedAt": "2026-12-13T08:04:32Z",
+    "referencedHead": "8e9806c895f552f0d1ca65f851442467372dc5d9"
+  },
+  "assessedTag": "v1.0.0",
+  "assessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+  "contributions": {
+    "guluJa": {
+      "status": "PERSONALLY_CONFIRMED",
+      "scope": "Own B3 contribution and actual Codex use only",
+      "sourceCommentId": 7668655938
+    },
+    "PhraewaS": {
+      "status": "AWAITING_PERSONAL_FINAL_WORDING_CONFIRMATION",
+      "scope": "Prepared from user-authorized evidence; no personal final wording sign-off inferred"
+    }
+  },
+  "limitationDisposition": {
+    "status": "SCOPED_CONFIRMED_BY_GULUJA",
+    "items": [
+      {
+        "id": "wording-1-places-left",
+        "decision": "ACCEPTED_DOCUMENTED_MINOR",
+        "effect": "No seat-count/data correctness impact reported; retain wording improvement; no code fix required for this packet"
+      },
+      {
+        "id": "R2",
+        "decision": "RETAIN_DUPLICATE_IMAGE_LIMIT",
+        "effect": "No separate execution proof inferred from byte-identical captures"
+      },
+      {
+        "id": "R5.2",
+        "decision": "NOT_MANUALLY_TESTED_WITH_AUTOMATED_SUPPORT",
+        "effect": "Do not relabel manual PASS or require whole UAT replay"
+      },
+      {
+        "id": "R6",
+        "decision": "INSPECTED_LAYOUT_BASIC_FOCUS_ONLY",
+        "effect": "No exhaustive accessibility/WCAG/screen-reader acceptance"
+      },
+      {
+        "id": "manual-recovery",
+        "decision": "MANUAL_RECOVERY_VERIFIED_ENABLED",
+        "effect": "Recording accepted with limits; automatic coordinator/core verification not established"
+      }
+    ],
+    "requiredEvidenceStillPending": [
+      "FD-02 authenticated final availability and targeted persistence",
+      "FD-03 full-product Compose"
+    ]
+  },
+  "humanFinalReportSignoff": "PENDING",
+  "finalSubmissionReadiness": "INCOMPLETE",
+  "authorizationGranted": {
+    "approvePr128": false,
+    "acceptWholeFinal": false,
+    "signForPhraewaS": false,
+    "finalReportSignoff": false,
+    "acceptReportPreviewDelta": false,
+    "restart": false,
+    "merge": false,
+    "deploy": false
+  }
+}

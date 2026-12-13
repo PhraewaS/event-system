@@ -1,19 +1,19 @@
-# Shared-product final defect disposition — reviewer draft
+# Shared-product defect and limitation disposition
 
-**PENDING human final acceptance.** Prepared from closed historical issues and accepted QA receipts, not a new execution or claim of zero defects. Parent #118 FD-10; assessed v1.0.0/d3911aa.
+**Scoped decisions confirmed by guluJa; final acceptance INCOMPLETE.** Assessed v1.0.0 / d3911aa. Parent #118 FD-10. [Personal confirmation and limitation decisions](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938) on 13 December 2026, 15:04:32 Asia/Bangkok, referenced head8e9806c. This records decisions on existing evidence; no new product execution, zero-defect claim or PR approval.
 
-| Item | Severity / impact | Original fix/re-test and current treatment | Final decision |
+| Item | Severity / impact | Fix/re-test or evidence | Recorded disposition |
 | --- | --- | --- | --- |
-| #76-D1 whitespace/empty location returned 500 | Major; invalid publish feedback | #76 independent re-test: 3/3 PASS on da02edd/gather-00012-7lx after reviewed fix PR 77–80; no invalid row; retain original FAIL + RED/GREEN history and 113 unchanged final inputs | Reuse accepted fix/re-test; no finding requiring a new fix in this draft |
-| #76-D2 unbroken long description overflow | Minor; readability/layout | Same independent re-test: desktop 1440/mobile 390 PASS; source/test equality support; #76 CLOSED | Reuse accepted fix; not new exhaustive UI acceptance |
-| Wording `1 places left` | Documented Minor grammar; no count/data correctness impact reported | #76 closed as Accepted with documented minor limitations; #116 QA and PR7 report retain the wording | Proposed: retain accepted limitation for assessed v1.0.0; guluJa final shared-product confirmation pending; no draft code fix |
-| R2 duplicate images | Evidence constraint, not proven product defect | 2 byte-identical pairs; report-attributed step semantics; accepted #116 CQA-05 | Retain exact limitation; do not relabel pictures as separate capture proof |
-| R5.2 delayed-response race | Manual coverage constraint | NOT_MANUALLY_TESTED; automated support accepted | Retain; no demand for new full UAT without a finding |
-| R6 accessibility | Scope constraint | Changed layouts/basic Tab focus only; not exhaustive screen reader/WCAG | FD-05 scoped disposition accepted; retain limits |
-| Lifecycle coordinator | Operational verification boundary | MANUAL_RECOVERY_VERIFIED_ENABLED; automatic core verification not established | Do NOT claim automatic coordinator PASS; human final disposition according to actual baseline/requirement; no fence/activation replay from docs |
-| FD-02 authenticated final availability/persistence | Required final evidence missing, not technical debt | Image binding accepted; actual targeted operation/readback pending | BLOCKS FD-02 final acceptance until actual evidence/review |
-| FD-03 Compose | Local reproduction evidence gap | Host verified; full container journey/reseed/restart NOT_VERIFIED | Retain explicit pending status; not cloud UAT |
+| #76-D1 whitespace/empty location returned500 | Historical Major; invalid publish feedback | Independent3/3 PASS on da02edd/gather-00012-7lx after reviewed PR77–80; no invalid row; original FAIL/RED/GREEN retained | Reuse accepted fix/re-test and113 unchanged inputs; no new fix/re-test claimed |
+| #76-D2 unbroken description overflow | Historical Minor; readability | Same independent retest: desktop1440/mobile390 PASS; #76 closed | Reuse accepted fix; R6 remains inspected scope |
+| Wording `1 places left` | Documented Minor grammar; no count/data correctness impact reported | #76 accepted with documented minor limitations; original text retained | **guluJa accepts documented Minor limitation**; list wording improvement; no code fix required for this packet |
+| R2 duplicate images | Evidence constraint | 2 byte-identical pairs; signed independent report and CQA-05 | **Retain accepted evidence limit**; duplicate images do not prove separate executions |
+| R5.2 delayed-response race | Manual coverage constraint | Automated support; manual step NOT_MANUALLY_TESTED | **Retain NOT_MANUALLY_TESTED**; no manual PASS or whole-UAT replay inferred |
+| R6 accessibility | Scope constraint | Changed layouts/basic keyboard focus only | **Accept inspected scope only**; no exhaustive accessibility/WCAG/screen-reader acceptance |
+| Lifecycle coordinator/manual recovery | Operational verification boundary | Recorded MANUAL_RECOVERY_VERIFIED_ENABLED | **Recording accepted with its limits**; automatic coordinator/core verification not established; no fence/activation replay for wording |
+| FD-02 authenticated final availability/persistence | Required final evidence missing | Image binding accepted; actual targeted operation/readback pending | **PENDING actual evidence/review**; required outcome is not accepted technical debt |
+| FD-03 full Compose | Required reproduction gap | Host guide accepted; full container journey/reseed/restart NOT_VERIFIED | **PENDING actual scoped reproduction**; local UAT/CI build cannot substitute |
 
-Responsible account for historical fix implementation PR 77–80: guluJa; author of final handoff/reconciliation: PhraewaS; independent final disposition review requested from guluJa. Account attribution is not an independent full-product re-test. Record any new defect with actual severity/affected version/owner/fix + re-test or accepted limitation rather than editing historical failures to pass.
+Historical fix implementation owner: guluJa (PR77–80). Reconciliation/report owner: PhraewaS. Disposition reviewer: guluJa, with the decision source above. Attribution does not constitute a full-product retest. FD-10's named limitation decisions are recorded; FD-02/03 results, eventual new findings and final report/product sign-off remain separate. No accepted blocker is silently converted to debt.
 
-Sources: [#76 original and independent re-test](https://github.com/PhraewaS/event-system/issues/76), [#116 CQA-05 acceptance](https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181), [#9 F-06 acceptance](https://github.com/PhraewaS/event-system/issues/9#issuecomment-7646796246), [FD-02 review](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7650759232).
+Sources: [#76 closure](https://github.com/PhraewaS/event-system/issues/76#issuecomment-7103307837), [CQA-05 acceptance](https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181), [image-binding disposition](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651277803), [structured confirmation](human-confirmation.json).

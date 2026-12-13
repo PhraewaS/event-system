@@ -4,11 +4,11 @@
   "date": "2026-12-13",
   "timezone": "Asia/Bangkok",
   "patchBase": "208441b61f7566f6385a9d92069754310f3213b0",
-  "patchSha256": "d7c1d39b3c7d4950ba6f990b63922c7ade6872da9c04f49e2dfde4c9a0fd7650",
+  "patchSha256": "a17a9ad3dcf71903a7bd32b3da8fb90bc222dd776be05563d6742906881a49cc",
   "patchAppliedToApprovedSnapshot": false,
   "patchAppliesCleanly": true,
   "approvedPdfSha256": "c677b29e64af43a6ed58dc6b51c88e79a4dfdb98ecc0876a48037500d4b7a3ed",
-  "previewPdfSha256": "2010f57f5bf4111658dd72f154c6359c3ed9c90c2e3ea084da0b5fc605edb9ef",
+  "previewPdfSha256": "52ec1982cc02e395555d7cb566118b3366c5efdf54f12b22d7f3500fa56f623d",
   "previewAudit": {
     "result": "PASS",
     "scope": "Draft report compilation/source audit; final submission remains INCOMPLETE",
@@ -24,7 +24,7 @@
     "runtimeInputs": 113,
     "actualTestExcerpts": 2,
     "independentHistoryChains": 2,
-    "pdfLinks": 2292,
+    "pdfLinks": 2294,
     "pdfBookmarks": true,
     "tocRowsChecked": 31,
     "pdfDestinationBindings": 37,
@@ -33,7 +33,7 @@
     "summaryRequirementRows": 23,
     "renderedSubmissionReadiness": "INCOMPLETE",
     "renderedVideo": "PENDING_PR8",
-    "negativeControlsRejected": 20,
+    "negativeControlsRejected": 23,
     "video": "PENDING_PR8",
     "finalCloudAcceptance": "INCOMPLETE",
     "followupsOpen": [
@@ -45,7 +45,10 @@
       125
     ],
     "humanFinalReportSignoff": "PENDING",
-    "pdfSha256": "2010f57f5bf4111658dd72f154c6359c3ed9c90c2e3ea084da0b5fc605edb9ef"
+    "contributionConfirmation": "PARTIAL_CONFIRMED",
+    "guluJaConfirmationComment": 7668655938,
+    "sharedLimitationDisposition": "SCOPED_CONFIRMED",
+    "pdfSha256": "52ec1982cc02e395555d7cb566118b3366c5efdf54f12b22d7f3500fa56f623d"
   },
   "pageMap": {
     "COVER": 1,
@@ -90,52 +93,50 @@
   "previewInputsSha256": {
     "report.md": "dd786a02e20dc79d199912a97072a91d140bbd17a12a3068aa0aa2d14de77af1",
     "part-a.md": "87c3e29bcbc6f9116a197716e41405dead9282c19676563ba6430586d21b3b5e",
-    "part-b.md": "718d8c407ca0ff63ef1b3eeb6f5d9e6a53fea3e8060a9edee02853043eb2102e",
-    "part-d.md": "f0bfff3d103a56f63a944e3c366de89a0320f21d31e6048758417e027b869362",
-    "README.md": "e91d3074918f09dd3db902f8856319a8ec256b21b748ede5604efd7d22fcfc0e",
-    "report-packet.json": "99c55848251ff70efadbe2818fd29aa4f59eb8ef1528d7c33bf422ba18578cea",
-    "check_report.py": "cae6346ae8f21e6ed2f20f5a9a32eb77660a71fc1abb53ad049b8d0e7667a78a",
+    "part-b.md": "c0817a5f236090f5dd914ab40e05551a64e9140f5da0ea0768a4fc75def5b0dd",
+    "part-d.md": "3f61214761cfffa619fd63ca2c0a0ce43d489237bd052aedc46dcded2c5fdf54",
+    "README.md": "76fe04258c6ee0bfba945ef34eecfcb49b98e1fddeb36dd4c04b4a9378f97479",
+    "report-packet.json": "2cda88c58555738db610991944dcae83ca27a767ee3abca456072fc42c596a40",
+    "check_report.py": "73b62892c070cdc119826d1305ef6ad39cb112bec8880aa709975a345695a257",
     "render_report.mjs": "01e5133e0c615358526d7ade98030e0f7d2011deb52a6bef6e4b60517e84c618"
   },
   "visualReview": {
-    "method": "Assistant inspected rendered PNGs; not independent human acceptance",
-    "pagesInspectedBeforePaginationFix": [
-      1,
-      2,
-      3,
-      4,
-      11,
-      12,
-      17,
-      18,
-      19,
-      20,
-      21
-    ],
-    "finalPaginationFixPage": 3,
-    "finalThaiContributionPage": 11,
-    "finding": "Part A trailing-reference overflow corrected in isolated renderer; Thai B3 table and AI paragraph readable",
-    "pageMapStable": true,
+    "method": "Assistant inspected rendered PNGs of changed confirmation/limitation pages; not independent human acceptance",
     "finalPagesInspected": [
-      1,
-      2,
-      3,
       11,
-      16,
-      17,
       18,
-      19,
-      20
-    ]
+      19
+    ],
+    "finding": "Thai B3 readable; scoped guluJa confirmation and D5/D6 decisions fit without clipping/overlap; no overflow-only page",
+    "pageMapStable": true
   },
   "pending": [
-    "individual contribution/AI-use confirmation",
+    "PhraewaS personal final wording confirmation",
     "human final report sign-off",
-    "shared-product final defect disposition",
+    "independent report-preview delta review",
     "actual joint video/link/access/timestamps",
     "authenticated final availability",
     "authorized final persistence and full Compose results",
-    "final PDF assembly and its own audit/CI/integration"
+    "eventual final PDF assembly and its own audit/CI/integration"
   ],
-  "operationsPerformed": []
+  "operationsPerformed": [],
+  "previousPreview": {
+    "commit": "8e9806c895f552f0d1ca65f851442467372dc5d9",
+    "pdfSha256": "2010f57f5bf4111658dd72f154c6359c3ed9c90c2e3ea084da0b5fc605edb9ef",
+    "receiptUrl": "https://github.com/PhraewaS/event-system/blob/8e9806c895f552f0d1ca65f851442467372dc5d9/docs/final-demo/report-preview/preview-receipt.json"
+  },
+  "confirmationReceipt": "../human-confirmation.json",
+  "confirmationReceiptSha256": "eff1c4dd302c4693bf183404e9c5eea8fa3641d52ae7a000d0b4b1fc1adb0a97",
+  "localPrerequisiteObservation": {
+    "recordedAt": "2026-12-13T15:19:27.703670+07:00",
+    "queries": [
+      "docker ps -a --filter label=com.docker.compose.project=gather-pr3-repro",
+      "docker volume ls --filter label=com.docker.compose.project=gather-pr3-repro"
+    ],
+    "result": "ENGINE_PIPE_UNAVAILABLE",
+    "resourceState": "NOT_CONFIRMED",
+    "engineStarted": false,
+    "containerOperationsPerformed": false,
+    "limit": "Failed reads cannot prove stopped containers or absent retained volumes; no cloud observation performed in this follow-up"
+  }
 }

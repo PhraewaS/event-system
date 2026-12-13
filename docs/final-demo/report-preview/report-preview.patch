@@ -31,7 +31,7 @@
 
 --- a/docs/final-delivery/part-b.md
 +++ b/docs/final-delivery/part-b.md
-@@ -21,11 +21,13 @@
+@@ -21,11 +21,15 @@
 
  Issue9's F06 implementation PR102 branch `codex/sprint3-attendance` was authored by guluJa, reviewed by PhraewaS with CHANGES_REQUESTED on1da5ac0 and APPROVED on13466c845f8f40109c85a8432ce2e9f64cca7a13. The accepted staging integration is3ce5bac2f3691f3ecf39d2d793c9a10e61f45329; releasePR103 authored by guluJa was merged by PhraewaS into main ef8f71becd5e211b978a09cec7a188a46e1433b3. Selected substantive review bodies, authors, timestamps, actual reviewed commits and merge IDs are embedded in Appendix HISTORY-RECEIPTS; newer final source is separately identified.
 
@@ -51,6 +51,8 @@
 +| **guluJa** | แก้ข้อบกพร่องจาก Lab 6 พัฒนากฎโควต้ารายวัน การยกเลิกและกลับมาลงทะเบียน การปรับความจุ และเครื่องมือตรวจความพร้อม release ใน Sprint 2 พัฒนาการเช็กชื่อและรายงานการเข้าร่วมใน Sprint 3 พร้อมทบทวนงาน Sprint 1, Lab 5 และ Final และตรวจสอบหลักฐาน CI/การส่งมอบ | Issue #76; PR #77–80, #82–84, #87–88, #93–100, #102–103, #106, #108–109; ประวัติ review ใน source inventory |
 +
 +**การใช้เครื่องมือ AI:** ทีมใช้ Codex ช่วยวิเคราะห์ข้อกำหนด พัฒนาและปรับปรุงโค้ดกับชุดทดสอบ ตรวจสอบผล CI และเรียบเรียงเอกสาร ผลงานได้รับการตรวจสอบกับข้อกำหนด ผลทดสอบ และการทบทวนของสมาชิกอีกคนตามประวัติ Issue/PR โดยทีมรับผิดชอบความถูกต้องของงานและการนำเสนอ ผล UAT อิสระระบุผู้ทดสอบและรุ่นตามรายงานของทีม CrustCraft
++
++Contribution/AI-use confirmation: [guluJa personally confirmed their own wording and Codex use](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938); PhraewaS personal final wording confirmation and human final report sign-off remain pending.
 --- a/docs/final-delivery/part-d.md
 +++ b/docs/final-delivery/part-d.md
 @@ -6,6 +6,8 @@
@@ -62,12 +64,20 @@
  |PR124 original-evidence audit|5 immutable Git records/10authenticated comments/15negative controls/8reuse rows/43local links PASS|Read-only source/dated-evidence consistency, not cloud execution.|
  |Independent UAT9-10December|f9f824f,6 scoped sets accepted with limitations|Local Node24+DockerPG,multi-context Playwright/API/DB plus human visual signoff; not all-manual or cloud.|
 
-@@ -69,16 +71,16 @@
+@@ -64,24 +66,26 @@
+ |---|---|---|
+ |CQA-D01|Historical Major: blank location500, reported #76 on3b2b7c3|Reviewed #77/#78/#79,release #80; independent retest da02edd accepted; current automated regressions pass.|
+ |CQA-D02|Historical Minor: unbroken description overflow|Same fix/retest chain; current regression support, R6 remains inspected scope only.|
+-|CQA-D03|Minor known wording: remaining1 still says places left|No fix/retest claimed; team disposition/later bounded fix if required.|
++|CQA-D03|Minor known wording: remaining1 still says places left|Accepted by guluJa as documented Minor wording limitation; no count/data impact reported and no new code fix/retest claimed.|
+ |CQA-L01|Evidence/tooling limitation, not a new severity-classified product defect: full Compose route/cleanup unverified|Keep NOT_VERIFIED/NOT_CONFIRMED; separately authorized isolated reproduction if needed.|
  |FINAL-LIVE|Missing required final delivery evidence: current cloud/restart/pipeline acceptance|Do not call unfinished required evidence technical debt; retain #118 action and operator authorization gate.|
  |FINAL-VIDEO|Actual joint demo/link/access/timestamps absent|PR8 must supply actual running assessed product, both students presenting together, public-with-link access.|
 
 -F-06 current disposition: guluJa accepted CLOSE-01/02/04 with documented limitations on 12December2026; [original scoped decision](https://github.com/PhraewaS/event-system/issues/9#issuecomment-7646796246). CLOSE-03 local UAT remains accepted. This is not PR126 approval, current-cloud acceptance or permission to close #9/#118. Historical source statuses below/in appendices retain their capture dates.
 +F-06 disposition: guluJa accepted CLOSE-01/02/04 with documented limitations; CLOSE-03 local UAT retains its accepted scope. [Issue #9 completed on 12 December 2026](https://github.com/PhraewaS/event-system/issues/9#issuecomment-7648458408) for F-06 implementation/AC verification/feature handoff. [PR126/report compilation and actual staging integration were accepted under #125](https://github.com/PhraewaS/event-system/issues/125#issuecomment-7648205312). These scoped closures do not accept missing final cloud/Compose/video results; #118/#127 remain OPEN. Historical source statuses in appendices retain their original capture dates.
++
++[Scoped limitation decisions, guluJa,13December2026](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938): retain R2 duplicate-image limits, R5.2 NOT_MANUALLY_TESTED with automated support and inspected R6 layout/basic focus only. The recorded MANUAL_RECOVERY_VERIFIED_ENABLED result is accepted with its limits; automatic coordinator/core verification is not established. These decisions do not accept missing FD-02 authenticated availability/persistence or FD-03 full Compose results and do not constitute human final report sign-off.
 
  ## D6. Product DoD and remaining debt
 
@@ -81,8 +91,12 @@
 +|Deployment/version/current availability|PARTIAL: scoped source/image binding accepted; public HTTP and service metadata rechecked 13 December 2026. Authenticated final availability and final cloud acceptance remain INCOMPLETE.|
  |Durable data after expected final cloud restart/redeploy|NOT_VERIFIED; host restart/SQL reload do not replace it.|
  |Container reproduction/cleanup|Full product Compose NOT_VERIFIED; original project shutdown NOT_CONFIRMED.|
- |Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; final contribution/human report signoff still require confirmation.|
-@@ -90,4 +92,4 @@
+-|Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; final contribution/human report signoff still require confirmation.|
++|Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; guluJa contribution/AI-use confirmed; PhraewaS personal final wording and human final report sign-off pending.|
+ |Video/submission|PENDING_PR8 and teamLEB2 action; PDF review draft is not final submission.|
+
+ No specific architecture compromise is invented as technical debt. Known wording and evidence gaps are disclosed with impact/next action. The separate remaining-work register #118 retains FD02-10; report assembly does not check those outcomes complete.
+@@ -90,4 +94,4 @@
 
  The complete current setup guide is embedded, including Node24/PostgreSQL17/Docker prerequisites, environment-variable names, explicit migration/synthetic seed and build/test instructions. The one-off isolated local Compose seed explicitly sets NODE_ENV=development and passes DEMO_PASSWORD via environment; do not bypass production seed guards. Host .env is not automatically passed into a one-off container. The corrected guide's in-memory checks are not a successful container journey/reseed/restart.
 
@@ -107,6 +121,14 @@
 
  ## Author re-review: rendered PDF checks
 
+@@ -59,3 +59,7 @@
+ ## Response to content review6311530087
+
+ The cover uses the standard theme title from Group Work Specifications v1 p.5 item3, with original PDF/archive hashes in theme-source.json; no team-allocation confirmation is inferred. Part C2 now contains23 requirement rows with inclusive AC ranges, representative actual passing case IDs/files and a shared main/staging result/version key. Full23requirements/66AC/416cases and all22source documents remain embedded unchanged in APP-14/15/16 and the other appendices. The checker rejects a wrong theme/source page, missing summary row, unmapped representative and missing rendered C2 row. The original12 controls remain; the current total is17. A scoped F-06 acceptance link updates the current synopsis only; report acceptance/final operations/video/contribution sign-off remain separate.
++
++## Current confirmation boundary
++
++guluJa personally confirmed own contribution/AI use and named limitations in PR128 comment7668655938. PhraewaS personal final wording confirmation, human final report sign-off and actual video/operational results remain pending. This isolated revision keeps source appendices and accepted original PDF historical.
 --- a/docs/final-delivery/report-packet.json
 +++ b/docs/final-delivery/report-packet.json
 @@ -422,8 +422,8 @@
@@ -120,7 +142,7 @@
    ],
    "historySha256": "763b5bfa5d9cca345b71971caa589813222bc18cc952fa86cbc88b5e67e12d90",
    "sourceRosterIncludesExactThaiSpelling": true,
-@@ -790,5 +790,19 @@
+@@ -790,5 +790,41 @@
          "APP-320"
        ]
      }
@@ -137,8 +159,30 @@
 +      127
 +    ],
 +    "reportIntegrationCommit": "ca6d98801b5d27da68f12bf879aa15aa43dd9ab1",
-+    "contributionConfirmation": "PENDING",
-+    "humanFinalReportSignoff": "PENDING"
++    "contributionConfirmation": "PARTIAL_CONFIRMED",
++    "humanFinalReportSignoff": "PENDING",
++    "contributionConfirmations": {
++      "guluJa": {
++        "status": "PERSONALLY_CONFIRMED",
++        "commentId": 7668655938,
++        "author": "guluJa",
++        "url": "https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938",
++        "referencedHead": "8e9806c895f552f0d1ca65f851442467372dc5d9"
++      },
++      "PhraewaS": {
++        "status": "PENDING_PERSONAL_FINAL_WORDING_CONFIRMATION"
++      }
++    },
++    "sharedLimitationDisposition": {
++      "status": "SCOPED_CONFIRMED",
++      "commentId": 7668655938,
++      "manualRecovery": "MANUAL_RECOVERY_VERIFIED_ENABLED",
++      "automaticCoreVerification": "NOT_ESTABLISHED",
++      "requiredEvidencePending": [
++        "FD-02",
++        "FD-03"
++      ]
++    }
 +  }
  }
 --- a/docs/final-delivery/check_report.py
@@ -152,7 +196,7 @@
   need(d['requirements']==[r['id'] for r in coverage['requirements']] and len(d['requirements'])==23,'Requirement inventory')
   need(d['acceptanceCriteria']==[a['id'] for a in coverage['acceptanceMappings']] and len(d['acceptanceCriteria'])==66,'AC inventory')
   for ident in d['requirements']+d['acceptanceCriteria']:need(compact(ident) in flat,'Missing requirement/AC '+ident)
-@@ -86,7 +86,11 @@
+@@ -86,7 +86,17 @@
   h=read(HERE/'history-snapshots.json');need(sha((HERE/'history-snapshots.json').read_bytes())==d['historySha256'],'History snapshot hash')
   need({x['number'] for x in h['pulls']}=={28,29,102,103},'Two cross-sprint history chains')
   need(any(x['pr']==102 and x['author']=='PhraewaS' and x['state']=='APPROVED' for x in h['reviews']) and any(x['pr']==28 and x['author']=='guluJa' and x['state']=='APPROVED' for x in h['reviews']),'Independent cross-sprint reviewers')
@@ -160,26 +204,32 @@
 + need(d['followups']==[118,127],'Remaining-work scope')
 + current=d['currentStatus']
 + need(current['closedScoped']==[9,125] and current['open']==[118,127] and current['reportIntegrationCommit']=='ca6d98801b5d27da68f12bf879aa15aa43dd9ab1','Current versus historical issue/integration scope')
-+ need(current['contributionConfirmation']==current['humanFinalReportSignoff']=='PENDING','Unsupported human sign-off')
++ need(current['contributionConfirmation']=='PARTIAL_CONFIRMED' and current['humanFinalReportSignoff']=='PENDING','Unsupported human sign-off')
++ people=current['contributionConfirmations'];person=people['guluJa'];decision=current['sharedLimitationDisposition']
++ need(person['status']=='PERSONALLY_CONFIRMED' and person['commentId']==7668655938 and person['author']=='guluJa' and person['url']=='https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668655938' and person['referencedHead']=='8e9806c895f552f0d1ca65f851442467372dc5d9','Personal confirmation provenance')
++ need(people['PhraewaS']['status']=='PENDING_PERSONAL_FINAL_WORDING_CONFIRMATION','Unconfirmed personal signature')
++ need(decision=={'status':'SCOPED_CONFIRMED','commentId':7668655938,'manualRecovery':'MANUAL_RECOVERY_VERIFIED_ENABLED','automaticCoreVerification':'NOT_ESTABLISHED','requiredEvidencePending':['FD-02','FD-03']},'Limitation acceptance exceeds scope')
++ need(words('guluJa personally confirmed their own wording and Codex use') in section('PART-B') and words('PhraewaS personal final wording confirmation and human final report sign-off remain pending') in section('PART-B'),'Rendered personal confirmation boundary')
++ need(words('MANUAL_RECOVERY_VERIFIED_ENABLED') in section('PART-D') and words('automatic coordinator/core verification is not established') in section('PART-D'),'Rendered limitation scope')
 + need(words('#9 and #125 are completed only for their accepted feature/report-compilation scopes; #118/#127 remain OPEN') in section('COVER'),'Rendered current issue scope missing')
   for p in HERE.rglob('*'):
    if p.suffix not in ['.md','.json','.mjs','.py']:continue
    need(not re.search(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}',p.read_bytes()),'Private-key/token-shaped material')
-@@ -111,7 +115,7 @@
+@@ -111,7 +121,7 @@
     if action.get('/S')=='/URI':need(not str(action.get('/URI','')).startswith(('about:','file:')),'Unresolved PDF local URI')
   n=0
   if a.self_test:
 -  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6)]:
-+  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6),lambda x:x.update(followups=[9,118]),lambda x:x['currentStatus'].update(open=[]),lambda x:x['currentStatus'].update(contributionConfirmation='CONFIRMED')]:
++  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6),lambda x:x.update(followups=[9,118]),lambda x:x['currentStatus'].update(open=[]),lambda x:x['currentStatus'].update(contributionConfirmation='CONFIRMED'),lambda x:x['currentStatus']['contributionConfirmations']['PhraewaS'].update(status='PERSONALLY_CONFIRMED'),lambda x:x['currentStatus']['contributionConfirmations']['guluJa'].update(commentId=0),lambda x:x['currentStatus']['sharedLimitationDisposition'].update(automaticCoreVerification='PASS')]:
     bad=copy.deepcopy(d);mutate(bad)
     try:validate(bad,texts,mapping)
     except ValueError:n+=1
-@@ -138,7 +142,7 @@
+@@ -138,7 +148,7 @@
   receipt=dict(inputs=inputs(),pdfSha256=sha((HERE/'final-delivery-report.pdf').read_bytes()),htmlSha256=sha(norm(HERE/'final-delivery-report.html')),pageMapSha256=sha(norm(HERE/'page-map.json')))
   if a.record:(HERE/'report-inputs.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
   else:need(read(HERE/'report-inputs.json')==receipt,'Saved build input/PDF/HTML receipt differs')
 - result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),themeTitle=d['identity']['theme'],themeSourcePage=5,summaryRequirementRows=len(d['requirementSummary']),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=[9,118],pdfSha256=receipt['pdfSha256'])
-+ result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),themeTitle=d['identity']['theme'],themeSourcePage=5,summaryRequirementRows=len(d['requirementSummary']),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=d['followups'],closedScoped=d['currentStatus']['closedScoped'],humanFinalReportSignoff=d['currentStatus']['humanFinalReportSignoff'],pdfSha256=receipt['pdfSha256'])
++ result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),themeTitle=d['identity']['theme'],themeSourcePage=5,summaryRequirementRows=len(d['requirementSummary']),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=d['followups'],closedScoped=d['currentStatus']['closedScoped'],humanFinalReportSignoff=d['currentStatus']['humanFinalReportSignoff'],contributionConfirmation=d['currentStatus']['contributionConfirmation'],guluJaConfirmationComment=7668655938,sharedLimitationDisposition='SCOPED_CONFIRMED',pdfSha256=receipt['pdfSha256'])
   print(json.dumps(result,indent=2))
   if a.record:(HERE/'audit-result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
  if __name__=='__main__':
