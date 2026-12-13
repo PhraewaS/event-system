@@ -37,7 +37,7 @@ WITH account_alias(email, alias, expected_role) AS (
          CASE WHEN ca.expected_role='ORGANIZER' AND actor.role='ORGANIZER'
               THEN r.checked_in_by END AS checked_in_by_synthetic_id,
          (r.checked_in_by IS NULL OR
-           (ca.expected_role='ORGANIZER' AND actor.role='ORGANIZER'))
+           COALESCE(ca.expected_role='ORGANIZER' AND actor.role='ORGANIZER', FALSE))
            AS actor_within_synthetic_scope,
          e.capacity, e.starts_at, e.registration_deadline,
          e.created_at AS event_created_at,

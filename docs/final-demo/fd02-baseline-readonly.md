@@ -2,7 +2,7 @@
 
 Refs #118. **PREPARED_NOT_EXECUTED. No DB/OID, raw timestamp, checkedInBy or survival result is claimed.** The [accepted UI readback](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319004004) stays accepted within its scope; it does not supply these DB fields.
 
-## Concrete blocker and next action
+## Earlier access blocker and prepared next action
 
 Cloud SQL Console showed gather-pg Runnable/PostgreSQL17.12 and connection name cpe334-omega-3:asia-southeast1:gather-pg. The existing Cloud SQL Studio navigation was opened, but local browser access became unavailable before a database connection/query result could be inspected. No SQL connection/profile/password/grant was created, no SQL was executed and no runtime/DB configuration was changed. This is a tool-access blocker, not evidence that Cloud SQL is down. Docker container/volume queries also still failed because the local engine pipe was unavailable; resource state remains unknown.
 
@@ -20,7 +20,17 @@ The [dated access receipt](fd02-access-check.json) supersedes the earlier browse
 
 After an authorized operator establishes the existing verified connection, verify project/instance/database binding and SELECT privileges before handing the session back. For a pre-existing psql profile, use the installed client with `-X` (ignore psql startup files), `--no-password` (fail instead of prompting), `--set=ON_ERROR_STOP=on` and `--file=docs/final-demo/fd02-baseline-readonly.sql`; keep the connection/credential configuration private and already verified. **This command shape is prepared guidance, not a connection or query that was executed.** Do not run a bare psql invocation that could silently choose localhost, create a connection profile or alter networking to get past the blocker. A session that cannot preserve the single transaction is unsuitable.
 
-The SQL file and isolated PDF patch/receipt from head5041b42 are unchanged by this access follow-up, so the outstanding review request still refers to that exact prepared set. Do not replay accepted UI readback, B3 declarations or old preparation review. No fresh Docker/product/Secret observation was made here. FD02/03/04 and Final submission remain incomplete; a successful future SELECT baseline would still not authorize restart/deploy or prove persistence.
+At the ccfad13 access-only follow-up, the SQL file and isolated PDF patch/receipt were unchanged from head5041b42. The later review and SQL correction are recorded below. Do not replay accepted UI readback, B3 declarations or old preparation review. No fresh Docker/product/Secret observation was made here. FD02/03/04 and Final submission remain incomplete; a successful future SELECT baseline would still not authorize restart/deploy or prove persistence.
+
+## Metadata-only follow-up and review6319135795
+
+The user explicitly authorized **metadata/version listing only** for gather-runtime-database-url-v2. The [access receipt](fd02-access-check.json) records the refreshed Versions list: **versions1 and2 both Enabled**, Google-managed encryption, no aliases or scheduled destruction displayed. Created-on strings are retained exactly as displayed; timezone/seconds are not inferred. The accepted5664391 runtime readback references version2, but runtime binding was not read afresh in this follow-up. The Secret value, View more menu and password were not opened/copied; no version/IAM/credential changes occurred. Metadata visibility does not establish payload access, login validity, SELECT privileges or same-DB proof. The earlier automatic-review blocker is historical; payload access remains outside the current authorization.
+
+[guluJa review6319135795](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319135795) is COMMENTED on exact5041b42 at13December16:55:39+07. The PDF-preview delta is accepted within its recorded scope; no re-render or repeat review of that unchanged set is needed. SQL had one P2 finding: an outside or missing actor could yield NULL for actor_within_synthetic_scope. The role conjunction now uses COALESCE(...,FALSE), preserving the actor alias/ID withholding expressions. The correction is implemented and **awaits independent recheck**; neither the ccfad13 access receipt nor this metadata follow-up is accepted by that earlier review automatically.
+
+Run `py -3 docs/final-demo/check_fd02_actor_scope.py` to check the exact actor-flag expression from the SQL source against seven synthetic cases in in-memory SQLite. Before the fix, outside Organizer/missing actor/missing actual role returned NULL (three failures); after the fix, all seven cases return the required true/false. The expected truth-table reasoning follows [PostgreSQL17 logical operators](https://www.postgresql.org/docs/17/functions-logical.html). This is an offline expression regression check, **not a PostgreSQL parser check, execution of the complete baseline file or Cloud SQL query result**. PR CI does not run this additional checker automatically; its local result is recorded separately.
+
+The actual baseline remains PREPARED_NOT_EXECUTED. Next, an authorized operator needs the existing verified database session/private connection configuration. No password/payload access is authorized by a successful metadata read. Preserve the single-session transaction and original record/actor requirements; do not reset credentials, grant permissions, seed or perform restart/deploy to manufacture evidence.
 
 ## Before executing or publishing output
 

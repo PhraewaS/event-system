@@ -7,7 +7,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 - [ตาราง contribution และคำชี้แจง AI-use สำหรับ Part B](contribution-review.md): ใช้เฉพาะส่วน “B3. การมีส่วนร่วมของสมาชิกและการใช้เครื่องมือ AI” ใน PDF; ประวัติ PR เป็นหลักฐานประกอบใน repository [Source inventory](contribution-evidence.json)
 - [FD-02 actual authenticated readback and account locator](fd02-authenticated-readback.md): Organizer/Participant reported UI reads accepted in review6319004004; persistence/Compose/final acceptance still pending
 - [FD-02 read-only SQL baseline packet](fd02-baseline-readonly.md): source-prepared only, not executed; Cloud SQL access blocker recorded
-- [FD-02 database access follow-up](fd02-access-check.json): Studio login reached via native Chrome; existing psql17.11 available, but no verified DB session/profile or SQL execution
+- [FD-02 database access follow-up](fd02-access-check.json): Studio login reached; authorized metadata lists Secret versions1/2 Enabled, with no payload access or verified DB session/SQL execution
 - [FD-02 pre/post receipt template](fd02-round-template.json): operation และผลยังเป็น null
 - [Final defect disposition draft](final-defect-disposition.md): แยก historical fix/re-test และ known limits จาก final acceptance
 - [Offline report preview and reproducible patch](report-preview/README.md): ตรวจร่างแยกแล้ว โดย approved PDF เดิมยังไม่เปลี่ยนและ human/video/operation gates ยัง pending
@@ -20,3 +20,5 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 ## การนำข้อความไปใช้ใน PDF
 
 PR #128 เป็นชุดเตรียมงาน จึงยังไม่เปลี่ยน approved PDF snapshot โดยอัตโนมัติ ในการจัด Final PDF revision ให้ใช้ตาราง contribution สองแถวและย่อหน้า AI-use จากส่วนที่กำหนดแทน B3 เดิมเพียงจุดเดียว พร้อมปรับหน้าอ้างอิงตามผล render จริง ไม่เพิ่มประวัติ PR ทั้งชุด บทสนทนา แบบตอบ หรือคำอธิบายเครื่องมือหลายย่อหน้าในส่วนนี้ ผลปฏิบัติการและวิดีโอให้บันทึกผลจริงในส่วนที่เกี่ยวข้องก่อนส่ง ไม่ลบข้อจำกัดของหลักฐานเพื่อเปลี่ยนสถานะงานให้ดูผ่าน
+
+Latest [review6319135795](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319135795) accepts the unchanged5041b42 PDF-preview delta within scope. Its one SQL actor-flag NULL finding is corrected with COALESCE(...,FALSE); [seven-case offline expression check](check_fd02_actor_scope.py) passes and independent recheck remains pending. Baseline SQL is still unexecuted; Secret metadata is not a connection/persistence/Final PASS. No repeat B3/readback/unchanged-preview review is needed.
