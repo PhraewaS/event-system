@@ -1,5 +1,7 @@
 # PR8 preparation packet / Final handoff
 
+**Latest Cloud round:** [authorized attempt stopped during PRE](persistence-20261213-stop/README.md): service-IAM GET wrong-routeHTTP404,0rollout/update requests, no POST/comparison. Read-route correction prepared but not called; no automatic resume/retry. Earlier83f35ec evidence remains accepted within scope. PR128 Draft/#118/#127 OPEN/no merge.
+
 Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118](https://github.com/PhraewaS/event-system/issues/118). Branch codex/final-demo-index starts from accepted staging ca6d988. **Draft: actual video and final operational evidence are still missing.**
 
 - [บทและ shot list ภาษาไทย](demo-script.md): proposed 3:50-minute joint demo; ยังไม่ใช่วิดีโอจริง

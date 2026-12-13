@@ -2,6 +2,12 @@
 
 Parent [#118](https://github.com/PhraewaS/event-system/issues/118); demo [#127](https://github.com/PhraewaS/event-system/issues/127). Updated13December2026. **Final submission INCOMPLETE. PR128 Draft; both issues OPEN.**
 
+## Latest Cloud persistence attempt - stopped before rollout
+
+**Initial one-rollout execution authorization received in direct user chat13December2026; no actual rollout attempted.** [New stopped-round evidence/read-plan correction](persistence-20261213-stop/README.md): PRE service GET completed, subsequent service-IAM read used the wrong route and returned verifiedHTTP404. STOP/no retry/rollback applied. Complete fresh PRE, operational DB/auth checks, update and POST were not reached; comparison remains null. Earlier partial response was not retained, so no fresh environment equality is inferred. Initial assistant403 transcription was corrected to404 with a retained correction record; this is not evidence of missing IAM permission.
+
+Prepared the documented IAM GET route correction without calling Cloud again or changing IAM. A new decision to resume a fresh PRE is required by the user's explicit error-stop condition. Existing rollout consent is not relabeled absent; allowance remains unused. [Review6320363470](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6320363470) accepts the earlier83f35ec Config/DB/defaultCompose/request-dryrun set within scope; do not repeat that unchanged set/B3. Older waiting/authorization wording below is capture-time history superseded by this current entry. Cloud persistence remains BLOCKED, Final INCOMPLETE, PR128 Draft/#118/#127 OPEN/no merge.
+
 ## Current authorized execution and Cloud preparation
 
 [Combined evidence](execution-20261213/README.md): full config/IAM/metadata snapshot and session numeric1 derived from complete inventory/creation ordering; real new CANCELLED fixture and full16-row read-only DB baseline; all15 previous rows preserved across setup; default Full Compose authenticated journey/reseed/app restart and9APIchecks observed PASS, both original/test projects stopped with volumes retained. Exact Cloud request/diff and regional Admin API dryRun=all returned200; final20:43:50+07 readback confirms unchanged service UID/resourceVersion/generation35/revision17 and proposed revision absent. No Cloud apply, rollout/restart, Cloud SQL migration/seed, IAM/credential change or deploy workflow.
@@ -25,8 +31,8 @@ Assessed app: protected v1.0.0/main d3911aa/tag object5ef8268; accepted main CI4
 | FD | Current status | Remaining action |
 | --- | --- | --- |
 | 01 | COMPLETE_SCOPED | Reuse actual main/tag/CI; no new release for proof |
-| 02 | CONFIG/DB_BASELINE_CAPTURED; CLOUD_DRY_RUN_SUCCESS; PERSISTENCE_NOT_EXECUTED | [Latest combined results/request](execution-20261213/README.md):16rows/ACTIVEactor+CANCELLED, full metadata/config baseline and regional dry-run200; actual Cloud operation/fresh window PRE/POST/separate authorization remain. Accepted authenticated UI scope stays accepted |
-| 03 | DEFAULT_FULL_COMPOSE_OPERATOR_PASS_REVIEW_PENDING | Actual isolated journey/reseed/app-restart and9APIchecks recorded; default lifecyclefalse scope only, not cloud proof |
+| 02 | ACCEPTED_CONFIG_DB_DRYRUN_SCOPED; PERSISTENCE_BLOCKED_PRE_HTTP404; ROLLOUT0 | [Latest combined results/request](execution-20261213/README.md):16rows/ACTIVEactor+CANCELLED, full metadata/config baseline and regional dry-run200; initial rollout consent received, but fresh PRE stopped on an IAM-route404; no operation/POST; explicit fresh-round resumption decision required. Accepted authenticated UI scope stays accepted |
+| 03 | DEFAULT_FULL_COMPOSE_REVIEWER_ACCEPTED_SCOPED_6320363470 | Actual isolated journey/reseed/app-restart and9APIchecks recorded; default lifecyclefalse scope only, not cloud proof |
 | 04 | ORIGINAL_PROJECT_STOPPED_VOLUME_RETAINED_OBSERVED | Original3containers already exited/volume retained; new test project stopped/volume retained; no original stop/restart or deletion issued |
 | 05 | COMPLETE_SCOPED_R6 | Inspected layout/basic focus only; limitation reconfirmed by guluJa |
 | 06 | APPROVED_DRAFT_PRESERVED; WORKING_PREVIEW_UPDATED | Both B3 personal confirmations recorded; isolated draft updated. Actual video/results and human final report sign-off still pending |
