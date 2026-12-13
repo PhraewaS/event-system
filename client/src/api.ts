@@ -66,10 +66,18 @@ function assertCurrentSession(generation: number) {
   if (generation !== sessionGeneration)
     throw new ApiError(409, "STALE_SESSION_RESPONSE", "The session changed while this request was in progress.");
 }
-function expireSession() {
+export function invalidateClientSession() {
   sessionGeneration++;
   csrfToken = null;
   csrfInitialization = null;
+}
+function notifySessionChange() {
+  // Signal only a change, never an identity, token, or credential.
+  try { window.localStorage.setItem("gather:session-change", crypto.randomUUID()); }
+  catch { /* Storage can be unavailable; focus/navigation still revalidate. */ }
+}
+function expireSession() {
+  invalidateClientSession();
   window.dispatchEvent(new window.Event("gather:expired"));
 }
 export async function api<T>(
@@ -104,6 +112,8 @@ export async function api<T>(
     ) {
       expireSession();
     }
+    if (response.status === 403 && body.error?.code === "FORBIDDEN")
+      window.dispatchEvent(new window.Event("gather:permission"));
     if (body.error?.code === "CSRF_INVALID") csrfToken = null;
     const fields = body.error?.fields
       ?.map(
@@ -133,6 +143,8 @@ export async function collection<T>(path: string): Promise<T[]> {
       if (response.status === 401) {
         expireSession();
       }
+      if (response.status === 403 && body.error?.code === "FORBIDDEN")
+        window.dispatchEvent(new window.Event("gather:permission"));
       throw new ApiError(
         response.status,
         body.error?.code,
@@ -168,6 +180,7 @@ export async function login(email: string, password: string) {
   });
   assertCurrentSession(generation);
   csrfToken = result.csrfToken;
+  notifySessionChange();
   return result.user;
 }
 export async function logout() {
@@ -176,4 +189,5 @@ export async function logout() {
   await api("/auth/logout", { method: "POST", body: "{}" });
   assertCurrentSession(generation);
   csrfToken = null;
+  notifySessionChange();
 }
