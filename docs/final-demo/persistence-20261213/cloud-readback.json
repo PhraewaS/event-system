@@ -1,0 +1,1592 @@
+{
+  "schemaVersion": 1,
+  "status": "OPERATOR_CONFIG_API_PASS_DB_POST_COLLECTED_LOCALLY_REVIEW_PENDING",
+  "recordedAt": "2026-12-13T15:46:14.957947+00:00",
+  "operation": {
+    "schemaVersion": 1,
+    "startedAt": "2026-12-13T15:42:55.231209+00:00",
+    "status": "ROLLOUT_READY_100_POST_PENDING",
+    "updateRequestAttempts": 1,
+    "retry": false,
+    "rollback": false,
+    "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+    "target": {
+      "project": "cpe334-omega-3",
+      "region": "asia-southeast1",
+      "service": "gather"
+    },
+    "polls": [
+      {
+        "observedAt": "2026-12-13T15:42:56.983943+00:00",
+        "readyStatus": "Unknown",
+        "readyReason": null,
+        "latestCreatedRevision": "gather-00017-6hd",
+        "latestReadyRevision": "gather-00017-6hd",
+        "generation": 36,
+        "resourceVersion": "AAZihcd3kAQ",
+        "traffic": [
+          {
+            "revisionName": "gather-00017-6hd",
+            "percent": 100,
+            "latestRevision": true
+          }
+        ]
+      },
+      {
+        "observedAt": "2026-12-13T15:43:02.257746+00:00",
+        "readyStatus": "Unknown",
+        "readyReason": null,
+        "latestCreatedRevision": "gather-fd02-20261213-132114",
+        "latestReadyRevision": "gather-00017-6hd",
+        "generation": 36,
+        "resourceVersion": "AAZihceLztw",
+        "traffic": [
+          {
+            "revisionName": "gather-00017-6hd",
+            "percent": 100,
+            "latestRevision": true
+          }
+        ]
+      },
+      {
+        "observedAt": "2026-12-13T15:43:07.343803+00:00",
+        "readyStatus": "True",
+        "readyReason": null,
+        "latestCreatedRevision": "gather-fd02-20261213-132114",
+        "latestReadyRevision": "gather-fd02-20261213-132114",
+        "generation": 36,
+        "resourceVersion": "AAZihcfqu90",
+        "traffic": [
+          {
+            "revisionName": "gather-fd02-20261213-132114",
+            "percent": 100,
+            "latestRevision": true
+          }
+        ]
+      }
+    ],
+    "preVerifiedAt": "2026-12-13T15:42:56.204984+00:00",
+    "method": "PUT",
+    "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/services/gather",
+    "dryRun": false,
+    "requestStartedAt": "2026-12-13T15:42:56.204991+00:00",
+    "httpStatus": 200,
+    "requestCompletedAt": "2026-12-13T15:42:56.910694+00:00",
+    "providerOperationId": "78528163-1174-4606-b62d-7c553818edaf",
+    "providerOperationIdSource": "Service response annotation if newly supplied; null when absent/unchanged",
+    "proposedRevision": "gather-fd02-20261213-132114",
+    "readyObservedAt": "2026-12-13T15:43:07.344276+00:00"
+  },
+  "preConfig": {
+    "schemaVersion": 1,
+    "mode": "pre",
+    "observedAt": "2026-12-13T15:38:50.239088+00:00",
+    "status": "CONFIG_PASS_DB_AUTH_PENDING",
+    "checks": {
+      "serviceUid": true,
+      "fullSpecWithOnlyApprovedNameDifference": true,
+      "configIamComparisonHash": true,
+      "sessionInventory": true,
+      "dbVersion2Enabled": true,
+      "servingRevision": true,
+      "actualTraffic100": true,
+      "ready": true,
+      "revisionObserved": true,
+      "resourceVersion": true,
+      "generation": true,
+      "revisionUid": true,
+      "candidateAbsent": true
+    },
+    "componentMatches": {
+      "serviceAnnotations": true,
+      "spec": true,
+      "serviceIamSha256": true,
+      "projectIamSha256": true,
+      "sessionSecretResource": true,
+      "sessionSecretCreatedAt": true,
+      "resolvedSessionVersionFromCompleteMetadataInventory": true
+    },
+    "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "resourceVersion": "AAZhvbcdQfY",
+    "generation": 35,
+    "revisionName": "gather-00017-6hd",
+    "revisionUid": "e1aef3a5-2c82-4481-80e7-27ee8721a6bc",
+    "revisionCount": 17,
+    "comparisonConfigHash": "fa4b2380b2e6f2f2a22bc52b1df1ee0a979d9082102b8d4a73ea1fd1938e7d64",
+    "comparisonNormalization": "Remove only approved spec.template.metadata.name for POST; full actual spec preserved privately",
+    "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+    "calls": [
+      {
+        "stage": "service",
+        "method": "GET",
+        "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/services/gather",
+        "httpStatus": 200,
+        "privateSha256": "06ee8659b7c380c9e5a695ee4dcfa4d70ebf688a81dd2cff097a09f3a63e9e21"
+      },
+      {
+        "stage": "service-iam",
+        "method": "GET",
+        "url": "https://run.googleapis.com/v1/projects/cpe334-omega-3/locations/asia-southeast1/services/gather:getIamPolicy",
+        "httpStatus": 200,
+        "privateSha256": "325407c53daa75ca3de66fd756da9598fd1129274db7e7920236661050df97ba"
+      },
+      {
+        "stage": "project-iam",
+        "method": "POST",
+        "url": "https://cloudresourcemanager.googleapis.com/v1/projects/cpe334-omega-3:getIamPolicy",
+        "httpStatus": 200,
+        "privateSha256": "92d85324006e511fe91f5f97756cf9ab5dcbfe29ab17a667dd515bf7fd08aa46"
+      },
+      {
+        "stage": "session-metadata",
+        "method": "GET",
+        "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret",
+        "httpStatus": 200,
+        "privateSha256": "8c211194a1cc57d2ca60a0f914ee8190ecce892494c13f00144da903c667722c"
+      },
+      {
+        "stage": "session-versions-1",
+        "method": "GET",
+        "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret/versions?pageSize=100",
+        "httpStatus": 200,
+        "privateSha256": "7824bbc094d80326cf98ff09b2f796c5071a972b457c14a379d41e3409aa905f"
+      },
+      {
+        "stage": "db-version2-metadata",
+        "method": "GET",
+        "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+        "httpStatus": 200,
+        "privateSha256": "26eb0a354d1c5553a522054e8c73bed997819e80b7b2673525944088f5142b86"
+      },
+      {
+        "stage": "revisions-1",
+        "method": "GET",
+        "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/revisions?limit=100",
+        "httpStatus": 200,
+        "privateSha256": "c941a809f1729ccfc48a72e864817174fbcf3c24430bbd31a31a64484a2f4fa8"
+      }
+    ],
+    "cloudUpdateRequestsByCollector": 0,
+    "sessionMetadata": {
+      "resource": "projects/297614851283/secrets/gather-session-secret",
+      "createdAt": "2026-11-19T12:21:13.297242Z",
+      "versions": [
+        {
+          "name": "projects/297614851283/secrets/gather-session-secret/versions/1",
+          "createTime": "2026-11-19T12:21:17.497171Z",
+          "state": "ENABLED",
+          "replicationStatus": {
+            "automatic": {}
+          },
+          "etag": "\"1660a02a17bf53\"",
+          "clientSpecifiedPayloadChecksum": true
+        }
+      ]
+    },
+    "databaseVersionMetadata": {
+      "name": "projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+      "createTime": "2026-11-28T10:21:03.639937Z",
+      "state": "ENABLED",
+      "replicationStatus": {
+        "automatic": {}
+      },
+      "etag": "\"16615388af6581\""
+    },
+    "canonicalComparisonConfiguration": {
+      "serviceAnnotations": {
+        "run.googleapis.com/ingress": "all",
+        "run.googleapis.com/maxScale": "3"
+      },
+      "spec": {
+        "template": {
+          "metadata": {
+            "labels": {
+              "client.knative.dev/nonce": "kiggmckygi",
+              "run.googleapis.com/startupProbeType": "Default"
+            },
+            "annotations": {
+              "run.googleapis.com/sessionAffinity": "false",
+              "autoscaling.knative.dev/minScale": "0",
+              "run.googleapis.com/cloudsql-instances": "cpe334-omega-3:asia-southeast1:gather-pg",
+              "autoscaling.knative.dev/maxScale": "3",
+              "run.googleapis.com/client-name": "gcloud",
+              "run.googleapis.com/client-version": "594.0.1",
+              "run.googleapis.com/cpu-throttling": "true",
+              "run.googleapis.com/startup-cpu-boost": "true"
+            }
+          },
+          "spec": {
+            "containerConcurrency": 80,
+            "timeoutSeconds": 300,
+            "serviceAccountName": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+            "containers": [
+              {
+                "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+                "env": [
+                  {
+                    "name": "NODE_ENV",
+                    "value": "production"
+                  },
+                  {
+                    "name": "TZ",
+                    "value": "Asia/Bangkok"
+                  },
+                  {
+                    "name": "DB_POOL_MAX",
+                    "value": "3"
+                  },
+                  {
+                    "name": "DATABASE_URL",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "2",
+                        "name": "gather-runtime-database-url-v2"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SESSION_SECRET",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "latest",
+                        "name": "gather-session-secret"
+                      }
+                    }
+                  },
+                  {
+                    "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+                    "value": "true"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "ports": [
+                  {
+                    "name": "http1",
+                    "containerPort": 8080
+                  }
+                ],
+                "startupProbe": {
+                  "timeoutSeconds": 240,
+                  "periodSeconds": 240,
+                  "failureThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  }
+                }
+              }
+            ],
+            "sandboxes": {}
+          }
+        },
+        "traffic": [
+          {
+            "percent": 100,
+            "latestRevision": true
+          }
+        ]
+      },
+      "serviceIamSha256": "3b8768bada69812169bc711adee90ae8669b4c52951975b3acb9d0ed90b3289f",
+      "projectIamSha256": "d84e95b22e984226e5f983339ee89981619f96cb0c69b61436c6222b23d42d66",
+      "sessionSecretResource": "projects/297614851283/secrets/gather-session-secret",
+      "sessionSecretCreatedAt": "2026-11-19T12:21:13.297242Z",
+      "resolvedSessionVersionFromCompleteMetadataInventory": 1
+    },
+    "collectorSha256": "583c15503d040e84c1b4adba9b160d8a0fefb12d72b2b599df214df3d4423038",
+    "readClientSha256": "3d28b9125570bd8bf6419a7c71df0ef469a05e127115eb05612c0654b68622c3"
+  },
+  "postConfig": {
+    "schemaVersion": 1,
+    "mode": "post",
+    "observedAt": "2026-12-13T15:43:29.423175+00:00",
+    "status": "CONFIG_PASS_DB_AUTH_PENDING",
+    "checks": {
+      "serviceUid": true,
+      "fullSpecWithOnlyApprovedNameDifference": true,
+      "configIamComparisonHash": true,
+      "sessionInventory": true,
+      "dbVersion2Enabled": true,
+      "servingRevision": true,
+      "actualTraffic100": true,
+      "ready": true,
+      "revisionObserved": true,
+      "generation": true,
+      "revisionNameOnlyAdded": true,
+      "newRevisionUid": true
+    },
+    "componentMatches": {
+      "serviceAnnotations": true,
+      "spec": true,
+      "serviceIamSha256": true,
+      "projectIamSha256": true,
+      "sessionSecretResource": true,
+      "sessionSecretCreatedAt": true,
+      "resolvedSessionVersionFromCompleteMetadataInventory": true
+    },
+    "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "resourceVersion": "AAZihcfqu90",
+    "generation": 36,
+    "revisionName": "gather-fd02-20261213-132114",
+    "revisionUid": "e46d8e81-2686-4565-89b1-08a0ef387edd",
+    "revisionCount": 18,
+    "comparisonConfigHash": "fa4b2380b2e6f2f2a22bc52b1df1ee0a979d9082102b8d4a73ea1fd1938e7d64",
+    "comparisonNormalization": "Remove only approved spec.template.metadata.name for POST; full actual spec preserved privately",
+    "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+    "calls": [
+      {
+        "stage": "service",
+        "method": "GET",
+        "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/services/gather",
+        "httpStatus": 200,
+        "privateSha256": "305260e934cb726e28317fa603a9d12d8df2d0ed8365a88ab9472d0e13430685"
+      },
+      {
+        "stage": "service-iam",
+        "method": "GET",
+        "url": "https://run.googleapis.com/v1/projects/cpe334-omega-3/locations/asia-southeast1/services/gather:getIamPolicy",
+        "httpStatus": 200,
+        "privateSha256": "325407c53daa75ca3de66fd756da9598fd1129274db7e7920236661050df97ba"
+      },
+      {
+        "stage": "project-iam",
+        "method": "POST",
+        "url": "https://cloudresourcemanager.googleapis.com/v1/projects/cpe334-omega-3:getIamPolicy",
+        "httpStatus": 200,
+        "privateSha256": "92d85324006e511fe91f5f97756cf9ab5dcbfe29ab17a667dd515bf7fd08aa46"
+      },
+      {
+        "stage": "session-metadata",
+        "method": "GET",
+        "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret",
+        "httpStatus": 200,
+        "privateSha256": "8c211194a1cc57d2ca60a0f914ee8190ecce892494c13f00144da903c667722c"
+      },
+      {
+        "stage": "session-versions-1",
+        "method": "GET",
+        "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret/versions?pageSize=100",
+        "httpStatus": 200,
+        "privateSha256": "7824bbc094d80326cf98ff09b2f796c5071a972b457c14a379d41e3409aa905f"
+      },
+      {
+        "stage": "db-version2-metadata",
+        "method": "GET",
+        "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+        "httpStatus": 200,
+        "privateSha256": "26eb0a354d1c5553a522054e8c73bed997819e80b7b2673525944088f5142b86"
+      },
+      {
+        "stage": "revisions-1",
+        "method": "GET",
+        "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/revisions?limit=100",
+        "httpStatus": 200,
+        "privateSha256": "291a86441aa967e58a67ecb4c77bc880901a6a7a781911f1931b9d5aaa9d26ad"
+      }
+    ],
+    "cloudUpdateRequestsByCollector": 0,
+    "sessionMetadata": {
+      "resource": "projects/297614851283/secrets/gather-session-secret",
+      "createdAt": "2026-11-19T12:21:13.297242Z",
+      "versions": [
+        {
+          "name": "projects/297614851283/secrets/gather-session-secret/versions/1",
+          "createTime": "2026-11-19T12:21:17.497171Z",
+          "state": "ENABLED",
+          "replicationStatus": {
+            "automatic": {}
+          },
+          "etag": "\"1660a02a17bf53\"",
+          "clientSpecifiedPayloadChecksum": true
+        }
+      ]
+    },
+    "databaseVersionMetadata": {
+      "name": "projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+      "createTime": "2026-11-28T10:21:03.639937Z",
+      "state": "ENABLED",
+      "replicationStatus": {
+        "automatic": {}
+      },
+      "etag": "\"16615388af6581\""
+    },
+    "canonicalComparisonConfiguration": {
+      "serviceAnnotations": {
+        "run.googleapis.com/ingress": "all",
+        "run.googleapis.com/maxScale": "3"
+      },
+      "spec": {
+        "template": {
+          "metadata": {
+            "labels": {
+              "client.knative.dev/nonce": "kiggmckygi",
+              "run.googleapis.com/startupProbeType": "Default"
+            },
+            "annotations": {
+              "autoscaling.knative.dev/maxScale": "3",
+              "autoscaling.knative.dev/minScale": "0",
+              "run.googleapis.com/client-name": "gcloud",
+              "run.googleapis.com/client-version": "594.0.1",
+              "run.googleapis.com/cloudsql-instances": "cpe334-omega-3:asia-southeast1:gather-pg",
+              "run.googleapis.com/sessionAffinity": "false",
+              "run.googleapis.com/cpu-throttling": "true",
+              "run.googleapis.com/startup-cpu-boost": "true"
+            }
+          },
+          "spec": {
+            "containerConcurrency": 80,
+            "timeoutSeconds": 300,
+            "serviceAccountName": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+            "containers": [
+              {
+                "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+                "env": [
+                  {
+                    "name": "NODE_ENV",
+                    "value": "production"
+                  },
+                  {
+                    "name": "TZ",
+                    "value": "Asia/Bangkok"
+                  },
+                  {
+                    "name": "DB_POOL_MAX",
+                    "value": "3"
+                  },
+                  {
+                    "name": "DATABASE_URL",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "2",
+                        "name": "gather-runtime-database-url-v2"
+                      }
+                    }
+                  },
+                  {
+                    "name": "SESSION_SECRET",
+                    "valueFrom": {
+                      "secretKeyRef": {
+                        "key": "latest",
+                        "name": "gather-session-secret"
+                      }
+                    }
+                  },
+                  {
+                    "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+                    "value": "true"
+                  }
+                ],
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "ports": [
+                  {
+                    "name": "http1",
+                    "containerPort": 8080
+                  }
+                ],
+                "startupProbe": {
+                  "timeoutSeconds": 240,
+                  "periodSeconds": 240,
+                  "failureThreshold": 1,
+                  "tcpSocket": {
+                    "port": 8080
+                  }
+                }
+              }
+            ],
+            "sandboxes": {}
+          }
+        },
+        "traffic": [
+          {
+            "percent": 100,
+            "latestRevision": true
+          }
+        ]
+      },
+      "serviceIamSha256": "3b8768bada69812169bc711adee90ae8669b4c52951975b3acb9d0ed90b3289f",
+      "projectIamSha256": "d84e95b22e984226e5f983339ee89981619f96cb0c69b61436c6222b23d42d66",
+      "sessionSecretResource": "projects/297614851283/secrets/gather-session-secret",
+      "sessionSecretCreatedAt": "2026-11-19T12:21:13.297242Z",
+      "resolvedSessionVersionFromCompleteMetadataInventory": 1
+    },
+    "collectorSha256": "583c15503d040e84c1b4adba9b160d8a0fefb12d72b2b599df214df3d4423038",
+    "readClientSha256": "3d28b9125570bd8bf6419a7c71df0ef469a05e127115eb05612c0654b68622c3"
+  },
+  "preAuth": {
+    "mode": "pre",
+    "startedAt": "2026-12-13T15:38:50.352270+00:00",
+    "status": "PASS",
+    "origin": "https://gather-75thi3dqbq-as.a.run.app",
+    "checks": [
+      {
+        "name": "identity-O1",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "identity-O2",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "identity-P1",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "identity-P2",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "own-list-0",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/registrations/mine?offset=0",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "own-ACTIVE",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "own-CANCELLED",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/registrations/ede84ec1-7378-451b-93f2-7a244f25c9e6",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-event-588d9082",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-roster-588d9082-0",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-report-588d9082",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-event-d0801d7d",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-roster-d0801d7d-0",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d/registrations?offset=0",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-report-d0801d7d",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d/attendance",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "anonymous-denied",
+        "role": "V",
+        "method": "GET",
+        "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "expected": 401,
+        "actual": 401,
+        "passed": true,
+        "errorCode": "UNAUTHENTICATED",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "anonymous-denied",
+        "role": "V",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 401,
+        "actual": 401,
+        "passed": true,
+        "errorCode": "UNAUTHENTICATED",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "anonymous-denied",
+        "role": "V",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 401,
+        "actual": 401,
+        "passed": true,
+        "errorCode": "UNAUTHENTICATED",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-P1",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+        "expected": 403,
+        "actual": 403,
+        "passed": true,
+        "errorCode": "FORBIDDEN",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-P1",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 403,
+        "actual": 403,
+        "passed": true,
+        "errorCode": "FORBIDDEN",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-P1",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 403,
+        "actual": 403,
+        "passed": true,
+        "errorCode": "FORBIDDEN",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-O2",
+        "role": "O2",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-O2",
+        "role": "O2",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-O2",
+        "role": "O2",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "foreign-participant-denied",
+        "role": "P2",
+        "method": "GET",
+        "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      }
+    ],
+    "identities": {
+      "O1": {
+        "id": "10000000-0000-4000-8000-000000000001",
+        "role": "ORGANIZER",
+        "status": 200
+      },
+      "O2": {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "role": "ORGANIZER",
+        "status": 200
+      },
+      "P1": {
+        "id": "10000000-0000-4000-8000-000000000003",
+        "role": "PARTICIPANT",
+        "status": 200
+      },
+      "P2": {
+        "id": "10000000-0000-4000-8000-000000000004",
+        "role": "PARTICIPANT",
+        "status": 200
+      }
+    },
+    "records": {
+      "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2": {
+        "id": "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "participantId": "10000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-11-23T13:11:52.969Z",
+        "registeredAt": "2026-11-23T13:11:52.969Z",
+        "cancelledAt": null,
+        "status": "ACTIVE",
+        "eventId": "588d9082-430a-43f6-affb-b05f22fe173b"
+      },
+      "ede84ec1-7378-451b-93f2-7a244f25c9e6": {
+        "id": "ede84ec1-7378-451b-93f2-7a244f25c9e6",
+        "participantId": "10000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-12-13T13:26:16.671Z",
+        "registeredAt": "2026-12-13T13:26:16.671Z",
+        "cancelledAt": "2026-12-13T13:26:34.077Z",
+        "status": "CANCELLED",
+        "eventId": "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d"
+      }
+    },
+    "domainPostRequests": 0,
+    "retry": false,
+    "authenticationSteps": [
+      {
+        "alias": "O1",
+        "step": "csrf",
+        "expected": 200,
+        "actual": 200
+      },
+      {
+        "alias": "O1",
+        "step": "login",
+        "expected": 200,
+        "actual": 200,
+        "errorCode": null
+      },
+      {
+        "alias": "O2",
+        "step": "csrf",
+        "expected": 200,
+        "actual": 200
+      },
+      {
+        "alias": "O2",
+        "step": "login",
+        "expected": 200,
+        "actual": 200,
+        "errorCode": null
+      },
+      {
+        "alias": "P1",
+        "step": "csrf",
+        "expected": 200,
+        "actual": 200
+      },
+      {
+        "alias": "P1",
+        "step": "login",
+        "expected": 200,
+        "actual": 200,
+        "errorCode": null
+      },
+      {
+        "alias": "P2",
+        "step": "csrf",
+        "expected": 200,
+        "actual": 200
+      },
+      {
+        "alias": "P2",
+        "step": "login",
+        "expected": 200,
+        "actual": 200,
+        "errorCode": null
+      }
+    ],
+    "ownListRead": {
+      "rows": 12,
+      "foundActive": true,
+      "foundCancelled": true,
+      "paginationComplete": true
+    },
+    "events": {
+      "588d9082-430a-43f6-affb-b05f22fe173b": {
+        "id": "588d9082-430a-43f6-affb-b05f22fe173b",
+        "capacity": 2,
+        "startsAt": "2026-11-25T13:11:00.000Z",
+        "registrationDeadline": "2026-11-24T13:11:00.000Z",
+        "registeredCount": 1,
+        "remainingPlaces": 1
+      },
+      "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d": {
+        "id": "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d",
+        "capacity": 2,
+        "startsAt": "2026-12-16T14:00:00.000Z",
+        "registrationDeadline": "2026-12-15T14:00:00.000Z",
+        "registeredCount": 0,
+        "remainingPlaces": 2
+      }
+    },
+    "rosters": {
+      "588d9082-430a-43f6-affb-b05f22fe173b": [
+        {
+          "id": "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+          "createdAt": "2026-11-23T13:11:52.969Z",
+          "checkedInAt": "2026-12-02T13:34:10.310Z",
+          "canCheckIn": false
+        }
+      ],
+      "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d": []
+    },
+    "attendance": {
+      "588d9082-430a-43f6-affb-b05f22fe173b": {
+        "eventId": "588d9082-430a-43f6-affb-b05f22fe173b",
+        "activeRegistered": 1,
+        "checkedIn": 1,
+        "notCheckedIn": 0,
+        "attendancePercent": 100
+      },
+      "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d": {
+        "eventId": "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d",
+        "activeRegistered": 0,
+        "checkedIn": 0,
+        "notCheckedIn": 0,
+        "attendancePercent": 0
+      }
+    },
+    "completedAt": "2026-12-13T15:38:53.361630+00:00"
+  },
+  "postAuth": {
+    "mode": "post",
+    "startedAt": "2026-12-13T15:43:29.534871+00:00",
+    "status": "PASS",
+    "origin": "https://gather-75thi3dqbq-as.a.run.app",
+    "checks": [
+      {
+        "name": "identity-O1",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "identity-O2",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "identity-P1",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "identity-P2",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "own-list-0",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/registrations/mine?offset=0",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "own-ACTIVE",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "own-CANCELLED",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/registrations/ede84ec1-7378-451b-93f2-7a244f25c9e6",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-event-588d9082",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-roster-588d9082-0",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-report-588d9082",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-event-d0801d7d",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-roster-d0801d7d-0",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d/registrations?offset=0",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner-report-d0801d7d",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d/attendance",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "anonymous-denied",
+        "role": "V",
+        "method": "GET",
+        "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "expected": 401,
+        "actual": 401,
+        "passed": true,
+        "errorCode": "UNAUTHENTICATED",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "anonymous-denied",
+        "role": "V",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 401,
+        "actual": 401,
+        "passed": true,
+        "errorCode": "UNAUTHENTICATED",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "anonymous-denied",
+        "role": "V",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 401,
+        "actual": 401,
+        "passed": true,
+        "errorCode": "UNAUTHENTICATED",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-P1",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+        "expected": 403,
+        "actual": 403,
+        "passed": true,
+        "errorCode": "FORBIDDEN",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-P1",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 403,
+        "actual": 403,
+        "passed": true,
+        "errorCode": "FORBIDDEN",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-P1",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 403,
+        "actual": 403,
+        "passed": true,
+        "errorCode": "FORBIDDEN",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-O2",
+        "role": "O2",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-O2",
+        "role": "O2",
+        "method": "GET",
+        "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations?offset=0",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "access-denied-O2",
+        "role": "O2",
+        "method": "GET",
+        "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      },
+      {
+        "name": "foreign-participant-denied",
+        "role": "P2",
+        "method": "GET",
+        "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "expected": 404,
+        "actual": 404,
+        "passed": true,
+        "errorCode": "NOT_FOUND",
+        "privateDataAbsent": true
+      }
+    ],
+    "identities": {
+      "O1": {
+        "id": "10000000-0000-4000-8000-000000000001",
+        "role": "ORGANIZER",
+        "status": 200
+      },
+      "O2": {
+        "id": "10000000-0000-4000-8000-000000000002",
+        "role": "ORGANIZER",
+        "status": 200
+      },
+      "P1": {
+        "id": "10000000-0000-4000-8000-000000000003",
+        "role": "PARTICIPANT",
+        "status": 200
+      },
+      "P2": {
+        "id": "10000000-0000-4000-8000-000000000004",
+        "role": "PARTICIPANT",
+        "status": 200
+      }
+    },
+    "records": {
+      "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2": {
+        "id": "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+        "participantId": "10000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-11-23T13:11:52.969Z",
+        "registeredAt": "2026-11-23T13:11:52.969Z",
+        "cancelledAt": null,
+        "status": "ACTIVE",
+        "eventId": "588d9082-430a-43f6-affb-b05f22fe173b"
+      },
+      "ede84ec1-7378-451b-93f2-7a244f25c9e6": {
+        "id": "ede84ec1-7378-451b-93f2-7a244f25c9e6",
+        "participantId": "10000000-0000-4000-8000-000000000003",
+        "createdAt": "2026-12-13T13:26:16.671Z",
+        "registeredAt": "2026-12-13T13:26:16.671Z",
+        "cancelledAt": "2026-12-13T13:26:34.077Z",
+        "status": "CANCELLED",
+        "eventId": "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d"
+      }
+    },
+    "domainPostRequests": 0,
+    "retry": false,
+    "ownListRead": {
+      "rows": 12,
+      "foundActive": true,
+      "foundCancelled": true,
+      "paginationComplete": true
+    },
+    "events": {
+      "588d9082-430a-43f6-affb-b05f22fe173b": {
+        "id": "588d9082-430a-43f6-affb-b05f22fe173b",
+        "capacity": 2,
+        "startsAt": "2026-11-25T13:11:00.000Z",
+        "registrationDeadline": "2026-11-24T13:11:00.000Z",
+        "registeredCount": 1,
+        "remainingPlaces": 1
+      },
+      "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d": {
+        "id": "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d",
+        "capacity": 2,
+        "startsAt": "2026-12-16T14:00:00.000Z",
+        "registrationDeadline": "2026-12-15T14:00:00.000Z",
+        "registeredCount": 0,
+        "remainingPlaces": 2
+      }
+    },
+    "rosters": {
+      "588d9082-430a-43f6-affb-b05f22fe173b": [
+        {
+          "id": "44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+          "createdAt": "2026-11-23T13:11:52.969Z",
+          "checkedInAt": "2026-12-02T13:34:10.310Z",
+          "canCheckIn": false
+        }
+      ],
+      "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d": []
+    },
+    "attendance": {
+      "588d9082-430a-43f6-affb-b05f22fe173b": {
+        "eventId": "588d9082-430a-43f6-affb-b05f22fe173b",
+        "activeRegistered": 1,
+        "checkedIn": 1,
+        "notCheckedIn": 0,
+        "attendancePercent": 100
+      },
+      "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d": {
+        "eventId": "d0801d7d-5d23-4039-8776-a9c4c0f2ed6d",
+        "activeRegistered": 0,
+        "checkedIn": 0,
+        "notCheckedIn": 0,
+        "attendancePercent": 0
+      }
+    },
+    "prePostComparison": {
+      "identities": true,
+      "records": true,
+      "events": true,
+      "rosters": true,
+      "attendance": true,
+      "ownListRead": true
+    },
+    "sameSavedSessionsReadAfterRollout": true,
+    "testSessionsSignedOut": true,
+    "completedAt": "2026-12-13T15:43:31.120399+00:00"
+  },
+  "revisionIdentity": {
+    "name": "gather-fd02-20261213-132114",
+    "uid": "e46d8e81-2686-4565-89b1-08a0ef387edd",
+    "creationTimestamp": "2026-12-13T15:42:56.962035Z",
+    "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "imageDigest": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "message": "Deploying revision succeeded in 6.04s.",
+        "lastTransitionTime": "2026-12-13T15:43:03.007677Z"
+      },
+      {
+        "type": "Active",
+        "status": "True",
+        "severity": "Info",
+        "lastTransitionTime": "2026-12-13T15:43:03.133992Z"
+      },
+      {
+        "type": "ContainerHealthy",
+        "status": "True",
+        "message": "Containers became healthy in 1.56s.",
+        "lastTransitionTime": "2026-12-13T15:43:02.929601Z"
+      },
+      {
+        "type": "ContainerReady",
+        "status": "True",
+        "message": "Container image import completed.",
+        "lastTransitionTime": "2026-12-13T15:42:57.924480Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "status": "True",
+        "message": "Provisioning imported containers completed in 2.95s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+        "lastTransitionTime": "2026-12-13T15:43:00.877475Z"
+      }
+    ]
+  },
+  "publicHealthReadback": [
+    {
+      "path": "/",
+      "status": 200,
+      "observedAt": "2026-12-13T15:46:12.601421+00:00",
+      "body": null
+    },
+    {
+      "path": "/api/health",
+      "status": 200,
+      "observedAt": "2026-12-13T15:46:12.654971+00:00",
+      "body": {
+        "data": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "path": "/api/ready",
+      "status": 200,
+      "observedAt": "2026-12-13T15:46:12.680105+00:00",
+      "body": {
+        "status": "ready",
+        "db": "connected"
+      }
+    }
+  ],
+  "requestLogReadExitCode": 0,
+  "filteredNewRevisionLogs": [
+    {
+      "timestamp": "2026-12-13T15:43:01.012910Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Fvarlog%2Fsystem",
+      "startupReason": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check."
+    },
+    {
+      "timestamp": "2026-12-13T15:43:02.893708Z",
+      "severity": null,
+      "logKind": "run.googleapis.com%2Fstdout",
+      "applicationStartupMessage": "Gather API listening on port 8080"
+    },
+    {
+      "timestamp": "2026-12-13T15:43:03.455278Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Fvarlog%2Fsystem",
+      "startupReason": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic."
+    },
+    {
+      "timestamp": "2026-12-13T15:43:05.105717Z",
+      "severity": null,
+      "logKind": "run.googleapis.com%2Fstdout",
+      "applicationStartupMessage": "Gather API listening on port 8080"
+    },
+    {
+      "timestamp": "2026-12-13T15:43:29.585573Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:29.729190Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:29.789937Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:29.853368Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:29.910905Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/registrations/mine",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:29.962011Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:29.995664Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/registrations/ede84ec1-7378-451b-93f2-7a244f25c9e6",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.140821Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.175843Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.211009Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.245247Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.276028Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d/registrations",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.308821Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/d0801d7d-5d23-4039-8776-a9c4c0f2ed6d/attendance",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.339332Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.364490Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.387134Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+      "status": 401
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.544271Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+      "status": 403
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.576969Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations",
+      "status": 403
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.605170Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+      "status": 403
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.751767Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b",
+      "status": 404
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.782697Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/events/588d9082-430a-43f6-affb-b05f22fe173b/registrations",
+      "status": 404
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.816785Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/organizer/events/588d9082-430a-43f6-affb-b05f22fe173b/attendance",
+      "status": 404
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.849811Z",
+      "severity": "WARNING",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/registrations/44a284b6-32ea-4e7c-8e69-af2bc5f4c4e2",
+      "status": 404
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.879501Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.901481Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 204
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.948310Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:30.970863Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 204
+    },
+    {
+      "timestamp": "2026-12-13T15:43:31.003229Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:31.029661Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 204
+    },
+    {
+      "timestamp": "2026-12-13T15:43:31.077846Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "GET",
+      "path": "/api/auth/csrf",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-13T15:43:31.103552Z",
+      "severity": "INFO",
+      "logKind": "run.googleapis.com%2Frequests",
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "status": 204
+    }
+  ],
+  "cloudUpdateCount": 1,
+  "retry": false,
+  "rollback": false,
+  "privateCredentialsPublished": false,
+  "independentAcceptance": null,
+  "limits": [
+    "Actual SQL POST comparison is exported/verified locally in separate db-post-public.json",
+    "Operator-assisted outcome, not independent human UAT or whole Final acceptance",
+    "Private cookies and raw logs/policies are excluded from this export"
+  ]
+}

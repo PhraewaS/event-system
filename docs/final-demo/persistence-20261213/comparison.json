@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "status": "OPERATOR_PASS_REVIEW_PENDING",
+  "recordedAt": "2026-12-13T22:49:10+07:00",
+  "operator": "Codex assistant-assisted for PhraewaS",
+  "reviewer": "guluJa outcome acceptance pending",
+  "assessedProduct": "v1.0.0 / main d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+  "sourceImageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+  "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "oldRevision": {
+    "name": "gather-00017-6hd",
+    "uid": "e1aef3a5-2c82-4481-80e7-27ee8721a6bc"
+  },
+  "newRevision": {
+    "name": "gather-fd02-20261213-132114",
+    "uid": "e46d8e81-2686-4565-89b1-08a0ef387edd",
+    "creationTimestamp": "2026-12-13T15:42:56.962035Z",
+    "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "imageDigest": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "conditions": [
+      {
+        "type": "Ready",
+        "status": "True",
+        "message": "Deploying revision succeeded in 6.04s.",
+        "lastTransitionTime": "2026-12-13T15:43:03.007677Z"
+      },
+      {
+        "type": "Active",
+        "status": "True",
+        "severity": "Info",
+        "lastTransitionTime": "2026-12-13T15:43:03.133992Z"
+      },
+      {
+        "type": "ContainerHealthy",
+        "status": "True",
+        "message": "Containers became healthy in 1.56s.",
+        "lastTransitionTime": "2026-12-13T15:43:02.929601Z"
+      },
+      {
+        "type": "ContainerReady",
+        "status": "True",
+        "message": "Container image import completed.",
+        "lastTransitionTime": "2026-12-13T15:42:57.924480Z"
+      },
+      {
+        "type": "ResourcesAvailable",
+        "status": "True",
+        "message": "Provisioning imported containers completed in 2.95s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+        "lastTransitionTime": "2026-12-13T15:43:00.877475Z"
+      }
+    ]
+  },
+  "actualUpdateRequests": 1,
+  "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+  "providerOperationId": "78528163-1174-4606-b62d-7c553818edaf",
+  "operationStartedAt": "2026-12-13T15:42:56.204991+00:00",
+  "readyObservedAt": "2026-12-13T15:43:07.344276+00:00",
+  "configurationPreObservedAt": "2026-12-13T15:38:50.239088+00:00",
+  "configurationPostObservedAt": "2026-12-13T15:43:29.423175+00:00",
+  "databasePreObservedAt": "2026-12-13T15:39:32.678426Z",
+  "databasePostObservedAt": "2026-12-13T15:44:14.456533Z",
+  "authPreCompletedAt": "2026-12-13T15:38:53.361630+00:00",
+  "authPostCompletedAt": "2026-12-13T15:43:31.120399+00:00",
+  "checks": {
+    "sameServiceUid": true,
+    "newRevisionUid": true,
+    "imageDigestUnchanged": true,
+    "configComparedAfterOnlyApprovedTemplateNameNormalization": true,
+    "serviceAndProjectIamPolicyV3DigestsUnchanged": true,
+    "sessionMetadataInventoryUnchanged": true,
+    "sameDatabaseIdentity": true,
+    "all4MigrationLedgerRowsUnchanged": true,
+    "all16RecordsEveryFieldUnchanged": true,
+    "activeAttendanceFirstActorAndTimeUnchanged": true,
+    "cancelledStatusAndTimeUnchanged": true,
+    "capacityAndAllAggregatesUnchanged": true,
+    "applicationOwnOwnerRoleForeignScopeReadbacks": true,
+    "preChecks": 23,
+    "postChecks": 23,
+    "savedSessionsSurvive": true,
+    "testSessionsSignedOut": true,
+    "providerDeploymentStartupAndAppListeningObserved": true,
+    "healthHomepageReadinessHttp200": true,
+    "traffic100NewReadyRevision": true,
+    "automaticRetry": false,
+    "rollback": false,
+    "domainWritesByReadback": false
+  },
+  "expectedDifferences": {
+    "generation": [
+      35,
+      36
+    ],
+    "resourceVersion": [
+      "AAZhvbcdQfY",
+      "AAZihcfqu90"
+    ],
+    "revisionName": [
+      "gather-00017-6hd",
+      "gather-fd02-20261213-132114"
+    ],
+    "revisionUid": [
+      "e1aef3a5-2c82-4481-80e7-27ee8721a6bc",
+      "e46d8e81-2686-4565-89b1-08a0ef387edd"
+    ],
+    "templateMetadataNameAdded": "gather-fd02-20261213-132114",
+    "providerOperationIdAndRevisionCreationStartupStatusTimes": "actual new metadata, not business/config drift"
+  },
+  "independentAcceptance": null,
+  "privacy": "Only allowlisted synthetic IDs/aliases, configreferences, private-policydigests and filtered provider logs; no password,credentialJSON,cookie,token,session payload,personal IAMmember or rawHAR",
+  "limits": [
+    "One same-image app revision rollout, not CloudSQLinstance restart/failure/restore or all-data disaster recovery",
+    "Reported assistant operator API/SQL/metadata observations; not new independent human UAT or whole Final acceptance",
+    "Earlier prepared request and original capture receipts retain historicalpendinglabels; current comparison supplies actual later result",
+    "LocalCompose remains its separately accepted defaultfalse/503scope; no unchangedsetreplay",
+    "No approvedPDF or acceptedpreview rendered/rewritten; actualvideo/humanFinalsignoff/integration/submission pending"
+  ]
+}

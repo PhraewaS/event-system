@@ -1,6 +1,6 @@
 # PR8 preparation packet / Final handoff
 
-**Latest Cloud round:** [resumed PRE stopped on a collector logging defect](persistence-20261213-resumed/README.md): saved serviceGET1/6partial identity-spec-traffic checks match; IAM/DB/auth PRE not reached;0rollout/update requests. Corrected bounded reader passes10offline synthetic checks, not a Cloud test. Prior round/history remains below. PR128 Draft/#118/#127 OPEN/no merge.
+**Latest Cloud round:** [actual one-rollout PRE/POST](persistence-20261213/README.md): newReadyrevision/100%traffic; config/IAM/DBledger/16records/firstactor-time/counts preserved;23PRE+23POSTchecks/saved sessions PASS. **OPERATOR_PASS_REVIEW_PENDING**, not independent/wholeFinalacceptance. Earlier stops remain history. Draft/#118/#127OPEN/no merge.
 
 
 Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118](https://github.com/PhraewaS/event-system/issues/118). Branch codex/final-demo-index starts from accepted staging ca6d988. **Draft: actual video and final operational evidence are still missing.**
