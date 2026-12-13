@@ -1,6 +1,6 @@
 # FD-02 database/record baseline - prepared read-only query
 
-Refs #118. **PREPARED_NOT_EXECUTED. No DB/OID, raw timestamp, checkedInBy or survival result is claimed.** The [accepted UI readback](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319004004) stays accepted within its scope; it does not supply these DB fields.
+Refs #118. **Current: READ_ONLY_QUERY_EXECUTED; required CANCELLED fixture missing.** The [13 December combined batch](groups-1-4-batch.md) and [receipt](groups-1-4-readback.json) record actual DB fingerprint, ledger, selected raw timestamps and actor fields. Earlier access/preparation sections below are dated history; they do not override this later result. No survival result is claimed. The [accepted UI readback](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319004004) stays accepted within its scope; it does not supply these DB fields.
 
 ## Earlier access blocker and prepared next action
 

@@ -2,6 +2,12 @@
 
 Parent [#118](https://github.com/PhraewaS/event-system/issues/118); demo [#127](https://github.com/PhraewaS/event-system/issues/127). Updated13December2026. **Final submission INCOMPLETE. PR128 Draft; both issues OPEN.**
 
+## Current combined groups1-4 batch
+
+[Combined status](groups-1-4-batch.md)/[receipt](groups-1-4-readback.json): actual Studio read-only baseline at19:50:41+07, PostgreSQL17.12, DB fingerprint, four ledger rows,15 matching synthetic rows, one ACTIVE attendance row with actor/time and zero CANCELLED rows. Missing CANCELLED fixture is explicit. More YAML/session-version/IAM metadata captured; full semanticConfigHash remains null. Compose static config passed with synthetic-only input; original-project resource reads failed for absent engine pipe at19:41:33.854+07. No engine/container or persistence operation. Earlier no-login/no-payload/no-query statements are historical; the later user request authorized only the existing DB credential check/use, not session-secret payload or credential changes.
+
+User requested a single combined review for groups1-4 and recording afterwards. No intermediate review request/comment posted. All four groups still have unmet gates; seven-group final scope is not closed. Current no-restart/no-merge/no-deploy instruction and Draft/open issues remain unchanged.
+
 ## Accepted baseline and new confirmation
 
 Assessed app: protected v1.0.0/main d3911aa/tag object5ef8268; accepted main CI48786127128. PR6/#123 and PR7/#125 are accepted at actual staging ca6d988. Approved report:215pages/SHA256 `c677b29e64af43a6ed58dc6b51c88e79a4dfdb98ecc0876a48037500d4b7a3ed`. #9 is completed only for scoped F-06 handoff; local independent R1–R6/#116 retains its limitations. Original sources/snapshots are historical evidence.

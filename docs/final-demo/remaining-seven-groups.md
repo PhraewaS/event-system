@@ -1,5 +1,7 @@
 # Remaining seven groups - configuration progress and execution prerequisites
 
+**Current continuation:** [one combined groups1-4 batch](groups-1-4-batch.md) supersedes the earlier no-session/no-query status below. Actual read-only SQL ran at19:50:41+07 with15 rows/one checked-in/zero cancelled; the missing CANCELLED fixture, incomplete semantic config and forbidden operations still prevent completion. No intermediate teammate review request. Video scheduling waits until groups1-4 are resolved, per the user. Earlier metadata-only/no-payload statements below describe that earlier capture; the later DB-specific credential authorization and use are recorded separately.
+
 Parent #118; demo #127; PR128 Draft. This follow-up works within **no password/Secret payload, restart, merge or deploy**. It adds actual configuration observations in [the receipt](fd02-config-extension.json); it does not manufacture outcomes that need a database session, operation or human participation. Original [06471fb runtime review6319307751](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319307751) remains accepted within scope.
 
 ## Configuration work completed in this follow-up
