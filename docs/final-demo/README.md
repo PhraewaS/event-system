@@ -7,6 +7,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 - [ตาราง contribution และคำชี้แจง AI-use สำหรับ Part B](contribution-review.md): ใช้เฉพาะส่วน “B3. การมีส่วนร่วมของสมาชิกและการใช้เครื่องมือ AI” ใน PDF; ประวัติ PR เป็นหลักฐานประกอบใน repository [Source inventory](contribution-evidence.json)
 - [FD-02 pre/post receipt template](fd02-round-template.json): operation และผลยังเป็น null
 - [Final defect disposition draft](final-defect-disposition.md): แยก historical fix/re-test และ known limits จาก final acceptance
+- [Offline report preview and reproducible patch](report-preview/README.md): ตรวจร่างแยกแล้ว โดย approved PDF เดิมยังไม่เปลี่ยนและ human/video/operation gates ยัง pending
 - [Remaining-work/current-status overlay](final-handoff-register.md): งานเดิมที่รับแล้ว งานที่ต้องทำ และ dated board receipt
 
 [guluJa reviewed exact head fb51b48](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6313922968) with no blocking finding in the preparation scope (COMMENTED). The review applies to its recorded head; current contribution text summarizes responsibilities, engineering changes and verification with source references.

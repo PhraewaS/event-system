@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "status": "READ_ONLY_PARTIAL_EVIDENCE_NOT_FINAL_ACCEPTANCE",
+  "observationDate": "2026-12-13",
+  "timezone": "Asia/Bangkok",
+  "sourceCommitForReportPatch": "208441b61f7566f6385a9d92069754310f3213b0",
+  "cloudConsole": {
+    "approximateObservationWindowLocal": "05:06–05:08",
+    "source": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/revisions?project=cpe334-omega-3",
+    "method": "Assistant read visible Cloud Console UI in an existing authenticated console session",
+    "project": "cpe334-omega-3",
+    "region": "asia-southeast1",
+    "service": "gather",
+    "serviceHealthIndicator": "healthy and serving traffic",
+    "activeRevision": "gather-00017-6hd",
+    "trafficPercent": 100,
+    "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "lifecycleWritesFlag": true,
+    "cloudSqlConfiguredInstance": "gather-pg",
+    "serviceUid": null,
+    "revisionUid": null,
+    "actualDatabaseIdentityVerified": false,
+    "limits": [
+      "UIDs, registry/build and database OID were not freshly verified",
+      "Configured SQL instance reference is not same-database proof",
+      "Earlier accepted archive/image binding retains its original scope"
+    ]
+  },
+  "publicHttp": [
+    {
+      "observedAt": "2026-12-13T05:08:11.5536825+07:00",
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "observedAt": "2026-12-13T05:08:11.7147612+07:00",
+      "path": "/api/health",
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-13T05:08:11.8126176+07:00",
+      "path": "/api/ready",
+      "status": 200,
+      "body": {
+        "status": "ready",
+        "db": "connected"
+      }
+    }
+  ],
+  "publicBaseUrl": "https://gather-75thi3dqbq-as.a.run.app",
+  "authenticatedApplicationAvailability": {
+    "status": "NOT_EXECUTED",
+    "observation": "App UI displayed Sign in; no credentials entered or login performed"
+  },
+  "finalPersistence": {
+    "status": "PENDING_AUTHORIZED_OPERATION",
+    "operationPerformed": false,
+    "prePostRecordsCompared": false
+  },
+  "projectBoard": {
+    "source": "https://github.com/users/PhraewaS/projects/3",
+    "observedDate": "2026-12-13",
+    "method": "Visible All work table, temporary Final filter, then Discard and restore original empty filter",
+    "issue118": "Started",
+    "issue127": "Started",
+    "pr128": "PR Review",
+    "pr128Draft": true,
+    "verifiedDoneItems": [
+      9,
+      110,
+      111,
+      112,
+      113,
+      114,
+      116,
+      117,
+      119,
+      121,
+      123,
+      125,
+      126
+    ],
+    "cardStatesChanged": false,
+    "filterRestored": true
+  },
+  "localCompose": {
+    "observedDate": "2026-12-13",
+    "context": "desktop-linux",
+    "projectFilter": "gather-pr3-repro",
+    "containerQuery": "FAILED_ENGINE_PIPE_NOT_FOUND",
+    "volumeQuery": "FAILED_ENGINE_PIPE_NOT_FOUND",
+    "resourceState": null,
+    "retainedVolumeState": null,
+    "engineStarted": false,
+    "containersStartedStoppedOrDeleted": false
+  },
+  "docsPromotionPreflight": {
+    "main": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+    "staging": "ca6d98801b5d27da68f12bf879aa15aa43dd9ab1",
+    "candidateHead": "208441b61f7566f6385a9d92069754310f3213b0",
+    "changedPathCount": 51,
+    "allPathsDocumentationOnly": true,
+    "paths": [
+      "README.md",
+      "docs/final-delivery/.gitattributes",
+      "docs/final-delivery/README.md",
+      "docs/final-delivery/assets/R1-S02-E01-P1-R1C-quota-blocked.png",
+      "docs/final-delivery/assets/R2-S01-E02-P1-cancelled-reloaded.png",
+      "docs/final-delivery/assets/R3-S01-E02-O1-cap-updated-to-3.png",
+      "docs/final-delivery/assets/R3-S03-E02-loser-event-full.png",
+      "docs/final-delivery/assets/R4-S02-E02-after-first-checkin-reloaded.png",
+      "docs/final-delivery/assets/R6-S04-attendance-checked-in-mobile-390x844.png",
+      "docs/final-delivery/assets/identity-roster.png",
+      "docs/final-delivery/audit-result.json",
+      "docs/final-delivery/check_report.py",
+      "docs/final-delivery/execution-receipt.md",
+      "docs/final-delivery/final-delivery-report.html",
+      "docs/final-delivery/final-delivery-report.pdf",
+      "docs/final-delivery/history-receipts.md",
+      "docs/final-delivery/history-snapshots.json",
+      "docs/final-delivery/index_pages.py",
+      "docs/final-delivery/page-map.json",
+      "docs/final-delivery/part-a.md",
+      "docs/final-delivery/part-b.md",
+      "docs/final-delivery/part-c.md",
+      "docs/final-delivery/part-d.md",
+      "docs/final-delivery/part-e.md",
+      "docs/final-delivery/qa-signoff.md",
+      "docs/final-delivery/render_report.mjs",
+      "docs/final-delivery/report-inputs.json",
+      "docs/final-delivery/report-packet.json",
+      "docs/final-delivery/report.md",
+      "docs/final-delivery/theme-source.json",
+      "docs/final-demo/README.md",
+      "docs/final-demo/contribution-evidence.json",
+      "docs/final-demo/contribution-review.md",
+      "docs/final-demo/demo-index.json",
+      "docs/final-demo/demo-script.md",
+      "docs/final-demo/fd02-round-template.json",
+      "docs/final-demo/final-defect-disposition.md",
+      "docs/final-demo/final-handoff-register.md",
+      "docs/sprints/evidence/final-release-evidence/.gitattributes",
+      "docs/sprints/evidence/final-release-evidence/audit-result.json",
+      "docs/sprints/evidence/final-release-evidence/check_evidence.py",
+      "docs/sprints/evidence/final-release-evidence/original-audit-result.json",
+      "docs/sprints/evidence/final-release-evidence/originals/comments.json",
+      "docs/sprints/evidence/final-release-evidence/originals/deployment-20261204.json",
+      "docs/sprints/evidence/final-release-evidence/originals/f05-readiness-20261204.json",
+      "docs/sprints/evidence/final-release-evidence/originals/lifecycle-20261204.json",
+      "docs/sprints/evidence/final-release-evidence/originals/manual-recovery-projection.json",
+      "docs/sprints/evidence/final-release-evidence/originals/runtime-equivalence-20261204.json",
+      "docs/sprints/evidence/final-release-evidence/release-evidence.json",
+      "docs/sprints/evidence/final-release-evidence/review-readiness.json",
+      "docs/sprints/final-release-evidence.md"
+    ],
+    "promotionPrCreated": false,
+    "mainUpdated": false
+  },
+  "protectedBoundaries": {
+    "restart": false,
+    "merge": false,
+    "deploy": false,
+    "businessWrites": false,
+    "seedMigrationFenceActivation": false,
+    "newCredentialsOrIamChanges": false,
+    "approvedPdfRegenerated": false
+  },
+  "limits": [
+    "Public responses do not expose the deployed revision",
+    "No human contribution/AI-use confirmation is inferred",
+    "No final defect/report/video acceptance is inferred",
+    "These observations are dated; repeat required preflight before a later authorized operation"
+  ]
+}

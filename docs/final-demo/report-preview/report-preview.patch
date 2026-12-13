@@ -1,0 +1,196 @@
+--- a/docs/final-delivery/report.md
++++ b/docs/final-delivery/report.md
+@@ -3,9 +3,9 @@
+
+ Final delivery report
+
+-**Review draft, 12 December 2026. Submission readiness: INCOMPLETE.**
++**Review draft, 13 December 2026. Submission readiness: INCOMPLETE.**
+
+-This report compiles the accepted integrated application's engineering record. The assessed application is **v1.0.0 / d3911aa0c8bb7858a4a42baf118d11f67e4c1159**. The engineering/evidence snapshot is **sprint3-staging d5d153b18f68353b301d760b1b8caa5fba6bbe65**, accepted in PR124. These are distinct identities. No report build deploys, merges, changes tags, or performs new product/UAT/cloud requests.
++This report compiles the accepted integrated application's engineering record. The assessed application is **v1.0.0 / d3911aa0c8bb7858a4a42baf118d11f67e4c1159**. The accepted report integration is **sprint3-staging ca6d98801b5d27da68f12bf879aa15aa43dd9ab1 (PR126)**; complete engineering appendices retain source snapshot **d5d153b18f68353b301d760b1b8caa5fba6bbe65 (PR124)**. These are distinct identities. No report build deploys, merges, changes tags, or performs new product/UAT/cloud requests.
+
+ Repository: https://github.com/PhraewaS/event-system
+
+@@ -28,4 +28,4 @@
+
+ The six-page instructor brief requires one self-contained PDF, full engineering documents in the same PDF, versioned selected evidence, both students' contributions, and an actual joint demo. Parts A-E and appendices below are embedded; external links supplement them. Page navigation is generated from the rendered PDF, not guessed. The submission deadline in the brief is13December2026 23:59 throughLEB2.
+
+-**Unfinished requirements are not technical debt.** Current GCP/registry/build readback, controlled final cloud restart/persistence, complete product Compose verification, final human report/contribution sign-off, videoURL/timestamps/access verification and actual course submission remain open. #9 and #118 remain OPEN. Do not present this review draft as complete final acceptance.
++**Unfinished requirements are not technical debt.** Scoped image/archive binding is accepted. Public HTTP and service metadata were read again on 13 December 2026 at approximately 05:06–05:08 Asia/Bangkok: revision gather-00017-6hd, 100% traffic, unchanged accepted digest, homepage/health/readiness HTTP 200. These observations do not prove authenticated availability, same-database identity or controlled persistence. Those outcomes, full product Compose verification, human final report/contribution sign-off, actual video/access/timestamps and course submission remain pending. #9 and #125 are completed only for their accepted feature/report-compilation scopes; #118/#127 remain OPEN. Submission readiness remains INCOMPLETE.
+--- a/docs/final-delivery/part-a.md
++++ b/docs/final-delivery/part-a.md
+@@ -10,7 +10,7 @@
+ |F-04 / S1+S3|Owner-scoped lists, ACTIVE roster/counts and private attendance report|Backend auth/role/ownership negatives; current API/browser results.|
+ |F-05A / S2|Idempotent cancellation, seat/quota release and same-row eligible reactivation|#8 accepted; FIG-A2 plus report-attributed state/ID and automated evidence.|
+ |F-05B / S2|Owner capacity edit before deadline, never below ACTIVE count, serialized with allocation|FIG-A3/A4, S2-B contracts, concurrent regression.|
+-|F-06 / S3|Owner check-in at/after start, repeat preserves first actor/time, consistent private totals|Reviewed #102/released #103; FIG-A5/A6 and access excerpt. #9 remains open for final feature delivery evidence.|
++|F-06 / S3|Owner check-in at/after start, repeat preserves first actor/time, consistent private totals|Reviewed #102/released #103; FIG-A5/A6 and access excerpt. #9 completed for scoped F-06 implementation/AC verification/feature handoff; broader final operational evidence remains in #118.|
+
+ All features are present in the accepted assessed source; this is not a claim every final deployed acceptance condition has passed. Full FR/BR/NFR status and unresolved outcomes are in PartC/D. No failed/skipped required test has been hidden by this report.
+
+--- a/docs/final-delivery/part-b.md
++++ b/docs/final-delivery/part-b.md
+@@ -21,11 +21,13 @@
+
+ Issue9's F06 implementation PR102 branch `codex/sprint3-attendance` was authored by guluJa, reviewed by PhraewaS with CHANGES_REQUESTED on1da5ac0 and APPROVED on13466c845f8f40109c85a8432ce2e9f64cca7a13. The accepted staging integration is3ce5bac2f3691f3ecf39d2d793c9a10e61f45329; releasePR103 authored by guluJa was merged by PhraewaS into main ef8f71becd5e211b978a09cec7a188a46e1433b3. Selected substantive review bodies, authors, timestamps, actual reviewed commits and merge IDs are embedded in Appendix HISTORY-RECEIPTS; newer final source is separately identified.
+
+-## B3. Evidence-based contribution and AI-use declaration
++## B3. การมีส่วนร่วมของสมาชิกและการใช้เครื่องมือ AI
+
+-|Account / user-confirmed roster|Observed contribution|Evidence boundary|
+-|---|---|---|
+-|PhraewaS / student67070507213|Authored S1 synchronization fix/release preparation; reviewed F06 implementation including request-changes and approval; merged F06 release; authored final documentation/evidence PRs|Derived from selected GitHub PR/review receipts, not an estimate of equal effort or all individual commits.|
+-|guluJa / student67070507201|Reviewed/merged S1 fix/release; authored F06 implementation/release; independently reviewed final evidence and merged PR124|Same public receipt basis. Both students must confirm final contribution wording.|
++ทีมพัฒนา Gather ต่อเนื่องตลอดสามสปรินต์ โดยแบ่งความรับผิดชอบด้านระบบหลัก กฎธุรกิจ การทดสอบ และการส่งมอบ พร้อมใช้ Issue และ Pull Request ติดตามการเปลี่ยนแปลงและการทบทวนงานร่วมกัน ตารางต่อไปนี้สรุปหน้าที่ของสมาชิกและหลักฐานที่เกี่ยวข้อง
+
+-AI assistance was used to organize and reconcile the report, build the PDF and prepare checks/workflow text. Human teammates remain responsible for source correctness, substantive independent review and course submission. This does not claim AI performed independent UAT or that missing historical pre-merge reviews/TDD events occurred.
++| สมาชิก | ความรับผิดชอบและผลงาน | หลักฐานที่เลือก |
++| --- | --- | --- |
++| **PhraewaS** | พัฒนาระบบหลักของ Sprint 1 ครอบคลุมฐานข้อมูล การยืนยันตัวตนและสิทธิ์ การเผยแพร่และค้นหากิจกรรม การลงทะเบียน และรายชื่อผู้เข้าร่วม เตรียม Docker, CI/CD และการส่งมอบบน GCP รวมทั้งรวบรวมข้อกำหนด ผล QA หลักฐาน release และรายงาน Final พร้อมทบทวนและรวมงาน Sprint 2–3 ของสมาชิกอีกคน | PR #14–21, #28–29, #39–40, #50, #65, #72, #111, #113, #115, #117, #122, #124, #126 |
++| **guluJa** | แก้ข้อบกพร่องจาก Lab 6 พัฒนากฎโควต้ารายวัน การยกเลิกและกลับมาลงทะเบียน การปรับความจุ และเครื่องมือตรวจความพร้อม release ใน Sprint 2 พัฒนาการเช็กชื่อและรายงานการเข้าร่วมใน Sprint 3 พร้อมทบทวนงาน Sprint 1, Lab 5 และ Final และตรวจสอบหลักฐาน CI/การส่งมอบ | Issue #76; PR #77–80, #82–84, #87–88, #93–100, #102–103, #106, #108–109; ประวัติ review ใน source inventory |
++
++**การใช้เครื่องมือ AI:** ทีมใช้ Codex ช่วยวิเคราะห์ข้อกำหนด พัฒนาและปรับปรุงโค้ดกับชุดทดสอบ ตรวจสอบผล CI และเรียบเรียงเอกสาร ผลงานได้รับการตรวจสอบกับข้อกำหนด ผลทดสอบ และการทบทวนของสมาชิกอีกคนตามประวัติ Issue/PR โดยทีมรับผิดชอบความถูกต้องของงานและการนำเสนอ ผล UAT อิสระระบุผู้ทดสอบและรุ่นตามรายงานของทีม CrustCraft
+--- a/docs/final-delivery/part-d.md
++++ b/docs/final-delivery/part-d.md
+@@ -6,6 +6,8 @@
+ |---|---|---|
+ |Assessed main CI48786127128|d3911aa;Python130/application370 in26files/browser46; build/Compose/Docker checks PASS|Actual assessed main push, accepted #121.|
+ |Actual staging CI48804189195|d5d153b;Python130/application370 in26files/browser46;0skipped/unexpected/flaky,one browser attempt|Actual post-PR124 push; original manifest113runtime+14docs and case identities verified.|
++|Actual report integration CI48950844560|ca6d988; Python130/application370/browser46 and original source/case checks accepted in #125|Actual staging push after PR126; report integration, not final cloud execution.|
++|Public availability 13 December 2026 05:08 +07|Homepage200, health200/ok, readiness200/ready/db connected|Unauthenticated GET only; no deployed revision in response, same-DB or persistence proof.|
+ |PR124 original-evidence audit|5 immutable Git records/10authenticated comments/15negative controls/8reuse rows/43local links PASS|Read-only source/dated-evidence consistency, not cloud execution.|
+ |Independent UAT9-10December|f9f824f,6 scoped sets accepted with limitations|Local Node24+DockerPG,multi-context Playwright/API/DB plus human visual signoff; not all-manual or cloud.|
+
+@@ -69,16 +71,16 @@
+ |FINAL-LIVE|Missing required final delivery evidence: current cloud/restart/pipeline acceptance|Do not call unfinished required evidence technical debt; retain #118 action and operator authorization gate.|
+ |FINAL-VIDEO|Actual joint demo/link/access/timestamps absent|PR8 must supply actual running assessed product, both students presenting together, public-with-link access.|
+
+-F-06 current disposition: guluJa accepted CLOSE-01/02/04 with documented limitations on 12December2026; [original scoped decision](https://github.com/PhraewaS/event-system/issues/9#issuecomment-7646796246). CLOSE-03 local UAT remains accepted. This is not PR126 approval, current-cloud acceptance or permission to close #9/#118. Historical source statuses below/in appendices retain their capture dates.
++F-06 disposition: guluJa accepted CLOSE-01/02/04 with documented limitations; CLOSE-03 local UAT retains its accepted scope. [Issue #9 completed on 12 December 2026](https://github.com/PhraewaS/event-system/issues/9#issuecomment-7648458408) for F-06 implementation/AC verification/feature handoff. [PR126/report compilation and actual staging integration were accepted under #125](https://github.com/PhraewaS/event-system/issues/125#issuecomment-7648205312). These scoped closures do not accept missing final cloud/Compose/video results; #118/#127 remain OPEN. Historical source statuses in appendices retain their original capture dates.
+
+ ## D6. Product DoD and remaining debt
+
+ |DoD item|Evidence-based status|
+ |---|---|
+-|Required integrated implementation and reviewed source|F-06 accepted with documented limitations at v1.0.0/d3911aa; #9 remains open by instruction. Whole-report/final operational acceptance remains separate.|
++|Required integrated implementation and reviewed source|F-06 accepted with documented limitations at v1.0.0/d3911aa; #9 completed for that scope. Whole-report/final operational acceptance remains separate.|
+ |Automated build/regression and source binding|PASS at assessed main/current staging with exact case identities; not all final operational acceptance.|
+ |Independent acceptance/retests|Scoped local accepted with documented limitations; historical Lab6 kept separate.|
+-|Deployment/version/current availability|INCOMPLETE; recorded source/image equivalence and old Ready/traffic are dated evidence only.|
++|Deployment/version/current availability|PARTIAL: scoped source/image binding accepted; public HTTP and service metadata rechecked 13 December 2026. Authenticated final availability and final cloud acceptance remain INCOMPLETE.|
+ |Durable data after expected final cloud restart/redeploy|NOT_VERIFIED; host restart/SQL reload do not replace it.|
+ |Container reproduction/cleanup|Full product Compose NOT_VERIFIED; original project shutdown NOT_CONFIRMED.|
+ |Documents/configuration|Complete engineering-source appendices compiled; identity roster supplied; standard theme title is source-verified; final contribution/human report signoff still require confirmation.|
+@@ -90,4 +92,4 @@
+
+ The complete current setup guide is embedded, including Node24/PostgreSQL17/Docker prerequisites, environment-variable names, explicit migration/synthetic seed and build/test instructions. The one-off isolated local Compose seed explicitly sets NODE_ENV=development and passes DEMO_PASSWORD via environment; do not bypass production seed guards. Host .env is not automatically passed into a one-off container. The corrected guide's in-memory checks are not a successful container journey/reseed/restart.
+
+-Use local synthetic accounts or private course handoff; no real passwords/tokens/private config in this report. The current deployment workflow is disabled_manually and tag/main remain frozen. Deployment is a separate authorized operation, not an instruction embedded in this PDF. Keep repo/assessed access available through the announced grading period; a fresh availability receipt is still required before submission.
++Use local synthetic accounts or private course handoff; no real passwords/tokens/private config in this report. The current deployment workflow is disabled_manually and tag/main remain frozen. Deployment is a separate authorized operation, not an instruction embedded in this PDF. Keep repo/assessed access available through the announced grading period; public availability was rechecked on 13 December 2026; authenticated final availability and required operational evidence remain pending before submission.
+--- a/docs/final-delivery/README.md
++++ b/docs/final-delivery/README.md
+@@ -1,6 +1,6 @@
+ # Final delivery report / PR7
+
+-Refs #125; target sprint3-staging. Editable PartsA-E, complete source appendices, user-confirmed Thai roster and selected original UAT images are compiled into final-delivery-report.pdf. The PDF is a **review draft; submission readiness INCOMPLETE**. PartE remains PENDING_PR8; current GCP/restart/Compose/final human-signoff limitations are disclosed. #9/#118 stay OPEN.
++Refs #125; target sprint3-staging. Editable PartsA-E, complete source appendices, user-confirmed Thai roster and selected original UAT images are compiled into final-delivery-report.pdf. The PDF is a **review draft; submission readiness INCOMPLETE**. PartE remains PENDING_PR8; current GCP/restart/Compose/final human-signoff limitations are disclosed. #9/#125 are completed for their accepted scopes; #118/#127 remain OPEN.
+
+ ## Read
+
+@@ -50,7 +50,7 @@
+
+ ## Acceptance boundary
+
+-PR7 compiles a self-contained review report; it does not accept missing final deployed behavior, publish a video, make a course submission, or authorize main merge/deploy. User-supplied roster is included for the required team identity; the standard theme title is Event Registration and Attendance System, sourced to Group Work Specifications v1 p.5 item3 (theme-source.json records original PDF/archive hashes). No separate team-allocation confirmation is inferred. Confirm final contribution statements with both students. The independent human review/teammate integration/post-merge gate in #125 remains pending. Keep #9/#118 open; no automatic-closing keyword.
++PR7 compiles a self-contained review report; it does not accept missing final deployed behavior, publish a video, make a course submission, or authorize main merge/deploy. User-supplied roster is included for the required team identity; the standard theme title is Event Registration and Attendance System, sourced to Group Work Specifications v1 p.5 item3 (theme-source.json records original PDF/archive hashes). No separate team-allocation confirmation is inferred. Confirm final contribution statements with both students. PR126 independent review, teammate integration and post-merge checks are accepted in completed #125 for report compilation. Completed #9 covers scoped F-06 acceptance. Final report sign-off and missing final operational/video evidence remain pending in #118/#127; no automatic-closing keyword is used.
+
+ ## Author re-review: rendered PDF checks
+
+--- a/docs/final-delivery/report-packet.json
++++ b/docs/final-delivery/report-packet.json
+@@ -422,8 +422,8 @@
+     "finalCloudAcceptance": "INCOMPLETE"
+   },
+   "followups": [
+-    9,
+-    118
++    118,
++    127
+   ],
+   "historySha256": "763b5bfa5d9cca345b71971caa589813222bc18cc952fa86cbc88b5e67e12d90",
+   "sourceRosterIncludesExactThaiSpelling": true,
+@@ -790,5 +790,19 @@
+         "APP-320"
+       ]
+     }
+-  ]
++  ],
++  "currentStatus": {
++    "asOf": "2026-12-13",
++    "closedScoped": [
++      9,
++      125
++    ],
++    "open": [
++      118,
++      127
++    ],
++    "reportIntegrationCommit": "ca6d98801b5d27da68f12bf879aa15aa43dd9ab1",
++    "contributionConfirmation": "PENDING",
++    "humanFinalReportSignoff": "PENDING"
++  }
+ }
+--- a/docs/final-delivery/check_report.py
++++ b/docs/final-delivery/check_report.py
+@@ -64,7 +64,7 @@
+    need(words(key) in core and words(case_by_key[key]['file']) in core,'Rendered C2 actual case/file missing '+key)
+  feature=d['featureAcceptance']
+  need(feature['commentId']==7646796246 and feature['author']=='guluJa' and feature['decision']=='ACCEPTED_WITH_DOCUMENTED_LIMITATIONS' and feature['assessedCommit']==RELEASE and feature['issueRemainsOpen'] is True,'F06 scoped acceptance binding')
+- need(words('not PR126 approval') in section('PART-D') or words('not approve this entire report') in core,'Feature versus whole-report acceptance boundary')
++ need(words('These scoped closures do not accept missing final cloud/Compose/video results') in section('PART-D'),'Feature versus final acceptance boundary')
+  need(d['requirements']==[r['id'] for r in coverage['requirements']] and len(d['requirements'])==23,'Requirement inventory')
+  need(d['acceptanceCriteria']==[a['id'] for a in coverage['acceptanceMappings']] and len(d['acceptanceCriteria'])==66,'AC inventory')
+  for ident in d['requirements']+d['acceptanceCriteria']:need(compact(ident) in flat,'Missing requirement/AC '+ident)
+@@ -86,7 +86,11 @@
+  h=read(HERE/'history-snapshots.json');need(sha((HERE/'history-snapshots.json').read_bytes())==d['historySha256'],'History snapshot hash')
+  need({x['number'] for x in h['pulls']}=={28,29,102,103},'Two cross-sprint history chains')
+  need(any(x['pr']==102 and x['author']=='PhraewaS' and x['state']=='APPROVED' for x in h['reviews']) and any(x['pr']==28 and x['author']=='guluJa' and x['state']=='APPROVED' for x in h['reviews']),'Independent cross-sprint reviewers')
+- need(d['followups']==[9,118],'Remaining-work scope')
++ need(d['followups']==[118,127],'Remaining-work scope')
++ current=d['currentStatus']
++ need(current['closedScoped']==[9,125] and current['open']==[118,127] and current['reportIntegrationCommit']=='ca6d98801b5d27da68f12bf879aa15aa43dd9ab1','Current versus historical issue/integration scope')
++ need(current['contributionConfirmation']==current['humanFinalReportSignoff']=='PENDING','Unsupported human sign-off')
++ need(words('#9 and #125 are completed only for their accepted feature/report-compilation scopes; #118/#127 remain OPEN') in section('COVER'),'Rendered current issue scope missing')
+  for p in HERE.rglob('*'):
+   if p.suffix not in ['.md','.json','.mjs','.py']:continue
+   need(not re.search(rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}',p.read_bytes()),'Private-key/token-shaped material')
+@@ -111,7 +115,7 @@
+    if action.get('/S')=='/URI':need(not str(action.get('/URI','')).startswith(('about:','file:')),'Unresolved PDF local URI')
+  n=0
+  if a.self_test:
+-  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6)]:
++  for mutate in [lambda x:x.update(assessedCommit=BASE),lambda x:x['sources'].pop(1),lambda x:x.update(submissionReadiness='COMPLETE'),lambda x:x['video'].update(url='https://youtube.com/fictional'),lambda x:x['limits'].update(finalCloudAcceptance='PASS'),lambda x:x['sources'][0].update(sha256='0'*64),lambda x:x['figures'][0].update(testedCommit=RELEASE),lambda x:x['identity'].update(theme='Invented theme'),lambda x:x['requirementSummary'].pop(0),lambda x:x['requirementSummary'][0].update(representatives=['APP-218']),lambda x:x['identity']['themeSource'].update(page=6),lambda x:x.update(followups=[9,118]),lambda x:x['currentStatus'].update(open=[]),lambda x:x['currentStatus'].update(contributionConfirmation='CONFIRMED')]:
+    bad=copy.deepcopy(d);mutate(bad)
+    try:validate(bad,texts,mapping)
+    except ValueError:n+=1
+@@ -138,7 +142,7 @@
+  receipt=dict(inputs=inputs(),pdfSha256=sha((HERE/'final-delivery-report.pdf').read_bytes()),htmlSha256=sha(norm(HERE/'final-delivery-report.html')),pageMapSha256=sha(norm(HERE/'page-map.json')))
+  if a.record:(HERE/'report-inputs.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+  else:need(read(HERE/'report-inputs.json')==receipt,'Saved build input/PDF/HTML receipt differs')
+- result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),themeTitle=d['identity']['theme'],themeSourcePage=5,summaryRequirementRows=len(d['requirementSummary']),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=[9,118],pdfSha256=receipt['pdfSha256'])
++ result=dict(result='PASS',scope='Draft report compilation/source audit; final submission remains INCOMPLETE',sourceCommit=BASE,assessedCommit=RELEASE,pages=len(texts),completeSourceDocuments=22,selectedOriginalFigures=6,requirements=23,acceptanceMappings=66,applicationCases=370,browserCases=46,runtimeInputs=113,actualTestExcerpts=2,independentHistoryChains=2,pdfLinks=links,pdfBookmarks=True,tocRowsChecked=31,pdfDestinationBindings=len(destinations),themeTitle=d['identity']['theme'],themeSourcePage=5,summaryRequirementRows=len(d['requirementSummary']),renderedSubmissionReadiness='INCOMPLETE',renderedVideo='PENDING_PR8',negativeControlsRejected=n,video='PENDING_PR8',finalCloudAcceptance='INCOMPLETE',followupsOpen=d['followups'],closedScoped=d['currentStatus']['closedScoped'],humanFinalReportSignoff=d['currentStatus']['humanFinalReportSignoff'],pdfSha256=receipt['pdfSha256'])
+  print(json.dumps(result,indent=2))
+  if a.record:(HERE/'audit-result.json').write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
+ if __name__=='__main__':
+--- a/docs/final-delivery/render_report.mjs
++++ b/docs/final-delivery/render_report.mjs
+@@ -55,7 +55,7 @@
+ }
+ for (const s of packet.sources){const content=await fs.readFile(path.join(root,s.path),'utf8');body+=section(s.id,s.id+' - Complete source: '+s.path,`<p class="source-note">Complete engineering document from accepted evidence snapshot ${packet.sourceCommit}. Original Git-byte SHA256 ${s.sha256}. Historical pending/proposed/old-version statements below retain capture context; current report PartsA-D and accepted source-evidence receipts give current dispositions. Later feature contracts extend S1 rules; no historical test outcome is relabeled. The complete document follows.</p>`+await convert(content,path.join(root,s.path)),'appendix');}
+ for(const [file,id] of [['history-receipts.md','HISTORY-RECEIPTS'],['qa-signoff.md','QA-SIGNOFF'],['execution-receipt.md','EXECUTION-RECEIPT']])body+=section(id,'',await convert(await fs.readFile(path.join(out,file),'utf8'),path.join(out,file)),'appendix');
+-const css=`@page{size:A4;margin:18mm 15mm 18mm} @page figure{size:A3 landscape;margin:17mm 15mm} @page portraitfigure{size:420mm 594mm;margin:18mm 18mm} *{box-sizing:border-box} body{margin:0;color:#162f3c;font-family:Arial,Tahoma,sans-serif;font-size:10pt;line-height:1.45} h1{font-size:21pt;line-height:1.2;color:#154f53;margin:8pt 0 14pt} h2{font-size:14pt;color:#154f53;margin:15pt 0 7pt} h3{font-size:11pt;margin:12pt 0 5pt} h1,h2,h3,h4{break-after:avoid} p{margin:5pt 0 8pt} a{color:#17617a;text-decoration:none;overflow-wrap:anywhere} .report-section{break-before:page} .cover{break-before:auto;font-size:9.5pt;line-height:1.35}.cover h1{margin-bottom:9pt}.cover h2{margin:10pt 0 6pt} .locator{font-size:8pt;letter-spacing:.06em;color:#5b7883;border-bottom:1px solid #bfd2d7;padding-bottom:4pt} .source-note{background:#edf4f4;border-left:3px solid #4b8a8b;padding:8pt;font-size:9pt} table{border-collapse:collapse;width:100%;table-layout:fixed;margin:9pt 0 12pt;font-size:8.5pt;line-height:1.4} th,td{border:1px solid #c7d4d9;padding:5pt;vertical-align:top;overflow-wrap:anywhere;word-break:normal} th{background:#e0eeed;font-weight:bold;color:#123f43} thead{display:table-header-group} tr{break-inside:avoid} code{font-family:Consolas,monospace;font-size:8.3pt;overflow-wrap:anywhere} pre{background:#f3f6f7;border:1px solid #d2dfe3;padding:8pt;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;line-height:1.4;break-inside:auto} img{max-width:100%;height:auto} .cover img{width:100%;max-height:43mm;object-fit:contain} blockquote{margin:8pt 0;border-left:3px solid #8cb0b5;padding-left:10pt} li{margin-bottom:3pt}.toc-row{display:grid;grid-template-columns:36mm 1fr 10mm;gap:2mm;font-size:8.2pt;line-height:1.35;padding:2pt;border-bottom:1px solid #e6eeee;break-inside:avoid}.toc-row span{text-align:right} #PART-C table th:nth-child(1){width:25%} #PART-C table th:nth-child(2){width:23%} #PART-C table th:nth-child(3){width:40%} #PART-C table th:nth-child(4){width:12%}.figure-page{page:figure;font-size:10pt;line-height:1.3;break-before:page;break-after:page}.figure-page h1{font-size:17pt}.figure-image{height:177mm;display:flex;align-items:center;justify-content:center;margin:3mm 0}.figure-image img{max-height:177mm;max-width:365mm;object-fit:contain}.portrait-figure{page:portraitfigure}.portrait-figure .figure-image{height:444mm}.portrait-figure .figure-image img{max-height:444mm;max-width:382mm}.appendix{font-size:9.5pt}.appendix h1{font-size:17pt}.appendix table{font-size:8.5pt}.appendix pre{font-size:8.2pt} .appendix img{max-height:220mm;object-fit:contain} ul,ol{padding-left:17pt}`;
++const css=`@page{size:A4;margin:18mm 15mm 18mm} @page figure{size:A3 landscape;margin:17mm 15mm} @page portraitfigure{size:420mm 594mm;margin:18mm 18mm} *{box-sizing:border-box} body{margin:0;color:#162f3c;font-family:Arial,Tahoma,sans-serif;font-size:10pt;line-height:1.45} h1{font-size:21pt;line-height:1.2;color:#154f53;margin:8pt 0 14pt} h2{font-size:14pt;color:#154f53;margin:15pt 0 7pt} h3{font-size:11pt;margin:12pt 0 5pt} h1,h2,h3,h4{break-after:avoid} p{margin:5pt 0 8pt} a{color:#17617a;text-decoration:none;overflow-wrap:anywhere} .report-section{break-before:page} .cover{break-before:auto;font-size:9.5pt;line-height:1.35}.cover h1{margin-bottom:9pt}.cover h2{margin:10pt 0 6pt} .locator{font-size:8pt;letter-spacing:.06em;color:#5b7883;border-bottom:1px solid #bfd2d7;padding-bottom:4pt} .source-note{background:#edf4f4;border-left:3px solid #4b8a8b;padding:8pt;font-size:9pt} table{border-collapse:collapse;width:100%;table-layout:fixed;margin:9pt 0 12pt;font-size:8.5pt;line-height:1.4} th,td{border:1px solid #c7d4d9;padding:5pt;vertical-align:top;overflow-wrap:anywhere;word-break:normal} th{background:#e0eeed;font-weight:bold;color:#123f43} thead{display:table-header-group} tr{break-inside:avoid} code{font-family:Consolas,monospace;font-size:8.3pt;overflow-wrap:anywhere} pre{background:#f3f6f7;border:1px solid #d2dfe3;padding:8pt;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;line-height:1.4;break-inside:auto} img{max-width:100%;height:auto} .cover img{width:100%;max-height:43mm;object-fit:contain} blockquote{margin:8pt 0;border-left:3px solid #8cb0b5;padding-left:10pt} li{margin-bottom:3pt}.toc-row{display:grid;grid-template-columns:36mm 1fr 10mm;gap:2mm;font-size:8.2pt;line-height:1.35;padding:2pt;border-bottom:1px solid #e6eeee;break-inside:avoid}.toc-row span{text-align:right} #PART-A table{font-size:8.3pt;line-height:1.32} #PART-A th,#PART-A td{padding:4pt} #PART-C table th:nth-child(1){width:25%} #PART-C table th:nth-child(2){width:23%} #PART-C table th:nth-child(3){width:40%} #PART-C table th:nth-child(4){width:12%}.figure-page{page:figure;font-size:10pt;line-height:1.3;break-before:page;break-after:page}.figure-page h1{font-size:17pt}.figure-image{height:177mm;display:flex;align-items:center;justify-content:center;margin:3mm 0}.figure-image img{max-height:177mm;max-width:365mm;object-fit:contain}.portrait-figure{page:portraitfigure}.portrait-figure .figure-image{height:444mm}.portrait-figure .figure-image img{max-height:444mm;max-width:382mm}.appendix{font-size:9.5pt}.appendix h1{font-size:17pt}.appendix table{font-size:8.5pt}.appendix pre{font-size:8.2pt} .appendix img{max-height:220mm;object-fit:contain} ul,ol{padding-left:17pt}`;
+ const html=`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Gather Final delivery report - review draft</title><style>${css} .excerpt{break-inside:avoid} #EXECUTION-RECEIPT pre{break-inside:avoid}</style></head><body>${body}</body></html>`;
+ await fs.writeFile(path.join(out,'final-delivery-report.html'),html);
+ const browser=await chromium.launch({headless:true,executablePath:process.env.REPORT_CHROMIUM || undefined});

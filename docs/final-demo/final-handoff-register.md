@@ -1,6 +1,6 @@
 # Final handoff register — current overlay, not a replacement for historical evidence
 
-Parent [#118](https://github.com/PhraewaS/event-system/issues/118); demo [#127](https://github.com/PhraewaS/event-system/issues/127). Updated 12 December 2026. **Final submission INCOMPLETE.**
+Parent [#118](https://github.com/PhraewaS/event-system/issues/118); demo [#127](https://github.com/PhraewaS/event-system/issues/127). Updated 13 December 2026. **Final submission INCOMPLETE.**
 
 ## Evidence already accepted
 
@@ -46,3 +46,13 @@ For FD-02, the [existing integrated plan](https://github.com/PhraewaS/event-syst
 ## Contribution section and PDF assembly
 
 Use B3 in contribution-review.md for the final report: team responsibilities, selected evidence, the implemented rule changes and a concise AI-use disclosure. Full PR history remains repository evidence. Replace the existing B3 once when assembling the final PDF; update page references from the rendered document. Operational and video acceptance require their respective actual results. The accepted PDF snapshot remains unchanged until that final revision is assembled.
+
+## FD-06 progress while waiting for human confirmation - 13 December
+
+An [isolated report-preview packet](report-preview/README.md) now contains the reproducible eight-file patch, dated read-only observations and a source/PDF/page-map audit receipt. Its local PDF is 215 pages with 22 complete source documents, 2,292 links and 20 rejected negative controls. B3 is inserted once, scoped #9/#125 completion and open #118/#127 are distinguished, and Part A overflow was corrected in the isolated renderer. This is assistant compilation/visual checking, not a human confirmation or final acceptance. The approved PDF and its original checker remain unchanged and pass their 17-control audit.
+
+Current wording source: 208441b; [CI49080806420](https://github.com/PhraewaS/event-system/actions/runs/49080806420) passed both jobs for that prior head. [guluJa's wording comment](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668039284) is an authored editorial update, not a formal self-approval. The earlier formal preparation review remains bound to f9ac1e6. New packet changes require their own current-head CI; old green results are not substituted.
+
+The 13 December 05:06-05:08 +07 [read-only receipt](report-preview/readonly-receipt.json) supplements the older board/local snapshots above: Cloud Run revision17/100% traffic and public HTTP200 were observed; Project3 showed #118/#127 Started and PR128 PR Review while Draft. Docker engine remained unreachable. These observations do not prove authenticated final availability, same database, retained volumes or final persistence. They must not be used as later operational preflight.
+
+Next dependent work remains human contribution/AI-use confirmation, shared-product disposition, actual joint video and authorized actual operational results. Final report sign-off, final PDF revision CI/integration and later docs promotion remain pending. PR128 stays Draft; #118/#127 stay OPEN. No restart, merge or deploy.
