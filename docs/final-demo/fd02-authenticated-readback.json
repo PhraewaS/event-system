@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "parentIssue": 118,
+  "status": "AUTHENTICATED_READBACK_OBSERVED_SCOPED_PENDING_INDEPENDENT_REVIEW",
+  "recordedAt": "2026-12-13T16:08:02.128686+07:00",
+  "timezone": "Asia/Bangkok",
+  "readbackCompletedAt": "2026-12-13T16:03:15.566+07:00",
+  "method": "Assistant operated visible browser UI; existing synthetic accounts; login/logout and application reads only",
+  "exactPerScreenTimesCaptured": false,
+  "preparationBaseCommit": "0bba0db7121a0392983a69a7bbfc43227d4e2516",
+  "preparationReview": "https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6318882036",
+  "assessedTag": "v1.0.0",
+  "assessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+  "applicationBaseUrl": "https://gather-75thi3dqbq-as.a.run.app",
+  "publicHttp": [
+    {
+      "observedAt": "2026-12-13T15:56:30.5329180+07:00",
+      "path": "/api/health",
+      "status": 200,
+      "body": {
+        "data": {
+          "status": "ok"
+        }
+      }
+    },
+    {
+      "observedAt": "2026-12-13T15:56:30.8955910+07:00",
+      "path": "/api/ready",
+      "status": 200,
+      "body": {
+        "status": "ready",
+        "db": "connected"
+      }
+    }
+  ],
+  "credentialLocation": {
+    "sourceDocument": "docs/labs/lab-05/deployment.md",
+    "documentedResetExecution": "gather-demo-password-reset-sbk4n",
+    "secretConsoleUrl": "https://console.cloud.google.com/security/secret-manager/secret/gather-demo-password/versions?project=cpe334-omega-3",
+    "project": "cpe334-omega-3",
+    "secretId": "gather-demo-password",
+    "version": 3,
+    "versionStatusObserved": "Enabled",
+    "otherVersionsObserved": {
+      "1": "Disabled",
+      "2": "Disabled"
+    },
+    "requiredAccountKeysPresent": true,
+    "localDotenvUse": "Localhost DEMO_PASSWORD found; not used against deployed app",
+    "valuesPublished": false,
+    "valuesPersistedToTaskFiles": false,
+    "credentialsChanged": false,
+    "resetJobExecuted": false,
+    "temporaryCredentialObjectCleared": true,
+    "secretViewerClosed": true
+  },
+  "authenticatedReads": [
+    {
+      "account": "organizer@example.test",
+      "roleObserved": "Organizer",
+      "signIn": "SUCCESS",
+      "pages": [
+        "/organizer",
+        "/organizer/events/844754ff-a174-4917-b70a-cb480013edee",
+        "/organizer/events/76457adb-f0f3-4245-bef9-3e566f9d136b"
+      ],
+      "ownedEventList": "RENDERED",
+      "rosterAndAttendanceSummary": "RENDERED"
+    },
+    {
+      "account": "participant@example.test",
+      "roleObserved": "Participant",
+      "signIn": "SUCCESS",
+      "pages": [
+        "/my-registrations"
+      ],
+      "ownExistingRegistration": "RENDERED",
+      "observedEventId": "844754ff-a174-4917-b70a-cb480013edee",
+      "observedRegistrationId": "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+      "uiStatus": "Confirmed"
+    }
+  ],
+  "otherAccountSignIns": {
+    "organizer2": "NOT_ATTEMPTED",
+    "participant2": "NOT_ATTEMPTED"
+  },
+  "existingSyntheticEvents": [
+    {
+      "id": "844754ff-a174-4917-b70a-cb480013edee",
+      "title": "S2-F06-89d0d06-20261202-OWNER",
+      "eventStartDisplay": "2026-12-18 18:00 Asia/Bangkok",
+      "registrationDeadlineDisplay": "2026-12-17 18:00 Asia/Bangkok",
+      "registrationOpen": true,
+      "capacity": 4,
+      "registered": 1,
+      "placesLeft": 3,
+      "checkedIn": 0,
+      "notCheckedIn": 1,
+      "attendancePercentDisplay": "0.00%",
+      "rosterAccountAlias": "participant",
+      "registeredAtDisplay": "Dec 2, 2026 8:51 PM GMT+7",
+      "checkInButtonEnabled": false,
+      "checkInTimingText": "Opens at event start"
+    },
+    {
+      "id": "76457adb-f0f3-4245-bef9-3e566f9d136b",
+      "title": "S2-FENCE-3e48a9e-20261129-OWNER",
+      "eventStartDisplay": "2026-12-11 14:00 Asia/Bangkok",
+      "registrationDeadlineDisplay": "2026-12-10 12:00 Asia/Bangkok",
+      "registrationOpen": false,
+      "capacity": 2,
+      "registered": 1,
+      "placesLeft": 1,
+      "checkedIn": 0,
+      "notCheckedIn": 1,
+      "attendancePercentDisplay": "0.00%",
+      "rosterAccountAlias": "participant2",
+      "registeredAtDisplay": "Nov 29, 2026 5:22 PM GMT+7",
+      "checkInButtonEnabled": true,
+      "capacitySaveEnabled": false
+    }
+  ],
+  "controlPlaneReadback": {
+    "observedAt": "2026-12-13T16:05:40.637+07:00",
+    "sourceUrl": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/revisions?project=cpe334-omega-3",
+    "project": "cpe334-omega-3",
+    "region": "asia-southeast1",
+    "service": "gather",
+    "healthIndicator": "healthy and serving traffic",
+    "revision": "gather-00017-6hd",
+    "trafficPercent": 100,
+    "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "lifecycleWritesEnabled": true,
+    "configuredSqlConnection": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "databaseSecretReference": "gather-runtime-database-url-v2:2",
+    "serviceUid": null,
+    "revisionUid": null,
+    "registryOrBuildFreshlyRead": false,
+    "sameDatabaseIdentityVerified": false,
+    "acceptedImageBinding": "https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651277803"
+  },
+  "dockerPrerequisite": {
+    "queriedDuringThisFollowup": true,
+    "exactQueryTimeNotCaptured": true,
+    "queries": [
+      "docker ps -a --filter label=com.docker.compose.project=gather-pr3-repro",
+      "docker volume ls --filter label=com.docker.compose.project=gather-pr3-repro"
+    ],
+    "result": "ENGINE_PIPE_UNAVAILABLE",
+    "resourceOrRetainedVolumeState": "NOT_CONFIRMED",
+    "engineStarted": false,
+    "containerOperationsPerformed": false
+  },
+  "operationalEvidence": {
+    "status": "NOT_EXECUTED",
+    "sameDatabaseIdentity": null,
+    "checkedInByReadProof": null,
+    "rawRegistrationTimestampsRead": false,
+    "cancelledRecordRead": null,
+    "existingCheckedInRecord": "NOT_PRESENT_IN_TWO_INSPECTED_REPORTS_ONLY",
+    "approvedOperationRequest": null,
+    "operation": null,
+    "beforeAfterComparison": null,
+    "finalPersistence": "PENDING_AUTHORIZED_OPERATION",
+    "fullProductCompose": "NOT_VERIFIED",
+    "finalCloudAcceptance": "INCOMPLETE",
+    "independentReadbackAcceptance": null
+  },
+  "sessionEffects": {
+    "loginLogoutPerformed": true,
+    "sessionAndRateLimitBookkeepingPossible": true,
+    "secretAccessAuditEventPossible": true,
+    "signedOutAtEnd": true
+  },
+  "changesPerformed": {
+    "businessWrites": false,
+    "registrationOrCancellation": false,
+    "capacityChange": false,
+    "attendanceCheckIn": false,
+    "restart": false,
+    "merge": false,
+    "deploy": false,
+    "seedMigrationFenceActivation": false,
+    "dbIamConfigCredentialOrTrafficMutation": false
+  },
+  "limits": [
+    "Browser/API readback is scoped actual availability, not independent UAT or controlled persistence",
+    "Authenticated requests and session effects are distinct from business writes",
+    "Configured SQL/secret reference is not same-database/OID proof",
+    "Two inspected reports show zero checked in; no conclusion about all events is made",
+    "Public event descriptions retain historical wording; they do not establish the current lifecycle flag",
+    "Fresh full DB/record/actor baseline and one authorized operation are still required for final persistence",
+    "No exact-tag-built/deployed claim; accepted existing-image equivalence retains original scope",
+    "No actual joint video, upload, course submission or human final report sign-off is claimed"
+  ]
+}

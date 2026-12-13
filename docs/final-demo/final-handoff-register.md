@@ -13,7 +13,7 @@ Assessed app: protected v1.0.0/main d3911aa/tag object5ef8268; accepted main CI4
 | FD | Current status | Remaining action |
 | --- | --- | --- |
 | 01 | COMPLETE_SCOPED | Reuse actual main/tag/CI; no new release for proof |
-| 02 | IMAGE_BINDING_ACCEPTED; FINAL_INCOMPLETE | Authenticated reads, fresh config/DB/record/actor baseline and one separately authorized targeted persistence operation; [protocol](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651489182) |
+| 02 | IMAGE_BINDING_ACCEPTED; FINAL_INCOMPLETE | Organizer/Participant reads observed in [new supplement](fd02-authenticated-readback.md); independent supplement review, fresh DB/record/actor baseline and one separately authorized targeted persistence operation remain; [protocol](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651489182) |
 | 03 | GUIDE/HOST_ACCEPTED; FULL_COMPOSE_NOT_VERIFIED | Actual isolated full-product journey/reseed/restart scope remains; not cloud proof |
 | 04 | HOUSEKEEPING_NOT_CONFIRMED | Docker engine read unavailable in dated receipt; retained project/volume state unknown; no engine/container operation performed |
 | 05 | COMPLETE_SCOPED_R6 | Inspected layout/basic focus only; limitation reconfirmed by guluJa |
@@ -25,7 +25,7 @@ Assessed app: protected v1.0.0/main d3911aa/tag object5ef8268; accepted main CI4
 
 ## Review and verification boundaries
 
-Latest formal preparation review [6314187641](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6314187641) is COMMENTED on f9ac1e6. [208441b wording update](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668039284) and [8e9806c CI49084973702](https://github.com/PhraewaS/event-system/actions/runs/49084973702), both jobs passed, retain their exact-head scope. [f6af223 delta review request](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7668948842) is pending; no new review is invented from a personal confirmation. Successor changes require their own CI; PR CI is not actual staging integration.
+[guluJa review6318882036](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6318882036) is COMMENTED on exact0bba0db,13December15:47:34+07: no blocking preparation/isolated-preview finding; prior8e9806c/f6af223 preview additions are covered. Independent8/8source recreation,215pages/24negative controls and current-head CI49087688824/artifact16665062661 were checked by the reviewer. The [acknowledgement](https://github.com/PhraewaS/event-system/pull/128#issuecomment-7669271634) records that unchanged preparation does not need repeat review or B3 confirmation. This is scoped preparation acceptance, not whole Final approval or staging integration.
 
 The [offline preview packet](report-preview/README.md) preserves approved report inputs/PDF and prepares the next revision in a separate directory. Updated B3 stays concise; personal-confirmation provenance and limitation decisions are incorporated without copying the whole comment or PR inventory into the report. No historical test result is relabeled.
 
@@ -43,4 +43,10 @@ Updated isolated draft:215pages/22complete sources/2,294links/stable page map/24
 
 ## B3 owner confirmation follow-up
 
-Both members have personally confirmed their own contribution/AI-use wording. PhraewaS source is the explicit user chat statement on13December2026, not a fabricated GitHub comment or independent review. This records B3 only. The prior f6af223 preview/CI remain historical receipts; the updated packet must use its own current-head CI. No new Docker/cloud/application observation or operation is performed in this follow-up.
+Both members have personally confirmed their own contribution/AI-use wording. PhraewaS source is the explicit user chat statement on13December2026, not a fabricated GitHub comment or independent review. This records B3 only. The prior f6af223 preview/CI remain historical receipts; the updated packet must use its own current-head CI. That B3-only follow-up made no Docker/cloud/application observations or operations; later observations are recorded separately below.
+
+## Actual next-step progress - authenticated reads
+
+[Readback/account locator](fd02-authenticated-readback.md) and [receipt](fd02-authenticated-readback.json) now document deployed Organizer/Participant sign-ins, two existing owner rosters/attendance reports and Participant registration12007d79… . Readback completed13December16:03:15+07; current revision17/100%/accepted digest/lifecycle=true was read at16:05:40+07. The two reports show0checked-in rows; no checkedInBy or same-DB proof is claimed. Login/logout and session/rate-limit bookkeeping are distinct from business writes. No password values were saved. Both application sessions were signed out.
+
+FD-02 authenticated availability has scoped actual observations pending independent acceptance; final persistence still awaits the authorized operation and full baseline. FD03/04 Docker reads still failed; no engine/container operation occurred. Actual joint video/final PDF/sign-off/promotion remain pending. The new readback is additional evidence; preparation review6318882036 and unchanged reviewed preview remain accepted for their original scope. No repeat review of that old set is requested.

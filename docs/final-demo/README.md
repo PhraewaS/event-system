@@ -5,6 +5,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 - [บทและ shot list ภาษาไทย](demo-script.md): proposed 3:50-minute joint demo; ยังไม่ใช่วิดีโอจริง
 - [Video index](demo-index.json): actual URL/duration/timestamps คงเป็น null/empty จนมีผลจริง
 - [ตาราง contribution และคำชี้แจง AI-use สำหรับ Part B](contribution-review.md): ใช้เฉพาะส่วน “B3. การมีส่วนร่วมของสมาชิกและการใช้เครื่องมือ AI” ใน PDF; ประวัติ PR เป็นหลักฐานประกอบใน repository [Source inventory](contribution-evidence.json)
+- [FD-02 actual authenticated readback and account locator](fd02-authenticated-readback.md): Organizer/Participant reads observed; persistence/Compose and final acceptance still pending
 - [FD-02 pre/post receipt template](fd02-round-template.json): operation และผลยังเป็น null
 - [Final defect disposition draft](final-defect-disposition.md): แยก historical fix/re-test และ known limits จาก final acceptance
 - [Offline report preview and reproducible patch](report-preview/README.md): ตรวจร่างแยกแล้ว โดย approved PDF เดิมยังไม่เปลี่ยนและ human/video/operation gates ยัง pending

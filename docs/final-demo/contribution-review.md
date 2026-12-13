@@ -17,7 +17,7 @@
 
 PhraewaS ยืนยันโดยตรงในแชทวันที่ 13 ธันวาคม 2026 ว่า contribution/AI-use ส่วนของตนเองใน B3 ตรงกับงานจริง พร้อมระบุว่ายังไม่รับรองรายงาน Final ทั้งฉบับ บันทึกแหล่งเป็น DIRECT_USER_CHAT_STATEMENT ไม่สร้าง GitHub comment/review หรือ URL สมมติแทนคำยืนยันนี้
 
-**ทั้งสองคนยืนยัน B3 ของตัวเองแล้ว** จึงไม่ต้องขอยืนยันข้อความเดิมซ้ำ ส่วน human final report sign-off, การตรวจชุดเพิ่ม PR128, วิดีโอและผลปฏิบัติการจริงยังแยก pending ดู [structured receipt](human-confirmation.json) สำหรับขอบเขตและคำตัดสินข้อจำกัด B3 ข้างต้นคงข้อความเดิม ไม่คัดบทสนทนาทั้งชุดลงรายงาน
+**ทั้งสองคนยืนยัน B3 ของตัวเองแล้ว** จึงไม่ต้องขอยืนยันข้อความเดิมซ้ำ ชุดเตรียม/isolated preview หัว0bba0db ได้รับ [รีวิวตามscopeแล้ว](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6318882036) ส่วน human final report sign-off, วิดีโอและผลปฏิบัติการที่ยังขาดยังแยก pending ดู [structured receipt](human-confirmation.json) สำหรับขอบเขตและคำตัดสินข้อจำกัด B3 ข้างต้นคงข้อความเดิม ไม่คัดบทสนทนาทั้งชุดลงรายงาน
 
 ## หลักฐานประกอบใน repository
 
