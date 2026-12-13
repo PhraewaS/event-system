@@ -12,7 +12,7 @@ Approved old PDF/PR6 snapshots retain old OPEN/NOT_RECHECKED wording as dated hi
 
 [guluJa reviewed exact head f9ac1e6003562ffe94509b8d03f8c225dc736ca3](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6314187641). State: COMMENTED, with no blocking finding in the preparation delta. [CI 48999003119](https://github.com/PhraewaS/event-system/actions/runs/48999003119) passed both jobs for that reviewed head. That review is not final video/operational/report acceptance or approval to merge.
 
-The present editorial revision supplies concise report-ready contribution/AI-use wording for both members at guluJa's request on 13 December 2026. It replaces the earlier long narrative and self-declaration response template for report preparation. The source inventory, video index, FD-02 results and approved PDF remain unchanged. Human final report sign-off is separate; actual video, final shared-product disposition and operational results remain pending. Keep PR #128 Draft and #118/#127 OPEN. Previous-head review and CI do not certify this successor revision.
+The contribution section describes both members' responsibilities, the Sprint 2–3 rule changes, verification and AI use, with Issue/PR references. The source inventory, video index, FD-02 results and approved PDF remain unchanged. Human final report sign-off is separate; actual video, final shared-product disposition and operational results remain pending. Keep PR #128 Draft and #118/#127 OPEN. Previous-head review and CI do not certify this successor revision.
 
 | FD | Current | Remaining/owner action |
 | --- | --- | --- |
@@ -43,6 +43,6 @@ At the start of this next step, Docker context was `desktop-linux`. Both the pro
 
 For FD-02, the [existing integrated plan](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651489182) remains the protocol. Operator/tester/window, exact supported operation path/request, fresh DB/config identity and existing record/attendance actor baseline remain unresolved. No restart/deploy is authorized by the instruction to start the next step.
 
-## Report wording update — 13 December 2026
+## Contribution section and PDF assembly
 
-At guluJa's request, contribution-review.md now begins with a formal two-member contribution table and one concise AI-use paragraph for the final PDF. Full PR history and preparation notes remain repository evidence. This supersedes the earlier self-declaration response template as report copy, without adding a personal signature or final acceptance. The approved PDF snapshot remains unchanged; apply this section once when assembling the actual final report revision. No additional product/contract/UAT work is required by this wording update.
+Use B3 in contribution-review.md for the final report: team responsibilities, selected evidence, the implemented rule changes and a concise AI-use disclosure. Full PR history remains repository evidence. Replace the existing B3 once when assembling the final PDF; update page references from the rendered document. Operational and video acceptance require their respective actual results. The accepted PDF snapshot remains unchanged until that final revision is assembled.

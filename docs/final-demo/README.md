@@ -4,12 +4,12 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 
 - [บทและ shot list ภาษาไทย](demo-script.md): proposed 3:50-minute joint demo; ยังไม่ใช่วิดีโอจริง
 - [Video index](demo-index.json): actual URL/duration/timestamps คงเป็น null/empty จนมีผลจริง
-- [ตาราง contribution และคำชี้แจง AI-use สำหรับ Part B](contribution-review.md): ใช้เฉพาะส่วน “ข้อความสำหรับรายงาน Final — Part B” ใน PDF; ประวัติ PR เป็นหลักฐานประกอบใน repository [Source inventory](contribution-evidence.json)
+- [ตาราง contribution และคำชี้แจง AI-use สำหรับ Part B](contribution-review.md): ใช้เฉพาะส่วน “B3. การมีส่วนร่วมของสมาชิกและการใช้เครื่องมือ AI” ใน PDF; ประวัติ PR เป็นหลักฐานประกอบใน repository [Source inventory](contribution-evidence.json)
 - [FD-02 pre/post receipt template](fd02-round-template.json): operation และผลยังเป็น null
 - [Final defect disposition draft](final-defect-disposition.md): แยก historical fix/re-test และ known limits จาก final acceptance
 - [Remaining-work/current-status overlay](final-handoff-register.md): งานเดิมที่รับแล้ว งานที่ต้องทำ และ dated board receipt
 
-[guluJa reviewed exact head fb51b48](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6313922968) with no blocking finding in the preparation scope (COMMENTED). This follow-up applies the suggested account names and spacing; that review does not approve a later head or final delivery.
+[guluJa reviewed exact head fb51b48](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6313922968) with no blocking finding in the preparation scope (COMMENTED). The review applies to its recorded head; current contribution text summarizes responsibilities, engineering changes and verification with source references.
 
 Human recording/presentation/contribution confirmation, approved cloud/local operations, final PDF assembly and later docs promotion remain separate gates. No product files, accepted PDF snapshot, tag, deploy workflow, DB, runtime config or credentials are changed by this packet. No fabricated PASS, video or human sign-off. Keep PR #128 Draft and #118/#127 open until real acceptance.
 
