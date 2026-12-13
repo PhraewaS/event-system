@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-13T14:59:43.694174+00:00",
+  "status": "STOP_PRE_COLLECTOR_LOGGING_ERROR",
+  "cloudRunUpdateRequests": 0,
+  "rolloutAttempts": 0,
+  "authorization": "Explicit resumed PRE user chat13Dec2026;same-image rollout1only if completePREpasses;100percentReady;STOP/no retry/rollback;Draft/issuesOPEN/no merge",
+  "calls": [],
+  "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+  "currentStage": "service",
+  "error": {
+    "stage": "service",
+    "type": "AttributeError",
+    "observedAt": "2026-12-13T14:59:44.705988+00:00",
+    "detailOmittedForPrivacy": true
+  },
+  "recordedAt": "2026-12-13T14:59:44.706011+00:00",
+  "localDiagnosis": {
+    "diagnosedAt": "2026-12-13T15:00:57.166315+00:00",
+    "noCloudRequestPerformed": true,
+    "requestMethodAttributeExists": false,
+    "supportedMethodGetter": "GET",
+    "collectorBug": "Logging q.method on a Request with no explicit method raises AttributeError; use q.get_method(). The successful service response was saved before the log append.",
+    "partialServiceChecks": {
+      "serviceUid": true,
+      "resourceVersion": true,
+      "generation": true,
+      "fullSpecMatchesAccepted": true,
+      "servingRevision": true,
+      "traffic": true
+    },
+    "responseSavedBeforeCollectorError": true,
+    "noFreshIamDbAuthOrPostClaim": true
+  },
+  "actualCloudErrorObserved": false,
+  "cloudServiceGetRequestsBeforeCollectorError": 1,
+  "serviceIamRequests": 0,
+  "additionalCloudRequestsAfterCollectorError": 0
+}

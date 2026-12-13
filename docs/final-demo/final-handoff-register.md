@@ -2,6 +2,10 @@
 
 Parent [#118](https://github.com/PhraewaS/event-system/issues/118); demo [#127](https://github.com/PhraewaS/event-system/issues/127). Updated13December2026. **Final submission INCOMPLETE. PR128 Draft; both issues OPEN.**
 
+## Current resumed Cloud attempt - collector error before IAM/rollout
+
+[Second authorized PRE / saved service proof / offline client correction](persistence-20261213-resumed/README.md): fresh serviceGET1 succeeded/saved; logging `Request.method` caused AttributeError before IAM. Local diagnosis of that saved response confirms6UID/resourceVersion/generation/spec/servingrevision/traffic checks match. No HTTP error observed in this attempt; no new Cloud request after the helper error. IAM/DB/auth PRE, rollout/update and POST not reached; attempts0/comparison absent. Corrected read client uses get_method(), saves before parse/logging, allowlists read methods/endpoints and blocks subsequent calls after failure;10offline mocked tests pass, not a Cloud check. Explicit fresh-round resumption decision required by user STOP condition. Hold the single combined teammate review until real operational set is complete/disposition decided. Existing83f35ec acceptance/B3 remain scoped and unchanged. Draft/#118/#127 OPEN/no merge/Final INCOMPLETE. Older stop and pending labels below are history.
+
 ## Latest Cloud persistence attempt - stopped before rollout
 
 **Initial one-rollout execution authorization received in direct user chat13December2026; no actual rollout attempted.** [New stopped-round evidence/read-plan correction](persistence-20261213-stop/README.md): PRE service GET completed, subsequent service-IAM read used the wrong route and returned verifiedHTTP404. STOP/no retry/rollback applied. Complete fresh PRE, operational DB/auth checks, update and POST were not reached; comparison remains null. Earlier partial response was not retained, so no fresh environment equality is inferred. Initial assistant403 transcription was corrected to404 with a retained correction record; this is not evidence of missing IAM permission.
@@ -31,7 +35,7 @@ Assessed app: protected v1.0.0/main d3911aa/tag object5ef8268; accepted main CI4
 | FD | Current status | Remaining action |
 | --- | --- | --- |
 | 01 | COMPLETE_SCOPED | Reuse actual main/tag/CI; no new release for proof |
-| 02 | ACCEPTED_CONFIG_DB_DRYRUN_SCOPED; PERSISTENCE_BLOCKED_PRE_HTTP404; ROLLOUT0 | [Latest combined results/request](execution-20261213/README.md):16rows/ACTIVEactor+CANCELLED, full metadata/config baseline and regional dry-run200; initial rollout consent received, but fresh PRE stopped on an IAM-route404; no operation/POST; explicit fresh-round resumption decision required. Accepted authenticated UI scope stays accepted |
+| 02 | ACCEPTED_CONFIG_DB_DRYRUN_SCOPED; PERSISTENCE_BLOCKED_PRE_COLLECTOR_ERROR; ROLLOUT0 | [Latest combined results/request](execution-20261213/README.md):16rows/ACTIVEactor+CANCELLED, full metadata/config baseline and regional dry-run200; initial/resumed rollout consent received; latest PRE saved service then stopped on local logging AttributeError before IAM; no operation/POST; explicit fresh-round resumption decision required. Accepted authenticated UI scope stays accepted |
 | 03 | DEFAULT_FULL_COMPOSE_REVIEWER_ACCEPTED_SCOPED_6320363470 | Actual isolated journey/reseed/app-restart and9APIchecks recorded; default lifecyclefalse scope only, not cloud proof |
 | 04 | ORIGINAL_PROJECT_STOPPED_VOLUME_RETAINED_OBSERVED | Original3containers already exited/volume retained; new test project stopped/volume retained; no original stop/restart or deletion issued |
 | 05 | COMPLETE_SCOPED_R6 | Inspected layout/basic focus only; limitation reconfirmed by guluJa |
