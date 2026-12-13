@@ -10,6 +10,7 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 - [FD-02 database access follow-up](fd02-access-check.json): dated earlier login/metadata-only receipt; later authorized credential use and SQL result are in the combined batch
 - [FD-02 runtime identity/configuration follow-up](fd02-runtime-readback.md): service/revision UIDs and fresh serving Secret references read without payload access; dated partial config; later DB result is in the combined batch, persistence/Compose still pending
 - [Remaining seven groups and config extension](remaining-seven-groups.md): actual probe/network/security/scaling observations; earlier config extension and seven-group map; see combined batch for later authenticated DB progress
+- [Authorized execution results and Cloud request](execution-20261213/README.md): Config/fixture/DB/Full Compose actual results; exact request/diff/regional dry-run200, no Cloud apply
 - [Combined groups 1-4 batch](groups-1-4-batch.md): actual read-only DB/actor baseline and more config metadata; CANCELLED fixture/operations/Compose remain blocked, one combined review held until consolidated
 - [FD-02 pre/post receipt template](fd02-round-template.json): operation และผลยังเป็น null
 - [Final defect disposition draft](final-defect-disposition.md): แยก historical fix/re-test และ known limits จาก final acceptance

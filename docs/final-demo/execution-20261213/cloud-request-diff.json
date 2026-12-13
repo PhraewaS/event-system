@@ -1,0 +1,24 @@
+{
+  "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+  "hashScope": "Original downloaded UTF-8/LF bytes; normalize CRLF to LF in other Windows checkouts.",
+  "baseServiceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "baseResourceVersion": "AAZhvbcdQfY",
+  "baseGeneration": 35,
+  "specDiff": [
+    {
+      "path": "spec.template.metadata.name",
+      "before": null,
+      "after": "gather-fd02-20261213-132114"
+    }
+  ],
+  "otherSpecFieldsUnchanged": true,
+  "requestMetadataHandling": "Keep name/namespace/resourceVersion/labels and annotations from fresh service; omit output-only creator/lastModifier identity annotations, status/selfLink/creationTimestamp. Not a requested behavior/IAM change.",
+  "trafficPolicyUnchanged": [
+    {
+      "latestRevision": true,
+      "percent": 100
+    }
+  ],
+  "futureRoutingEffect": "Existing 100% latestRevision policy would target the new Ready revision only if this request is later separately authorized and actually applied. No routing change performed by dry-run.",
+  "executionAuthorized": false
+}

@@ -2,7 +2,13 @@
 
 Parent [#118](https://github.com/PhraewaS/event-system/issues/118); demo [#127](https://github.com/PhraewaS/event-system/issues/127). Updated13December2026. **Final submission INCOMPLETE. PR128 Draft; both issues OPEN.**
 
-## Current combined groups1-4 batch
+## Current authorized execution and Cloud preparation
+
+[Combined evidence](execution-20261213/README.md): full config/IAM/metadata snapshot and session numeric1 derived from complete inventory/creation ordering; real new CANCELLED fixture and full16-row read-only DB baseline; all15 previous rows preserved across setup; default Full Compose authenticated journey/reseed/app restart and9APIchecks observed PASS, both original/test projects stopped with volumes retained. Exact Cloud request/diff and regional Admin API dryRun=all returned200; final20:43:50+07 readback confirms unchanged service UID/resourceVersion/generation35/revision17 and proposed revision absent. No Cloud apply, rollout/restart, Cloud SQL migration/seed, IAM/credential change or deploy workflow.
+
+User authorized the above setup/local work and Cloud validation only. Operator results await one combined independent review. Actual Cloud persistence remains pending separate execution authorization/window/fresh PRE/POST; video/final PDF/both human report sign-offs/integration remain pending. PR128 Draft/#118/#127 OPEN; no merge. Historical receipt statuses below stay dated history.
+
+## Earlier combined groups1-4 batch at2830fdd
 
 [Combined status](groups-1-4-batch.md)/[receipt](groups-1-4-readback.json): actual Studio read-only baseline at19:50:41+07, PostgreSQL17.12, DB fingerprint, four ledger rows,15 matching synthetic rows, one ACTIVE attendance row with actor/time and zero CANCELLED rows. Missing CANCELLED fixture is explicit. More YAML/session-version/IAM metadata captured; full semanticConfigHash remains null. Compose static config passed with synthetic-only input; original-project resource reads failed for absent engine pipe at19:41:33.854+07. No engine/container or persistence operation. Earlier no-login/no-payload/no-query statements are historical; the later user request authorized only the existing DB credential check/use, not session-secret payload or credential changes.
 
@@ -19,9 +25,9 @@ Assessed app: protected v1.0.0/main d3911aa/tag object5ef8268; accepted main CI4
 | FD | Current status | Remaining action |
 | --- | --- | --- |
 | 01 | COMPLETE_SCOPED | Reuse actual main/tag/CI; no new release for proof |
-| 02 | IMAGE_BINDING_ACCEPTED; FINAL_INCOMPLETE | Organizer/Participant reads observed in [new supplement](fd02-authenticated-readback.md); supplement accepted in [review6319004004](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319004004); fresh DB/record/actor baseline and one separately authorized targeted persistence operation remain; [protocol](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651489182) |
-| 03 | GUIDE/HOST_ACCEPTED; FULL_COMPOSE_NOT_VERIFIED | Actual isolated full-product journey/reseed/restart scope remains; not cloud proof |
-| 04 | HOUSEKEEPING_NOT_CONFIRMED | Docker engine read unavailable in dated receipt; retained project/volume state unknown; no engine/container operation performed |
+| 02 | CONFIG/DB_BASELINE_CAPTURED; CLOUD_DRY_RUN_SUCCESS; PERSISTENCE_NOT_EXECUTED | [Latest combined results/request](execution-20261213/README.md):16rows/ACTIVEactor+CANCELLED, full metadata/config baseline and regional dry-run200; actual Cloud operation/fresh window PRE/POST/separate authorization remain. Accepted authenticated UI scope stays accepted |
+| 03 | DEFAULT_FULL_COMPOSE_OPERATOR_PASS_REVIEW_PENDING | Actual isolated journey/reseed/app-restart and9APIchecks recorded; default lifecyclefalse scope only, not cloud proof |
+| 04 | ORIGINAL_PROJECT_STOPPED_VOLUME_RETAINED_OBSERVED | Original3containers already exited/volume retained; new test project stopped/volume retained; no original stop/restart or deletion issued |
 | 05 | COMPLETE_SCOPED_R6 | Inspected layout/basic focus only; limitation reconfirmed by guluJa |
 | 06 | APPROVED_DRAFT_PRESERVED; WORKING_PREVIEW_UPDATED | Both B3 personal confirmations recorded; isolated draft updated. Actual video/results and human final report sign-off still pending |
 | 07 | PREPARATION_AVAILABLE; VIDEO_NOT_RECORDED | [230-second script](demo-script.md), [pending video index](demo-index.json); actual joint footage/link/access/times/version required |

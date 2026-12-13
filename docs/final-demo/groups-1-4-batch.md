@@ -1,5 +1,7 @@
 # Groups 1-4 - one combined evidence batch
 
+**Latest authorized follow-up:** [combined actual execution and Cloud validation](execution-20261213/README.md) supersedes the older blockers below. Config/metadata baseline, new CANCELLED fixture/read-only16-row baseline and default Full Compose journey/reseed/app restart have actual results; regional Cloud dry-run returned200, **Cloud apply still not authorized/executed**.
+
 Parent [#118](https://github.com/PhraewaS/event-system/issues/118), demo [#127](https://github.com/PhraewaS/event-system/issues/127), PR128 Draft. Current result: **actual read-only DB baseline obtained; all four groups are not complete**. [Machine-readable receipt](groups-1-4-readback.json). Earlier dated receipts remain unchanged evidence of their own observations.
 
 The user requested one combined review after the four groups, before arranging joint recording. No intermediate teammate comment/review request was posted. Both B3 confirmations and previously accepted SQL/runtime/readback/PDF scopes remain accepted; do not request those again. The older config extension at0898c9e and this batch can be reviewed together later.
