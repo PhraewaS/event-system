@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "parentIssue": 118,
+  "status": "CONFIGURATION_EXTENSION_OBSERVED_FULL_BASELINE_BLOCKED",
+  "recordedAfterObservationAt": "2026-12-13T17:52:04+07:00",
+  "timeScope": "Clock captured after inspecting these views and the existing Studio dialog; individual page capture times were not separately recorded.",
+  "acceptedBaseline": {
+    "head": "06471fb841c38ae03b6f76f05ef7fd2e1ecba902",
+    "receipt": "docs/final-demo/fd02-runtime-readback.json",
+    "review": "https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319307751",
+    "status": "REVIEWER_ACCEPTED_SCOPED"
+  },
+  "sources": {
+    "revisionNetworkingAndSecurity": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/revisions?project=cpe334-omega-3",
+    "containerProbe": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/containers?project=cpe334-omega-3",
+    "serviceNetworking": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/networking?project=cpe334-omega-3",
+    "serviceSecurity": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/security?project=cpe334-omega-3",
+    "serviceScaling": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/scaling?project=cpe334-omega-3",
+    "method": "Existing Console tab; native accessibility text. Networking radio/checkbox states verified visually. Settings viewed only; no input or save/deploy/control change. Scaling mode and billing radio selections subsequently verified visually; no controls changed."
+  },
+  "newlyObservedFields": {
+    "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "startupProbe": {
+      "transport": "tcp",
+      "port": 8080,
+      "periodSeconds": 240,
+      "initialDelaySeconds": 0,
+      "timeoutSeconds": 240,
+      "failureThreshold": 1
+    },
+    "revisionNetworking": {
+      "vpcNetworkAsDisplayed": "None",
+      "http2AsDisplayed": "Disabled",
+      "sessionAffinityAsDisplayed": "Disabled",
+      "serviceMeshAsDisplayed": "None"
+    },
+    "revisionSecurity": {
+      "serviceAccount": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+      "encryptionKeyAsDisplayed": "Google-managed"
+    },
+    "serviceNetworking": {
+      "ingressAsVisuallySelected": "All",
+      "defaultHttpsEndpointEnabled": true,
+      "outboundVpcCheckboxChecked": false,
+      "sshCheckboxChecked": false,
+      "http2CheckboxChecked": false,
+      "sessionAffinityCheckboxChecked": false,
+      "joinServiceMeshCheckboxChecked": false,
+      "customUrlsAsDisplayed": "None",
+      "customDomainsAsDisplayed": "None",
+      "ambientNetworkingScopeAsDisplayed": "Disabled"
+    },
+    "serviceAuthenticationObservation": {
+      "statusText": "This service is publicly accessible because 'allUsers' has been granted permission on the service.",
+      "customAudiencesAsDisplayed": "None",
+      "fullIamBindingsExported": false,
+      "applicationAuthenticationRetested": false
+    },
+    "serviceScalingFields": {
+      "minimumInstances": 0,
+      "maximumInstances": 3,
+      "requestTimeoutSeconds": 300,
+      "maximumConcurrentRequestsPerInstance": 80,
+      "selectedScalingMode": "Auto scaling",
+      "billingAsVisuallySelected": "Request-based"
+    },
+    "secretReferences": {
+      "DATABASE_URL": "gather-runtime-database-url-v2:2",
+      "SESSION_SECRET": "gather-session-secret:latest"
+    },
+    "configuredCloudSqlConnection": "cpe334-omega-3:asia-southeast1:gather-pg"
+  },
+  "configurationExtensionSha256": "1211a5df589ddd65ea6d4657b27507b8848b0a5666faa698bf9929787faf147f",
+  "hashScope": "UTF-8 sorted compact JSON of newlyObservedFields only; no trailing newline. Not a complete semantic config fingerprint or a simultaneous complete YAML/IAM/Secret snapshot.",
+  "semanticConfigHash": null,
+  "fullSemanticConfigurationVerified": false,
+  "databaseSessionCheck": {
+    "url": "https://console.cloud.google.com/sql/instances/gather-pg/studio?project=cpe334-omega-3",
+    "observedPage": "Log in to your database",
+    "databaseAndUserFields": "EMPTY",
+    "passwordField": "EMPTY_NOT_OPENED",
+    "iamAuthentication": "DISABLED_IN_OBSERVED_DIALOG",
+    "authenticateSubmitted": false,
+    "databaseConnectionAttempted": false,
+    "baselineSqlStatus": "PREPARED_NOT_EXECUTED"
+  },
+  "remainingConfigGaps": [
+    "SESSION_SECRET:latest has no verified numeric runtime-resolved version; do not guess or read payload.",
+    "No complete service/revision template or full IAM bindings export in this follow-up.",
+    "A later operation requires fresh complete config/DB/selected-record baseline and exact separately authorized operation request."
+  ],
+  "otherGroups": {
+    "persistence": "BLOCKED_BY_CURRENT_NO_RESTART_NO_DEPLOY_SCOPE_AND_MISSING_BASELINE",
+    "fullCompose": "BLOCKED_BY_PREVIOUS_ENGINE_PIPE_UNAVAILABLE; NO_NEW_ENGINE_QUERY_OR_OPERATION",
+    "actualVideo": "WAITING_FOR_TWO_PRESENTERS_ACTUAL_RECORDING; AVAILABILITY_QUESTION_SENT_TO_USER_NO_WINDOW_CONFIRMED",
+    "finalPdf": "WAITING_REQUIRED_ACTUAL_RESULTS_VIDEO_AND_BOTH_HUMAN_SIGNOFFS; ACCEPTED_WORKING_DRAFT_PRESERVED",
+    "integrationDelivery": "WAITING_ACCEPTED_FINAL_ARTIFACTS_AND_LATER_PERMISSION; NO_MERGE_DEPLOY_UPLOAD_OR_SUBMISSION"
+  },
+  "privacy": {
+    "secretPayloadOpened": false,
+    "passwordRead": false,
+    "credentialsCopied": false,
+    "personalEmailsPersisted": false,
+    "rawYamlOrPolicyPersisted": false
+  },
+  "independentAcceptanceOfThisExtension": null,
+  "actionsNotPerformed": [
+    "Secret payload/password access",
+    "DB login or SQL baseline execution",
+    "business writes",
+    "Docker engine/container/volume operation",
+    "restart",
+    "merge",
+    "deploy",
+    "IAM/config/credential/traffic changes",
+    "seed/migration/fence/activation",
+    "video recording/upload",
+    "PDF render or human sign-off",
+    "course submission"
+  ],
+  "limits": [
+    "Public access at Cloud Run platform layer is not a claim that application role/ownership authentication is disabled; no application authorization test was repeated.",
+    "Console settings and empty login dialog are observations, not a database connection or persistence outcome.",
+    "Prior reviewed SQL/checker/access/metadata/runtime/PDF/B3 scopes are preserved; this new extension alone awaits review.",
+    "No completed count for the remaining seven groups is claimed from additional configuration preparation."
+  ]
+}
