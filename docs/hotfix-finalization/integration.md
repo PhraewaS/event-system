@@ -1,3 +1,15 @@
+## ขอบเขตหลัง review 14 ธันวาคม 2026
+
+รอบนี้เป็นการแก้ code review ใน PR #129 เดิมและรัน CI เท่านั้น ยังไม่ merge/deploy หรือเปลี่ยนฐานข้อมูลจริง
+- ใช้ independent UAT เดิมตาม scope เดิม; การตรวจ hotfix เป็น teammate verification ไม่ขอ external UAT เพิ่มจากรอบนี้
+- หัวแก้ใหม่ต่างจาก deployed H ตาม [review-fixes-20261214.md](review-fixes-20261214.md) จึงต้องแยก candidate CI/ผลแก้กับ image/คลิป H เดิม ห้ามอ้าง source equality หรือ post-deploy PASS ของโค้ดใหม่
+- `verify_release.py` เปรียบเทียบกับ immutable H; เมื่อมี delta ต้องเก็บผลจริงพร้อมเหตุผลและผล review/test ไม่เปลี่ยน manifest ให้เท่ากันหรือแปล mismatch ว่า deploy แล้ว
+- ผล merged main/main CI และการเปลี่ยน runtime ยังไม่เกิดขึ้นจากรอบนี้ หากต้อง deploy โค้ดแก้จริงให้ขออนุมัติแยก
+
+รายการ numbered ด้านล่างคือแผนก่อน review; ข้อ external retest และเงื่อนไข sourceEquivalent=true ถูกแทนด้วยขอบเขตข้างต้น ไม่ใช่งานให้ทำซ้ำ
+
+---
+
 # ขั้นตอนรวม main และอัปเดตรายงาน
 
 สถานะ: PREPARED - ยังไม่ได้ merge หรือสร้างผล acceptance

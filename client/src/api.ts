@@ -71,9 +71,9 @@ export function invalidateClientSession() {
   csrfToken = null;
   csrfInitialization = null;
 }
-function notifySessionChange() {
+function notifySessionChange(reason: 'login' | 'logout') {
   // Signal only a change, never an identity, token, or credential.
-  try { window.localStorage.setItem("gather:session-change", crypto.randomUUID()); }
+  try { window.localStorage.setItem("gather:session-change", JSON.stringify({reason, id:crypto.randomUUID()})); }
   catch { /* Storage can be unavailable; focus/navigation still revalidate. */ }
 }
 function expireSession() {
@@ -180,7 +180,7 @@ export async function login(email: string, password: string) {
   });
   assertCurrentSession(generation);
   csrfToken = result.csrfToken;
-  notifySessionChange();
+  notifySessionChange('login');
   return result.user;
 }
 export async function logout() {
@@ -189,5 +189,5 @@ export async function logout() {
   await api("/auth/logout", { method: "POST", body: "{}" });
   assertCurrentSession(generation);
   csrfToken = null;
-  notifySessionChange();
+  notifySessionChange('logout');
 }

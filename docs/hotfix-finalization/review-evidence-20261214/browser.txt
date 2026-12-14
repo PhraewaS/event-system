@@ -1,0 +1,13 @@
+
+Running 4 tests using 1 worker
+
+(node:21608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [desktop] › tests\e2e\session-sync.spec.ts:5:1 › session expiry during navigation leaves Loading and ignores the older identity response (995ms)
+  ok 2 [desktop] › tests\e2e\session-sync.spec.ts:36:1 › actual logout in another tab clears private UI without claiming session expiry (747ms)
+(node:31080) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [mobile] › tests\e2e\session-sync.spec.ts:5:1 › session expiry during navigation leaves Loading and ignores the older identity response (1.0s)
+  ok 4 [mobile] › tests\e2e\session-sync.spec.ts:36:1 › actual logout in another tab clears private UI without claiming session expiry (653ms)
+
+  4 passed (6.1s)

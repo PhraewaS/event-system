@@ -1,0 +1,83 @@
+
+ RUN  v5.0.5 C:/Users/natth/OneDrive/Documents/ChatGPT/SE/output/reviews/pr129-session-fix/repo
+
+ ✓ tests/session-navigation.test.ts > session sync replaces stale p1 with actual o1, including same-role accounts 33ms
+ ✓ tests/session-navigation.test.ts > session sync replaces stale o1 with actual p1, including same-role accounts 2ms
+ ✓ tests/session-navigation.test.ts > session sync replaces stale p1 with actual p2, including same-role accounts 1ms
+ ✓ tests/session-navigation.test.ts > unchanged identity on focus preserves forms and does not reset session or CSRF 2ms
+ × tests/session-navigation.test.ts > cross-tab logout clears the old identity without replaying any mutation 5ms
+   → expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ✓ tests/session-navigation.test.ts > identity change fences a pending private response from the previous account 4ms
+ ✓ tests/session-navigation.test.ts > an obsolete identity read cannot overwrite a later login 1ms
+ ✓ tests/session-navigation.test.ts > overlapping focus/navigation checks share one identity read 2ms
+ ✓ tests/session-navigation.test.ts > server/network error blocks a new route instead of treating it as a valid session 1ms
+ ✓ tests/session-navigation.test.ts > disposing the app ignores late identity results 1ms
+ ✓ tests/session-navigation.test.ts > revalidation of a genuinely expired identity preserves the session-expired notice 1ms
+ ✓ tests/session-navigation.test.ts > anonymous startup and intentional logout do not claim unexpected expiry 1ms
+ × tests/session-navigation.test.ts > private 401 during a blocking navigation releases Loading and fences the older identity read 5ms
+   → expected last "vi.fn()" call to have been called with [ false ]
+ ✓ tests/client-permission-recovery.test.ts > api: permission mismatch requests an identity check without replaying the request 43ms
+ ✓ tests/client-permission-recovery.test.ts > collection: permission mismatch requests an identity check without replaying the request 2ms
+ ✓ tests/client-permission-recovery.test.ts > CSRF rejection does not masquerade as a changed identity 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/session-navigation.test.ts > cross-tab logout clears the old identity without replaying any mutation
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ tests/session-navigation.test.ts:51:23
+     49|   await sync.refresh(true);server.change(null);sync.invalidate('logout…
+     50|   expect(applied).toHaveBeenLastCalledWith(null,true);
+     51|   expect(expired).not.toHaveBeenCalled();
+       |                       ^
+     52|   expect(server.fetcher.mock.calls.every(([path])=>path.startsWith('/a…
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/session-navigation.test.ts > private 401 during a blocking navigation releases Loading and fences the older identity read
+AssertionError: expected last "vi.fn()" call to have been called with [ false ]
+
+- Expected
++ Received
+
+  [
+-   false,
++   true,
+  ]
+
+ ❯ tests/session-navigation.test.ts:144:20
+    142|   server.fetcher.mockResolvedValueOnce(Response.json({error:{code:'UNA…
+    143|   await expect(client.api('/private')).rejects.toMatchObject({status:4…
+    144|   expect(checking).toHaveBeenLastCalledWith(false);
+       |                    ^
+    145|   applied.mockClear();
+    146|   release(Response.json({data:participant}));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 14 passed (16)
+   Start at  22:01:19
+   Duration  522ms (tests 55%, transform 23%, import 15%, worker 7%)
+

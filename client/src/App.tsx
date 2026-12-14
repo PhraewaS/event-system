@@ -15,7 +15,7 @@ import {
   type AttendanceSummary,
 } from "./api";
 
-import {createSessionSync, SESSION_CHANGE_KEY} from "./session-sync";
+import {createSessionSync, sessionChangeReason, SESSION_CHANGE_KEY} from "./session-sync";
 
 type Navigate = (path: string) => void;
 const date = (value: string) =>
@@ -1049,7 +1049,9 @@ export function App() {
     const visible = () => { if (document.visibilityState === "visible") focus(); };
     const storage = (event: StorageEvent) => {
       if (event.key === SESSION_CHANGE_KEY) {
-        sync.invalidate();
+        const reason = sessionChangeReason(event.newValue);
+        if (reason === 'logout') setAuthError('');
+        sync.invalidate(reason);
         void sync.refresh(true);
       }
     };

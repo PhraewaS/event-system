@@ -1,3 +1,15 @@
+## อัปเดตหลัง review 14 ธันวาคม 2026
+
+แก้สอง findings ของ PhraewaS ใน PR #129 แล้วตาม [บันทึกการแก้และ regression](review-fixes-20261214.md): ปลด Loading เมื่อ expiry ยกเลิก navigation read และแยก deliberate cross-tab logout จาก session expiry โดยตรวจบัญชีจริงกับเซิร์ฟเวอร์เสมอ
+
+**รุ่นแก้รอบนี้ต่างจาก H ที่ deploy/ใช้ในคลิป** ใน 3 client files และ tests ที่ระบุในบันทึก จึงห้ามใช้คำว่า sourceEquivalent=true กับ H สำหรับหัวใหม่โดยไม่ดูผลเปรียบเทียบจริง `runtime-manifest.json` คง baseline H เดิมไว้ ไม่แก้ hash ให้ดูเหมือนตรงกัน ตัว verifier เดิมยังเป็น baseline comparator และคาดว่าจะรายงาน delta รอบนี้ ไม่ใช่หลักฐานว่าเกิด deploy แล้ว
+
+ตามขอบเขตผู้รับผิดชอบล่าสุด ใช้ independent UAT เดิมตามรุ่นที่รับรองไว้ ไม่ขอทีมภายนอกทดสอบเพิ่ม รอบ hotfix ขอ teammate verification เฉพาะส่วนที่แก้ โดยแยก code/automated/browser-mocked checks จากการลอง UI ของผู้ตรวจจริง ไม่เขียนว่าเป็น independent UAT ใหม่
+
+หัว PR/CI/ผล reviewer ใช้สถานะล่าสุดจาก PR #129; ยังไม่ Approve/merge หรือ deploy ในรอบแก้โค้ดนี้ รายละเอียดแผนก่อน review ด้านล่างเก็บไว้เป็นประวัติและไม่แทนขอบเขตปัจจุบัน
+
+---
+
 # ปิดช่องว่าง hotfix / main และ independent retest โดยใช้คลิปเดิม
 
 จัดเตรียม 14 ธันวาคม 2026 (Asia/Bangkok) - สถานะ PREPARED_FOR_REVIEW, NOT_ACCEPTED
