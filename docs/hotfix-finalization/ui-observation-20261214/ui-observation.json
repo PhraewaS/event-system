@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b7e877df03e3e2dcde2f9f6c64a3df7b50ae3452",
+  "sourceTree": "54c3773002c0c7bb7b2825f8db67c68673f768ed",
+  "environment": "LOCAL_BUILT_CLIENT_WITH_MOCK_API",
+  "method": "ASSISTANT_OPERATED_BROWSER_UI",
+  "operator": "Codex, assisting guluJa / Omega-3",
+  "humanAttestation": false,
+  "independentHumanUat": false,
+  "browser": "Chrome 159.0.0.0",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36",
+  "viewport": {
+    "cssPixels": "NOT_MEASURED",
+    "device": "Desktop in-app browser, resized during observation",
+    "mobileEmulation": false
+  },
+  "startedAt": "2026-12-14T16:11:43.857Z",
+  "endedAt": "2026-12-14T16:14:05.209Z",
+  "timezone": "Asia/Bangkok (recorded timestamps UTC)",
+  "cases": [
+    {
+      "id": "UI-01",
+      "result": "PASS_OBSERVED",
+      "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+      "expected": "private401 releases Loading and shows genuine expiry notice; old identity response cannot restore the prior account",
+      "actual": "ผู้ช่วย Codex ทดลองผ่าน UI: หลังส่ง private HTTP401 ระหว่าง held navigation, Loading หาย แสดง expiry notice และ A little introduction first; หลังปล่อย identity response เก่า ยัง signed out ไม่มี Sign out และไม่กลับมาแสดงบัญชีเดิม ใช้ local built client + mock API ไม่ใช่ human sign-off หรือ production.",
+      "evidence": [
+        "case1-after401.jpg",
+        "case1-after-old-response.jpg"
+      ],
+      "trail": [
+        {
+          "at": "2026-12-14T16:11:47.717Z",
+          "scenario": "case1",
+          "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:11:47.722Z",
+          "scenario": "case1",
+          "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+          "method": "GET",
+          "path": "/api/auth/csrf",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:11:52.563Z",
+          "scenario": "case1",
+          "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:11:52.572Z",
+          "scenario": "case1",
+          "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+          "method": "GET",
+          "path": "/api/auth/csrf",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:05.894Z",
+          "scenario": "case1",
+          "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+          "method": "GET",
+          "path": "/api/registrations/mine",
+          "status": 401,
+          "note": "Controlled private401; not an eight-hour timeout test"
+        },
+        {
+          "at": "2026-12-14T16:12:05.895Z",
+          "scenario": "case1",
+          "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+          "method": "GET",
+          "path": "/api/registrations/mine",
+          "status": 401,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:20.124Z",
+          "scenario": "case1",
+          "attempt": "66ed48fd-79e7-438b-be22-36130c8712ea",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 200,
+          "note": "Intentionally late old identity response"
+        }
+      ]
+    },
+    {
+      "id": "UI-02",
+      "result": "PASS_OBSERVED",
+      "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+      "expected": "logout once in tab B clears private UI in A without refresh, erroneous expiry notice or stuck Loading",
+      "actual": "ผู้ช่วยกด Sign out ที่ Gather B หนึ่งครั้ง: Gather A เปลี่ยนเป็น A little introduction first โดยไม่ refresh; private fixture และ Sign out หาย ไม่มี expiry notice และไม่มี Loading. ใช้ local built client + mock API ไม่ใช่ production หรือ human acceptance.",
+      "evidence": [
+        "case2-after-logout.jpg"
+      ],
+      "logoutCalls": 1,
+      "trail": [
+        {
+          "at": "2026-12-14T16:12:41.557Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:41.562Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/auth/csrf",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:41.568Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/registrations/mine",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:42.179Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:42.184Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/auth/csrf",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:42.195Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/events",
+          "status": 200,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:46.664Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "POST",
+          "path": "/api/auth/logout",
+          "status": 204,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:46.673Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 401,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:46.675Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 401,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:46.680Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/auth/me",
+          "status": 401,
+          "note": ""
+        },
+        {
+          "at": "2026-12-14T16:12:46.688Z",
+          "scenario": "case2",
+          "attempt": "086a2d61-8702-493f-b918-a8cc603a7a4f",
+          "method": "GET",
+          "path": "/api/events",
+          "status": 200,
+          "note": ""
+        }
+      ]
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "case1-after401.jpg",
+      "sha256": "d417fdf4affbcd6d0a03f9b3730eb8f5a84374496c4640a7ef055cdcdf42649a",
+      "bytes": 33377,
+      "imageWidthPx": 1280,
+      "imageHeightPx": 720
+    },
+    {
+      "path": "case1-after-old-response.jpg",
+      "sha256": "d417fdf4affbcd6d0a03f9b3730eb8f5a84374496c4640a7ef055cdcdf42649a",
+      "bytes": 33377,
+      "imageWidthPx": 1280,
+      "imageHeightPx": 720
+    },
+    {
+      "path": "case2-after-logout.jpg",
+      "sha256": "f0aebf5f4ba351700db03a4d687fbfe75594bd3026596b977edbfdf2a063e7f1",
+      "bytes": 21663,
+      "imageWidthPx": 657,
+      "imageHeightPx": 598
+    }
+  ],
+  "packageIntegrity": {
+    "zipSha256": "c5dd958bce5840d1a258fc323f66443d7551926c94f9d0c200dc9269b5448d1d",
+    "fileHashesVerified": 14,
+    "gitSourceInputsVerified": 12,
+    "mismatches": 0
+  },
+  "limitations": [
+    "Local built client and mock API only; not production UI, backend authorization or persistence verification",
+    "Browser controls operated by Codex; not a teammate or independent human signature",
+    "No eight-hour expiry wait; controlled real private HTTP401 with a held old identity response",
+    "Desktop in-app browser only; CSS viewport was not recorded. Screenshot sizes are recorded individually; prior automated desktop/mobile results remain separate"
+  ],
+  "businessWritesPerformed": 0,
+  "productionDatabaseTouched": false,
+  "mergePerformed": false,
+  "deploymentPerformed": false,
+  "approvalPerformed": false
+}

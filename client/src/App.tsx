@@ -3,7 +3,6 @@ import { thaiEventDay } from "./event-day";
 import {
   api,
   collection,
-  bootstrap,
   login,
   logout,
   ApiError,
@@ -15,6 +14,8 @@ import {
   type RosterEntry,
   type AttendanceSummary,
 } from "./api";
+
+import {createSessionSync, sessionChangeReason, SESSION_CHANGE_KEY} from "./session-sync";
 
 type Navigate = (path: string) => void;
 const date = (value: string) =>
@@ -1014,37 +1015,67 @@ export function App() {
   const [user, setUser] = useState<User | null>(null);
   const [ready, setReady] = useState(false);
   const [authError, setAuthError] = useState("");
+  const [sessionRevision, setSessionRevision] = useState(0);
+  const sessionSync = useRef<ReturnType<typeof createSessionSync> | null>(null);
   const navigate: Navigate = (to) => {
+    // Check the cookie's actual identity before mounting the next private page.
+    void sessionSync.current?.refresh(true);
     window.history.pushState({}, "", to);
     setPath(to);
     window.scrollTo(0, 0);
   };
   useEffect(() => {
-    const pop = () =>
+    const sync = createSessionSync({
+      onIdentity(identity, changed) {
+        setUser(identity);
+        if (changed) {
+          setAuthError("");
+          setSessionRevision(revision => revision + 1);
+        }
+      },
+      onChecking(checking) { setReady(!checking); },
+      onExpired() { setAuthError("Your session has expired. Sign in again to continue."); },
+      onError(error) {
+        setUser(null);
+        setAuthError(message(error));
+      },
+    });
+    sessionSync.current = sync;
+    const pop = () => {
+      void sync.refresh(true);
       setPath(window.location.pathname + window.location.search);
+    };
+    const focus = () => { void sync.refresh(); };
+    const visible = () => { if (document.visibilityState === "visible") focus(); };
+    const storage = (event: StorageEvent) => {
+      if (event.key === SESSION_CHANGE_KEY) {
+        const reason = sessionChangeReason(event.newValue);
+        if (reason === 'logout') setAuthError('');
+        sync.invalidate(reason);
+        void sync.refresh(true);
+      }
+    };
     const expired = () => {
+      sync.accept(null);
       setUser(null);
       setAuthError("Your session has expired. Sign in again to continue.");
     };
     window.addEventListener("popstate", pop);
+    window.addEventListener("focus", focus);
+    window.addEventListener("storage", storage);
+    window.addEventListener("gather:permission", focus);
     window.addEventListener("gather:expired", expired);
-    let active = true;
-    bootstrap()
-      .then(() => api<User>("/auth/me"))
-      .then((identity) => {
-        if (active) setUser(identity);
-      })
-      .catch((err) => {
-        if (active && (!(err instanceof ApiError) || err.status !== 401))
-          setAuthError(message(err));
-      })
-      .finally(() => {
-        if (active) setReady(true);
-      });
+    document.addEventListener("visibilitychange", visible);
+    void sync.refresh(true);
     return () => {
-      active = false;
+      sync.dispose();
+      if (sessionSync.current === sync) sessionSync.current = null;
       window.removeEventListener("popstate", pop);
+      window.removeEventListener("focus", focus);
+      window.removeEventListener("storage", storage);
+      window.removeEventListener("gather:permission", focus);
       window.removeEventListener("gather:expired", expired);
+      document.removeEventListener("visibilitychange", visible);
     };
   }, []);
   const route = path.split("?")[0];
@@ -1054,6 +1085,8 @@ export function App() {
   async function signOut() {
     try {
       await logout();
+      sessionSync.current?.accept(null);
+      setSessionRevision(revision => revision + 1);
       setUser(null);
       setAuthError("");
       navigate("/events");
@@ -1072,6 +1105,8 @@ export function App() {
       <SignIn
         navigate={navigate}
         onLogin={(identity) => {
+          sessionSync.current?.accept(identity);
+          setSessionRevision(revision => revision + 1);
           setUser(identity);
           setAuthError("");
         }}
@@ -1210,7 +1245,7 @@ export function App() {
         <main
           id="main"
           tabIndex={-1}
-          key={`${path}:${user?.id ?? "anonymous"}`}
+          key={`${path}:${user?.id ?? "anonymous"}:${sessionRevision}`}
         >
           {authError && <Notice error>{authError}</Notice>}
           {content}

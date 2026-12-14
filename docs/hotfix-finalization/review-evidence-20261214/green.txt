@@ -1,0 +1,34 @@
+
+ RUN  v5.0.5 C:/Users/natth/OneDrive/Documents/ChatGPT/SE/output/reviews/pr129-session-fix/repo
+
+ ✓ tests/session-navigation.test.ts > session sync replaces stale p1 with actual o1, including same-role accounts 48ms
+ ✓ tests/session-navigation.test.ts > session sync replaces stale o1 with actual p1, including same-role accounts 2ms
+ ✓ tests/session-navigation.test.ts > session sync replaces stale p1 with actual p2, including same-role accounts 1ms
+ ✓ tests/session-navigation.test.ts > unchanged identity on focus preserves forms and does not reset session or CSRF 1ms
+ ✓ tests/session-navigation.test.ts > cross-tab logout clears the old identity without replaying any mutation 3ms
+ ✓ tests/session-navigation.test.ts > identity change fences a pending private response from the previous account 2ms
+ ✓ tests/session-navigation.test.ts > an obsolete identity read cannot overwrite a later login 1ms
+ ✓ tests/session-navigation.test.ts > overlapping focus/navigation checks share one identity read 1ms
+ ✓ tests/session-navigation.test.ts > server/network error blocks a new route instead of treating it as a valid session 1ms
+ ✓ tests/session-navigation.test.ts > disposing the app ignores late identity results 1ms
+ ✓ tests/session-navigation.test.ts > revalidation of a genuinely expired identity preserves the session-expired notice 1ms
+ ✓ tests/session-navigation.test.ts > anonymous startup and intentional logout do not claim unexpected expiry 1ms
+ ✓ tests/session-navigation.test.ts > private 401 during a blocking navigation releases Loading and fences the older identity read 2ms
+ ✓ tests/session-navigation.test.ts > intentional logout broadcast clears another tab without an expiry notice or mutation replay 2ms
+ ✓ tests/session-navigation.test.ts > untrusted or legacy storage hint does not suppress genuine expiry: null 1ms
+ ✓ tests/session-navigation.test.ts > untrusted or legacy storage hint does not suppress genuine expiry:  1ms
+ ✓ tests/session-navigation.test.ts > untrusted or legacy storage hint does not suppress genuine expiry: old-random-id 1ms
+ ✓ tests/session-navigation.test.ts > untrusted or legacy storage hint does not suppress genuine expiry: null 1ms
+ ✓ tests/session-navigation.test.ts > untrusted or legacy storage hint does not suppress genuine expiry: {} 1ms
+ ✓ tests/session-navigation.test.ts > untrusted or legacy storage hint does not suppress genuine expiry: {"reason":"login"} 1ms
+ ✓ tests/session-navigation.test.ts > logout hint cannot log out a server-confirmed identity or suppress a later real expiry 1ms
+ ✓ tests/session-navigation.test.ts > a superseded expiry read cannot clear Loading owned by a newer navigation 1ms
+ ✓ tests/client-permission-recovery.test.ts > api: permission mismatch requests an identity check without replaying the request 25ms
+ ✓ tests/client-permission-recovery.test.ts > collection: permission mismatch requests an identity check without replaying the request 1ms
+ ✓ tests/client-permission-recovery.test.ts > CSRF rejection does not masquerade as a changed identity 1ms
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  22:01:56
+   Duration  502ms (tests 52%, transform 25%, import 16%, worker 6%)
+

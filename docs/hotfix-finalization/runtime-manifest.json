@@ -1,0 +1,835 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "324872803761e8ef2fcdc502d1656364dfc08d64",
+  "scope": "Tracked file inputs copied by Dockerfile plus Dockerfile; source identity only, not binary/image reproducibility, runtime configuration, production state or human UAT.",
+  "inputs": [
+    {
+      "path": "Dockerfile",
+      "gitBlobSha1": "f9ea6f28d28f37ee16fd3da51183c5aa85cbdbde",
+      "mode": "100644"
+    },
+    {
+      "path": "client/index.html",
+      "gitBlobSha1": "b1afe52ea5b7dc1afdd0c61723ac76906730689f",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "gitBlobSha1": "3f7e56512fc4db3865ae5dcb7491e1cc2c13b339",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/api.ts",
+      "gitBlobSha1": "4974dd354d84fc509fe712034d5ea9dfab815f31",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/event-day.ts",
+      "gitBlobSha1": "6fcfda3da1d8155a15cbd3a2ba3ff3268ca3fca7",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/main.tsx",
+      "gitBlobSha1": "c113af2a79e04b6b7e87c65bd0a28f68c269e470",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/session-sync.ts",
+      "gitBlobSha1": "bdb48e3088924bad387043d36ae601bb32bb54b7",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/styles.css",
+      "gitBlobSha1": "78a507ddecb4285f8850684a09918111efe0bc1e",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/vite-env.d.ts",
+      "gitBlobSha1": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+      "mode": "100644"
+    },
+    {
+      "path": "client/tsconfig.json",
+      "gitBlobSha1": "f5771ba259d0ca8f585f7f3e7b706e0c0b8b6166",
+      "mode": "100644"
+    },
+    {
+      "path": "package-lock.json",
+      "gitBlobSha1": "7e7e9ea163daeb7262b72d52e2e94558c6a2b002",
+      "mode": "100644"
+    },
+    {
+      "path": "package.json",
+      "gitBlobSha1": "3193d8d1d614379418dfc9f77d2809244710d011",
+      "mode": "100644"
+    },
+    {
+      "path": "server/.env.example",
+      "gitBlobSha1": "4a058a67aac301a58747526f141a5d6a5b99a90a",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/001_initial.sql",
+      "gitBlobSha1": "808411963c08de1efd67dbb758191f6ca5dd0fd1",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/002_login_rate_limits.sql",
+      "gitBlobSha1": "5d003188860016bf07c86777adc211ff460da2b5",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/003_registration_lifecycle.sql",
+      "gitBlobSha1": "fe00d751f1febb124e39000199f76b2d67aed87c",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/004_attendance.sql",
+      "gitBlobSha1": "4293872dfef76b9bc20d6ca5beb4e72ef33a755e",
+      "mode": "100644"
+    },
+    {
+      "path": "server/scripts/migrate.ts",
+      "gitBlobSha1": "78c694cd7abb7ce7d24db7a3ca2eedad8d51d7a3",
+      "mode": "100644"
+    },
+    {
+      "path": "server/scripts/seed.ts",
+      "gitBlobSha1": "d2046af032e0da7d8a7a3bdde3373208f3d18918",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/app.ts",
+      "gitBlobSha1": "22323328a884bb7b3d4fe66cf33e79c991c5bd47",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/attendance.ts",
+      "gitBlobSha1": "f903943cef8a77ca61147565120405b3d512e738",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/capacity.ts",
+      "gitBlobSha1": "cb9c837e24ddaea0582e6bc09422edca176e1351",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/db.ts",
+      "gitBlobSha1": "9b0e67a409d7611e97f1209977bbbc67adf87c4c",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/demo-credentials.ts",
+      "gitBlobSha1": "7d0a35ed2c7a4b8bd7389f3da55ea2ad549ceeca",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/errors.ts",
+      "gitBlobSha1": "c6ffa8ba52cb5363d9125a6e40a3daaf09a30d17",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/events.ts",
+      "gitBlobSha1": "adca69618333469ac85af3651e040b767f2ed9fa",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/index.ts",
+      "gitBlobSha1": "485c34eab18b1d842c1de42235d144086e641344",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/lifecycle.ts",
+      "gitBlobSha1": "017894f37c0a01b2a6119c35ea345eedc65b180b",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/migrate.ts",
+      "gitBlobSha1": "df42c50c06b91bec16827b77ac007e5aaa3f20a6",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/quota.ts",
+      "gitBlobSha1": "ee84537cf71041f648f9084c61a4ad60349cd936",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/rate-limit-store.ts",
+      "gitBlobSha1": "669f980dd7f0477a72b90027deec502490dbc25e",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/registrations.ts",
+      "gitBlobSha1": "0be119239567f721d46661d95ca8d9285a23be36",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/reset-demo-passwords.ts",
+      "gitBlobSha1": "3dff223fa8e044402782d99c5cceae8de5aa342d",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/seed.ts",
+      "gitBlobSha1": "611d76efea63507bc841c749323cd503f4f25b0d",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/validation.ts",
+      "gitBlobSha1": "b398c5a74cf9e51848e112470491dd8c6cd7f215",
+      "mode": "100644"
+    },
+    {
+      "path": "server/tsconfig.json",
+      "gitBlobSha1": "57e431223a5004ba71373abdbddecdb0a59d5449",
+      "mode": "100644"
+    },
+    {
+      "path": "vite.config.ts",
+      "gitBlobSha1": "b77690fd6fa26c134eb6c74f937ba3e88b31fc36",
+      "mode": "100644"
+    }
+  ],
+  "verificationInputs": [
+    {
+      "path": ".dockerignore",
+      "gitBlobSha1": "f1724117d23c1f5c2dc2e51c3753c77b0bc23736",
+      "mode": "100644"
+    },
+    {
+      "path": ".env.example",
+      "gitBlobSha1": "58be672172028fd5b5a9368796e634e97620aef4",
+      "mode": "100644"
+    },
+    {
+      "path": ".gitattributes",
+      "gitBlobSha1": "a0354c4fa34b58d66d0c314cc010d8cf30c0af3c",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/bug.yml",
+      "gitBlobSha1": "a583bb91e80399be1ffb6c3c5cfeec76c69ae2fd",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/config.yml",
+      "gitBlobSha1": "0086358db1eb971c0cfa8739c27518bbc18a5ff4",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/ISSUE_TEMPLATE/feature.yml",
+      "gitBlobSha1": "2e93b141e2bfaad5aeda50af54ce2925c41d2ec8",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/pull_request_template.md",
+      "gitBlobSha1": "9cf4a821e66804f38e2d7875caea8c55c7e6d1b6",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/ci-docker.yml",
+      "gitBlobSha1": "3eeac02cdd5266241baebf3a8c453db31c3a6278",
+      "mode": "100644"
+    },
+    {
+      "path": ".github/workflows/deploy.yml",
+      "gitBlobSha1": "59e6854ce420dd7002c48d9046a5b1c19f9177ab",
+      "mode": "100644"
+    },
+    {
+      "path": "Dockerfile",
+      "gitBlobSha1": "f9ea6f28d28f37ee16fd3da51183c5aa85cbdbde",
+      "mode": "100644"
+    },
+    {
+      "path": "client/index.html",
+      "gitBlobSha1": "b1afe52ea5b7dc1afdd0c61723ac76906730689f",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/App.tsx",
+      "gitBlobSha1": "3f7e56512fc4db3865ae5dcb7491e1cc2c13b339",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/api.ts",
+      "gitBlobSha1": "4974dd354d84fc509fe712034d5ea9dfab815f31",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/event-day.ts",
+      "gitBlobSha1": "6fcfda3da1d8155a15cbd3a2ba3ff3268ca3fca7",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/main.tsx",
+      "gitBlobSha1": "c113af2a79e04b6b7e87c65bd0a28f68c269e470",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/session-sync.ts",
+      "gitBlobSha1": "bdb48e3088924bad387043d36ae601bb32bb54b7",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/styles.css",
+      "gitBlobSha1": "78a507ddecb4285f8850684a09918111efe0bc1e",
+      "mode": "100644"
+    },
+    {
+      "path": "client/src/vite-env.d.ts",
+      "gitBlobSha1": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+      "mode": "100644"
+    },
+    {
+      "path": "client/tsconfig.json",
+      "gitBlobSha1": "f5771ba259d0ca8f585f7f3e7b706e0c0b8b6166",
+      "mode": "100644"
+    },
+    {
+      "path": "compose.yaml",
+      "gitBlobSha1": "86fb1fd282cf30d06c25bc8eeac3de2b9f44985c",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/README.md",
+      "gitBlobSha1": "7d352892b9d23336a8d3a015b1d17bcbb3ff4469",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/cloudsql-credential-retirement.md",
+      "gitBlobSha1": "6e807b674dca0937380217cb8e3014050cf29d60",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/cloudsql-credential-retirement.mjs",
+      "gitBlobSha1": "f9e4996f679aedc32163365c45fb4fdbeeeb9f55",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/credential-fence-postgres.mjs",
+      "gitBlobSha1": "3a376baf2f27996227096cdb77fba5b6c5f37c4c",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/deploy.sh",
+      "gitBlobSha1": "a66d8c6e2b98d41df821f1fab79989731e8f9bad",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/fence-legacy-db.mjs",
+      "gitBlobSha1": "91d84526d0baacac5de3fb6ca3ce894cdbbc015d",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/inspect_live_release.py",
+      "gitBlobSha1": "03469866be3f46a83368599e8bf20cbf1b256ac4",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/lifecycle-release.md",
+      "gitBlobSha1": "f5ea3e729e763798c847b32e33a26b368ede6556",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/lifecycle-role-preflight.sql",
+      "gitBlobSha1": "fdae3ba132436835b2e5a258fe3803082a03e539",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/live_release_client.py",
+      "gitBlobSha1": "955c8d6ec8b6fd6d69677b7c6de40d3826b72a42",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/live_release_gate.py",
+      "gitBlobSha1": "30a08303153b111c3f3514097369ba155ecca4ed",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/read-cloud-configuration.mjs",
+      "gitBlobSha1": "eb1746bf31c2e1199a463f870d85a15b4c8b56f9",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/read-cloud-for-release.mjs",
+      "gitBlobSha1": "cc1efc370af5f73d38fb713b17e8a3b4eeb3f06b",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/release-gate-v2.md",
+      "gitBlobSha1": "daaa1eb45d09d12dc50de398bffbb0d3bcdeaee9",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/release.sh",
+      "gitBlobSha1": "0ed26c8010efc904ed9ac9d4a7b8286577e9114c",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/release_proof_v2.py",
+      "gitBlobSha1": "a4c9baca4fa5a2994752c498dc1a5dfbcd558240",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/requirements-live-release.txt",
+      "gitBlobSha1": "b127c7bf758c86dffa33e8887aa95baf97ea1e19",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/reset-demo-passwords.sh",
+      "gitBlobSha1": "41abdbc0c70e09c21bf9f4a93e0948581db0eba7",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/smoke_test.py",
+      "gitBlobSha1": "8dbda445a9f8c6c73364e8704d3d84510b3cc488",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/teardown.sh",
+      "gitBlobSha1": "c356290fcc6818a36d6a2f0a5d16fe238b4d2f46",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_cloudsql_credential_gate.py",
+      "gitBlobSha1": "6a5fae4780632c644105338e895f5efeb66fc1bb",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_credential_proof.py",
+      "gitBlobSha1": "b03c510f219d09f16bab3f42f7a4704a5c31f528",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_deploy_stub.sh",
+      "gitBlobSha1": "5a5ea1e69278858ac28cbd4aaa806468fcabc2a4",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_lifecycle_release.py",
+      "gitBlobSha1": "cd6f5026c75316d0565debdefa60aa7d03fca176",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_client.py",
+      "gitBlobSha1": "e77ea39f9f389dd789baabcbc02877a7a23b388a",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_db.py",
+      "gitBlobSha1": "743c14852cf6a8601648e903e8824468df23e5d4",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_fence_scope.py",
+      "gitBlobSha1": "0706f273063890052041ad5bf855a5ad892ce55e",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_gate.py",
+      "gitBlobSha1": "06c2e34742e4785410726540147e414e78a15f7d",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_inspect.py",
+      "gitBlobSha1": "b2a96ad2be4d5f65e3caaf57a70342e7eed45be3",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_postcheck.py",
+      "gitBlobSha1": "dc77c4a535c77f099861ed9ce80789298dbf11d4",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_review96.py",
+      "gitBlobSha1": "b0100bb5254e5217dadcee7941c3e1c283b63051",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_review98.py",
+      "gitBlobSha1": "d237bf12e7866ebe2111144fe291561229f9332c",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_live_release_v2.py",
+      "gitBlobSha1": "fcea32560cd03ce2b14d112dcbd51b850677ffb0",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_release_stub.sh",
+      "gitBlobSha1": "f0ae05cad29c71d08abdc15de35cc45b3b91a4d9",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_smoke.py",
+      "gitBlobSha1": "bc6d43ac7ce3a94fafd3ec9dcd18dd200d19e7fa",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_teardown_stub.sh",
+      "gitBlobSha1": "484fbe69e9f9268499070363454069fbaaec8df5",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/tests/test_wif_workflow.py",
+      "gitBlobSha1": "7147e8a7c61faeaded6680419558640720d1866b",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/verify_credential_fence.py",
+      "gitBlobSha1": "bc00972920c336d5308d1aafce17abe4b5c1be55",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/verify_lifecycle_release.py",
+      "gitBlobSha1": "ef0e6716f6ea970a4c9a8d4c43b0f534c737b9e5",
+      "mode": "100644"
+    },
+    {
+      "path": "deploy/wif-auth-check.md",
+      "gitBlobSha1": "3cf163f07b5eed1565d4dee64569ae53ca589ea5",
+      "mode": "100644"
+    },
+    {
+      "path": "package-lock.json",
+      "gitBlobSha1": "7e7e9ea163daeb7262b72d52e2e94558c6a2b002",
+      "mode": "100644"
+    },
+    {
+      "path": "package.json",
+      "gitBlobSha1": "3193d8d1d614379418dfc9f77d2809244710d011",
+      "mode": "100644"
+    },
+    {
+      "path": "playwright.config.ts",
+      "gitBlobSha1": "9500dc7ce4308ef61489acc2ba89cc1bb7d58392",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/evidence.mjs",
+      "gitBlobSha1": "3779a990d9f0bee4011216b9ce1166b5a4a3cd65",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/lab6-local.ps1",
+      "gitBlobSha1": "7425cdd42f6882882a2e7a75ea431cb8afb37e8e",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/prepare-lifecycle-legacy.mjs",
+      "gitBlobSha1": "5dcd47b96ca432fe718d685fdcefeaac5d1ff4dd",
+      "mode": "100644"
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "gitBlobSha1": "c143f114a78c9b71236f47cbf46eb959d2f4b17b",
+      "mode": "100644"
+    },
+    {
+      "path": "server/.env.example",
+      "gitBlobSha1": "4a058a67aac301a58747526f141a5d6a5b99a90a",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/001_initial.sql",
+      "gitBlobSha1": "808411963c08de1efd67dbb758191f6ca5dd0fd1",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/002_login_rate_limits.sql",
+      "gitBlobSha1": "5d003188860016bf07c86777adc211ff460da2b5",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/003_registration_lifecycle.sql",
+      "gitBlobSha1": "fe00d751f1febb124e39000199f76b2d67aed87c",
+      "mode": "100644"
+    },
+    {
+      "path": "server/migrations/004_attendance.sql",
+      "gitBlobSha1": "4293872dfef76b9bc20d6ca5beb4e72ef33a755e",
+      "mode": "100644"
+    },
+    {
+      "path": "server/scripts/migrate.ts",
+      "gitBlobSha1": "78c694cd7abb7ce7d24db7a3ca2eedad8d51d7a3",
+      "mode": "100644"
+    },
+    {
+      "path": "server/scripts/seed.ts",
+      "gitBlobSha1": "d2046af032e0da7d8a7a3bdde3373208f3d18918",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/app.ts",
+      "gitBlobSha1": "22323328a884bb7b3d4fe66cf33e79c991c5bd47",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/attendance.ts",
+      "gitBlobSha1": "f903943cef8a77ca61147565120405b3d512e738",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/capacity.ts",
+      "gitBlobSha1": "cb9c837e24ddaea0582e6bc09422edca176e1351",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/db.ts",
+      "gitBlobSha1": "9b0e67a409d7611e97f1209977bbbc67adf87c4c",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/demo-credentials.ts",
+      "gitBlobSha1": "7d0a35ed2c7a4b8bd7389f3da55ea2ad549ceeca",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/errors.ts",
+      "gitBlobSha1": "c6ffa8ba52cb5363d9125a6e40a3daaf09a30d17",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/events.ts",
+      "gitBlobSha1": "adca69618333469ac85af3651e040b767f2ed9fa",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/index.ts",
+      "gitBlobSha1": "485c34eab18b1d842c1de42235d144086e641344",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/lifecycle.ts",
+      "gitBlobSha1": "017894f37c0a01b2a6119c35ea345eedc65b180b",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/migrate.ts",
+      "gitBlobSha1": "df42c50c06b91bec16827b77ac007e5aaa3f20a6",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/quota.ts",
+      "gitBlobSha1": "ee84537cf71041f648f9084c61a4ad60349cd936",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/rate-limit-store.ts",
+      "gitBlobSha1": "669f980dd7f0477a72b90027deec502490dbc25e",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/registrations.ts",
+      "gitBlobSha1": "0be119239567f721d46661d95ca8d9285a23be36",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/reset-demo-passwords.ts",
+      "gitBlobSha1": "3dff223fa8e044402782d99c5cceae8de5aa342d",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/seed.ts",
+      "gitBlobSha1": "611d76efea63507bc841c749323cd503f4f25b0d",
+      "mode": "100644"
+    },
+    {
+      "path": "server/src/validation.ts",
+      "gitBlobSha1": "b398c5a74cf9e51848e112470491dd8c6cd7f215",
+      "mode": "100644"
+    },
+    {
+      "path": "server/tsconfig.json",
+      "gitBlobSha1": "57e431223a5004ba71373abdbddecdb0a59d5449",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/attendance-upgrade.test.ts",
+      "gitBlobSha1": "f8ee26dc212e6d33259bb6b8dc84a9f5aec34a14",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/attendance.test.ts",
+      "gitBlobSha1": "a8138486b4a8ffee517333c3b1454fb30563403e",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/auth-boundaries.test.ts",
+      "gitBlobSha1": "9d5543bd4bcc713734cd83217867f5859856fa78",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/client-csrf.test.ts",
+      "gitBlobSha1": "5ab9e48eac333911e54b6ae6758cc85790bd8572",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/client-permission-recovery.test.ts",
+      "gitBlobSha1": "a0a705636f436db1e77070107a835a87872a5590",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/cloud-config-readback.test.ts",
+      "gitBlobSha1": "7ec0f36ca20ca2f758aef81c1b39ab1ea75bc71e",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/cloud-run.test.ts",
+      "gitBlobSha1": "c866ec005f262bdba509052e8f13150f5d4af4e8",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/credential-retirement-db.test.ts",
+      "gitBlobSha1": "718c20676184e5b2df307128a352e30aecb31af2",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/credential-retirement.test.ts",
+      "gitBlobSha1": "3f2f0cfb5e5fdce794ce2bfca3adf26a7b5ad377",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/daily-quota-unit.test.ts",
+      "gitBlobSha1": "1ce9e67f2fd89646b1ce58d55fcb68ca2d4c9e3b",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/daily-quota.test.ts",
+      "gitBlobSha1": "d8ea84f2f51ddab1b0ff088adab11b6001ac4b60",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/demo-credentials.test.ts",
+      "gitBlobSha1": "d8b6fa65b2b16d23c788eca5bc37f8027a607a5d",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/e2e/attendance.spec.ts",
+      "gitBlobSha1": "a2804050e5ac2f738fa6159baa6784bb2f888108",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/e2e/daily-quota.spec.ts",
+      "gitBlobSha1": "c0ef53f6e64f23cee1702137863f1e5d36a4fcf5",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/e2e/event-capacity.spec.ts",
+      "gitBlobSha1": "fd55ce1e488c83b83bf4b0f5255c21ed7e501fd7",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/e2e/integration.spec.ts",
+      "gitBlobSha1": "c12314ac25013922094fbc180a91a67165f4cf7b",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/e2e/registration-lifecycle.spec.ts",
+      "gitBlobSha1": "f95f4a71d23c0b5c0a207541ca9b1986ecb63293",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/e2e/ui-review.spec.ts",
+      "gitBlobSha1": "5871eda23ddddcc1b3d99cea7ef213cfcf32f709",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/event-capacity-unit.test.ts",
+      "gitBlobSha1": "87af11548aee7065647f555f57e5ef5907f46f98",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/event-capacity.test.ts",
+      "gitBlobSha1": "bb61b66699cddb0e7979acefa12e1ae81b07b09b",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/execution-reference-readback.test.ts",
+      "gitBlobSha1": "77afc2964cb54327de4e4705670f45c266f7b362",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/execution-reference-review100.test.ts",
+      "gitBlobSha1": "be613712d714a126fd8ce16aefa6a33f6ae6eb71",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/fixtures/cloud-config-readback.ts",
+      "gitBlobSha1": "0f395655bd99a8f61bc7d8c6d94318ab93da7eb7",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/foundation.test.ts",
+      "gitBlobSha1": "2d07b0e9f1e8f5358170bb162a0c12c8984e16a6",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/lifecycle-db-fence.test.ts",
+      "gitBlobSha1": "7e94e7b0a89259cb9239d8b328a54e1b9a72224b",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/live-release-readback.test.ts",
+      "gitBlobSha1": "d788247875970bed81f777e44a67274000a61725",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/migration-owner-profile.test.ts",
+      "gitBlobSha1": "7e9bf0c9fb757e142cc877137f2a5f056d9410a8",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/registration-lifecycle-unit.test.ts",
+      "gitBlobSha1": "d41cf0392e45b559b1980eeb6c5dab8349a5c05a",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/registration-lifecycle-upgrade.test.ts",
+      "gitBlobSha1": "8b5406714bce8dfbe6e3de5aaae27a557151a375",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/registration-lifecycle.test.ts",
+      "gitBlobSha1": "a1dae92f073f9b32a818d293d0bd083fa386e5d9",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/release-gate-v2-readback.test.ts",
+      "gitBlobSha1": "71d26786f1fa5ce0640926dbcfcd1ac5d04221c7",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/rules.test.ts",
+      "gitBlobSha1": "7d85b9b50375733ff5ab088647bca8e5196a9e1f",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/security.test.ts",
+      "gitBlobSha1": "cea17c0e9c004ca486e2eb991aa2b98924095e65",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/session-navigation.test.ts",
+      "gitBlobSha1": "3956b474fcc219aede1ed6f3852bf12936b07713",
+      "mode": "100644"
+    },
+    {
+      "path": "tests/sprint1.test.ts",
+      "gitBlobSha1": "2f1bb47b4f15c190e00bc9c3e5fb45ce7a0db6d4",
+      "mode": "100644"
+    },
+    {
+      "path": "vite.config.ts",
+      "gitBlobSha1": "b77690fd6fa26c134eb6c74f937ba3e88b31fc36",
+      "mode": "100644"
+    },
+    {
+      "path": "vitest.config.ts",
+      "gitBlobSha1": "7a4802a087bda256137571117a1a41841ae7dcff",
+      "mode": "100644"
+    }
+  ],
+  "verificationScope": "Tracked application, tests, deployment scripts/workflows, build/test configuration and example environment. Excludes historical reports/evidence and new review documents. Does not assert equivalent entire repository trees."
+}
