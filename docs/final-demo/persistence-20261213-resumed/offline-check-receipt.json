@@ -1,0 +1,32 @@
+{
+  "scope": "OFFLINE_SYNTHETIC_HTTP_CLIENT_REGRESSION_ONLY",
+  "result": "PASS",
+  "cases": [
+    "test_inferred_get_logs_without_request_method_attribute",
+    "test_corrected_iam_route_uses_documented_resource",
+    "test_wrong_old_iam_route_stops_before_network",
+    "test_project_iam_post_is_only_read_action",
+    "test_business_or_service_post_blocked_before_network",
+    "test_secret_payload_read_blocked_before_network",
+    "test_http_failure_preserved_and_client_cannot_retry",
+    "test_response_saved_before_parse_failure",
+    "test_response_saved_before_logging_failure",
+    "test_no_redirect_and_no_import_time_requests"
+  ],
+  "passed": 10,
+  "failed": 0,
+  "realCloudRequests": 0,
+  "fakeCredentialOnly": true,
+  "testEnvironment": "Windows/Python3.13; mocked opener and synthetic bytes; successful tool invocation py -3 -X utf8 tmp/test_fd02_readonly_client.py",
+  "timingNote": "No per-test clock or exact run timestamp was captured; unittest reported10tests/0.044s",
+  "priorSandboxAttempts": "TemporaryDirectory child access was denied even under writable workspace; mocked cases then passed with escalated local execution. These were local sandbox errors, not Cloud/product failures.",
+  "filesSha256": {
+    "fd02_readonly_client.py": "420dd9eb0475bdc2269607693297a25de6f7cec64f8a56131cd45e8e7e21b91a",
+    "test_fd02_readonly_client.py": "2c64bbe4d09e13e8bb427c08fd1f761c6f4d6d6c5c19836bc9763a97ec9c94cb"
+  },
+  "limits": [
+    "Not a PostgreSQL/full PRE/config/dry-run/rollout test",
+    "No Cloud success or independent outcome acceptance inferred",
+    "Normal PR CI does not run these extra10checks automatically"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "zipCrc": "PASS",
+  "allZipMemberHashesVerified": 18,
+  "jsonFilesValid": 8,
+  "localMarkdownLinksValid": 29,
+  "humanUiStatus": "NOT_RUN",
+  "humanSignoffs": null,
+  "appTestWorkflowDeployInputsChanged": false,
+  "scope": "offline packet integrity, not human or production acceptance"
+}

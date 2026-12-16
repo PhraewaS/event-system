@@ -1,0 +1,206 @@
+{
+  "sourceCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "prHead": "8ad6ef300c912a0850b5b68adf23ed1cad8ed7b5",
+  "startedAt": "2026-12-16T12:48:36.676Z",
+  "endedAt": "2026-12-16T12:48:43.233Z",
+  "method": "AUTOMATED_PLAYWRIGHT_BROWSER_TEST",
+  "operator": "Codex, assisting guluJa",
+  "humanAttestation": false,
+  "environment": "LOCAL_BUILT_CLIENT_WITH_MOCK_API",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "browser": "159.0.8154.107",
+  "cases": [
+    {
+      "id": "UI-01",
+      "status": "PASS_AUTOMATED",
+      "actual": "Loading cleared, expiry notice shown, old identity did not return",
+      "images": [
+        "F-case1-after401.png",
+        "F-case1-after-old-response.png"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "status": "PASS_AUTOMATED",
+      "actual": "One logout clears private UI in tabA without refresh or erroneous expiry/Loading",
+      "images": [
+        "F-case2-after-logout.png"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "sourceCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+    "mode": "LOCAL_BUILT_CLIENT_WITH_MOCK_API",
+    "scenario": "case2",
+    "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+    "signedIn": false,
+    "armed": false,
+    "pendingIdentityReads": 0,
+    "pendingPrivateReads": 0,
+    "private401Sent": false,
+    "oldResponseReleased": false,
+    "logoutCalls": 1,
+    "deniedBusinessWrites": 0,
+    "trail": [
+      {
+        "at": "2026-12-16T12:48:42.774Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:42.779Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:42.800Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/registrations/mine",
+        "status": 200,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:43.030Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 200,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:43.035Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/auth/csrf",
+        "status": 200,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:43.045Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/events",
+        "status": 200,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:43.136Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "status": 204,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:43.140Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 401,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:43.141Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/auth/me",
+        "status": 401,
+        "note": ""
+      },
+      {
+        "at": "2026-12-16T12:48:43.146Z",
+        "scenario": "case2",
+        "attempt": "38a9fea7-785e-4943-9ae1-90fdef06c10e",
+        "method": "GET",
+        "path": "/api/events",
+        "status": 200,
+        "note": ""
+      }
+    ],
+    "history": [
+      {
+        "scenario": "case1",
+        "attempt": "e8dedb3c-c85a-4d85-8a18-42e6a68e23dd",
+        "trail": [
+          {
+            "at": "2026-12-16T12:48:38.421Z",
+            "scenario": "case1",
+            "attempt": "e8dedb3c-c85a-4d85-8a18-42e6a68e23dd",
+            "method": "GET",
+            "path": "/api/auth/me",
+            "status": 200,
+            "note": ""
+          },
+          {
+            "at": "2026-12-16T12:48:38.436Z",
+            "scenario": "case1",
+            "attempt": "e8dedb3c-c85a-4d85-8a18-42e6a68e23dd",
+            "method": "GET",
+            "path": "/api/auth/csrf",
+            "status": 200,
+            "note": ""
+          },
+          {
+            "at": "2026-12-16T12:48:38.708Z",
+            "scenario": "case1",
+            "attempt": "e8dedb3c-c85a-4d85-8a18-42e6a68e23dd",
+            "method": "GET",
+            "path": "/api/registrations/mine",
+            "status": 401,
+            "note": "Controlled private401; not an eight-hour timeout test"
+          },
+          {
+            "at": "2026-12-16T12:48:40.736Z",
+            "scenario": "case1",
+            "attempt": "e8dedb3c-c85a-4d85-8a18-42e6a68e23dd",
+            "method": "GET",
+            "path": "/api/auth/me",
+            "status": 200,
+            "note": "Intentionally late old identity response"
+          }
+        ],
+        "private401Sent": true,
+        "oldResponseReleased": true,
+        "logoutCalls": 0
+      }
+    ],
+    "assets": [
+      {
+        "path": "app/assets/index-2XcXxXqi.js",
+        "sha256": "090c5b13c1f2230f47e1bb8ddab67dfe35d1f942a23d9d447e49f385f0788c7e",
+        "bytes": 253719
+      },
+      {
+        "path": "app/assets/index-Bwu65foa.css",
+        "sha256": "8d22b373fceb4d68363ae2402fd0cf78bc62d20874315773eff7cdb93ccce961",
+        "bytes": 19117
+      },
+      {
+        "path": "app/index.html",
+        "sha256": "30c37287d44070262c802d9a534cc1f6e4b3aabf76c4955c140331ae2615f624",
+        "bytes": 473
+      }
+    ]
+  },
+  "productionDatabaseTouched": false,
+  "independentHumanUat": false
+}

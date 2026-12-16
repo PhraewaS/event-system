@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-13T14:48:56.815087+00:00",
+  "status": "BLOCKED_PRE_SERVICE_IAM_HTTP404",
+  "stage": "PRE configuration before DB/authentication/rollout",
+  "failedRequest": {
+    "method": "GET",
+    "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/services/gather:getIamPolicy",
+    "httpStatus": 404,
+    "providerErrorBodyRetained": false,
+    "specificCause": "NOT_ESTABLISHED"
+  },
+  "observation": "Python traceback at stdin line18, srv_iam=get(...); urllib.error.HTTPError: HTTP Error404: Not Found. Service GET at preceding line completed, but its result was not saved before the exception.",
+  "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+  "actualRolloutAttempts": 0,
+  "cloudRunUpdateRequests": 0,
+  "automaticRetry": false,
+  "rollback": false,
+  "freshCompletePre": false,
+  "operationalDbPre": false,
+  "operationalAuthPre": false,
+  "cloudPost": false,
+  "comparison": null,
+  "limits": [
+    "Recording time is after observing the failure, not an exact failed-request timestamp",
+    "HTTP404 from this route does not establish missing IAM permission; original provider error body was not retained.",
+    "Existing fixture/config/dryrun/defaultCompose acceptance is unchanged; this new round does not establish persistence",
+    "No additional Cloud request after the failure; no API enable/IAM/network/credential/config/data mutation or payload read"
+  ],
+  "operator": "Codex assistant-assisted for PhraewaS",
+  "independentAcceptance": null,
+  "authorization": "Direct user chat13Dec2026: start now;1same-image rollout/100percent whenReady/PREPOST;STOP/no retry/rollback;Draft/issuesOPEN/no merge",
+  "transcriptionCorrection": {
+    "incorrectInitialAssistantReading": 403,
+    "verifiedHttpStatus": 404,
+    "source": "Subsequent full accessibility tree and screenshot of the original traceback; no repeated Cloud request",
+    "correctedAt": "2026-12-13T14:49:22.914627+00:00"
+  }
+}

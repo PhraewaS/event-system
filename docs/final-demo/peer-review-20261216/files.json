@@ -1,0 +1,32 @@
+[
+  {
+    "path": "F-case1-after-old-response.png",
+    "bytes": 36157,
+    "sha256": "fd4f769dd7befc00ff65f4d4f04c1a24433b7653e02d1980e5ee391155e1a295"
+  },
+  {
+    "path": "F-case1-after401.png",
+    "bytes": 36157,
+    "sha256": "fd4f769dd7befc00ff65f4d4f04c1a24433b7653e02d1980e5ee391155e1a295"
+  },
+  {
+    "path": "F-case2-after-logout.png",
+    "bytes": 33976,
+    "sha256": "c49927435167874e6c5acf67e7dde5c9c15c5a4e5571a7f04c295a1041ec9f6b"
+  },
+  {
+    "path": "merge-preflight.json",
+    "bytes": 162,
+    "sha256": "a8d6f8b4f6c76a7b731daf3271126388c63135fa21047e06018c0dcab72651af"
+  },
+  {
+    "path": "report-check.json",
+    "bytes": 556,
+    "sha256": "d4746b5f0114a46e77a30b82aa5cd61ada0f31256740f420bc553f71361fb7e7"
+  },
+  {
+    "path": "ui-results-F.json",
+    "bytes": 5983,
+    "sha256": "18bd2020963e67192bcf78c1d6ca5970c996b07c42a0e6e68efe416eee77ad15"
+  }
+]

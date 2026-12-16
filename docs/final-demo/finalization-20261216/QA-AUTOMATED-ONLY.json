@@ -1,0 +1,28 @@
+{
+  "preparedAt": "2026-12-16T18:47:42.473343+07:00",
+  "sourceCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "mode": "LOCAL_BUILT_CLIENT_WITH_MOCK_API",
+  "freshClientBuild": true,
+  "sourceGitBlobsVerified": 12,
+  "automatedChecks": {
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "cases": 4,
+    "blankExportChecks": 2,
+    "projects": [
+      "desktop1440x1000",
+      "mobile390x844emulated"
+    ]
+  },
+  "humanUiAcceptance": false,
+  "manualResultRows": {
+    "UI-01": "NOT_RUN",
+    "UI-02": "NOT_RUN"
+  },
+  "wholeReportHumanSignoff": false,
+  "mergePerformed": false,
+  "newDeploymentPerformed": false,
+  "productionDatabaseTouched": false,
+  "messageSentToReviewer": false
+}

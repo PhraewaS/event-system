@@ -1,0 +1,11 @@
+{
+  "baselineCommit": "62917bfe2dc5ec143c5932818e576ced505d7eb6",
+  "baselineZipPath": "docs/final-demo/finalization-20261216/Gather_PR128_Peer_Review_F.zip",
+  "baselinePdfMember": "Gather-PR128-Peer-Review/report/R8-content-baseline-20261215.pdf",
+  "baselinePdfSha256": "632d9587ec9b2840371864eb8f7479bb24daa33005b9b3f9cd24b18c550094f6",
+  "targetPdfSha256": "f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6",
+  "targetPages": 212,
+  "currentWorkflowPage": 212,
+  "historicalClosurePage": 211,
+  "note": "This is the authoring baseline, not a claim that the obsolete211-page PDF is the current review artifact."
+}

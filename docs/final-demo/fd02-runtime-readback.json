@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "parentIssue": 118,
+  "status": "PARTIAL_RUNTIME_IDENTITY_AND_CONFIGURATION_OBSERVED",
+  "recordedAfterObservationAt": "2026-12-13T17:26:45+07:00",
+  "timeScope": "Clock read after the Console observations; individual revision/service-YAML UI capture times were not recorded. Docker query-group start is separate below.",
+  "operator": "assistant via existing authorized Console session; native Chrome accessibility and read-only YAML view",
+  "sources": {
+    "serviceYaml": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/yaml/view?project=cpe334-omega-3",
+    "revisionDetails": "https://console.cloud.google.com/run/detail/asia-southeast1/gather/revisions?project=cpe334-omega-3",
+    "method": "New task tab loaded; service YAML header and serving-revision YAML header inspected; container settings and six environment rows read. No Edit, Redeploy, Manage traffic, version or Secret link action."
+  },
+  "serviceIdentity": {
+    "name": "gather",
+    "namespace": "297614851283",
+    "uid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "generation": 35,
+    "creationTimestamp": "2026-11-19T12:34:51.689607Z",
+    "source": "serviceYaml metadata"
+  },
+  "revisionIdentity": {
+    "name": "gather-00017-6hd",
+    "namespace": "297614851283",
+    "uid": "e1aef3a5-2c82-4481-80e7-27ee8721a6bc",
+    "generation": 1,
+    "creationTimestamp": "2026-12-03T16:19:33.700886Z",
+    "source": "selected serving revision YAML metadata"
+  },
+  "serviceHealthAsDisplayed": "Service is healthy and serving traffic.",
+  "databaseSecretReferenceFreshlyRead": true,
+  "observedConfigurationSubset": {
+    "project": "cpe334-omega-3",
+    "region": "asia-southeast1",
+    "service": "gather",
+    "revision": "gather-00017-6hd",
+    "trafficPercent": 100,
+    "imageDigest": "sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+    "configuredSqlConnection": "cpe334-omega-3:asia-southeast1:gather-pg",
+    "environment": {
+      "NODE_ENV": {
+        "value": "production"
+      },
+      "TZ": {
+        "value": "Asia/Bangkok"
+      },
+      "DB_POOL_MAX": {
+        "value": "3"
+      },
+      "DATABASE_URL": {
+        "secretReference": "gather-runtime-database-url-v2:2"
+      },
+      "SESSION_SECRET": {
+        "secretReference": "gather-session-secret:latest"
+      },
+      "REGISTRATION_LIFECYCLE_WRITES_ENABLED": {
+        "value": "true"
+      }
+    },
+    "containerPort": 8080,
+    "containerConcurrency": 80,
+    "requestTimeoutSeconds": 300,
+    "revisionMaxInstances": 3,
+    "cpuLimitAsDisplayed": "1",
+    "memoryLimitAsDisplayed": "512MiB",
+    "startupCpuBoostAsDisplayed": "Enabled",
+    "billingAsDisplayed": "Request-based",
+    "executionEnvironmentAsDisplayed": "Default",
+    "commandAndArgsAsDisplayed": "(container entrypoint)",
+    "volumeCountAsDisplayed": 0,
+    "healthCheckCountAsDisplayed": 1
+  },
+  "configurationSubsetSha256": "c284696d0ed4e668e97a59ce93be8e5efc761b3b67e9c2c3579d101e9c704d22",
+  "configurationSubsetHashScope": "SHA256 of UTF-8 json.dumps(observedConfigurationSubset, ensure_ascii=False, sort_keys=True, separators=(comma,colon)), no trailing newline. This hashes a manually transcribed allowlist, NOT a complete runtime semantic configuration, YAML export, Secret payload or database identity.",
+  "semanticConfigHash": null,
+  "fullSemanticConfigurationVerified": false,
+  "comparisonToPriorReadback": {
+    "sourceHead": "566439136fee7dfdafa79db801b0050480f9e043",
+    "sourcePath": "docs/final-demo/fd02-authenticated-readback.json",
+    "matchingSelectedFields": {
+      "revision": true,
+      "trafficPercent": true,
+      "imageDigest": true,
+      "configuredSqlConnection": true,
+      "databaseSecretReference": true,
+      "lifecycleWritesEnabled": true
+    },
+    "selectedFieldsOnly": true,
+    "serviceAndRevisionUidComparison": null,
+    "identityComparisonLimit": "Earlier readback UIDs were null. This observation adds UIDs; it cannot prove historical UID equality.",
+    "notAPersistenceComparison": true
+  },
+  "dockerReadback": {
+    "queryGroupStartedAt": "2026-12-13T10:25:01.4518294Z",
+    "timeScope": "Group start captured before the two CLI queries; per-query completion times not separately captured.",
+    "commands": [
+      "docker ps -a --filter label=com.docker.compose.project=gather-pr3-repro --format \"{{.ID}} {{.Names}} {{.Status}}\"",
+      "docker volume ls --filter label=com.docker.compose.project=gather-pr3-repro --format \"{{.Name}}\""
+    ],
+    "result": "ENGINE_PIPE_UNAVAILABLE",
+    "detail": "dockerDesktopLinuxEngine named pipe not found for both queries",
+    "resourceAndRetainedVolumeState": "NOT_CONFIRMED",
+    "engineStarted": false,
+    "containerOrVolumeMutation": false
+  },
+  "remaining": {
+    "databaseBaseline": "PREPARED_NOT_EXECUTED",
+    "dbIdentityHash": null,
+    "records": [],
+    "attendanceActorReadProof": null,
+    "fullSemanticConfigBaseline": "NOT_VERIFIED",
+    "authorizedPersistenceOperation": "NOT_EXECUTED",
+    "beforeAfterComparison": null,
+    "fullCompose": "NOT_VERIFIED",
+    "actualVideo": "PENDING",
+    "humanFinalReportSignoff": "PENDING",
+    "independentAcceptanceOfThisSupplement": null
+  },
+  "preservedAcceptance": "Review6319221499 accepts SQL correction/access/metadata at9210925 within scope; this new runtime supplement is not covered automatically. Earlier PDF/readback/B3 acceptance is unchanged.",
+  "privacy": {
+    "secretPayloadOpened": false,
+    "passwordRead": false,
+    "credentialsCopied": false,
+    "rawYamlPersisted": false,
+    "personalAccountOrDeployerEmailsPersisted": false,
+    "secretReferencesOnly": true
+  },
+  "actionsNotPerformed": [
+    "Secret payload or password access",
+    "DB connection or SQL baseline execution",
+    "application login/readback replay",
+    "business writes",
+    "restart",
+    "merge",
+    "deploy",
+    "Docker engine/container/volume operation",
+    "seed/migration/fence/activation",
+    "IAM/config/credential/traffic/tag change",
+    "video upload or submission"
+  ],
+  "limits": [
+    "Console health is not a new public health/readiness endpoint check.",
+    "Configured SQL connection and Secret reference do not establish a same-DB/OID baseline or credential validity.",
+    "The selected configuration subset omits a complete probe/network/security/IAM/template export and resolved latest Secret version. Do not populate semanticConfigHash from its digest.",
+    "No raw YAML export, registry/build audit or new operational preflight/operation was collected.",
+    "The operation template remains untouched; dated observations must be refreshed for a later separately authorized execution window."
+  ]
+}
