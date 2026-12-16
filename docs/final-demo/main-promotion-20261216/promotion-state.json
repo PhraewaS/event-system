@@ -1,0 +1,40 @@
+{
+  "observedAt": "2026-12-16T20:12:13.811290+07:00",
+  "pr128": {
+    "state": "MERGED",
+    "head": "cf1e7d0e2a373346c7e31bc1e86d10dc33852ac8",
+    "approvedReview": 6371672455,
+    "reviewer": "guluJa",
+    "reviewScope": "AI-assisted docs/automated fixture acceptance; not human whole-report/UI attestation",
+    "mergeCommit": "4bd6b63700c394b92e2056e20557d9bc16d28797",
+    "mergedBy": "guluJa",
+    "mergedAt": "2026-12-16T13:05:11Z"
+  },
+  "stagingCi": {
+    "run": 49803403035,
+    "event": "push",
+    "headSha": "4bd6b63700c394b92e2056e20557d9bc16d28797",
+    "actualCheckout": "4bd6b63700c394b92e2056e20557d9bc16d28797",
+    "conclusion": "SUCCESS_BOTH_JOBS",
+    "counts": {
+      "python": 130,
+      "applicationApi": 370,
+      "applicationFiles": 26,
+      "browser": 46
+    }
+  },
+  "productMainBase": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "productDeployedReceiptSource": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "branch": "codex/final-docs-promotion-20261216",
+  "preparedIntegrationCommit": "9092f45de71c54dfbef0e5b1fc8f8123dc597190",
+  "changedDocumentationPathsBeforeCurrentAmendment": 139,
+  "runtimeInputsUnchanged": 294,
+  "actualMainMerge": false,
+  "newDeployment": false,
+  "issue118": "OPEN",
+  "issue127": "OPEN",
+  "newHumanUiAttestation": false,
+  "wholeReportPersonalSignoffs": null,
+  "freshYouTubeAccessVerified": false,
+  "courseSubmissionConfirmed": false
+}

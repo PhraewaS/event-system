@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "issue": 127,
   "parentIssue": 118,
-  "status": "RECORDED_H_DISCLOSED_FINAL_F_AWAITING_PEER_REVIEW",
+  "status": "RECORDED_H_SCOPED_DOCS_APPROVED_STAGING_MERGED_MAIN_PROMOTION_PENDING",
   "assessedTag": null,
   "assessedCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
   "historicalAssessedTag": "v1.0.0",
@@ -75,12 +75,22 @@
     }
   ],
   "finalPersistenceReceipt": "finalization-20261216/gcp-readback-summary.json (recorded15Dec public22rows, not new private persistence audit)",
-  "finalPdfRevision": "R8 NORMAL PROCESS REVIEW212pages; current workflow embedded inPDF; post-integration finalPDF not yet produced",
+  "finalPdfRevision": "R8 STAGING MERGED PROMOTION REVIEW213pages; newreviewdelta after actualstaging; mainpromotionnotmerged",
   "independentAcceptance": null,
   "limits": [
     "ClipH is not F; no new footage of two session fixes",
     "Fresh joint-presentation/rejection/video-access check still requires actual observation",
     "Local peer UI fixture is not production/backend/persistence/full external UAT",
     "Human report sign-off and normal docs integration/promotion remain pending; no course submission receipt"
-  ]
+  ],
+  "docsAcceptance": {
+    "review": 6371672455,
+    "head": "cf1e7d0e2a373346c7e31bc1e86d10dc33852ac8",
+    "scope": "AI-assisted docs/automatedfixture; not human whole-report/UAT",
+    "stagingMerge": "4bd6b63700c394b92e2056e20557d9bc16d28797",
+    "stagingPushCi": 49803403035,
+    "humanAttestation": false,
+    "newPdfPreapproved": false
+  },
+  "mainDocsPromotionMerged": false
 }

@@ -1,0 +1,12 @@
+{
+  "baselineCommit": "4bd6b63700c394b92e2056e20557d9bc16d28797",
+  "baselinePdfPath": "docs/final-demo/finalization-20261216/R8_NORMAL_PROCESS_REVIEW.pdf",
+  "baselinePdfSha256": "f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6",
+  "targetPdfSha256": "e26201d542389546276740006bacd01f1059d6e17b063ed1c77fd347677e624e",
+  "targetPages": 213,
+  "currentWorkflowPage": 213,
+  "historicalPreparationPages": [
+    211,
+    212
+  ]
+}

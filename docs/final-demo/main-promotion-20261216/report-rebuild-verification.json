@@ -1,0 +1,10 @@
+{
+  "rebuildFromActualStagingGitBaseline": "PASS",
+  "baselineCommit": "4bd6b63700c394b92e2056e20557d9bc16d28797",
+  "pages": 213,
+  "targetSha256": "e26201d542389546276740006bacd01f1059d6e17b063ed1c77fd347677e624e",
+  "rebuildSha256": "e26201d542389546276740006bacd01f1059d6e17b063ed1c77fd347677e624e",
+  "identicalInThisRun": true,
+  "crossPlatformBinaryGuarantee": false,
+  "newHumanAcceptance": false
+}

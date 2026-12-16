@@ -1,3 +1,9 @@
+# Current status after actual PR128 staging merge
+
+PR128 APPROVED oncf1e7d0 and MERGED by guluJa into4bd6b63;actualstagingCI49803403035SUCCESS. [Current mainpromotion packet](main-promotion-20261216/README.md), [new213-pagePDF](main-promotion-20261216/R8_STAGING_MERGED_PROMOTION_REVIEW.pdf), [remaining evidence](main-promotion-20261216/remaining-evidence.json). Mainpromotion is still reviewpending and issues118/127 remainOPEN. This does not create human attestation or new production/UAT/video acceptance.
+
+<details><summary>Earlier preparation/current-status snapshots before PR128merge — retained with their original dates</summary>
+
 # Current reference — 16December2026
 
 Current status is [normal-finalization packet](finalization-20261216/README.md); clip index is [demo-index.json](demo-index.json). PR129/F released; PR128/#118/#127 reopened for real review/integration. The original record below is historical, not a command to repeat accepted operations or a current assertion that no recording/Cloud/Compose evidence exists.
@@ -23,6 +29,9 @@ Current status is [normal-finalization packet](finalization-20261216/README.md);
 Historical fix implementation owner: guluJa (PR77–80). Reconciliation/report owner: PhraewaS. Disposition reviewer: guluJa, with the decision source above. Attribution does not constitute a full-product retest. FD-10's named limitation decisions are recorded; FD-02/03 results, eventual new findings and final report/product sign-off remain separate. No accepted blocker is silently converted to debt.
 
 Sources: [#76 closure](https://github.com/PhraewaS/event-system/issues/76#issuecomment-7103307837), [CQA-05 acceptance](https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181), [image-binding disposition](https://github.com/PhraewaS/event-system/issues/118#issuecomment-7651277803), [structured confirmation](human-confirmation.json).
+
+
+</details>
 
 
 </details>

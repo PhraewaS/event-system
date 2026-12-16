@@ -1,3 +1,9 @@
+# Current status after actual PR128 staging merge
+
+PR128 APPROVED oncf1e7d0 and MERGED by guluJa into4bd6b63;actualstagingCI49803403035SUCCESS. [Current mainpromotion packet](main-promotion-20261216/README.md), [new213-pagePDF](main-promotion-20261216/R8_STAGING_MERGED_PROMOTION_REVIEW.pdf), [remaining evidence](main-promotion-20261216/remaining-evidence.json). Mainpromotion is still reviewpending and issues118/127 remainOPEN. This does not create human attestation or new production/UAT/video acceptance.
+
+<details><summary>Earlier preparation/current-status snapshots before PR128merge — retained with their original dates</summary>
+
 # Current reference — 16December2026
 
 Current status is [normal-finalization packet](finalization-20261216/README.md); clip index is [demo-index.json](demo-index.json). PR129/F released; PR128/#118/#127 reopened for real review/integration. The original record below is historical, not a command to repeat accepted operations or a current assertion that no recording/Cloud/Compose evidence exists.
@@ -112,6 +118,9 @@ Docker project-filtered reads at group-start13December17:25:01+07 failed for mis
 [Runtime review6319307751](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319307751) accepts06471fb within scope. [New seven-group continuation](remaining-seven-groups.md)/[config receipt](fd02-config-extension.json) adds actual startup probe, networking, service account/encryption, platform public-access observation and scaling numeric fields without changing controls or reading secrets. Full semanticConfigHash remains null; runtime-resolved SESSION_SECRET:latest and full template/IAM evidence remain unverified. New extension awaits scoped review; original accepted receipts/SQL/PDF are unchanged.
 
 Existing Studio still shows empty database login, so SQL baseline unexecuted. No operation/Compose/video/sign-off/integration outcome was generated; no fresh Docker query. Presenter-window question sent to the user, no confirmed window or teammate message. Preserve the integrated plan's single consolidated Final revision after actual results/video; no unchanged PDF render/UAT/fence loop. Seven groups remain open pending real prerequisites, PR128 Draft/#118/#127 OPEN, no password/Secret payload/restart/merge/deploy.
+
+
+</details>
 
 
 </details>

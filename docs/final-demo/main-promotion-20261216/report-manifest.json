@@ -1,0 +1,37 @@
+{
+  "edition": "R8_STAGING_MERGED_PROMOTION_REVIEW",
+  "productCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "productCodeMainCi": 49345398367,
+  "videoSource": "324872803761e8ef2fcdc502d1656364dfc08d64",
+  "stagingCommit": "4bd6b63700c394b92e2056e20557d9bc16d28797",
+  "stagingCi": 49803403035,
+  "preparedIntegrationCommit": "9092f45de71c54dfbef0e5b1fc8f8123dc597190",
+  "all294NonDocumentationInputsMatchProductF": true,
+  "report": {
+    "path": "R8_STAGING_MERGED_PROMOTION_REVIEW.pdf",
+    "pages": 213,
+    "sha256": "e26201d542389546276740006bacd01f1059d6e17b063ed1c77fd347677e624e",
+    "reviewStatus": "NEW_PROMOTION_REVIEW_DELTA_NOT_PREAPPROVED_BY_PR128",
+    "baselineReviewedPdfSha256": "f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6",
+    "reviewerFocusPages": [
+      1,
+      2,
+      10,
+      17,
+      70,
+      75,
+      187,
+      195,
+      208,
+      211,
+      212,
+      213
+    ]
+  },
+  "actualMainMerge": false,
+  "candidateCiAtCapture": "NOT_RUN_YET",
+  "scope": "docs and rootREADME only; productF runtime and prior deploy unchanged; whole trees not claimed equal",
+  "unmetCriteriaClaimedComplete": false,
+  "personalWholeReportSignoffs": null,
+  "courseSubmissionConfirmed": false
+}

@@ -1,3 +1,9 @@
+# Current status after actual PR128 staging merge
+
+PR128 APPROVED oncf1e7d0 and MERGED by guluJa into4bd6b63;actualstagingCI49803403035SUCCESS. [Current mainpromotion packet](main-promotion-20261216/README.md), [new213-pagePDF](main-promotion-20261216/R8_STAGING_MERGED_PROMOTION_REVIEW.pdf), [remaining evidence](main-promotion-20261216/remaining-evidence.json). Mainpromotion is still reviewpending and issues118/127 remainOPEN. This does not create human attestation or new production/UAT/video acceptance.
+
+<details><summary>Earlier preparation/current-status snapshots before PR128merge — retained with their original dates</summary>
+
 # Final demo / current normal-workflow review
 
 **16December2026: OPEN / AWAITING REAL PEER ACCEPTANCE.** PR128 and #118/#127 were reopened to complete the normal process, correcting the administrative closure. [Current packet](finalization-20261216/README.md), [Thai steps](finalization-20261216/NORMAL-WORKFLOW-TH.md), [peer ZIP](finalization-20261216/Gather_PR128_Peer_Review_F.zip), [updated actual clip index](demo-index.json).
@@ -39,6 +45,9 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 PR #128 เป็นชุดเตรียมงาน จึงยังไม่เปลี่ยน approved PDF snapshot โดยอัตโนมัติ ในการจัด Final PDF revision ให้ใช้ตาราง contribution สองแถวและย่อหน้า AI-use จากส่วนที่กำหนดแทน B3 เดิมเพียงจุดเดียว พร้อมปรับหน้าอ้างอิงตามผล render จริง ไม่เพิ่มประวัติ PR ทั้งชุด บทสนทนา แบบตอบ หรือคำอธิบายเครื่องมือหลายย่อหน้าในส่วนนี้ ผลปฏิบัติการและวิดีโอให้บันทึกผลจริงในส่วนที่เกี่ยวข้องก่อนส่ง ไม่ลบข้อจำกัดของหลักฐานเพื่อเปลี่ยนสถานะงานให้ดูผ่าน
 
 Historical [review6319135795](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319135795) accepts the unchanged5041b42 PDF-preview delta within scope. Its one SQL actor-flag NULL finding is corrected with COALESCE(...,FALSE); [seven-case offline expression check](check_fd02_actor_scope.py) passes and [review6319221499](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319221499) accepted that correction/access/metadata scope. [Review6319307751](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319307751) accepted the later partial runtime receipt. The new combined batch records an actual read-only execution with a missing CANCELLED fixture; Secret metadata is not a connection/persistence/Final PASS. No repeat B3/readback/unchanged-preview review is needed.
+
+
+</details>
 
 
 </details>
