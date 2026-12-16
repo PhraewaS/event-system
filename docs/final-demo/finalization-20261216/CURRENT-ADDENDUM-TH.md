@@ -1,27 +1,14 @@
-# Current review addendum — 16 ธันวาคม 2026
+# สรุปสถานะสำหรับอ่านคู่กับ R8 NORMAL PROCESS REVIEW
 
-อ่านพร้อม R8-content-baseline-20261215.pdf 211หน้า SHA256 632d9587ec9b2840371864eb8f7479bb24daa33005b9b3f9cd24b18c550094f6 ข้อความในPDFเป็นsnapshotวันที่15ธ.ค.;addendumนี้เป็นสถานะเตรียมreviewรอบปกติ ไม่ใช่การแก้ผลย้อนหลัง
+รายงาน212หน้ารวมสถานะและข้อจำกัดไว้ภายในPDFแล้ว อ่านหน้า17/195/211/212 เอกสารนี้เป็นสรุปเสริม ไม่แทนส่วนที่เกณฑ์กำหนดให้ใส่ในPDF
 
-## สถานะปัจจุบัน
+- PR129 peer-approved/normalmergedแล้ว;mainF f52be2d/mainCI49345398367PASS130/395/50;provider/build/deployreceiptเดิมวันที่15ธ.ค.คงscopeเดิม
+- PR128และIssue118/127เปิดกลับ16ธ.ค.เพื่อทำnormalreview/acceptance/integrationจริง ไม่ใช่ปิดNot plannedให้countศูนย์
+- PDFหน้า211เป็นHistoricalclosure15ธ.ค.;หน้า212คือcurrentworkflow16ธ.ค. humanUI/reportconfirmation/PR128approval/staging+docs-promotionยังรอผลจริง
+- ClientในZIPbuildจากexactF ตรวจ12Gitblobs;6automatedsetupchecksPASS ไม่ใช่human ผลคนยังNOT_RUN แบบผล/ภาพต้องมาจากคนที่ทดลองจริง
+- คลิปเดิมH3248728/3:47/v1.0.0ตามบทพูดไม่ใช่F ห้ามอ้างnarrationเป็นภาพrejectionหรือvideoconferenceสองช่องเป็นjointpresentationถ้าภาพไม่รองรับ
+- Currentreport/checklist/responseต้องผูกPDF/hashในpackage manifest;การตรวจCodexไม่ใช่คำยืนยันว่าPhraewaSหรือguluJaอ่าน/เซ็นแล้ว
+- เมื่อactualstagingmerge/CIและreviewedpromotion/mainCIเกิดจริง ค่อยอัปเดตfinalPDFและปิดcriteriaที่ครบ หากrequiredvideo/acceptance/submissionยังขาดให้คงOpen/Incomplete
+- Publiccheck16ธ.ค.19:02:5GET200/22events/JSตรงFเป็นpublicfrontendavailability ไม่ใช่providerconfig/privateSQL/productionUATใหม่
 
-- PR129 MERGEDตามกฎปกติแล้ว: reviewedheadE e3fbf89 → mainF f52be2d56d1ab7183d803b6ce979472cdd8741f7;guluJa review6335648217 APPROVEDเฉพาะcode/regression;mainCI49345398367สำเร็จทั้งสองjobs
-- Deployment receiptเดิม15ธ.ค.00:28:52+07: gather-sn-f52be2d100%;CloudBuild a6b61958-40ec-4f1a-bd72-6b531d58378a/image84840543…5bb28d8/publicPREPOSTผ่าน ไม่ทำCloud/DB/deployใหม่จากรอบนี้
-- วันที่15ธ.ค.PR128ปิดunmergedและIssue118/127ปิดNot plannedตามคำขอยุติworkflow;วันที่16ธ.ค.เจ้าของขอทำตามกระบวนการจริง จึงเปิดPR128เป็นDraftและIssue118/127กลับแล้ว ประวัติและZIPก่อนปิดยังอยู่
-- PR128ยังไม่ได้merge/staging integrationของเอกสารรอบนี้ Required approval/CIของheadใหม่และhuman evidenceต้องตรวจจริง ไม่ใช้APPROVEDของPR129แทนPR128
-- ใช้คลิปHเดิม3:47/v1.0.0ตามบทพูด แยกactualsourceH3248728จากfinalF ไม่อ้างถ่ายFหรือใช้ภาพPDFแทนภาพในคลิป
-
-## สิ่งที่เตรียมใหม่
-
-ClientUIในZIPbuildใหม่จาก exactF ตรวจ12source inputsกับGitblob และJS SHA256ตรงbuiltFตามreceiptเดิม มีlocalmockสองกรณีสำหรับให้เพื่อนทดลองเอง การตรวจเครื่องมืออัตโนมัติแยกQA-AUTOMATED-ONLY ไม่ใช่ผลhuman
-
-## สิ่งที่ยังไม่มีผลรับรอง ณ เวลาเตรียมชุด
-
-1. Human UIผลสองกรณีของเพื่อน: NOT_RUN จนกว่าจะส่งJSON/ภาพ/expected-actual/tester/versionจริง ไม่บังคับทดสอบproductionหรือexternalUATทั้งระบบใหม่จากการเตรียมนี้
-2. ทั้งสองสมาชิกsign-offเนื้อหาPDFbaselineนี้พร้อมaddendum โดยระบุhash/ข้อจำกัดที่ยอมรับตามจริง Codeapproval/B3เดิมไม่ใช่whole-report sign-off
-3. Peer review/normalmergePR128→staging/actualstagingCI และภายหลังreviewedPR9promotion→main/mainCI ยังต้องมีผลจริง
-4. Freshvideoaccess/jointpresentation/rejection observationตามfootageยังให้เพื่อนตรวจ;clipHไม่กลายเป็นFและทีมไม่มีอำนาจยกเว้นข้อกำหนดของผู้สอนเอง
-5. FinalPDFที่เติมผลหลังmergeจริงและLEB2submissionreceipt ยังไม่ถูกสร้างจากการเตรียมชุดนี้
-
-ผลUATU/defaultCompose/resource-state/targetedCloudpersistenceเดิมคงaccepted within recorded scope ไม่รันซ้ำเพราะข้อความเก่า ไม่อ้างnewprivateledger/session/SQLrestart/DR/full-system humanacceptanceของF
-
-การเปลี่ยนreportหลังreviewต้องผูกversion/hashและชี้deltaตามจริง ไม่ถือว่าคำรับรองไฟล์นี้เป็นลายเซ็นล่วงหน้าให้เอกสารทุกฉบับในอนาคต
+การยอมรับข้อจำกัดภายในทีมไม่ยกเว้นrubricผู้สอน และคำรับรองreportฉบับนี้ไม่เป็นลายเซ็นล่วงหน้าให้PDFอนาคตที่มีเนื้อหาเปลี่ยนโดยไม่ชี้delta

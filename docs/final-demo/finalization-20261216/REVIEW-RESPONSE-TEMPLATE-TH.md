@@ -12,9 +12,9 @@ UI-02 intentional cross-tab logout: NOT_RUN / PASS / FAIL / BLOCKED
 Expected/actual: [กรอกสิ่งที่เห็น]
 JSON/ภาพ3ภาพ: [แนบจริง ไม่คัดผลautomated]
 
-Report baseline PDF SHA256: 632d9587ec9b2840371864eb8f7479bb24daa33005b9b3f9cd24b18c550094f6
+Report for review PDF SHA256: f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6
 Addendumที่ตรวจ: report/CURRENT-ADDENDUM-TH.md [hashจากpackage-file-hashes.json]
-ผลตรวจเนื้อหารายงานทั้งฉบับพร้อมaddendum: [ยังไม่ได้ตรวจ / รับตามขอบเขตที่ระบุ / ขอแก้]
+ผลรับเนื้อหารายงานreviewฉบับนี้ที่รวมcurrentstatusในPDFแล้ว: [ยังไม่ได้ตรวจ / รับตามขอบเขตที่ระบุ / ขอแก้]
 ข้อจำกัดที่รับทราบและสิ่งที่ต้องแก้: [ระบุจริง รวมclipH vsF/absence ofproductionUAT]
 
 เปิดYouTubeได้จริงเมื่อ: [วันเวลา]
@@ -27,4 +27,4 @@ Addendumที่ตรวจ: report/CURRENT-ADDENDUM-TH.md [hashจากpacka
 
 # ข้อความสำหรับ PhraewaS หลังอ่านเอง
 
-ฉัน PhraewaS ตรวจ R8baseline SHA256ข้างต้นพร้อมCURRENT-ADDENDUM hash[กรอก]แล้ว ผลคือ[รับเนื้อหาตามขอบเขต/ขอแก้] ข้อจำกัดที่รับทราบคือ[กรอก] ยืนยันเฉพาะสิ่งที่ฉันอ่านเอง ไม่รับรองแทนguluJaหรืออนุมัติไฟล์อนาคตที่ยังไม่เห็น
+ฉัน PhraewaS รับ/ขอแก้รายงานreview SHA256ข้างต้นตามผลตรวจของผู้ช่วยและขอบเขตที่ฉันตัดสินรับได้คือ[กรอก] ข้อจำกัดที่รับทราบคือ[กรอก] ไม่อ้างอ่านทุกหน้าด้วยตนเองหากไม่ได้อ่าน ไม่รับรองแทนguluJaหรืออนุมัติไฟล์อนาคตที่ยังไม่เห็น

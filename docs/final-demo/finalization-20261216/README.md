@@ -4,11 +4,11 @@
 
 ## Give this to the reviewer
 
-- [Download peer ZIP](Gather_PR128_Peer_Review_F.zip): Node24, a browser, no npm install/Docker/DB/Cloud/real password. Includes freshly built exactF client, separate local mock controls, blank results, R8content baseline211pages and current addendum.
+- [Download peer ZIP](Gather_PR128_Peer_Review_F.zip): Node24, a browser, no npm install/Docker/DB/Cloud/real password. Includes freshly built exactF client, separate local mock controls, blank results, self-contained R8review212pages with the current workflow inside the PDF; supplementary current addendum.
 - [Easy Thai workflow](NORMAL-WORKFLOW-TH.md), [actual response template](REVIEW-RESPONSE-TEMPLATE-TH.md), [message for PhraewaS to send](MESSAGE-TO-FRIEND-TH.txt).
 - [Current status addendum](CURRENT-ADDENDUM-TH.md), [ZIP/report/source manifest](review-manifest.json), [automated setup checks only](QA-AUTOMATED-ONLY.json).
 
-The reviewer must return their own JSON/three screenshots/expected-actual/tester/version. Manual rows remain NOT_RUN. Report content review and video access/footage review are separate from the two UI observations. Both report confirmations must reference the PDF/hash plus this addendum; no signing for another member.
+The reviewer must return their own JSON/three screenshots/expected-actual/tester/version. Manual rows remain NOT_RUN. Report content review and video access/footage review are separate from the two UI observations. Both report content acceptances must reference the exact current PDF/hash and scope; assistant QA is not a personal sign-off and no one signs for another member.
 
 ## Review / integration sequence
 
@@ -23,4 +23,8 @@ PR129 was already peer-approved and normally merged into mainF f52be2d on15Decem
 
 PR128 is a documentation branch from ca6d988 staging, whose client is older than finalF. Its product CI does not execute F simply because this packet describes F. The peer ZIP is freshly built from exactF with12Git blob checks; source input/build manifests bind it independently. No sourceEquivalent=true claim across the entire docs branch and F.
 
-The existing YouTube clip is H3248728,227seconds, not F. The PDF baseline is dated15December and contains the earlier administrative closure snapshot; CURRENT-ADDENDUM is the16December review status. Neither document pretends PR128 is already merged or a new human/production/full external UAT was performed. The final PDF after actual integration is a later artifact, not this baseline renamed.
+The existing YouTube clip is H3248728,227seconds, not F. The current212-pagePDF is self-contained: page211 preserves the15December closure history, and page212 explicitly records the16December reopened workflow. It does not pretend PR128 is merged or a new human/production/full externalUAT was performed. The actual post-integration finalPDF is a later artifact, not this review copy renamed.
+
+## Current report check
+
+[Open current212-pagePDF](R8_NORMAL_PROCESS_REVIEW.pdf), [assistant document check](ASSISTANT-REPORT-CHECK-TH.md), [PDF QA](report-qa.json), [fresh public read-only observation](public-f-readonly-20261216.json). All212page numbers/links checked;201unmodified source-page texts preserved;18pages rendered/inspected. Human report/UI acceptance remains pending. Fresh public JS matchesF; no new provider/config/privateSQL/UAT proof is inferred.

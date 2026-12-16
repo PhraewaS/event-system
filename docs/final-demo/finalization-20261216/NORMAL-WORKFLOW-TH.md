@@ -14,8 +14,8 @@ Clientถูกbuildใหม่จาก exact Ff52be2d;mock APIอยู่ใ
 
 ## 2. ตรวจรายงานและคลิปเดิม
 
-- เปิด report/R8-content-baseline-20261215.pdf 211หน้า และอ่าน report/CURRENT-ADDENDUM-TH.md ควบคู่กัน
-- PDFนี้เป็นbaselineเนื้อหาวันที่15ธ.ค. หน้า211บันทึกการปิดเดิม;วันที่16ธ.ค.เปิดกลับแล้วตามaddendum ไม่ใช้PDFbaselineนี้อ้างว่าworkflowเสร็จหรือเป็นฉบับส่งหลังmergeใหม่
+- เปิด report/R8-normal-review-20261216.pdf 212หน้า สถานะล่าสุดและmissingevidenceอยู่ในPDFเดียวแล้ว หน้า17/195/211/212; CURRENT-ADDENDUMเป็นสรุปเสริม
+- PDFนี้เป็นreviewcopyวันที่16ธ.ค. หน้า211เก็บclosurehistory15ธ.ค. หน้า212ระบุOpen/requiredgatesปัจจุบัน ไม่อ้างว่าworkflowเสร็จหรือเป็นpostmergefinalsubmission
 - ตรวจPartB/DoD/knownlimits/PartE/หน้า195/211 ไม่ใช้ code approval ของPR129แทนการรับรองเนื้อหารายงาน
 - เปิด https://youtu.be/o4NO_Ko2YMI ตรวจว่าเข้าดูได้จริง ระบุว่าภาพการนำเสนอร่วมและrejected/failure caseอยู่ช่วงใด หากเห็นเพียงคำอธิบายหรือvideoconferenceสองช่องให้บันทึกตามจริง ไม่ติ๊กผ่านจากจำนวนคนอย่างเดียว
 - คลิปเป็น H3248728ก่อนสองfixes ปัจจุบันappFf52be2d ไม่มีคลิปFใหม่ การรับreviewเอกสารไม่เปลี่ยนข้อกำหนดคลิปfinal-versionของผู้สอนและไม่รับประกันคะแนนE
