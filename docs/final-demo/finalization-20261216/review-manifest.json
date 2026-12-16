@@ -1,0 +1,49 @@
+{
+  "preparedAt": "2026-12-16T18:47:42.473343+07:00",
+  "status": "PREPARED_AWAITING_PEER_RESULTS_AND_EXACT_HEAD_REVIEW",
+  "pr": 128,
+  "issues": [
+    118,
+    127
+  ],
+  "baseBranch": "sprint3-staging",
+  "sourceBranchBase": "ca6d98801b5d27da68f12bf879aa15aa43dd9ab1",
+  "historicalAcceptedDocsHead": "765af30c1c0c817e80eb0e28c996f4c077c893a6",
+  "assessedProductCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "pr129AlreadyMerged": true,
+  "pr128Merged": false,
+  "pr128FormalApprovalOnThisNewHead": false,
+  "actualStagingPostMergeCi": null,
+  "docsPromotionPr": null,
+  "wholeReportHumanSignoff": {
+    "PhraewaS": null,
+    "guluJa": null
+  },
+  "humanUiResults": {
+    "UI-01": "NOT_RUN",
+    "UI-02": "NOT_RUN"
+  },
+  "peerZip": {
+    "path": "Gather_PR128_Peer_Review_F.zip",
+    "bytes": 11005591,
+    "sha256": "b316df95bb6c1e76e3b2732897700f0cf29261764aac58d202935b7d83b70b2c",
+    "allMemberHashesAndCrc": "PASS"
+  },
+  "reportBaseline": {
+    "zipMember": "Gather-PR128-Peer-Review/report/R8-content-baseline-20261215.pdf",
+    "pages": 211,
+    "sha256": "632d9587ec9b2840371864eb8f7479bb24daa33005b9b3f9cd24b18c550094f6",
+    "scope": "content baseline dated15Dec; current workflow status supplied separately in CURRENT-ADDENDUM-TH.md; not a post-merge final submission PDF"
+  },
+  "currentAddendumSha256": "58fe713b2ea13fa02275c45e3d2616f1e8744d34daf635f58510506b38810535",
+  "video": {
+    "url": "https://youtu.be/o4NO_Ko2YMI",
+    "sourceCommit": "324872803761e8ef2fcdc502d1656364dfc08d64",
+    "durationSeconds": 227,
+    "freshAccessOrJointPresentationReview": null,
+    "isFinalFVideo": false
+  },
+  "sourceBoundary": "PR128 docs branch retains old staging product inputs. CI on this docs branch must not be labelled final F execution. ZIP client was freshly built from exact F; final F CI49345398367 is separate historical actual main evidence.",
+  "unmetCriteriaClaimedComplete": false,
+  "submissionPerformed": false
+}

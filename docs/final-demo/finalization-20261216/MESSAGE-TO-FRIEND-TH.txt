@@ -1,0 +1,11 @@
+จ้า รบกวนช่วยตรวจ PR128 ตามขั้นตอนปกติหน่อยนะ https://github.com/PhraewaS/event-system/pull/128
+
+รอบนี้เปิดกลับมาทำงานจริง ไม่ใช่กด Close ให้สถานะหมด มีชุด ZIP สำหรับ Node24 เปิดในเครื่อง ไม่ต้องติดตั้ง npm/Docker/DB และไม่แตะ production
+
+1) ดาวน์โหลด ZIP ในหัวข้อ Current review packet ของ PR128 แล้วแตกไฟล์ เปิด NORMAL-WORKFLOW-TH.md
+2) ทดลอง UI2กรณีด้วยตัวเอง: private401แล้วLoadingต้องหาย/ผลเก่าไม่ดึงidentityกลับ และSign outอีกแท็บแล้วไม่ขึ้นexpiryผิด บันทึกJSON+ภาพ3ภาพแนบPR ถ้าติดปัญหาระบุBLOCKED ไม่ต้องเดาPASS
+3) อ่าน PDFbaseline211หน้าพร้อมCURRENT-ADDENDUM และเปิดคลิปเดิมตรวจaccess/jointpresentation/ภาพrejectionตามจริง กรอกREVIEW-RESPONSE-TEMPLATE เฉพาะที่ตรวจเอง
+4) เมื่อรับได้และheadตรงCIล่าสุด เข้าFiles changed → Review changes → Approve → Submit review ถ้ามีปัญหาRequest changesได้เลย
+5) เมื่อทุกgateผ่านและมีสิทธิ์ ช่วยMerge PR128เข้าสprint3-stagingตามปุ่มปกติ ไม่กดCloseแทนMerge ไม่ใช้override จากนั้นส่งลิงก์ผลมาให้แพร
+
+หลังstagingผ่านยังต้องมีPRpromotionเอกสารเข้าmainให้ตรวจอีกครั้งก่อนปิดIssue118/127เป็นCompletedตามหลักฐานจริง ถ้าข้อกำหนดคลิป/รับงานยังไม่ครบจะคงOpenไว้ ไม่ขอให้รับรองทั้งระบบหรือผลproductionที่ไม่ได้ตรวจ

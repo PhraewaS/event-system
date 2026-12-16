@@ -1,0 +1,13 @@
+{
+  "id": "PRR_kwDOVb1VNM8AAAABeaJR2Q",
+  "state": "APPROVED",
+  "body": "ตรวจ PR #129 หัว `e3fbf89a555794adfb326b156a1feadebffc81ba` เทียบกับ main และผลแก้จาก review6328251878 แล้ว ไม่พบ blocking finding ในขอบเขต hotfix นี้\n\n- Session expiry ระหว่าง navigation: authoritative session acceptance ปลด checking/Loading และยังคง version fencing ไม่ให้ผลเก่าคืนบัญชีเดิมหรือปลดสถานะรอของคำขอใหม่\n- Intentional logout ข้ามแท็บ: ส่งเฉพาะ reason/random ID และตรวจ identity กับเซิร์ฟเวอร์ ไม่แสดง expiry notice ผิดเหตุ ไม่เชื่อ identity จาก storage และไม่ replay ธุรกรรม ส่วน genuine expiry ยังมีข้อความแจ้ง\n- Regression ครอบคลุมสองข้อ รวม malformed/legacy hints, genuine expiry, stale responses และ request ownership ไม่มี backend/schema/business-rule/session-lifetime changes\n- CI49332928610 ของ exact head SUCCESS ทั้ง `test-and-docker` และ `build-and-test`: Python130, application/API395 ใน28ไฟล์, browser50 PASS รวม build/Compose/Docker validation\n\nผล UI เพิ่มเติมใน ui-observation-20261214 เป็นผู้ช่วย Codex ควบคุม browser บน built client b7e877d + local mock API โดยเปิดเผยวิธี/เวลา/HTTPtrail/ภาพครบ ไม่อ้างว่าเป็น human sign-off หรือ independent production UAT; 129 application/test/config/deployment inputs ของหัวเอกสารนี้ไม่เปลี่ยนจากรุ่นที่ทดลอง ใช้ AI ช่วยแก้และตรวจตามประวัติที่บันทึกไว้\n\nApprove ด้านโค้ดและ regression ของ PR นี้ ไม่ใช่การรับรองว่า Final deployment/DoD/PDF เสร็จแล้ว โค้ดแก้ยังต่างจากเว็บ/คลิป H เดิม การ merge/mainCI และ deploy/PRE–POST ต้องทำตามขั้นตอนและคำอนุมัติถัดไป ไม่รวมการอนุมัติให้ deploy หรือเปลี่ยนฐานข้อมูลจาก review นี้",
+  "submitted_at": "2026-12-14T17:12:17Z",
+  "author": {
+    "login": "guluJa",
+    "name": "guluJa",
+    "email": null,
+    "avatar_url": "https://avatars.githubusercontent.com/u/282222277?v=4",
+    "id": null
+  }
+}

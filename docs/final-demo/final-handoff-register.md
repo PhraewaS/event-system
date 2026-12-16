@@ -1,3 +1,9 @@
+# Current reference — 16December2026
+
+Current status is [normal-finalization packet](finalization-20261216/README.md); clip index is [demo-index.json](demo-index.json). PR129/F released; PR128/#118/#127 reopened for real review/integration. The original record below is historical, not a command to repeat accepted operations or a current assertion that no recording/Cloud/Compose evidence exists.
+
+<details><summary>Original dated record retained</summary>
+
 # Final handoff register - current status
 
 Parent [#118](https://github.com/PhraewaS/event-system/issues/118); demo [#127](https://github.com/PhraewaS/event-system/issues/127). Updated13December2026. **Final submission INCOMPLETE. PR128 Draft; both issues OPEN.**
@@ -106,3 +112,6 @@ Docker project-filtered reads at group-start13December17:25:01+07 failed for mis
 [Runtime review6319307751](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319307751) accepts06471fb within scope. [New seven-group continuation](remaining-seven-groups.md)/[config receipt](fd02-config-extension.json) adds actual startup probe, networking, service account/encryption, platform public-access observation and scaling numeric fields without changing controls or reading secrets. Full semanticConfigHash remains null; runtime-resolved SESSION_SECRET:latest and full template/IAM evidence remain unverified. New extension awaits scoped review; original accepted receipts/SQL/PDF are unchanged.
 
 Existing Studio still shows empty database login, so SQL baseline unexecuted. No operation/Compose/video/sign-off/integration outcome was generated; no fresh Docker query. Presenter-window question sent to the user, no confirmed window or teammate message. Preserve the integrated plan's single consolidated Final revision after actual results/video; no unchanged PDF render/UAT/fence loop. Seven groups remain open pending real prerequisites, PR128 Draft/#118/#127 OPEN, no password/Secret payload/restart/merge/deploy.
+
+
+</details>

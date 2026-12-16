@@ -1,3 +1,9 @@
+# Current reference — 16December2026
+
+Current status is [normal-finalization packet](finalization-20261216/README.md); clip index is [demo-index.json](demo-index.json). PR129/F released; PR128/#118/#127 reopened for real review/integration. The original record below is historical, not a command to repeat accepted operations or a current assertion that no recording/Cloud/Compose evidence exists.
+
+<details><summary>Original dated record retained</summary>
+
 # PR8: บทและรายการถ่าย Final demo — Gather
 
 Issue [#127](https://github.com/PhraewaS/event-system/issues/127) · parent [#118](https://github.com/PhraewaS/event-system/issues/118) · **PLANNED: ยังไม่มีวิดีโอจริง**
@@ -39,3 +45,6 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127) · parent [#11
 | S06 | limitationsและclosingร่วมกัน | ข้อจำกัดตรงfinalPDF |
 
 หลังถ่าย: บันทึกfileSHA256/duration/actualtimestamps,ตรวจเสียง/อ่านหน้าจอได้,ตรวจว่าpresentร่วมกัน,อัปโหลดYouTubeผ่านบัญชีทีมตามคำอนุญาต,ตรวจviewpermissionจากผู้มีลิงก์,อัปเดตdemo-indexและPDFPartE guluJa ตรวจ exact head/CI ก่อน Ready ไม่tickDEMO02/03จากบทนี้
+
+
+</details>

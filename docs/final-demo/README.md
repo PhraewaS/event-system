@@ -1,3 +1,13 @@
+# Final demo / current normal-workflow review
+
+**16December2026: OPEN / AWAITING REAL PEER ACCEPTANCE.** PR128 and #118/#127 were reopened to complete the normal process, correcting the administrative closure. [Current packet](finalization-20261216/README.md), [Thai steps](finalization-20261216/NORMAL-WORKFLOW-TH.md), [peer ZIP](finalization-20261216/Gather_PR128_Peer_Review_F.zip), [updated actual clip index](demo-index.json).
+
+PR129 is already APPROVED/MERGED and final productF has recorded mainCI/build/deploy evidence. PR128 is the separate pending docs/UI/report review and staging integration; it is not approved by the PR129 review. The existing clipH/old report/unchanged accepted evidence retain their versions. No human sign-off/production result/merge is fabricated from the machine setup checks.
+
+Actual H video URL/duration/index are now recorded with their limits; this is no longer a claim that no recording exists. Human UI results/report sign-offs, fresh footage/access observations and normal PR128→staging→reviewed docs promotion are still pending. Use the current packet before the dated notes below.
+
+<details><summary>Historical preparation notes through13December — preserve original acceptance scope and capture-time statuses</summary>
+
 # PR8 preparation packet / Final handoff
 
 **Latest Cloud round:** [actual one-rollout PRE/POST](persistence-20261213/README.md): newReadyrevision/100%traffic; config/IAM/DBledger/16records/firstactor-time/counts preserved;23PRE+23POSTchecks/saved sessions PASS. **OPERATOR_PASS_REVIEW_PENDING**, not independent/wholeFinalacceptance. Earlier stops remain history. Draft/#118/#127OPEN/no merge.
@@ -29,3 +39,6 @@ Issue [#127](https://github.com/PhraewaS/event-system/issues/127), parent [#118]
 PR #128 เป็นชุดเตรียมงาน จึงยังไม่เปลี่ยน approved PDF snapshot โดยอัตโนมัติ ในการจัด Final PDF revision ให้ใช้ตาราง contribution สองแถวและย่อหน้า AI-use จากส่วนที่กำหนดแทน B3 เดิมเพียงจุดเดียว พร้อมปรับหน้าอ้างอิงตามผล render จริง ไม่เพิ่มประวัติ PR ทั้งชุด บทสนทนา แบบตอบ หรือคำอธิบายเครื่องมือหลายย่อหน้าในส่วนนี้ ผลปฏิบัติการและวิดีโอให้บันทึกผลจริงในส่วนที่เกี่ยวข้องก่อนส่ง ไม่ลบข้อจำกัดของหลักฐานเพื่อเปลี่ยนสถานะงานให้ดูผ่าน
 
 Historical [review6319135795](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319135795) accepts the unchanged5041b42 PDF-preview delta within scope. Its one SQL actor-flag NULL finding is corrected with COALESCE(...,FALSE); [seven-case offline expression check](check_fd02_actor_scope.py) passes and [review6319221499](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319221499) accepted that correction/access/metadata scope. [Review6319307751](https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319307751) accepted the later partial runtime receipt. The new combined batch records an actual read-only execution with a missing CANCELLED fixture; Secret metadata is not a connection/persistence/Final PASS. No repeat B3/readback/unchanged-preview review is needed.
+
+
+</details>
