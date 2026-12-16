@@ -1,0 +1,80 @@
+{
+  "commit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "tree": "a07abce530560a29dc5af40d74eb032c37ac8698",
+  "inputs": [
+    {
+      "path": "client/index.html",
+      "gitBlobSha1": "b1afe52ea5b7dc1afdd0c61723ac76906730689f",
+      "bytes": 375,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/src/App.tsx",
+      "gitBlobSha1": "d11763abf2c6da4d24c181a7cddb2a992ddef04a",
+      "bytes": 43073,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/src/api.ts",
+      "gitBlobSha1": "991fd3fc056a43df25c27c0890b4659db8d6261a",
+      "bytes": 6019,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/src/event-day.ts",
+      "gitBlobSha1": "6fcfda3da1d8155a15cbd3a2ba3ff3268ca3fca7",
+      "bytes": 511,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/src/main.tsx",
+      "gitBlobSha1": "c113af2a79e04b6b7e87c65bd0a28f68c269e470",
+      "bytes": 238,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/src/session-sync.ts",
+      "gitBlobSha1": "bf74bc9a3710af293add9ca48eb9dc47532098de",
+      "bytes": 3108,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/src/styles.css",
+      "gitBlobSha1": "78a507ddecb4285f8850684a09918111efe0bc1e",
+      "bytes": 24728,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/src/vite-env.d.ts",
+      "gitBlobSha1": "11f02fe2a0061d6e6e1f271b21da95423b448b32",
+      "bytes": 38,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "client/tsconfig.json",
+      "gitBlobSha1": "f5771ba259d0ca8f585f7f3e7b706e0c0b8b6166",
+      "bytes": 300,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "package-lock.json",
+      "gitBlobSha1": "7e7e9ea163daeb7262b72d52e2e94558c6a2b002",
+      "bytes": 138519,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "package.json",
+      "gitBlobSha1": "3193d8d1d614379418dfc9f77d2809244710d011",
+      "bytes": 1616,
+      "sameAsPriorB": true
+    },
+    {
+      "path": "vite.config.ts",
+      "gitBlobSha1": "b77690fd6fa26c134eb6c74f937ba3e88b31fc36",
+      "bytes": 315,
+      "sameAsPriorB": true
+    }
+  ],
+  "sourceExtraction": "git show exact immutable F; each blob verified with git ls-tree",
+  "inputsEqualHistoricalB": true
+}

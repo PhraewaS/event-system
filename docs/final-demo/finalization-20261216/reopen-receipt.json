@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-16T18:39:02.977091+07:00",
+  "reason": "Owner requested actual normal acceptance/review/integration workflow, correcting administrative Not planned closure",
+  "reopened": [
+    118,
+    127,
+    128
+  ],
+  "pr129StillMerged": true,
+  "newApprovalOrDeploy": false
+}

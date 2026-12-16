@@ -1,0 +1,24 @@
+{
+  "observedAt": "2026-12-04T05:06:45.907398+00:00",
+  "source": "Cloud Run fixed service GET only",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "latestReadyRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+  "runtimeIdentity": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+  "traffic": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+      "revision": "gather-00017-6hd",
+      "percent": 100
+    }
+  ],
+  "ingress": "INGRESS_TRAFFIC_ALL",
+  "lifecycle": "true",
+  "ready": true,
+  "deployedAppSourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "acceptedMainSha": "a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181",
+  "newDeploymentPerformed": false,
+  "activationPerformed": false,
+  "noSqlOrBusinessRequestReplay": true
+}

@@ -1,0 +1,50 @@
+{
+  "scope": "PR124 author re-review; documentation and dated evidence readiness only",
+  "reviewedParent": "a247d3c22a59338cc7927ed43dcab4ed41366132",
+  "findings": [
+    {
+      "id": "EVI-REVIEW-01",
+      "before": "Replacing one source record with a duplicate of another passed validate(), dropping one distinct original.",
+      "resolution": "Require all five distinct expected original paths and raw original/local hash equality.",
+      "negativeControls": [
+        "duplicate original inventory",
+        "raw original hash mismatch"
+      ],
+      "status": "FIXED_AND_REJECTED"
+    },
+    {
+      "id": "EVI-REVIEW-02",
+      "before": "Replacing a reuse.evidence URL with an unrelated Issue URL passed validate(); rendered links were not compared.",
+      "resolution": "Require canonical source mapping for each of eight reuse rows, validate local source files and compare rendered links to packet.",
+      "negativeControls": [
+        "substituted packet evidence URL",
+        "substituted rendered evidence URL"
+      ],
+      "status": "FIXED_AND_REJECTED"
+    }
+  ],
+  "reproduction": "Explicit immutable-source fetch and authenticated comment download commands added; checker is read-only and offline.",
+  "checks": {
+    "defaultAudit": "PASS",
+    "originalGitAndAuthenticatedCommentsAudit": "PASS",
+    "negativeControlsRejected": 15,
+    "historicalGitRecords": 5,
+    "historicalCommentSnapshots": 10,
+    "dockerInputsEquivalent": 37,
+    "runtimeInputsUnchanged": 113,
+    "productAssertionsAdded": false,
+    "historicalResultsRewritten": false
+  },
+  "acceptance": {
+    "documentationReadyForIndependentReview": true,
+    "independentReview": "PENDING",
+    "actualStagingIntegration": "PENDING",
+    "currentCloudMetadata": "NOT_RECHECKED",
+    "registryCloudBuild": "NOT_REQUERIED",
+    "finalCloudAcceptance": "INCOMPLETE",
+    "controlledRestartPersistence": "NOT_VERIFIED",
+    "fullProductCompose": "NOT_VERIFIED",
+    "originalProjectShutdown": "NOT_CONFIRMED"
+  },
+  "workflow": "Exact revised-head CI/source receipt belongs in PR124/Issue123 after the run completes. Keep Issues9,118,123 OPEN; no auto-close, merge, deploy, tag or cloud/config operations."
+}

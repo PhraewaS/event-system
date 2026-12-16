@@ -1,0 +1,1083 @@
+{
+  "schemaVersion": 1,
+  "project": "gather-final-pr128",
+  "operator": "Codex assistant-assisted",
+  "cloudOperationPerformed": false,
+  "steps": [
+    {
+      "phase": "preflight",
+      "startedAt": "2026-12-13T13:16:54.653800+00:00",
+      "completedAt": "2026-12-13T13:16:58.138212+00:00",
+      "result": "PASS",
+      "oldProjectStopped": true,
+      "retainedOldVolumes": [
+        "gather-pr3-repro_event-data"
+      ]
+    },
+    {
+      "phase": "up",
+      "startedAt": "2026-12-13T13:16:58.307952+00:00",
+      "completedAt": "2026-12-13T13:17:27.688998+00:00",
+      "result": "STARTED",
+      "services": [
+        {
+          "service": "app",
+          "status": "running",
+          "exitCode": 0,
+          "health": null
+        },
+        {
+          "service": "migrate",
+          "status": "exited",
+          "exitCode": 0,
+          "health": null
+        },
+        {
+          "service": "db",
+          "status": "running",
+          "exitCode": 0,
+          "health": "healthy"
+        }
+      ]
+    },
+    {
+      "phase": "seed",
+      "startedAt": "2026-12-13T13:19:16.792110+00:00",
+      "completedAt": "2026-12-13T13:19:18.030394+00:00",
+      "result": "PASS",
+      "nodeEnv": "development",
+      "passwordNameOnlyPassThrough": true,
+      "stdout": "Demo seed complete. Existing accounts/events were preserved."
+    },
+    {
+      "phase": "snapshot",
+      "startedAt": "2026-12-13T13:19:37.877175+00:00",
+      "completedAt": "2026-12-13T13:19:38.500829+00:00",
+      "result": "CAPTURED",
+      "label": "afterInitialSeed",
+      "ledgerRows": 4,
+      "accounts": 4,
+      "events": 3,
+      "registrations": 0
+    },
+    {
+      "phase": "snapshot",
+      "startedAt": "2026-12-13T13:28:58.993965+00:00",
+      "completedAt": "2026-12-13T13:28:59.583727+00:00",
+      "result": "CAPTURED",
+      "label": "beforeRepeatSeed",
+      "ledgerRows": 4,
+      "accounts": 4,
+      "events": 4,
+      "registrations": 1
+    },
+    {
+      "phase": "seed",
+      "startedAt": "2026-12-13T13:28:59.736324+00:00",
+      "completedAt": "2026-12-13T13:29:01.202074+00:00",
+      "result": "PASS",
+      "nodeEnv": "development",
+      "passwordNameOnlyPassThrough": true,
+      "stdout": "Demo seed complete. Existing accounts/events were preserved."
+    },
+    {
+      "phase": "snapshot",
+      "startedAt": "2026-12-13T13:29:01.395915+00:00",
+      "completedAt": "2026-12-13T13:29:02.057046+00:00",
+      "result": "CAPTURED",
+      "label": "afterRepeatSeed",
+      "ledgerRows": 4,
+      "accounts": 4,
+      "events": 4,
+      "registrations": 1
+    },
+    {
+      "phase": "restart",
+      "startedAt": "2026-12-13T13:29:02.228822+00:00",
+      "completedAt": "2026-12-13T13:29:04.913428+00:00",
+      "result": "APP_RESTARTED",
+      "dbRestartRequested": false
+    },
+    {
+      "phase": "snapshot",
+      "startedAt": "2026-12-13T13:29:05.079028+00:00",
+      "completedAt": "2026-12-13T13:29:05.712089+00:00",
+      "result": "CAPTURED",
+      "label": "afterAppRestart",
+      "ledgerRows": 4,
+      "accounts": 4,
+      "events": 4,
+      "registrations": 1
+    },
+    {
+      "phase": "snapshot",
+      "startedAt": "2026-12-13T13:34:43.338828+00:00",
+      "completedAt": "2026-12-13T13:34:43.947727+00:00",
+      "result": "CAPTURED",
+      "label": "afterApiChecks",
+      "ledgerRows": 4,
+      "accounts": 4,
+      "events": 4,
+      "registrations": 1
+    },
+    {
+      "phase": "stop",
+      "startedAt": "2026-12-13T13:34:44.104953+00:00",
+      "completedAt": "2026-12-13T13:34:46.499541+00:00",
+      "result": "STOPPED_VOLUME_RETAINED",
+      "volumesDeleted": false
+    }
+  ],
+  "originalProject": {
+    "containers": [
+      {
+        "id": "6cf76c83808741357acd021f04ef9a9bf90381464b8afcb6626422a65f9f4f79",
+        "name": "gather-pr3-repro-app-1",
+        "project": "gather-pr3-repro",
+        "service": "app",
+        "imageId": "sha256:1f42bce0be5c6b398734c83d7e7e2e0743f3ee646b980f5449d7c38f52c4fee2",
+        "configuredUser": "node",
+        "status": "exited",
+        "exitCode": 255,
+        "startedAt": "2026-12-04T12:32:31.071450997Z",
+        "finishedAt": "2026-12-13T13:12:22.412475354Z",
+        "health": null,
+        "mounts": []
+      },
+      {
+        "id": "3b78540cdea0ec00531e03bf6600ac99d1528912f6dfa5400402e10674cc4624",
+        "name": "gather-pr3-repro-migrate-1",
+        "project": "gather-pr3-repro",
+        "service": "migrate",
+        "imageId": "sha256:2c92fbfe9541363bae03afeb168b1590f7e4c6ade980101591358dbc4b1f46c0",
+        "configuredUser": "node",
+        "status": "exited",
+        "exitCode": 0,
+        "startedAt": "2026-12-04T12:32:29.927834653Z",
+        "finishedAt": "2026-12-04T12:32:30.352809624Z",
+        "health": null,
+        "mounts": []
+      },
+      {
+        "id": "009f21d3db0269d523084fef9657c16f1bc3fafdf14ef13361018758e8297679",
+        "name": "gather-pr3-repro-db-1",
+        "project": "gather-pr3-repro",
+        "service": "db",
+        "imageId": "sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536",
+        "configuredUser": "",
+        "status": "exited",
+        "exitCode": 255,
+        "startedAt": "2026-12-04T12:32:23.944943758Z",
+        "finishedAt": "2026-12-13T13:12:22.411156606Z",
+        "health": "starting",
+        "mounts": [
+          {
+            "type": "volume",
+            "name": "gather-pr3-repro_event-data",
+            "destination": "/var/lib/postgresql/data"
+          }
+        ]
+      }
+    ],
+    "volumeNames": [
+      "gather-pr3-repro_event-data"
+    ],
+    "allObservedContainersStopped": true,
+    "stopIssued": false,
+    "volumesDeleted": false
+  },
+  "sourceHead": "2830fddf03d59a10d8e17163e43a791b1f4f1ef3",
+  "composeSha256": "334d06598438f90f72e52acb734ca69f623d5584d9ebc0a2914332958aff631a",
+  "dockerServer": {
+    "Platform": {
+      "Name": "Docker Desktop 4.99.0 (245822)"
+    },
+    "Version": "29.9.3",
+    "ApiVersion": "1.56",
+    "MinAPIVersion": "1.40",
+    "Os": "linux",
+    "Arch": "amd64",
+    "Components": [
+      {
+        "Name": "Engine",
+        "Version": "29.9.3",
+        "Details": {
+          "ApiVersion": "1.56",
+          "Arch": "amd64",
+          "BuildTime": "Tue Nov  3 21:41:42 2026",
+          "Experimental": "false",
+          "GitCommit": "70efc0e",
+          "GoVersion": "go1.26.10",
+          "KernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+          "MinAPIVersion": "1.40",
+          "Module": "github.com/moby/moby/v2",
+          "ModuleVersion": "v2.0.0+unknown",
+          "Os": "linux"
+        }
+      },
+      {
+        "Name": "containerd",
+        "Version": "v2.4.2",
+        "Details": {
+          "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+        }
+      },
+      {
+        "Name": "runc",
+        "Version": "1.5.2",
+        "Details": {
+          "GitCommit": "v1.5.2-0-g29dd3dc2"
+        }
+      },
+      {
+        "Name": "docker-init",
+        "Version": "0.19.0",
+        "Details": {
+          "GitCommit": "de40ad0"
+        }
+      }
+    ],
+    "GitCommit": "70efc0e",
+    "GoVersion": "go1.26.10",
+    "KernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+    "BuildTime": "2026-11-03T21:41:42.000000000+00:00"
+  },
+  "privateEnvironmentPublished": false,
+  "containersAfterUp": [
+    {
+      "id": "595f280df2c02a3e757811ce8053b0356cabe3f8cc9fc2d662a05cc05c75a2b3",
+      "name": "gather-final-pr128-app-1",
+      "project": "gather-final-pr128",
+      "service": "app",
+      "imageId": "sha256:bf2fe8f9107dac87d9e7e6a847ba0ef67a9c515705787fedd37d8396ba535b0d",
+      "configuredUser": "node",
+      "status": "running",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:26.63803329Z",
+      "finishedAt": "0001-01-01T00:00:00Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "c4c69c7a5bfabe008f62aa847c7a176c0dc196e9db89c0987a5de5e97f0078e3",
+      "name": "gather-final-pr128-migrate-1",
+      "project": "gather-final-pr128",
+      "service": "migrate",
+      "imageId": "sha256:8a28e930b111861461fd5840b0ea3e59aa1a9a48823db110977e17a213c8bb9e",
+      "configuredUser": "node",
+      "status": "exited",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:25.689229579Z",
+      "finishedAt": "2026-12-13T13:17:25.893248528Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "d3ce8a0bd30b3c1a0f6659f5ce35a234084567ef5c2aea037956bbd239ce16da",
+      "name": "gather-final-pr128-db-1",
+      "project": "gather-final-pr128",
+      "service": "db",
+      "imageId": "sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536",
+      "configuredUser": "",
+      "status": "running",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:20.003999322Z",
+      "finishedAt": "0001-01-01T00:00:00Z",
+      "health": "healthy",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "gather-final-pr128_event-data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    }
+  ],
+  "snapshots": {
+    "afterInitialSeed": {
+      "observedAt": "2026-12-13T13:19:38.470314+00:00",
+      "readOnly": "on",
+      "databaseFingerprint": "dd98630ffd5fb1787ea9f5635910651d",
+      "ledger": [
+        {
+          "name": "001_initial.sql",
+          "checksum": "ddbbecae46feaeef8d97da2ad32991f7c7e22980f72ab7f1fd2ff1abd6d1efa3",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "002_login_rate_limits.sql",
+          "checksum": "a8f918bd0f95d7c5215954554ef97e4fd135b55081691f46a0d0e4d3c574e314",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "003_registration_lifecycle.sql",
+          "checksum": "f5c8b20b9495cb4f0fb49713d8554e6809a921177c34b3fd51f88cd3169bce6d",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "004_attendance.sql",
+          "checksum": "dc1f46915a7985d4da7645687172292825737db3514e781c9d58ea41bb3c7d26",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000003",
+          "role": "PARTICIPANT"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000004",
+          "role": "PARTICIPANT"
+        }
+      ],
+      "events": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 24,
+          "starts_at": "2026-12-16T13:00:00+00:00",
+          "registration_deadline": "2026-12-15T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.821128+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 18,
+          "starts_at": "2026-12-18T13:00:00+00:00",
+          "registration_deadline": "2026-12-17T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822202+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000003",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 60,
+          "starts_at": "2026-12-21T13:00:00+00:00",
+          "registration_deadline": "2026-12-20T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822703+00:00"
+        }
+      ],
+      "registrations": []
+    },
+    "beforeRepeatSeed": {
+      "observedAt": "2026-12-13T13:28:59.558702+00:00",
+      "readOnly": "on",
+      "databaseFingerprint": "dd98630ffd5fb1787ea9f5635910651d",
+      "ledger": [
+        {
+          "name": "001_initial.sql",
+          "checksum": "ddbbecae46feaeef8d97da2ad32991f7c7e22980f72ab7f1fd2ff1abd6d1efa3",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "002_login_rate_limits.sql",
+          "checksum": "a8f918bd0f95d7c5215954554ef97e4fd135b55081691f46a0d0e4d3c574e314",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "003_registration_lifecycle.sql",
+          "checksum": "f5c8b20b9495cb4f0fb49713d8554e6809a921177c34b3fd51f88cd3169bce6d",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "004_attendance.sql",
+          "checksum": "dc1f46915a7985d4da7645687172292825737db3514e781c9d58ea41bb3c7d26",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000003",
+          "role": "PARTICIPANT"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000004",
+          "role": "PARTICIPANT"
+        }
+      ],
+      "events": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 24,
+          "starts_at": "2026-12-16T13:00:00+00:00",
+          "registration_deadline": "2026-12-15T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.821128+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 18,
+          "starts_at": "2026-12-18T13:00:00+00:00",
+          "registration_deadline": "2026-12-17T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822202+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000003",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 60,
+          "starts_at": "2026-12-21T13:00:00+00:00",
+          "registration_deadline": "2026-12-20T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822703+00:00"
+        },
+        {
+          "id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 2,
+          "starts_at": "2026-12-17T14:00:00+00:00",
+          "registration_deadline": "2026-12-16T14:00:00+00:00",
+          "created_at": "2026-12-13T13:27:48.971875+00:00"
+        }
+      ],
+      "registrations": [
+        {
+          "id": "130c1cbe-f85d-480d-b837-6997911a4647",
+          "event_id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "participant_id": "10000000-0000-4000-8000-000000000003",
+          "created_at": "2026-12-13T13:28:14.238432+00:00",
+          "registered_at": "2026-12-13T13:28:14.238432+00:00",
+          "status": "ACTIVE",
+          "cancelled_at": null,
+          "checked_in_at": null,
+          "checked_in_by": null
+        }
+      ]
+    },
+    "afterRepeatSeed": {
+      "observedAt": "2026-12-13T13:29:02.033569+00:00",
+      "readOnly": "on",
+      "databaseFingerprint": "dd98630ffd5fb1787ea9f5635910651d",
+      "ledger": [
+        {
+          "name": "001_initial.sql",
+          "checksum": "ddbbecae46feaeef8d97da2ad32991f7c7e22980f72ab7f1fd2ff1abd6d1efa3",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "002_login_rate_limits.sql",
+          "checksum": "a8f918bd0f95d7c5215954554ef97e4fd135b55081691f46a0d0e4d3c574e314",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "003_registration_lifecycle.sql",
+          "checksum": "f5c8b20b9495cb4f0fb49713d8554e6809a921177c34b3fd51f88cd3169bce6d",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "004_attendance.sql",
+          "checksum": "dc1f46915a7985d4da7645687172292825737db3514e781c9d58ea41bb3c7d26",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000003",
+          "role": "PARTICIPANT"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000004",
+          "role": "PARTICIPANT"
+        }
+      ],
+      "events": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 24,
+          "starts_at": "2026-12-16T13:00:00+00:00",
+          "registration_deadline": "2026-12-15T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.821128+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 18,
+          "starts_at": "2026-12-18T13:00:00+00:00",
+          "registration_deadline": "2026-12-17T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822202+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000003",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 60,
+          "starts_at": "2026-12-21T13:00:00+00:00",
+          "registration_deadline": "2026-12-20T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822703+00:00"
+        },
+        {
+          "id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 2,
+          "starts_at": "2026-12-17T14:00:00+00:00",
+          "registration_deadline": "2026-12-16T14:00:00+00:00",
+          "created_at": "2026-12-13T13:27:48.971875+00:00"
+        }
+      ],
+      "registrations": [
+        {
+          "id": "130c1cbe-f85d-480d-b837-6997911a4647",
+          "event_id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "participant_id": "10000000-0000-4000-8000-000000000003",
+          "created_at": "2026-12-13T13:28:14.238432+00:00",
+          "registered_at": "2026-12-13T13:28:14.238432+00:00",
+          "status": "ACTIVE",
+          "cancelled_at": null,
+          "checked_in_at": null,
+          "checked_in_by": null
+        }
+      ]
+    },
+    "afterAppRestart": {
+      "observedAt": "2026-12-13T13:29:05.675556+00:00",
+      "readOnly": "on",
+      "databaseFingerprint": "dd98630ffd5fb1787ea9f5635910651d",
+      "ledger": [
+        {
+          "name": "001_initial.sql",
+          "checksum": "ddbbecae46feaeef8d97da2ad32991f7c7e22980f72ab7f1fd2ff1abd6d1efa3",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "002_login_rate_limits.sql",
+          "checksum": "a8f918bd0f95d7c5215954554ef97e4fd135b55081691f46a0d0e4d3c574e314",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "003_registration_lifecycle.sql",
+          "checksum": "f5c8b20b9495cb4f0fb49713d8554e6809a921177c34b3fd51f88cd3169bce6d",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "004_attendance.sql",
+          "checksum": "dc1f46915a7985d4da7645687172292825737db3514e781c9d58ea41bb3c7d26",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000003",
+          "role": "PARTICIPANT"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000004",
+          "role": "PARTICIPANT"
+        }
+      ],
+      "events": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 24,
+          "starts_at": "2026-12-16T13:00:00+00:00",
+          "registration_deadline": "2026-12-15T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.821128+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 18,
+          "starts_at": "2026-12-18T13:00:00+00:00",
+          "registration_deadline": "2026-12-17T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822202+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000003",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 60,
+          "starts_at": "2026-12-21T13:00:00+00:00",
+          "registration_deadline": "2026-12-20T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822703+00:00"
+        },
+        {
+          "id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 2,
+          "starts_at": "2026-12-17T14:00:00+00:00",
+          "registration_deadline": "2026-12-16T14:00:00+00:00",
+          "created_at": "2026-12-13T13:27:48.971875+00:00"
+        }
+      ],
+      "registrations": [
+        {
+          "id": "130c1cbe-f85d-480d-b837-6997911a4647",
+          "event_id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "participant_id": "10000000-0000-4000-8000-000000000003",
+          "created_at": "2026-12-13T13:28:14.238432+00:00",
+          "registered_at": "2026-12-13T13:28:14.238432+00:00",
+          "status": "ACTIVE",
+          "cancelled_at": null,
+          "checked_in_at": null,
+          "checked_in_by": null
+        }
+      ]
+    },
+    "afterApiChecks": {
+      "observedAt": "2026-12-13T13:34:43.922865+00:00",
+      "readOnly": "on",
+      "databaseFingerprint": "dd98630ffd5fb1787ea9f5635910651d",
+      "ledger": [
+        {
+          "name": "001_initial.sql",
+          "checksum": "ddbbecae46feaeef8d97da2ad32991f7c7e22980f72ab7f1fd2ff1abd6d1efa3",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "002_login_rate_limits.sql",
+          "checksum": "a8f918bd0f95d7c5215954554ef97e4fd135b55081691f46a0d0e4d3c574e314",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "003_registration_lifecycle.sql",
+          "checksum": "f5c8b20b9495cb4f0fb49713d8554e6809a921177c34b3fd51f88cd3169bce6d",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        },
+        {
+          "name": "004_attendance.sql",
+          "checksum": "dc1f46915a7985d4da7645687172292825737db3514e781c9d58ea41bb3c7d26",
+          "applied_at": "2026-12-13T13:17:25.861349+00:00"
+        }
+      ],
+      "accounts": [
+        {
+          "id": "10000000-0000-4000-8000-000000000001",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000002",
+          "role": "ORGANIZER"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000003",
+          "role": "PARTICIPANT"
+        },
+        {
+          "id": "10000000-0000-4000-8000-000000000004",
+          "role": "PARTICIPANT"
+        }
+      ],
+      "events": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 24,
+          "starts_at": "2026-12-16T13:00:00+00:00",
+          "registration_deadline": "2026-12-15T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.821128+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000002",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 18,
+          "starts_at": "2026-12-18T13:00:00+00:00",
+          "registration_deadline": "2026-12-17T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822202+00:00"
+        },
+        {
+          "id": "20000000-0000-4000-8000-000000000003",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 60,
+          "starts_at": "2026-12-21T13:00:00+00:00",
+          "registration_deadline": "2026-12-20T13:00:00+00:00",
+          "created_at": "2026-12-13T13:19:17.822703+00:00"
+        },
+        {
+          "id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "organizer_id": "10000000-0000-4000-8000-000000000001",
+          "capacity": 2,
+          "starts_at": "2026-12-17T14:00:00+00:00",
+          "registration_deadline": "2026-12-16T14:00:00+00:00",
+          "created_at": "2026-12-13T13:27:48.971875+00:00"
+        }
+      ],
+      "registrations": [
+        {
+          "id": "130c1cbe-f85d-480d-b837-6997911a4647",
+          "event_id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+          "participant_id": "10000000-0000-4000-8000-000000000003",
+          "created_at": "2026-12-13T13:28:14.238432+00:00",
+          "registered_at": "2026-12-13T13:28:14.238432+00:00",
+          "status": "ACTIVE",
+          "cancelled_at": null,
+          "checked_in_at": null,
+          "checked_in_by": null
+        }
+      ]
+    }
+  },
+  "beforeAppRestartContainers": [
+    {
+      "id": "595f280df2c02a3e757811ce8053b0356cabe3f8cc9fc2d662a05cc05c75a2b3",
+      "name": "gather-final-pr128-app-1",
+      "project": "gather-final-pr128",
+      "service": "app",
+      "imageId": "sha256:bf2fe8f9107dac87d9e7e6a847ba0ef67a9c515705787fedd37d8396ba535b0d",
+      "configuredUser": "node",
+      "status": "running",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:26.63803329Z",
+      "finishedAt": "0001-01-01T00:00:00Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "c4c69c7a5bfabe008f62aa847c7a176c0dc196e9db89c0987a5de5e97f0078e3",
+      "name": "gather-final-pr128-migrate-1",
+      "project": "gather-final-pr128",
+      "service": "migrate",
+      "imageId": "sha256:8a28e930b111861461fd5840b0ea3e59aa1a9a48823db110977e17a213c8bb9e",
+      "configuredUser": "node",
+      "status": "exited",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:25.689229579Z",
+      "finishedAt": "2026-12-13T13:17:25.893248528Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "d3ce8a0bd30b3c1a0f6659f5ce35a234084567ef5c2aea037956bbd239ce16da",
+      "name": "gather-final-pr128-db-1",
+      "project": "gather-final-pr128",
+      "service": "db",
+      "imageId": "sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536",
+      "configuredUser": "",
+      "status": "running",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:20.003999322Z",
+      "finishedAt": "0001-01-01T00:00:00Z",
+      "health": "healthy",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "gather-final-pr128_event-data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    }
+  ],
+  "afterAppRestartContainers": [
+    {
+      "id": "595f280df2c02a3e757811ce8053b0356cabe3f8cc9fc2d662a05cc05c75a2b3",
+      "name": "gather-final-pr128-app-1",
+      "project": "gather-final-pr128",
+      "service": "app",
+      "imageId": "sha256:bf2fe8f9107dac87d9e7e6a847ba0ef67a9c515705787fedd37d8396ba535b0d",
+      "configuredUser": "node",
+      "status": "running",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:29:03.911627225Z",
+      "finishedAt": "2026-12-13T13:29:03.674762212Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "c4c69c7a5bfabe008f62aa847c7a176c0dc196e9db89c0987a5de5e97f0078e3",
+      "name": "gather-final-pr128-migrate-1",
+      "project": "gather-final-pr128",
+      "service": "migrate",
+      "imageId": "sha256:8a28e930b111861461fd5840b0ea3e59aa1a9a48823db110977e17a213c8bb9e",
+      "configuredUser": "node",
+      "status": "exited",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:25.689229579Z",
+      "finishedAt": "2026-12-13T13:17:25.893248528Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "d3ce8a0bd30b3c1a0f6659f5ce35a234084567ef5c2aea037956bbd239ce16da",
+      "name": "gather-final-pr128-db-1",
+      "project": "gather-final-pr128",
+      "service": "db",
+      "imageId": "sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536",
+      "configuredUser": "",
+      "status": "running",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:20.003999322Z",
+      "finishedAt": "0001-01-01T00:00:00Z",
+      "health": "healthy",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "gather-final-pr128_event-data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    }
+  ],
+  "containersAfterStop": [
+    {
+      "id": "595f280df2c02a3e757811ce8053b0356cabe3f8cc9fc2d662a05cc05c75a2b3",
+      "name": "gather-final-pr128-app-1",
+      "project": "gather-final-pr128",
+      "service": "app",
+      "imageId": "sha256:bf2fe8f9107dac87d9e7e6a847ba0ef67a9c515705787fedd37d8396ba535b0d",
+      "configuredUser": "node",
+      "status": "exited",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:29:03.911627225Z",
+      "finishedAt": "2026-12-13T13:34:44.690130678Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "c4c69c7a5bfabe008f62aa847c7a176c0dc196e9db89c0987a5de5e97f0078e3",
+      "name": "gather-final-pr128-migrate-1",
+      "project": "gather-final-pr128",
+      "service": "migrate",
+      "imageId": "sha256:8a28e930b111861461fd5840b0ea3e59aa1a9a48823db110977e17a213c8bb9e",
+      "configuredUser": "node",
+      "status": "exited",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:25.689229579Z",
+      "finishedAt": "2026-12-13T13:17:25.893248528Z",
+      "health": null,
+      "mounts": []
+    },
+    {
+      "id": "d3ce8a0bd30b3c1a0f6659f5ce35a234084567ef5c2aea037956bbd239ce16da",
+      "name": "gather-final-pr128-db-1",
+      "project": "gather-final-pr128",
+      "service": "db",
+      "imageId": "sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536",
+      "configuredUser": "",
+      "status": "exited",
+      "exitCode": 0,
+      "startedAt": "2026-12-13T13:17:20.003999322Z",
+      "finishedAt": "2026-12-13T13:34:45.011182582Z",
+      "health": "unhealthy",
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "gather-final-pr128_event-data",
+          "destination": "/var/lib/postgresql/data"
+        }
+      ]
+    }
+  ],
+  "retainedVolumeNames": [
+    "gather-final-pr128_event-data"
+  ],
+  "status": "OPERATOR_VERIFIED_DEFAULT_FULL_COMPOSE_SCOPE_AWAITING_INDEPENDENT_REVIEW",
+  "recordedAt": "2026-12-13T13:49:43.573819+00:00",
+  "productInputsMatchAssessedMainD3911aa": true,
+  "comparisons": {
+    "rowsLedgerAccountsEventsAndDbIdentityUnchangedAfterRepeatSeed": true,
+    "rowsLedgerAccountsEventsAndDbIdentityUnchangedAfterAppRestart": true,
+    "noBusinessRowChangeFromPostRestartNegativeChecks": true,
+    "appRestartStartTimestampChanged": true,
+    "appContainerIdPreserved": true,
+    "dbContainerIdStartTimestampAndVolumeUnchanged": true,
+    "stableSnapshotSha256": "58b662780e2a145fa8a0379b10ca20240cbc4357277674f74b65cdea2c370abf"
+  },
+  "apiReadback": {
+    "observedAt": "2026-12-13T13:34:19.547952+00:00",
+    "environment": "Full Compose local synthetic only",
+    "roles": {
+      "O1": "ORGANIZER",
+      "O2": "ORGANIZER",
+      "P1": "PARTICIPANT",
+      "P2": "PARTICIPANT"
+    },
+    "checks": [
+      {
+        "name": "own registration survives",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/registrations/130c1cbe-f85d-480d-b837-6997911a4647",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner roster",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/events/cade7d09-98ca-4c88-8f05-939c551dfdc5/registrations?offset=0",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "owner attendance",
+        "role": "O1",
+        "method": "GET",
+        "path": "/api/organizer/events/cade7d09-98ca-4c88-8f05-939c551dfdc5/attendance",
+        "expected": 200,
+        "actual": 200,
+        "passed": true
+      },
+      {
+        "name": "anonymous denied",
+        "role": "V",
+        "method": "GET",
+        "path": "/api/registrations/130c1cbe-f85d-480d-b837-6997911a4647",
+        "expected": 401,
+        "actual": 401,
+        "passed": true
+      },
+      {
+        "name": "participant wrong role denied",
+        "role": "P1",
+        "method": "GET",
+        "path": "/api/organizer/events/cade7d09-98ca-4c88-8f05-939c551dfdc5",
+        "expected": 403,
+        "actual": 403,
+        "passed": true
+      },
+      {
+        "name": "foreign organizer denied",
+        "role": "O2",
+        "method": "GET",
+        "path": "/api/organizer/events/cade7d09-98ca-4c88-8f05-939c551dfdc5",
+        "expected": 404,
+        "actual": 404,
+        "passed": true
+      },
+      {
+        "name": "foreign participant denied",
+        "role": "P2",
+        "method": "GET",
+        "path": "/api/registrations/130c1cbe-f85d-480d-b837-6997911a4647",
+        "expected": 404,
+        "actual": 404,
+        "passed": true
+      },
+      {
+        "name": "default Compose lifecycle guard",
+        "role": "P1",
+        "method": "POST",
+        "path": "/api/registrations/130c1cbe-f85d-480d-b837-6997911a4647/cancel",
+        "expected": 503,
+        "actual": 503,
+        "passed": true
+      },
+      {
+        "name": "csrf publication denied",
+        "role": "O1",
+        "method": "POST",
+        "path": "/api/events",
+        "expected": 403,
+        "actual": 403,
+        "passed": true
+      }
+    ],
+    "selectedOwnRegistration": {
+      "id": "130c1cbe-f85d-480d-b837-6997911a4647",
+      "participantId": "10000000-0000-4000-8000-000000000003",
+      "createdAt": "2026-12-13T13:28:14.238Z",
+      "status": "ACTIVE",
+      "registeredAt": "2026-12-13T13:28:14.238Z",
+      "cancelledAt": null,
+      "canCancel": false,
+      "event": {
+        "id": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+        "title": "Compose PR128 2026-12-13T13:27:48.808Z",
+        "location": "Isolated Compose room",
+        "startsAt": "2026-12-17T14:00:00+00:00",
+        "registrationDeadline": "2026-12-16T14:00:00+00:00"
+      }
+    },
+    "attendanceReport": {
+      "eventId": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+      "activeRegistered": 1,
+      "checkedIn": 0,
+      "notCheckedIn": 1,
+      "attendancePercent": 0
+    },
+    "authSessionsSignedOut": true,
+    "credentialValuesIncluded": false,
+    "cloudRequestsPerformed": false
+  },
+  "browserReadback": {
+    "eventId": "cade7d09-98ca-4c88-8f05-939c551dfdc5",
+    "registrationId": "130c1cbe-f85d-480d-b837-6997911a4647",
+    "title": "Compose PR128 2026-12-13T13:27:48.808Z",
+    "capacity": 2,
+    "source": "Real built UI in isolated in-app browser; no stubs",
+    "publishObservedAt": "2026-12-13T13:27:54.207Z",
+    "participantRegistrationObservedAt": "2026-12-13T13:28:38.406Z",
+    "afterRestartObservedAt": "2026-12-13T13:29:19.765Z",
+    "sameParticipantSessionAndSameRegistrationCardAfterRestart": true,
+    "freshOrganizerLoginAndOwnerRosterObservedAt": "2026-12-13T13:29:54.387Z",
+    "ownerUiExposesRegistrationId": false,
+    "ownerUiCounts": {
+      "activeRegistered": 1,
+      "remainingPlaces": 1,
+      "capacity": 2,
+      "checkedIn": 0,
+      "notCheckedIn": 1,
+      "attendancePercent": 0
+    },
+    "apiSeparatelyVerifiedSameRegistrationIdInOwnerRoster": true,
+    "applicationSessionsSignedOut": true
+  },
+  "originalProjectFinalObservation": {
+    "observedAt": "2026-12-13T13:49:49.975968+00:00",
+    "sameContainerIds": true,
+    "allThreeObservedContainersExited": true,
+    "containers": [
+      {
+        "id": "6cf76c83808741357acd021f04ef9a9bf90381464b8afcb6626422a65f9f4f79",
+        "name": "gather-pr3-repro-app-1",
+        "state": "exited"
+      },
+      {
+        "id": "3b78540cdea0ec00531e03bf6600ac99d1528912f6dfa5400402e10674cc4624",
+        "name": "gather-pr3-repro-migrate-1",
+        "state": "exited"
+      },
+      {
+        "id": "009f21d3db0269d523084fef9657c16f1bc3fafdf14ef13361018758e8297679",
+        "name": "gather-pr3-repro-db-1",
+        "state": "exited"
+      }
+    ],
+    "retainedVolumeNames": [
+      "gather-pr3-repro_event-data"
+    ],
+    "stopIssued": false,
+    "note": "Original app/DB had exit255 at initial observation; no graceful original shutdown or cause of historical exit claimed. Already stopped, so no stop/restart issued to original project."
+  },
+  "captureCorrections": [
+    "Private snapshot parser corrected for multiline JSON; read-only snapshot rerun.",
+    "Private API assertion corrected to documented nested event.id; targeted API checks rerun. No product/source/config fix."
+  ],
+  "limits": [
+    "Default Compose lifecycle flag is absent/false; cancellation endpoint503 verified, not positive lifecycle-enabled Compose acceptance.",
+    "Check-in was disabled before this local future event start; no new check-in/attendance mutation performed. Existing independent UAT remains separate.",
+    "Local app restart/data/session proof does not establish Cloud persistence.",
+    "Post-stop DB health field is not a running readiness test; running health/readiness passed before stop, stop exit0 and volume retained."
+  ],
+  "independentAcceptance": null
+}

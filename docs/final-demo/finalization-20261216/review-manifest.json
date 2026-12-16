@@ -1,0 +1,66 @@
+{
+  "preparedAt": "2026-12-16T19:08:06.625139+07:00",
+  "status": "PREPARED_AWAITING_PEER_RESULTS_AND_EXACT_HEAD_REVIEW",
+  "pr": 128,
+  "issues": [
+    118,
+    127
+  ],
+  "baseBranch": "sprint3-staging",
+  "sourceBranchBase": "ca6d98801b5d27da68f12bf879aa15aa43dd9ab1",
+  "historicalAcceptedDocsHead": "765af30c1c0c817e80eb0e28c996f4c077c893a6",
+  "assessedProductCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "pr129AlreadyMerged": true,
+  "pr128Merged": false,
+  "pr128FormalApprovalOnThisNewHead": false,
+  "actualStagingPostMergeCi": null,
+  "docsPromotionPr": null,
+  "wholeReportHumanSignoff": {
+    "PhraewaS": null,
+    "guluJa": null
+  },
+  "humanUiResults": {
+    "UI-01": "NOT_RUN",
+    "UI-02": "NOT_RUN"
+  },
+  "peerZip": {
+    "path": "Gather_PR128_Peer_Review_F.zip",
+    "bytes": 11679997,
+    "sha256": "5fb8c92790793cbeced50488fffd9b1f8f3e8b6a0fb001468420c9d5483f5bb9",
+    "allMemberHashesAndCrc": "PASS",
+    "memberHashesVerified": 20
+  },
+  "currentAddendumSha256": "ca0c1ce89eb83a356d1bf4bd16189cc39823cc9c95141b7dd5ac200e3ec645c7",
+  "video": {
+    "url": "https://youtu.be/o4NO_Ko2YMI",
+    "sourceCommit": "324872803761e8ef2fcdc502d1656364dfc08d64",
+    "durationSeconds": 227,
+    "freshAccessOrJointPresentationReview": null,
+    "isFinalFVideo": false
+  },
+  "sourceBoundary": "PR128 docs branch retains old staging product inputs. CI on this docs branch must not be labelled final F execution. ZIP client was freshly built from exact F; final F CI49345398367 is separate historical actual main evidence.",
+  "unmetCriteriaClaimedComplete": false,
+  "submissionPerformed": false,
+  "revision": 2,
+  "reportForReview": {
+    "zipMember": "Gather-PR128-Peer-Review/report/R8-normal-review-20261216.pdf",
+    "repositoryFile": "R8_NORMAL_PROCESS_REVIEW.pdf",
+    "pages": 212,
+    "sha256": "f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6",
+    "currentStatusInsidePdf": true,
+    "currentWorkflowPage": 212,
+    "historicalClosurePage": 211,
+    "scope": "self-contained review copy with pending human/integration gates; not a post-merge final submission PDF"
+  },
+  "assistantReportCheck": {
+    "status": "PASS_AS_PEER_REVIEW_COPY",
+    "allPageNumbersAndLinksChecked": true,
+    "visualReview": "PASS",
+    "isHumanSignoff": false
+  },
+  "previousPreparationHead": "62917bfe2dc5ec143c5932818e576ced505d7eb6",
+  "previousPreparationCi": 49790105477,
+  "previousPreparationCiResult": "SUCCESS_BOTH_JOBS; superseded head only",
+  "ownerReplyRecordedAs": "Requested assistant report check; not personal acceptance",
+  "uiFixtureUnchangedFrom6PassSmoke": true
+}

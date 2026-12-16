@@ -1,0 +1,49 @@
+{
+  "acceptedMainSha": "a34e2a0a5b50c9ade7e6b8ed86e6eb66a7b3a181",
+  "deployedAppSourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "inputs": {
+    "Dockerfile": {
+      "deployedSourceObject": "f9ea6f28d28f37ee16fd3da51183c5aa85cbdbde",
+      "acceptedMainObject": "f9ea6f28d28f37ee16fd3da51183c5aa85cbdbde"
+    },
+    ".dockerignore": {
+      "deployedSourceObject": "f1724117d23c1f5c2dc2e51c3753c77b0bc23736",
+      "acceptedMainObject": "f1724117d23c1f5c2dc2e51c3753c77b0bc23736"
+    },
+    "package.json": {
+      "deployedSourceObject": "3193d8d1d614379418dfc9f77d2809244710d011",
+      "acceptedMainObject": "3193d8d1d614379418dfc9f77d2809244710d011"
+    },
+    "package-lock.json": {
+      "deployedSourceObject": "7e7e9ea163daeb7262b72d52e2e94558c6a2b002",
+      "acceptedMainObject": "7e7e9ea163daeb7262b72d52e2e94558c6a2b002"
+    },
+    "vite.config.ts": {
+      "deployedSourceObject": "b77690fd6fa26c134eb6c74f937ba3e88b31fc36",
+      "acceptedMainObject": "b77690fd6fa26c134eb6c74f937ba3e88b31fc36"
+    },
+    "server": {
+      "deployedSourceObject": "ca1da4586ed80c44dc6312fabb5e904be92a1d97",
+      "acceptedMainObject": "ca1da4586ed80c44dc6312fabb5e904be92a1d97"
+    },
+    "client": {
+      "deployedSourceObject": "4a9b11904706982fb79efb475a7c4b8ae346e988",
+      "acceptedMainObject": "4a9b11904706982fb79efb475a7c4b8ae346e988"
+    }
+  },
+  "allEqual": true,
+  "meaning": "Git object identities for all explicit Docker build inputs are equal; no new image was built/deployed. This does not relabel the existing image as built from the new main SHA.",
+  "changedFiles": [
+    "deploy/live_release_client.py",
+    "deploy/tests/test_live_release_client.py",
+    "deploy/tests/test_live_release_postcheck.py",
+    "deploy/tests/test_live_release_review96.py",
+    "deploy/tests/test_live_release_review98.py",
+    "docs/sprints/F-05A-implementation.md",
+    "docs/sprints/activation-postcheck-20261204.md",
+    "evidence/sprint-2/activation-postcheck/ALL-PYTHON.txt",
+    "evidence/sprint-2/activation-postcheck/GREEN.txt",
+    "evidence/sprint-2/activation-postcheck/RED.txt",
+    "evidence/sprint-2/activation-postcheck/REGRESSION.txt"
+  ]
+}

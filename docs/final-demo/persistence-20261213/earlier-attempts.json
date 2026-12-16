@@ -1,0 +1,499 @@
+{
+  "status": "HISTORICAL_STOPPED_ATTEMPTS_NOT_OPERATIONAL_PRE",
+  "sourceArchiveSha256": "0877a264a9cdc4c52542af84aa5692674e92021706fcf26f0a21c65ac893714f",
+  "records": {
+    "earlier/fd02-persistence-20261213-2157/resumed-pre-stop-public.json": {
+      "schemaVersion": 1,
+      "startedAt": "2026-12-13T14:59:43.694174+00:00",
+      "status": "STOP_PRE_COLLECTOR_LOGGING_ERROR",
+      "cloudRunUpdateRequests": 0,
+      "rolloutAttempts": 0,
+      "authorization": "Explicit resumed PRE user chat13Dec2026;same-image rollout1only if completePREpasses;100percentReady;STOP/no retry/rollback;Draft/issuesOPEN/no merge",
+      "calls": [],
+      "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+      "currentStage": "service",
+      "error": {
+        "stage": "service",
+        "type": "AttributeError",
+        "observedAt": "2026-12-13T14:59:44.705988+00:00",
+        "detailOmittedForPrivacy": true
+      },
+      "recordedAt": "2026-12-13T14:59:44.706011+00:00",
+      "localDiagnosis": {
+        "diagnosedAt": "2026-12-13T15:00:57.166315+00:00",
+        "noCloudRequestPerformed": true,
+        "requestMethodAttributeExists": false,
+        "supportedMethodGetter": "GET",
+        "collectorBug": "Logging q.method on a Request with no explicit method raises AttributeError; use q.get_method(). The successful service response was saved before the log append.",
+        "partialServiceChecks": {
+          "serviceUid": true,
+          "resourceVersion": true,
+          "generation": true,
+          "fullSpecMatchesAccepted": true,
+          "servingRevision": true,
+          "traffic": true
+        },
+        "responseSavedBeforeCollectorError": true,
+        "noFreshIamDbAuthOrPostClaim": true
+      },
+      "actualCloudErrorObserved": false,
+      "cloudServiceGetRequestsBeforeCollectorError": 1,
+      "serviceIamRequests": 0,
+      "additionalCloudRequestsAfterCollectorError": 0
+    },
+    "earlier/fd02-persistence-20261213-2210/pre-configuration-public.json": {
+      "schemaVersion": 1,
+      "mode": "pre",
+      "observedAt": "2026-12-13T15:13:41.298648+00:00",
+      "status": "STOP_CONFIG_DRIFT",
+      "checks": {
+        "serviceUid": true,
+        "fullSpecWithOnlyApprovedNameDifference": true,
+        "configIamComparisonHash": false,
+        "sessionInventory": true,
+        "dbVersion2Enabled": true,
+        "servingRevision": true,
+        "actualTraffic100": true,
+        "ready": true,
+        "revisionObserved": true,
+        "resourceVersion": true,
+        "generation": true,
+        "revisionUid": true,
+        "candidateAbsent": true
+      },
+      "componentMatches": {
+        "serviceAnnotations": true,
+        "spec": true,
+        "serviceIamSha256": true,
+        "projectIamSha256": false,
+        "sessionSecretResource": true,
+        "sessionSecretCreatedAt": true,
+        "resolvedSessionVersionFromCompleteMetadataInventory": true
+      },
+      "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+      "resourceVersion": "AAZhvbcdQfY",
+      "generation": 35,
+      "revisionName": "gather-00017-6hd",
+      "revisionUid": "e1aef3a5-2c82-4481-80e7-27ee8721a6bc",
+      "revisionCount": 17,
+      "comparisonConfigHash": "fc79c8dc2a1b0f447275fe0e6cbef2b535f648266bfe4fa8daba60561b05a91c",
+      "comparisonNormalization": "Remove only approved spec.template.metadata.name for POST; full actual spec preserved privately",
+      "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+      "calls": [
+        {
+          "stage": "service",
+          "method": "GET",
+          "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/services/gather",
+          "httpStatus": 200,
+          "privateSha256": "06ee8659b7c380c9e5a695ee4dcfa4d70ebf688a81dd2cff097a09f3a63e9e21"
+        },
+        {
+          "stage": "service-iam",
+          "method": "GET",
+          "url": "https://run.googleapis.com/v1/projects/cpe334-omega-3/locations/asia-southeast1/services/gather:getIamPolicy",
+          "httpStatus": 200,
+          "privateSha256": "325407c53daa75ca3de66fd756da9598fd1129274db7e7920236661050df97ba"
+        },
+        {
+          "stage": "project-iam",
+          "method": "POST",
+          "url": "https://cloudresourcemanager.googleapis.com/v1/projects/cpe334-omega-3:getIamPolicy",
+          "httpStatus": 200,
+          "privateSha256": "9d9cd190d3852aa79c989549613af6a089de579b9b4e1974fc845e407a6efda9"
+        },
+        {
+          "stage": "session-metadata",
+          "method": "GET",
+          "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret",
+          "httpStatus": 200,
+          "privateSha256": "8c211194a1cc57d2ca60a0f914ee8190ecce892494c13f00144da903c667722c"
+        },
+        {
+          "stage": "session-versions-1",
+          "method": "GET",
+          "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret/versions?pageSize=100",
+          "httpStatus": 200,
+          "privateSha256": "7824bbc094d80326cf98ff09b2f796c5071a972b457c14a379d41e3409aa905f"
+        },
+        {
+          "stage": "db-version2-metadata",
+          "method": "GET",
+          "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+          "httpStatus": 200,
+          "privateSha256": "26eb0a354d1c5553a522054e8c73bed997819e80b7b2673525944088f5142b86"
+        },
+        {
+          "stage": "revisions-1",
+          "method": "GET",
+          "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/revisions?limit=100",
+          "httpStatus": 200,
+          "privateSha256": "c941a809f1729ccfc48a72e864817174fbcf3c24430bbd31a31a64484a2f4fa8"
+        }
+      ],
+      "cloudUpdateRequestsByCollector": 0,
+      "sessionMetadata": {
+        "resource": "projects/297614851283/secrets/gather-session-secret",
+        "createdAt": "2026-11-19T12:21:13.297242Z",
+        "versions": [
+          {
+            "name": "projects/297614851283/secrets/gather-session-secret/versions/1",
+            "createTime": "2026-11-19T12:21:17.497171Z",
+            "state": "ENABLED",
+            "replicationStatus": {
+              "automatic": {}
+            },
+            "etag": "\"1660a02a17bf53\"",
+            "clientSpecifiedPayloadChecksum": true
+          }
+        ]
+      },
+      "databaseVersionMetadata": {
+        "name": "projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+        "createTime": "2026-11-28T10:21:03.639937Z",
+        "state": "ENABLED",
+        "replicationStatus": {
+          "automatic": {}
+        },
+        "etag": "\"16615388af6581\""
+      },
+      "collectorSha256": "61ad3058cc88ed2bdec665abaf754106e576667e52bb3e7bced8c0911c3a26d0",
+      "readClientSha256": "420dd9eb0475bdc2269607693297a25de6f7cec64f8a56131cd45e8e7e21b91a"
+    },
+    "earlier/fd02-persistence-20261213-2210/project-policy-local-comparison.json": {
+      "diagnosedAt": "2026-12-13T15:14:39.807427+00:00",
+      "cloudRequestsInDiagnosis": 0,
+      "oldTopKeys": [
+        "bindings",
+        "etag",
+        "version"
+      ],
+      "newTopKeys": [
+        "bindings",
+        "etag",
+        "version"
+      ],
+      "oldCanonicalHash": "d84e95b22e984226e5f983339ee89981619f96cb0c69b61436c6222b23d42d66",
+      "newCanonicalHash": "d54a1f48a339310187d247655c1270d32eb6924715a26f500fd4797029cebddb",
+      "topFieldEqual": {
+        "etag": true,
+        "version": false,
+        "bindings": false
+      },
+      "oldBindingCount": 12,
+      "newBindingCount": 12,
+      "oldVersion": 3,
+      "newVersion": 1,
+      "etagEqual": true,
+      "equalAfterBindingMemberOrdering": false,
+      "changedRolesWithMemberCounts": [
+        {
+          "role": "roles/cloudsql.client",
+          "addedCount": 1,
+          "removedCount": 2
+        },
+        {
+          "role": "roles/cloudsql.client_withcond_3bffb450335e3840f1b5",
+          "addedCount": 2,
+          "removedCount": 0
+        }
+      ]
+    },
+    "earlier/fd02-persistence-20261213-2218/pre-configuration-public.json": {
+      "schemaVersion": 1,
+      "mode": "pre",
+      "observedAt": "2026-12-13T15:18:54.601895+00:00",
+      "status": "CONFIG_PASS_DB_AUTH_PENDING",
+      "checks": {
+        "serviceUid": true,
+        "fullSpecWithOnlyApprovedNameDifference": true,
+        "configIamComparisonHash": true,
+        "sessionInventory": true,
+        "dbVersion2Enabled": true,
+        "servingRevision": true,
+        "actualTraffic100": true,
+        "ready": true,
+        "revisionObserved": true,
+        "resourceVersion": true,
+        "generation": true,
+        "revisionUid": true,
+        "candidateAbsent": true
+      },
+      "componentMatches": {
+        "serviceAnnotations": true,
+        "spec": true,
+        "serviceIamSha256": true,
+        "projectIamSha256": true,
+        "sessionSecretResource": true,
+        "sessionSecretCreatedAt": true,
+        "resolvedSessionVersionFromCompleteMetadataInventory": true
+      },
+      "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+      "resourceVersion": "AAZhvbcdQfY",
+      "generation": 35,
+      "revisionName": "gather-00017-6hd",
+      "revisionUid": "e1aef3a5-2c82-4481-80e7-27ee8721a6bc",
+      "revisionCount": 17,
+      "comparisonConfigHash": "fa4b2380b2e6f2f2a22bc52b1df1ee0a979d9082102b8d4a73ea1fd1938e7d64",
+      "comparisonNormalization": "Remove only approved spec.template.metadata.name for POST; full actual spec preserved privately",
+      "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+      "calls": [
+        {
+          "stage": "service",
+          "method": "GET",
+          "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/services/gather",
+          "httpStatus": 200,
+          "privateSha256": "06ee8659b7c380c9e5a695ee4dcfa4d70ebf688a81dd2cff097a09f3a63e9e21"
+        },
+        {
+          "stage": "service-iam",
+          "method": "GET",
+          "url": "https://run.googleapis.com/v1/projects/cpe334-omega-3/locations/asia-southeast1/services/gather:getIamPolicy",
+          "httpStatus": 200,
+          "privateSha256": "325407c53daa75ca3de66fd756da9598fd1129274db7e7920236661050df97ba"
+        },
+        {
+          "stage": "project-iam",
+          "method": "POST",
+          "url": "https://cloudresourcemanager.googleapis.com/v1/projects/cpe334-omega-3:getIamPolicy",
+          "httpStatus": 200,
+          "privateSha256": "92d85324006e511fe91f5f97756cf9ab5dcbfe29ab17a667dd515bf7fd08aa46"
+        },
+        {
+          "stage": "session-metadata",
+          "method": "GET",
+          "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret",
+          "httpStatus": 200,
+          "privateSha256": "8c211194a1cc57d2ca60a0f914ee8190ecce892494c13f00144da903c667722c"
+        },
+        {
+          "stage": "session-versions-1",
+          "method": "GET",
+          "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-session-secret/versions?pageSize=100",
+          "httpStatus": 200,
+          "privateSha256": "7824bbc094d80326cf98ff09b2f796c5071a972b457c14a379d41e3409aa905f"
+        },
+        {
+          "stage": "db-version2-metadata",
+          "method": "GET",
+          "url": "https://secretmanager.googleapis.com/v1/projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+          "httpStatus": 200,
+          "privateSha256": "26eb0a354d1c5553a522054e8c73bed997819e80b7b2673525944088f5142b86"
+        },
+        {
+          "stage": "revisions-1",
+          "method": "GET",
+          "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/revisions?limit=100",
+          "httpStatus": 200,
+          "privateSha256": "c941a809f1729ccfc48a72e864817174fbcf3c24430bbd31a31a64484a2f4fa8"
+        }
+      ],
+      "cloudUpdateRequestsByCollector": 0,
+      "sessionMetadata": {
+        "resource": "projects/297614851283/secrets/gather-session-secret",
+        "createdAt": "2026-11-19T12:21:13.297242Z",
+        "versions": [
+          {
+            "name": "projects/297614851283/secrets/gather-session-secret/versions/1",
+            "createTime": "2026-11-19T12:21:17.497171Z",
+            "state": "ENABLED",
+            "replicationStatus": {
+              "automatic": {}
+            },
+            "etag": "\"1660a02a17bf53\"",
+            "clientSpecifiedPayloadChecksum": true
+          }
+        ]
+      },
+      "databaseVersionMetadata": {
+        "name": "projects/297614851283/secrets/gather-runtime-database-url-v2/versions/2",
+        "createTime": "2026-11-28T10:21:03.639937Z",
+        "state": "ENABLED",
+        "replicationStatus": {
+          "automatic": {}
+        },
+        "etag": "\"16615388af6581\""
+      },
+      "canonicalComparisonConfiguration": {
+        "serviceAnnotations": {
+          "run.googleapis.com/ingress": "all",
+          "run.googleapis.com/maxScale": "3"
+        },
+        "spec": {
+          "template": {
+            "metadata": {
+              "labels": {
+                "client.knative.dev/nonce": "kiggmckygi",
+                "run.googleapis.com/startupProbeType": "Default"
+              },
+              "annotations": {
+                "run.googleapis.com/sessionAffinity": "false",
+                "autoscaling.knative.dev/minScale": "0",
+                "run.googleapis.com/cloudsql-instances": "cpe334-omega-3:asia-southeast1:gather-pg",
+                "autoscaling.knative.dev/maxScale": "3",
+                "run.googleapis.com/client-name": "gcloud",
+                "run.googleapis.com/client-version": "594.0.1",
+                "run.googleapis.com/cpu-throttling": "true",
+                "run.googleapis.com/startup-cpu-boost": "true"
+              }
+            },
+            "spec": {
+              "containerConcurrency": 80,
+              "timeoutSeconds": 300,
+              "serviceAccountName": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+              "containers": [
+                {
+                  "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+                  "env": [
+                    {
+                      "name": "NODE_ENV",
+                      "value": "production"
+                    },
+                    {
+                      "name": "TZ",
+                      "value": "Asia/Bangkok"
+                    },
+                    {
+                      "name": "DB_POOL_MAX",
+                      "value": "3"
+                    },
+                    {
+                      "name": "DATABASE_URL",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "2",
+                          "name": "gather-runtime-database-url-v2"
+                        }
+                      }
+                    },
+                    {
+                      "name": "SESSION_SECRET",
+                      "valueFrom": {
+                        "secretKeyRef": {
+                          "key": "latest",
+                          "name": "gather-session-secret"
+                        }
+                      }
+                    },
+                    {
+                      "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+                      "value": "true"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1",
+                      "memory": "512Mi"
+                    }
+                  },
+                  "ports": [
+                    {
+                      "name": "http1",
+                      "containerPort": 8080
+                    }
+                  ],
+                  "startupProbe": {
+                    "timeoutSeconds": 240,
+                    "periodSeconds": 240,
+                    "failureThreshold": 1,
+                    "tcpSocket": {
+                      "port": 8080
+                    }
+                  }
+                }
+              ],
+              "sandboxes": {}
+            }
+          },
+          "traffic": [
+            {
+              "percent": 100,
+              "latestRevision": true
+            }
+          ]
+        },
+        "serviceIamSha256": "3b8768bada69812169bc711adee90ae8669b4c52951975b3acb9d0ed90b3289f",
+        "projectIamSha256": "d84e95b22e984226e5f983339ee89981619f96cb0c69b61436c6222b23d42d66",
+        "sessionSecretResource": "projects/297614851283/secrets/gather-session-secret",
+        "sessionSecretCreatedAt": "2026-11-19T12:21:13.297242Z",
+        "resolvedSessionVersionFromCompleteMetadataInventory": 1
+      },
+      "collectorSha256": "583c15503d040e84c1b4adba9b160d8a0fefb12d72b2b599df214df3d4423038",
+      "readClientSha256": "3d28b9125570bd8bf6419a7c71df0ef469a05e127115eb05612c0654b68622c3"
+    },
+    "earlier/fd02-persistence-20261213-2218/auth-pre-public.json": {
+      "mode": "pre",
+      "startedAt": "2026-12-13T15:26:49.560756+00:00",
+      "status": "STOP_AUTH_OR_READBACK",
+      "origin": "https://gather-75thi3dqbq-as.a.run.app",
+      "checks": [],
+      "identities": {},
+      "records": {},
+      "domainPostRequests": 0,
+      "retry": false,
+      "errorType": "AssertionError",
+      "stoppedAt": "2026-12-13T15:26:52.897901+00:00"
+    },
+    "earlier/fd02-persistence-20261213-2218/auth-local-diagnosis.json": {
+      "diagnosedAt": "2026-12-13T15:28:14.189188+00:00",
+      "status": "STOP_AUTH_OR_READBACK",
+      "errorType": "AssertionError",
+      "identitiesRecorded": [],
+      "checksRecorded": 0,
+      "files": [
+        {
+          "name": "pre-public.json",
+          "bytes": 343
+        }
+      ],
+      "cloudRequestsInDiagnosis": 0,
+      "rolloutAttempts": 0,
+      "reasonNotEstablished": true
+    },
+    "earlier/fd02-persistence-20261213-2218/auth-request-log-public.json": {
+      "diagnosedAt": "2026-12-13T15:28:53.325307+00:00",
+      "loggingReadExitCode": 0,
+      "authRequestsNotRetried": true,
+      "filteredRequestMetadata": [
+        {
+          "timestamp": "2026-12-13T15:26:50.904751Z",
+          "method": "GET",
+          "path": "/api/auth/csrf",
+          "status": 200,
+          "revision": "gather-00017-6hd"
+        },
+        {
+          "timestamp": "2026-12-13T15:26:52.773077Z",
+          "method": "POST",
+          "path": "/api/auth/login",
+          "status": 401,
+          "revision": "gather-00017-6hd"
+        }
+      ],
+      "rolloutAttempts": 0
+    },
+    "earlier/fd02-persistence-20261213-2218/credential-shape-public.json": {
+      "observedAt": "2026-12-13T15:30:01.063950+00:00",
+      "secret": "gather-demo-password:3",
+      "shapeOnly": {
+        "json": true,
+        "topType": "dict",
+        "keyNames": [
+          "organizer",
+          "organizer2",
+          "participant",
+          "participant2"
+        ],
+        "valueTypes": {
+          "organizer": "str",
+          "organizer2": "str",
+          "participant": "str",
+          "participant2": "str"
+        }
+      },
+      "credentialValuesIncluded": false,
+      "loginRetried": false,
+      "rolloutAttempts": 0
+    }
+  },
+  "explanation": "Each error stopped and user explicitly reauthorized fresh PRE. ServiceIAM wrongroute404, loggingAttributeError, defaultIAMversion1representation versusversion3, then credentialJSON used aspassword401 were corrected. No failed attempt sent an update; only the final fully passing round consumed1rollout. Do not omit or relabel these historical attempts asPASS."
+}

@@ -1,5 +1,13 @@
 # Gather - Event registration
 
+## Final delivery report - review draft
+
+[PR7 self-contained PDF and editable report](docs/final-delivery/README.md), tracked in [#125](https://github.com/PhraewaS/event-system/issues/125), compiles PartsA-E and22 complete source appendices from accepted evidence staging d5d153b. Assessed app remains v1.0.0/main d3911aa. The report includes the user-confirmed roster, selected independent-local-UAT images, complete requirement/case mapping and source-bound CI/history. **Submission readiness INCOMPLETE:** actual PartE video is pending PR8; final cloud/persistence/Compose and final human confirmation limits remain explicit. #9/#118 stay open. No merge/deploy or new product/UAT/cloud execution is performed by report assembly.
+
+## Final release evidence — v1.0.0
+
+[PR6 source/image/GCP lineage and reuse matrix](docs/sprints/final-release-evidence.md), tracked in [#123](https://github.com/PhraewaS/event-system/issues/123), binds protected tag v1.0.0/main d3911aa to dated deployment records for image source89d0d06. All37 explicit Docker inputs match; this does not claim the tag was deployed. Current cloud/registry metadata was not re-queried; final cloud acceptance and controlled restart persistence remain incomplete. [#118](https://github.com/PhraewaS/event-system/issues/118) and [#9](https://github.com/PhraewaS/event-system/issues/9) stay open. Older proposal/status snapshots below preserve their original dates.
+
 ## Proposed assessed app release — 11 December 2026
 
 [PR5 assessment and source/QA binding](docs/sprints/final-assessed-app-release.md), tracked in [#119](https://github.com/PhraewaS/event-system/issues/119), prepares the assessed release into sprint3-staging first, based on accepted f9f824f; a separate reviewed main promotion follows staging acceptance. All 113 product inputs equal current main a34e2a0; changes are documentation/evidence only. [#116 scoped independent acceptance](https://github.com/PhraewaS/event-system/issues/116#issuecomment-7616579181) is accepted with documented limitations; proposed tag v1.0.0 and actual final main release remain pending. No merge/tag/deploy is performed by this proposal. [#118](https://github.com/PhraewaS/event-system/issues/118) tracks remaining final work; #9 remains open.

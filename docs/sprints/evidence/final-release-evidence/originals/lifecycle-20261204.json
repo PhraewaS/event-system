@@ -1,0 +1,142 @@
+{
+  "observedAt": "2026-12-03T17:14:22.187004+00:00",
+  "sourceSha": "89d0d065dddfe015c74c001c76da47981ceb4bf1",
+  "revision": "gather-00017-6hd",
+  "service": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+  "lifecycle": true,
+  "browserObservation": {
+    "recordedAt": "2026-12-03T17:08:35.254Z",
+    "host": "https://gather-75thi3dqbq-as.a.run.app",
+    "eventId": "844754ff-a174-4917-b70a-cb480013edee",
+    "registrationId": "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+    "participant": "participant@example.test",
+    "cancelledAt": "2026-12-03T17:07:11.104Z",
+    "reactivatedAt": "2026-12-03T17:08:02.180Z",
+    "sameId": true,
+    "sameCreatedAt": "2026-12-02T13:51:07.620Z",
+    "cancelledPersistedAfterReload": true,
+    "activePersistedAfterReload": true,
+    "cancelledRemaining": 4,
+    "reactivatedRemaining": 3,
+    "capacity": 4,
+    "cancelledDailyCount": 0
+  },
+  "readOnlyCollector": true,
+  "databaseObservation": [
+    "2026-12-03 17:14:28.937462+00:00",
+    "gather",
+    "gather_runtime_v2",
+    "gather_runtime_v2"
+  ],
+  "registration": {
+    "id": "12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+    "participantId": "10000000-0000-4000-8000-000000000003",
+    "eventId": "844754ff-a174-4917-b70a-cb480013edee",
+    "status": "ACTIVE",
+    "createdAt": "2026-12-02 13:51:07.620909+00:00",
+    "registeredAt": "2026-12-03 17:08:02.180712+00:00",
+    "cancelledAt": null,
+    "checkedInAt": null,
+    "checkedInBy": null
+  },
+  "counts": {
+    "capacity": 4,
+    "active": 1,
+    "remaining": 3,
+    "pairRowCount": 1,
+    "dailyActive": 1,
+    "day": "2026-12-18",
+    "timezone": "Asia/Bangkok"
+  },
+  "requestLogQuery": {
+    "filter": "resource.type=\"cloud_run_revision\" resource.labels.service_name=\"gather\" resource.labels.revision_name=\"gather-00017-6hd\" timestamp>=\"2026-12-03T17:05:00Z\" timestamp<=\"2026-12-03T17:14:29.922902+00:00\" (httpRequest.requestUrl:\"/api/registrations/12007d79-e2b6-43aa-9ab4-7bd1fb738434\" OR httpRequest.requestUrl:\"/api/events/844754ff-a174-4917-b70a-cb480013edee\")",
+    "scope": "selected lifecycle acceptance requests only; not a complete SQL audit"
+  },
+  "verifiedHttpCases": [
+    {
+      "timestamp": "2026-12-03T17:07:11.044112Z",
+      "insertId": "6b11a1bf0001bda9ced82cf3",
+      "revision": "gather-00017-6hd",
+      "method": "POST",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/registrations/12007d79-e2b6-43aa-9ab4-7bd1fb738434/cancel",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-03T17:08:02.116291Z",
+      "insertId": "6b11a1f20002db0c7181ebf3",
+      "revision": "gather-00017-6hd",
+      "method": "POST",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/events/844754ff-a174-4917-b70a-cb480013edee/registrations",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-03T17:08:14.463335Z",
+      "insertId": "6b11a1fe000746227d45a1b0",
+      "revision": "gather-00017-6hd",
+      "method": "GET",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/registrations/12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+      "status": 200
+    }
+  ],
+  "requestLogs": [
+    {
+      "timestamp": "2026-12-03T17:07:11.044112Z",
+      "insertId": "6b11a1bf0001bda9ced82cf3",
+      "revision": "gather-00017-6hd",
+      "method": "POST",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/registrations/12007d79-e2b6-43aa-9ab4-7bd1fb738434/cancel",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-03T17:07:30.609991Z",
+      "insertId": "6b11a1d2000984fc8bb9b258",
+      "revision": "gather-00017-6hd",
+      "method": "GET",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/registrations/12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-03T17:07:37.406423Z",
+      "insertId": "6b11a1d900065ecd4a1f1dc9",
+      "revision": "gather-00017-6hd",
+      "method": "GET",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/events/844754ff-a174-4917-b70a-cb480013edee",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-03T17:08:02.116291Z",
+      "insertId": "6b11a1f20002db0c7181ebf3",
+      "revision": "gather-00017-6hd",
+      "method": "POST",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/events/844754ff-a174-4917-b70a-cb480013edee/registrations",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-03T17:08:14.463335Z",
+      "insertId": "6b11a1fe000746227d45a1b0",
+      "revision": "gather-00017-6hd",
+      "method": "GET",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/registrations/12007d79-e2b6-43aa-9ab4-7bd1fb738434",
+      "status": 200
+    },
+    {
+      "timestamp": "2026-12-03T17:08:21.926537Z",
+      "insertId": "6b11a205000e4cc27f02f32e",
+      "revision": "gather-00017-6hd",
+      "method": "GET",
+      "url": "https://gather-75thi3dqbq-as.a.run.app/api/events/844754ff-a174-4917-b70a-cb480013edee",
+      "status": 200
+    }
+  ],
+  "checks": {
+    "cancelAndReactivateHttp200": true,
+    "cancelledStatePersistedAfterReload": true,
+    "sameRegistrationIdAndCreatedAt": true,
+    "reactivatedStatePersistedAfterReloadAndIndependentSqlConnection": true,
+    "cancelledAtClearedAndRegisteredAtUpdated": true,
+    "capacityAndActiveDailyQuotaCorrect": true,
+    "noDuplicatePairRow": true,
+    "futureAttendanceStillUnset": true
+  },
+  "scope": "TARGETED_LIVE_CANCEL_REACTIVATE_ACCEPTANCE_NOT_FENCE_OR_FULL_UAT"
+}

@@ -1,0 +1,10 @@
+{
+  "rebuildFromGitBaseline": "PASS",
+  "pages": 212,
+  "allExtractedPageTextsEqual": true,
+  "targetSha256": "f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6",
+  "rebuiltSha256": "f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6",
+  "binaryReproducibilityClaimed": false,
+  "sourceBaselineCommit": "62917bfe2dc5ec143c5932818e576ced505d7eb6",
+  "newHumanAcceptance": false
+}

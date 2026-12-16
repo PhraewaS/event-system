@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "parentIssue": 118,
+  "status": "ACCESS_CHECKED_DATABASE_LOGIN_REQUIRED",
+  "recordedAt": "2026-12-13T16:53:44+07:00",
+  "timeScope": "Follow-up record time; individual UI and CLI observation times were not captured.",
+  "operator": "assistant via existing user-authorized desktop/CLI session",
+  "preparedSqlHead": "5041b4253cc9283c86e61a3451594c6444a43a6d",
+  "reviewRequest": "https://github.com/PhraewaS/event-system/pull/128#issuecomment-7670020981",
+  "target": {
+    "project": "cpe334-omega-3",
+    "region": "asia-southeast1",
+    "instance": "gather-pg"
+  },
+  "browser": {
+    "structuredBrowserAccess": "UNAVAILABLE_FOR_THIS_CHAT",
+    "fallback": "Existing Chrome window via native accessibility; separate task tab opened",
+    "studioUrl": "https://console.cloud.google.com/sql/instances/gather-pg/studio?project=cpe334-omega-3",
+    "observedPage": "Log in to your database",
+    "databaseSelected": false,
+    "userSelected": false,
+    "passwordEntered": false,
+    "builtInAuthentication": "SELECTED",
+    "iamAuthentication": "DISABLED_IN_OBSERVED_DIALOG",
+    "authenticateSubmitted": false,
+    "databaseSessionInspected": false
+  },
+  "localCli": {
+    "psqlOnPath": false,
+    "installedClientVersion": "psql (PostgreSQL) 17.11",
+    "versionCheck": "SUCCESS; existing PostgreSQL 17 installation bin/psql.exe",
+    "otherExistingClientBinaries": [
+      "PostgreSQL 16 bin/psql.exe",
+      "PostgreSQL 15 bin/psql.exe"
+    ],
+    "gcloudOnPath": false,
+    "cloudSqlProxyOnPath": false,
+    "standardGcloudLauncherChecks": "Not found in the two checked per-user/Program Files (x86) Cloud SDK locations",
+    "standardProfileChecks": {
+      "postgresqlPgpass": "NOT_FOUND",
+      "postgresqlPgService": "NOT_FOUND",
+      "postgresqlDotPgService": "NOT_FOUND",
+      "userHomeDotPgService": "NOT_FOUND",
+      "pgAdminConfigurationDb": "NOT_FOUND",
+      "gcloudDefaultConfiguration": "NOT_FOUND"
+    },
+    "pgOrCloudsdkEnvironmentVariableNames": [],
+    "scope": "PATH, listed standard locations and environment-variable names only; not an exhaustive disk/profile inventory. No credential contents read; no DB connection attempted."
+  },
+  "databaseResult": {
+    "sqlStatus": "PREPARED_NOT_EXECUTED",
+    "connectedDatabaseIdentity": null,
+    "records": [],
+    "attendanceActorProof": null,
+    "persistenceComparison": null
+  },
+  "nextPrerequisite": "An authorized operator must establish the existing verified database session/profile targeting the serving database. Do not create roles/profiles, grant permissions or reset credentials to unblock this packet.",
+  "preservedReviewScopes": [
+    "preparation at 0bba0db",
+    "authenticated UI readback at 5664391"
+  ],
+  "actionsNotPerformed": [
+    "SQL execution",
+    "business writes",
+    "Secret payload read",
+    "credential entry or reset",
+    "profile creation",
+    "permission changes",
+    "software installation",
+    "Docker engine/container operations",
+    "restart",
+    "merge",
+    "deploy"
+  ],
+  "limits": [
+    "Console login availability is not database connectivity or same-DB proof.",
+    "The disabled IAM option is a dated UI observation, not a complete IAM privilege audit.",
+    "Installed psql is not a verified remote profile or route.",
+    "No new Docker observation was made in this follow-up; prior engine-pipe blocker remains historical.",
+    "No operation, before/after result, video or human Final sign-off was produced."
+  ],
+  "pendingReviewAtRecordedAt": "Only the PDF-preview/SQL-preparation delta at 5041b42; this access receipt is additional follow-up evidence, not reviewer acceptance.",
+  "metadataFollowup": {
+    "recordedAfterObservationAt": "2026-12-13T17:04:41+07:00",
+    "timeScope": "Clock captured after refreshing and reading the Versions list; individual UI capture time was not separately recorded.",
+    "authorization": {
+      "source": "DIRECT_USER_CHAT_STATEMENT",
+      "date": "2026-12-13",
+      "scope": "metadata and version list for gather-runtime-database-url-v2 only; do not open password/Secret value"
+    },
+    "status": "VERSION_METADATA_OBSERVED_NO_PAYLOAD",
+    "secretName": "gather-runtime-database-url-v2",
+    "secretResource": "projects/297614851283/secrets/gather-runtime-database-url-v2",
+    "versionsUrl": "https://console.cloud.google.com/security/secret-manager/secret/gather-runtime-database-url-v2/versions?project=cpe334-omega-3",
+    "method": "Native Chrome accessibility; existing Versions tab, Refresh action, then refreshed list read",
+    "refreshResult": "Updated just now",
+    "visibleVersions": [
+      {
+        "version": 2,
+        "status": "Enabled",
+        "aliasesAsDisplayed": "–",
+        "scheduledDestructionAsDisplayed": "–",
+        "encryption": "Google-managed",
+        "createdOnAsDisplayed": "11/28/26, 5:21 PM"
+      },
+      {
+        "version": 1,
+        "status": "Enabled",
+        "aliasesAsDisplayed": "–",
+        "scheduledDestructionAsDisplayed": "–",
+        "encryption": "Google-managed",
+        "createdOnAsDisplayed": "11/28/26, 5:18 PM"
+      }
+    ],
+    "creationTimeScope": "Raw UI display strings preserved; no timezone or seconds inferred.",
+    "priorRuntimeReference": {
+      "value": "gather-runtime-database-url-v2:2",
+      "sourceHead": "566439136fee7dfdafa79db801b0050480f9e043",
+      "sourcePath": "docs/final-demo/fd02-authenticated-readback.json",
+      "freshRuntimeBindingRead": false
+    },
+    "secretPayloadOpened": false,
+    "viewMoreOpened": false,
+    "credentialsCopied": false,
+    "versionMutationPerformed": false,
+    "databaseConnectionAttempted": false,
+    "limits": [
+      "Both versions were Enabled; no version was selected, enabled, disabled, destroyed or rotated.",
+      "Metadata availability does not prove payload access, valid credentials, database SELECT privileges or same-DB identity.",
+      "No new Cloud Run/revision binding, Docker state, product readback or persistence proof was collected.",
+      "Earlier automatic-review rejection remains historical; explicit metadata-only authorization enabled this follow-up, not Secret payload access."
+    ]
+  },
+  "currentReviewStatus": {
+    "review": "https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6319135795",
+    "reviewer": "guluJa",
+    "reviewedHead": "5041b4253cc9283c86e61a3451594c6444a43a6d",
+    "state": "COMMENTED",
+    "submittedAt": "2026-12-13T09:55:39Z",
+    "pdfPreview": "ACCEPTED_WITHIN_RECORDED_SCOPE",
+    "sqlFinding": {
+      "comment": "https://github.com/PhraewaS/event-system/pull/128#discussion_r4903437787",
+      "status": "FIX_IMPLEMENTED_PENDING_INDEPENDENT_RECHECK",
+      "description": "Wrap alias/actor role conjunction with COALESCE(...,FALSE) so outside/missing actors cannot produce NULL.",
+      "verification": "Source actor expression tested against seven synthetic cases in in-memory SQLite: original expression fails three NULL cases; corrected expression passes all seven. Not full SQL/PostgreSQL/Cloud SQL execution."
+    },
+    "accessFollowupAtCcfad13": "NOT_COVERED_BY_5041B42_REVIEW",
+    "newMetadataFollowup": "NOT_INDEPENDENTLY_ACCEPTED",
+    "wholeFinalSignoff": "PENDING"
+  }
+}

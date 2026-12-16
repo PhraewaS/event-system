@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 2,
+  "issue": 127,
+  "parentIssue": 118,
+  "status": "RECORDED_H_DISCLOSED_FINAL_F_AWAITING_PEER_REVIEW",
+  "assessedTag": null,
+  "assessedCommit": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "historicalAssessedTag": "v1.0.0",
+  "historicalAssessedCommit": "d3911aa0c8bb7858a4a42baf118d11f67e4c1159",
+  "imageDigest": "sha256:8484054372dd67ce2cd17d4794b62b315f7de428c43053137c73abf0f5bb28d8",
+  "sourceBranchBase": "ca6d98801b5d27da68f12bf879aa15aa43dd9ab1",
+  "participants": [
+    "PhraewaS",
+    "guluJa"
+  ],
+  "participantsPresentUserConfirmed": true,
+  "togetherPresentationVerified": false,
+  "videoTitle": "Gather — Final Project Demo | sec131 Omega-3 (report label; not freshly verified YouTube title)",
+  "youtubeUrl": "https://youtu.be/o4NO_Ko2YMI",
+  "recordedAt": null,
+  "deployedRevisionAtRecording": "gather-sn-3248728-p1 (team source binding)",
+  "videoSourceCommit": "324872803761e8ef2fcdc502d1656364dfc08d64",
+  "spokenVersion": "v1.0.0",
+  "videoFileSha256": null,
+  "actualDurationSeconds": 227,
+  "maximumSeconds": 240,
+  "viewAccessVerifiedBy": null,
+  "viewAccessVerifiedAt": null,
+  "timestampIndexSource": "R8 PartE index, pending peer recheck against actual footage; not a newly inspected video",
+  "actualTimestamps": [
+    {
+      "start": 3,
+      "end": 17,
+      "label": "Team/system/spoken version"
+    },
+    {
+      "start": 17,
+      "end": 51,
+      "label": "Publish/discover"
+    },
+    {
+      "start": 51,
+      "end": 79,
+      "label": "Reserve/related counts"
+    },
+    {
+      "start": 79,
+      "end": 109,
+      "label": "Cancel/reactivate"
+    },
+    {
+      "start": 109,
+      "end": 129,
+      "label": "Capacity"
+    },
+    {
+      "start": 129,
+      "end": 159,
+      "label": "Check-in/report"
+    },
+    {
+      "start": 159,
+      "end": 181,
+      "label": "Owner restriction narration; actual rejected-image observation requires peer check"
+    },
+    {
+      "start": 181,
+      "end": 198,
+      "label": "Reload/persisted UI readback"
+    },
+    {
+      "start": 198,
+      "end": 227,
+      "label": "Known limitation/contribution/closing"
+    }
+  ],
+  "finalPersistenceReceipt": "finalization-20261216/gcp-readback-summary.json (recorded15Dec public22rows, not new private persistence audit)",
+  "finalPdfRevision": "R8 NORMAL PROCESS REVIEW212pages; current workflow embedded inPDF; post-integration finalPDF not yet produced",
+  "independentAcceptance": null,
+  "limits": [
+    "ClipH is not F; no new footage of two session fixes",
+    "Fresh joint-presentation/rejection/video-access check still requires actual observation",
+    "Local peer UI fixture is not production/backend/persistence/full external UAT",
+    "Human report sign-off and normal docs integration/promotion remain pending; no course submission receipt"
+  ]
+}
