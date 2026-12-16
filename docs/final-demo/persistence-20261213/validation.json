@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "helperTests": [
+    {
+      "source": "test_fd02_readonly_client.py",
+      "tests": 11,
+      "result": "PASS",
+      "network": "Mocked only; synthetic credentials",
+      "scope": "Local helper regression, separate from normalCI/product/UAT"
+    },
+    {
+      "source": "test_fd02_collect_config.py",
+      "tests": 1,
+      "result": "PASS",
+      "network": "Mocked only; synthetic credentials",
+      "scope": "Local helper regression, separate from normalCI/product/UAT"
+    },
+    {
+      "source": "test_fd02_app_readback.py",
+      "tests": 2,
+      "result": "PASS",
+      "network": "Mocked only; synthetic credentials",
+      "scope": "Local helper regression, separate from normalCI/product/UAT"
+    },
+    {
+      "source": "test_fd02_rollout_once.py",
+      "tests": 4,
+      "result": "PASS",
+      "network": "Mocked only; synthetic credentials",
+      "scope": "Local helper regression, separate from normalCI/product/UAT"
+    }
+  ],
+  "totalOfflineTestMethods": 18,
+  "configurationFlowSubcases": [
+    "PRE",
+    "POST"
+  ],
+  "liveRuntime": "CloudShell Python3.12 per earliertracebacks; exact patchnotqueried",
+  "localTestRuntime": "Windows Python3.13 per earliertracebacks",
+  "sourceSha256": {
+    "fd02_app_readback.py": "129b3038fe4bd5d1f057b51d3d0cd65e29bee50b8afd9f715c217e1e5739c477",
+    "fd02_collect_config.py": "583c15503d040e84c1b4adba9b160d8a0fefb12d72b2b599df214df3d4423038",
+    "fd02_readonly_client.py": "3d28b9125570bd8bf6419a7c71df0ef469a05e127115eb05612c0654b68622c3",
+    "fd02_rollout_once.py": "1c184f5c9e661a28e86e8d2a6a29ab382e798b18c2d75fd8ab42e5688a5d7646",
+    "test_fd02_app_readback.py": "bb3e50d0ec6ba0fceacb206187cfe0f0e83d7846db6e273fb6b1337e036f21fc",
+    "test_fd02_collect_config.py": "e0cf19c5294e53d4079daf08563846f11c6f108d0d3b2f3bd84b000b5befa0b1",
+    "test_fd02_readonly_client.py": "0f8253c4c572e48768f79dc7b28e05f8a619399abc9e13f03cdaa210df5f319b",
+    "test_fd02_rollout_once.py": "425231aa76ad16e868e2a6124897454716bb5ef45063772089b3f667e4d87b43"
+  },
+  "publicJsonSha256": {
+    "cloud-readback.json": "91c08c27d3480c3505e061fdb2745c3e2f5e7ad6ea3e28147903484c970ef41e",
+    "comparison.json": "9bdf93f07045a7cf61014a77158bce15bd14922b03628c79ddbd99b46861ec18",
+    "database-comparison.json": "016e092a5febc32cf7f5c63d1a0a8bfd1af7eeb12431ec87ab67e289ecfa7b60",
+    "earlier-attempts.json": "f3d31cf9fdabd5639e9182e2cb6280c959064ce9382a14c485e5f92f8ccef382"
+  },
+  "approvedPdfSha256": "c677b29e64af43a6ed58dc6b51c88e79a4dfdb98ecc0876a48037500d4b7a3ed",
+  "previousAcceptedHead": "83f35ecef0407a322650d5d38f4533848b1c44f5",
+  "newCI": "Pending exact-head push; these18helpertestmethods are not part of normalCI"
+}

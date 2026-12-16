@@ -1,0 +1,39 @@
+{
+  "observedAt": "2026-12-16T19:02:35.096355+07:00",
+  "scope": "public read-only HTTP only; not provider revision/config/private/SQL/UAT verification",
+  "checks": [
+    {
+      "path": "/api/health",
+      "status": 200,
+      "bytes": 24,
+      "sha256": "f89450f46611dec9b2d9a82cc858b4f24dfb8fb2d1ca4222d2d392577b7f6643"
+    },
+    {
+      "path": "/api/ready",
+      "status": 200,
+      "bytes": 35,
+      "sha256": "d5292c5b778e52ed0dc11cf99d37eedf00a4ec2edbf567dc105e543c70d13116"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 473,
+      "sha256": "30c37287d44070262c802d9a534cc1f6e4b3aabf76c4955c140331ae2615f624"
+    },
+    {
+      "path": "/api/events",
+      "status": 200,
+      "bytes": 14508,
+      "sha256": "392f31cc32032b9496f25f2339e469d934c9f51ab9ad7d7dd098a6046b56b81e"
+    },
+    {
+      "path": "/assets/index-2XcXxXqi.js",
+      "status": 200,
+      "bytes": 253719,
+      "sha256": "090c5b13c1f2230f47e1bb8ddab67dfe35d1f942a23d9d447e49f385f0788c7e"
+    }
+  ],
+  "newDeploymentOrBusinessMutation": false,
+  "javascriptMatchesBuiltF": true,
+  "publicEventCount": 22
+}

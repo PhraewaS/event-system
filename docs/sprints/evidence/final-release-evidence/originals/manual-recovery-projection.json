@@ -1,0 +1,53 @@
+{
+  "state": "MANUAL_RECOVERY_VERIFIED_ENABLED",
+  "observedAt": "2026-12-03T17:01:55.006505+00:00",
+  "manualRecovery": true,
+  "coreAutomaticVerificationPassed": false,
+  "coordinatorSuccessClaimed": false,
+  "lifecycle": "true",
+  "revision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd",
+  "traffic": [
+    {
+      "type": "TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST",
+      "revision": "gather-00017-6hd",
+      "percent": 100
+    }
+  ],
+  "ingress": "INGRESS_TRAFFIC_ALL",
+  "http": [
+    {
+      "url": "https://gather-75thi3dqbq-as.a.run.app/events",
+      "status": 200,
+      "observedAt": "2026-12-03T17:01:54.626885+00:00"
+    },
+    {
+      "url": "https://gather-75thi3dqbq-as.a.run.app/ready",
+      "status": 200,
+      "observedAt": "2026-12-03T17:01:54.745952+00:00"
+    },
+    {
+      "url": "https://gather-297614851283.asia-southeast1.run.app/events",
+      "status": 200,
+      "observedAt": "2026-12-03T17:01:54.881023+00:00"
+    },
+    {
+      "url": "https://gather-297614851283.asia-southeast1.run.app/ready",
+      "status": 200,
+      "observedAt": "2026-12-03T17:01:55.006505+00:00"
+    }
+  ],
+  "lifecyclePatchRetried": false,
+  "sqlSessionTerminationUsed": false,
+  "businessDataTestsRun": false,
+  "serviceIdentity": {
+    "name": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather",
+    "uid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "uri": "https://gather-75thi3dqbq-as.a.run.app",
+    "urls": [
+      "https://gather-297614851283.asia-southeast1.run.app",
+      "https://gather-75thi3dqbq-as.a.run.app"
+    ],
+    "latestReadyRevision": "projects/cpe334-omega-3/locations/asia-southeast1/services/gather/revisions/gather-00017-6hd"
+  },
+  "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62"
+}

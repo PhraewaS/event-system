@@ -1,4 +1,43 @@
+# Gather — Event Registration and Attendance System
+
+## Current product and final-delivery documentation
+
+Product release **F=f52be2d56d1ab7183d803b6ce979472cdd8741f7** is the immutable app baseline already on main through PR129, with recorded15December CloudRun deployment. [Application](https://gather-75thi3dqbq-as.a.run.app), [actual productmainCI49345398367](https://github.com/PhraewaS/event-system/actions/runs/49345398367)130Python/395applicationAPI/50browser. The v1.0.0tag points to olderM d3911aa and is retained as history, not silently relabelled F.
+
+[Current documentation promotion packet](docs/final-demo/main-promotion-20261216/README.md) includes the self-contained213-pageR8reviewPDF, actual PR128approval/merge/stagingCI, scoped peer evidence, source/rebuild recipe and current missing-evidence register. PR128 merged to sprint3-staging4bd6b63 with actualpushCI49803403035PASS130/370/46. Those staging results are separate from F's product results.
+
+This docs candidate is prepared from mainF plus actualstaging. All294non-documentation inputs retain F's exact Git blobs/modes; only docs/rootREADME change. A later docs commit identifies the document revision; productF and its prior deployment remain separately pinned. Promotionmainmerge/newdeployment/course submission are not claimed in the report snapshot. Issue118/127 remain open for actual remaining criteria.
+
+## Reproduce the product locally
+
+Use Node24.x, PostgreSQL17 and an isolated local dev database plus a separate disposable database ending `_test`. For exact product reproduction, checkout immutableF above; review-document sources live at the promotion/review commit. [Detailed current-compatible setup/CI/deployment guide](docs/sprints/final-reproduction-guide.md), [.env.example](.env.example), [finalFsource](https://github.com/PhraewaS/event-system/tree/f52be2d56d1ab7183d803b6ce979472cdd8741f7).
+
+From the repository root, copy .env.example to .env and set DATABASE_URL, TEST_DATABASE_URL, SESSION_SECRET and a private local DEMO_PASSWORD using local synthetic accounts. Keep production credentials out of Git/PDF. On fresh disposable local databases:
+
+```powershell
+npm ci
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
+
+After compatible local schema/data setup, explicitly enable REGISTRATION_LIFECYCLE_WRITES_ENABLED=true locally to exercise cancel/reactivate; defaultfalse/503 is an intentional upgrade gate. Do not infer Cloud configuration from localdefaults. NODE_ENV=development locally; production uses securecookies/HTTPS. Build with `npm run build`, run with `npm start`; run `npm test` and `npm run test:e2e` only with the isolated disposable testDB configured. For Docker use `docker compose --env-file .env up --build -d` and the detailed guide's port/volume/lifecycle instructions. No production migration/seed/activation is executed by documentation preparation.
+
+## Current acceptance boundaries
+
+PR128's formal approval covers AI-assisted docs/automatedfixture evidence; humanAttestation remainsfalse, not new manual/production/externalUAT. ClipH3248728 remains3:47/spokenv1.0.0 and differs from F; video access/joint/rejection limits and missingpersonalreport/submission evidence are disclosed. Existing UAT/Compose/persistence acceptance retains its originalversion/scope. [Current remaining-evidence register](docs/final-demo/main-promotion-20261216/remaining-evidence.json).
+
+<details><summary>Historical README snapshots — earlier main/tag/count/pending/setup references retain their original context; currentstatus is above</summary>
+
 # Gather - Event registration
+
+## Final delivery report - review draft
+
+[PR7 self-contained PDF and editable report](docs/final-delivery/README.md), tracked in [#125](https://github.com/PhraewaS/event-system/issues/125), compiles PartsA-E and22 complete source appendices from accepted evidence staging d5d153b. Assessed app remains v1.0.0/main d3911aa. The report includes the user-confirmed roster, selected independent-local-UAT images, complete requirement/case mapping and source-bound CI/history. **Submission readiness INCOMPLETE:** actual PartE video is pending PR8; final cloud/persistence/Compose and final human confirmation limits remain explicit. #9/#118 stay open. No merge/deploy or new product/UAT/cloud execution is performed by report assembly.
+
+## Final release evidence — v1.0.0
+
+[PR6 source/image/GCP lineage and reuse matrix](docs/sprints/final-release-evidence.md), tracked in [#123](https://github.com/PhraewaS/event-system/issues/123), binds protected tag v1.0.0/main d3911aa to dated deployment records for image source89d0d06. All37 explicit Docker inputs match; this does not claim the tag was deployed. Current cloud/registry metadata was not re-queried; final cloud acceptance and controlled restart persistence remain incomplete. [#118](https://github.com/PhraewaS/event-system/issues/118) and [#9](https://github.com/PhraewaS/event-system/issues/9) stay open. Older proposal/status snapshots below preserve their original dates.
 
 ## Proposed assessed app release — 11 December 2026
 
@@ -205,3 +244,6 @@ Feature/bug Issue forms and the PR template are present on accepted main and req
 - Docker image/config checks passed in hosted CI; [local Compose startup/recreation/persistence](docs/docker-episode3.md) passed on 15 November 2026 and awaits independent review/integration. GCP delivery remains [Lab 5 #7](https://github.com/PhraewaS/event-system/issues/7). Released-version cross-team UAT is Lab 6. Cancellation/capacity editing (#8) and check-in/attendance (#9) remain later scope.
 
 See the engineering baseline for original contracts, source-specific review/provenance records and the current acceptance index. The Cloud Run preparation changes on this branch add readiness and deployment safeguards; they do not alter the original accepted tag or its historical evidence.
+
+
+</details>

@@ -1,0 +1,406 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-13T13:21:14.771998+00:00",
+  "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+  "resourceVersion": "AAZhvbcdQfY",
+  "generation": 35,
+  "revisionName": "gather-00017-6hd",
+  "revisionUid": "e1aef3a5-2c82-4481-80e7-27ee8721a6bc",
+  "fullSpec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "3",
+          "autoscaling.knative.dev/minScale": "0",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "594.0.1",
+          "run.googleapis.com/cloudsql-instances": "cpe334-omega-3:asia-southeast1:gather-pg",
+          "run.googleapis.com/cpu-throttling": "true",
+          "run.googleapis.com/sessionAffinity": "false",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "client.knative.dev/nonce": "kiggmckygi",
+          "run.googleapis.com/startupProbeType": "Default"
+        }
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "TZ",
+                "value": "Asia/Bangkok"
+              },
+              {
+                "name": "DB_POOL_MAX",
+                "value": "3"
+              },
+              {
+                "name": "DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "2",
+                    "name": "gather-runtime-database-url-v2"
+                  }
+                }
+              },
+              {
+                "name": "SESSION_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "gather-session-secret"
+                  }
+                }
+              },
+              {
+                "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+                "value": "true"
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "sandboxes": {},
+        "serviceAccountName": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100
+      }
+    ]
+  },
+  "serviceBehaviorAnnotations": {
+    "run.googleapis.com/ingress": "all",
+    "run.googleapis.com/maxScale": "3"
+  },
+  "excludedProviderManagedServiceAnnotations": [
+    "serving.knative.dev/creator",
+    "serving.knative.dev/lastModifier",
+    "run.googleapis.com/operation-id",
+    "run.googleapis.com/urls",
+    "run.googleapis.com/ingress-status",
+    "run.googleapis.com/client-name",
+    "run.googleapis.com/client-version"
+  ],
+  "serviceIamMasked": {
+    "bindings": [
+      {
+        "members": [
+          "user:sha256:8f2c2f69928d4109476ce3daad845391ce14eb6733a3a922ff9465cf20aa95b3"
+        ],
+        "role": "projects/cpe334-omega-3/roles/gatherCloudRunPolicyManager"
+      },
+      {
+        "members": [
+          "allUsers"
+        ],
+        "role": "roles/run.invoker"
+      }
+    ],
+    "etag": "BwZhMI1X9uk=",
+    "version": 1
+  },
+  "serviceIamRawPrivateSha256": "3b8768bada69812169bc711adee90ae8669b4c52951975b3acb9d0ed90b3289f",
+  "projectIamMasked": {
+    "bindings": [
+      {
+        "members": [
+          "user:sha256:8f2c2f69928d4109476ce3daad845391ce14eb6733a3a922ff9465cf20aa95b3"
+        ],
+        "role": "projects/cpe334-omega-3/roles/wifProviderUpdater"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:f53c7a00442f1e1da731803b5f1cba7090790c1a1266bb80abfacc971e83e7ed"
+        ],
+        "role": "roles/artifactregistry.serviceAgent"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:72f923a2eb4578dbb37dd917f773ce49fe2f5bdb1c15ba8529d2e5a80349a79e"
+        ],
+        "role": "roles/cloudbuild.builds.builder"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:72f7e735d4b3516b2de6b547b648b2a7ca95da71e5f1777f29fb6655470cf6de"
+        ],
+        "role": "roles/cloudbuild.serviceAgent"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:eeb0eb619bdc8dbbb1d33b917f9a83061dd2699dafcc375845d3ba1ead6d30ff"
+        ],
+        "role": "roles/cloudsql.client"
+      },
+      {
+        "condition": {
+          "expression": "resource.name == 'projects/cpe334-omega-3/instances/gather-pg'\r\n&& resource.service == 'sqladmin.googleapis.com'",
+          "title": "gather-pg-client-only"
+        },
+        "members": [
+          "serviceAccount:sha256:8ea9266bb21a6f26aa9c0e056d6cb344bb5c41d6f6646c5f4356d44209c0a701",
+          "serviceAccount:sha256:87977e00b749affaf82fdc2821e2f2c9794a532f59911a0cb99e5dbc6afb4904"
+        ],
+        "role": "roles/cloudsql.client"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:c5b53bf491273b5ac83af1a2372089455090ed60e01db96632920c456bec9975"
+        ],
+        "role": "roles/containerregistry.ServiceAgent"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:d10f0b9d3ab9585cd1f8152bb852b95f749bb0092fab97455bac80853fe2cbcd"
+        ],
+        "role": "roles/logging.logWriter"
+      },
+      {
+        "members": [
+          "user:sha256:fc9afdd06db3a65a562d5aec8ef63f9f7ec3f5a5ce2ecf119a9b12f1bc7a40e2"
+        ],
+        "role": "roles/owner"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:49e7c2d4671afc39c7ea90d19d917197a716025b6e800b072c268895881b6332"
+        ],
+        "role": "roles/pubsub.serviceAgent"
+      },
+      {
+        "members": [
+          "serviceAccount:sha256:df7926d746274d6dc3ab89305f71d0c263d7197b4529c969af519bc6e77ed2ad"
+        ],
+        "role": "roles/run.serviceAgent"
+      },
+      {
+        "members": [
+          "user:sha256:8f2c2f69928d4109476ce3daad845391ce14eb6733a3a922ff9465cf20aa95b3"
+        ],
+        "role": "roles/writer"
+      }
+    ],
+    "etag": "BwZhVGgCfM0=",
+    "version": 3
+  },
+  "projectIamRawPrivateSha256": "d84e95b22e984226e5f983339ee89981619f96cb0c69b61436c6222b23d42d66",
+  "canonicalSemanticConfiguration": {
+    "serviceAnnotations": {
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/maxScale": "3"
+    },
+    "spec": {
+      "template": {
+        "metadata": {
+          "annotations": {
+            "autoscaling.knative.dev/maxScale": "3",
+            "autoscaling.knative.dev/minScale": "0",
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "594.0.1",
+            "run.googleapis.com/cloudsql-instances": "cpe334-omega-3:asia-southeast1:gather-pg",
+            "run.googleapis.com/cpu-throttling": "true",
+            "run.googleapis.com/sessionAffinity": "false",
+            "run.googleapis.com/startup-cpu-boost": "true"
+          },
+          "labels": {
+            "client.knative.dev/nonce": "kiggmckygi",
+            "run.googleapis.com/startupProbeType": "Default"
+          }
+        },
+        "spec": {
+          "containerConcurrency": 80,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "NODE_ENV",
+                  "value": "production"
+                },
+                {
+                  "name": "TZ",
+                  "value": "Asia/Bangkok"
+                },
+                {
+                  "name": "DB_POOL_MAX",
+                  "value": "3"
+                },
+                {
+                  "name": "DATABASE_URL",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "2",
+                      "name": "gather-runtime-database-url-v2"
+                    }
+                  }
+                },
+                {
+                  "name": "SESSION_SECRET",
+                  "valueFrom": {
+                    "secretKeyRef": {
+                      "key": "latest",
+                      "name": "gather-session-secret"
+                    }
+                  }
+                },
+                {
+                  "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+                  "value": "true"
+                }
+              ],
+              "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1",
+                  "memory": "512Mi"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 1,
+                "periodSeconds": 240,
+                "tcpSocket": {
+                  "port": 8080
+                },
+                "timeoutSeconds": 240
+              }
+            }
+          ],
+          "sandboxes": {},
+          "serviceAccountName": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+          "timeoutSeconds": 300
+        }
+      },
+      "traffic": [
+        {
+          "latestRevision": true,
+          "percent": 100
+        }
+      ]
+    },
+    "serviceIamSha256": "3b8768bada69812169bc711adee90ae8669b4c52951975b3acb9d0ed90b3289f",
+    "projectIamSha256": "d84e95b22e984226e5f983339ee89981619f96cb0c69b61436c6222b23d42d66",
+    "sessionSecretResource": "projects/297614851283/secrets/gather-session-secret",
+    "sessionSecretCreatedAt": "2026-11-19T12:21:13.297242Z",
+    "resolvedSessionVersionFromCompleteMetadataInventory": 1
+  },
+  "semanticConfigHash": "fa4b2380b2e6f2f2a22bc52b1df1ee0a979d9082102b8d4a73ea1fd1938e7d64",
+  "sessionSecretMetadata": {
+    "resource": "projects/297614851283/secrets/gather-session-secret",
+    "createdAt": "2026-11-19T12:21:13.297242Z",
+    "versions": [
+      {
+        "clientSpecifiedPayloadChecksum": true,
+        "createTime": "2026-11-19T12:21:17.497171Z",
+        "etag": "\"1660a02a17bf53\"",
+        "name": "projects/297614851283/secrets/gather-session-secret/versions/1",
+        "replicationStatus": {
+          "automatic": {}
+        },
+        "state": "ENABLED"
+      }
+    ],
+    "resolvedNumericVersion": 1,
+    "resolutionMethod": "Metadata-derived: complete inventory has exactly one ever-created version, Enabled 1; Secret and version creation precede the serving revision. No process/secret-value inspection.",
+    "processSecretMaterialInspected": false
+  },
+  "secretPayloadRead": false,
+  "cloudApplyPerformed": false,
+  "dryRun": {
+    "commandShape": "gcloud run services replace cloud-request.json --dry-run --region=asia-southeast1 --project=cpe334-omega-3 --format=json",
+    "exitCode": 1,
+    "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+    "proposedRevisionName": "gather-fd02-20261213-132114",
+    "semanticSpecDiff": [
+      {
+        "path": "spec.template.metadata.name",
+        "before": null,
+        "after": "gather-fd02-20261213-132114"
+      }
+    ],
+    "serviceResourceVersionUnchanged": true,
+    "serviceGenerationUnchanged": true,
+    "servingRevisionUnchanged": true,
+    "cloudApplyPerformed": false,
+    "executionApproval": "NOT_GRANTED",
+    "errorIfAny": "API [cloudresourcemanager.googleapis.com] not enabled on project \n[cpe334-omega-3]. Would you like to enable and retry (this will take a few \nminutes)? (y/N)?  \nERROR: (gcloud.run.services.replace) [[identity withheld]] does not have permission to access projects instance [cpe334-omega-3] (or it may not exist): Cloud Resource Manager API has not been used in project cpe334-omega-3 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/cloudresourcemanager.googleapis.com/overview?project=cpe334-omega-3 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry. This command is authenticated as [identity withheld] which is the active account specified by the [core/account] property.\nCloud Resource Manager API has not been used in project cpe334-omega-3 before or it is disabled. Enable it by visiting https://console.developers.google.com/apis/api/cloudresourcemanager.googleapis.com/overview?project=cpe334-omega-3 then retry. If you enabled this API recently, wait a few minutes for the action to propagate to our systems and retry.\nGoogle developers console API activation\nhttps://console.developers.google.com/apis/api/cloudresourcemanager.googleapis.com/overview?project=cpe334-omega-3\n- '@type': type.googleapis.com/google.rpc.ErrorInfo\n  domain: googleapis.com\n  metadata:\n    activationUrl: https://console.developers.google.com/apis/api/cloudresourcemanager.googleapis.com/overview?project=cpe334-omega-3\n    consumer: projects/cpe334-omega-3\n    containerInfo: cpe334-omega-3\n    service: cloudresourcemanager.googleapis.com\n    serviceTitle: Cloud Resource Manager API\n  reason: SERVICE_DISABLED\n"
+  },
+  "priorGlobalEndpointAttempt": {
+    "result": "NON_JSON_HTTP_ERROR_NO_APPLY",
+    "responsePrivateFile": "direct-dry-run.private.json",
+    "serviceUnchangedAfterAttempt": true
+  },
+  "regionalApiDryRun": {
+    "observedAt": "2026-12-13T13:32:29.275187+00:00",
+    "method": "PUT",
+    "url": "https://asia-southeast1-run.googleapis.com/apis/serving.knative.dev/v1/namespaces/297614851283/services/gather?dryRun=all",
+    "httpStatus": 200,
+    "requestSha256": "ff7ad0cd5996fbdf46fa261682e603e6a24dfc6cd595ff594a5d9394304f7ba2",
+    "resourceVersionUnchanged": true,
+    "generationUnchanged": true,
+    "servingRevisionUnchanged": true,
+    "apiEnabledByThisTask": false,
+    "cloudApplyPerformed": false,
+    "executionApproval": "NOT_GRANTED",
+    "responseError": null,
+    "returnedTemplateRevision": "gather-fd02-20261213-132114"
+  },
+  "finalControlPlaneReadback": {
+    "observedAt": "2026-12-13T13:43:50.450750+00:00",
+    "serviceUid": "cfc807f4-7b0e-4bc4-9f35-c1d5a3d3f39d",
+    "resourceVersion": "AAZhvbcdQfY",
+    "generation": 35,
+    "servingRevision": "gather-00017-6hd",
+    "proposedRevisionAbsentFromActualRevisionList": true,
+    "listedRevisionCount": 17,
+    "cloudApplyPerformed": false,
+    "runtimeOrCloudSqlRestartPerformed": false
+  },
+  "captureProvenance": {
+    "downloadedPacketSha256": "26dc14798b8c92a45e8cbba52aaf9c261d29ce90f2bd3577fa6dd33cdb909abc",
+    "packetEntries": [
+      "config-and-dry-run.json",
+      "cloud-request.json"
+    ],
+    "publicScope": "Full service spec and behavior annotations; service/project IAM member identities masked, complete private policy digests retained. No Secret payload in this config collection.",
+    "numericSessionVersionEvidence": "Exactly one version in unfiltered complete inventory; Secret/version1 creation both precede serving revision. Version1 is metadata-derived, not process-material inspection.",
+    "currentTaskAuthorization": "Direct user chat on13December2026: config/fixture/FullCompose permitted; prepare Cloud request/diff/dry-run only; Cloud apply NOT authorized. Separate explicit Cloud Shell Authorize confirmation received.",
+    "cloudShellAuthorization": "Initial automated Authorize action rejected by automatic review; user explicitly approved Cloud Shell credential use for reads/dry-run. Session was available at next observation; no additional IAM/OAuth grant action or bypass performed by assistant."
+  },
+  "status": "METADATA_BASELINE_CAPTURED_REGIONAL_DRY_RUN_SUCCESS_NO_CLOUD_APPLY"
+}

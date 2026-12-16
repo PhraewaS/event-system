@@ -1,0 +1,116 @@
+{
+  "apiVersion": "serving.knative.dev/v1",
+  "kind": "Service",
+  "metadata": {
+    "name": "gather",
+    "namespace": "297614851283",
+    "resourceVersion": "AAZhvbcdQfY",
+    "labels": {
+      "cloud.googleapis.com/location": "asia-southeast1",
+      "run.googleapis.com/satisfiesPzs": "true"
+    },
+    "annotations": {
+      "run.googleapis.com/client-name": "gcloud",
+      "run.googleapis.com/client-version": "594.0.1",
+      "run.googleapis.com/ingress": "all",
+      "run.googleapis.com/ingress-status": "all",
+      "run.googleapis.com/maxScale": "3",
+      "run.googleapis.com/operation-id": "86958e88-ac99-4cc0-8b23-c8a49c85ed66",
+      "run.googleapis.com/urls": "[\"https://gather-297614851283.asia-southeast1.run.app\",\"https://gather-75thi3dqbq-as.a.run.app\"]"
+    }
+  },
+  "spec": {
+    "template": {
+      "metadata": {
+        "annotations": {
+          "autoscaling.knative.dev/maxScale": "3",
+          "autoscaling.knative.dev/minScale": "0",
+          "run.googleapis.com/client-name": "gcloud",
+          "run.googleapis.com/client-version": "594.0.1",
+          "run.googleapis.com/cloudsql-instances": "cpe334-omega-3:asia-southeast1:gather-pg",
+          "run.googleapis.com/cpu-throttling": "true",
+          "run.googleapis.com/sessionAffinity": "false",
+          "run.googleapis.com/startup-cpu-boost": "true"
+        },
+        "labels": {
+          "client.knative.dev/nonce": "kiggmckygi",
+          "run.googleapis.com/startupProbeType": "Default"
+        },
+        "name": "gather-fd02-20261213-132114"
+      },
+      "spec": {
+        "containerConcurrency": 80,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "NODE_ENV",
+                "value": "production"
+              },
+              {
+                "name": "TZ",
+                "value": "Asia/Bangkok"
+              },
+              {
+                "name": "DB_POOL_MAX",
+                "value": "3"
+              },
+              {
+                "name": "DATABASE_URL",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "2",
+                    "name": "gather-runtime-database-url-v2"
+                  }
+                }
+              },
+              {
+                "name": "SESSION_SECRET",
+                "valueFrom": {
+                  "secretKeyRef": {
+                    "key": "latest",
+                    "name": "gather-session-secret"
+                  }
+                }
+              },
+              {
+                "name": "REGISTRATION_LIFECYCLE_WRITES_ENABLED",
+                "value": "true"
+              }
+            ],
+            "image": "asia-southeast1-docker.pkg.dev/cpe334-omega-3/gather/gather@sha256:37dd0a6285618c9ce0467ce6a0f5e85eae24ac29a587b71df9776e52824dee62",
+            "ports": [
+              {
+                "containerPort": 8080,
+                "name": "http1"
+              }
+            ],
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "512Mi"
+              }
+            },
+            "startupProbe": {
+              "failureThreshold": 1,
+              "periodSeconds": 240,
+              "tcpSocket": {
+                "port": 8080
+              },
+              "timeoutSeconds": 240
+            }
+          }
+        ],
+        "sandboxes": {},
+        "serviceAccountName": "gather-runtime-v2@cpe334-omega-3.iam.gserviceaccount.com",
+        "timeoutSeconds": 300
+      }
+    },
+    "traffic": [
+      {
+        "latestRevision": true,
+        "percent": 100
+      }
+    ]
+  }
+}

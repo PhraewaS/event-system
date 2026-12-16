@@ -1,0 +1,35 @@
+{
+  "candidate": "f52be2d56d1ab7183d803b6ce979472cdd8741f7",
+  "imageDigest": "sha256:8484054372dd67ce2cd17d4794b62b315f7de428c43053137c73abf0f5bb28d8",
+  "revision": "gather-sn-f52be2d",
+  "videoSource": "324872803761e8ef2fcdc502d1656364dfc08d64",
+  "allRenderedPages": [
+    1,
+    2,
+    10,
+    17,
+    70,
+    75,
+    187,
+    195,
+    208,
+    211,
+    212,
+    213
+  ],
+  "replacementPages": [
+    1,
+    2,
+    10,
+    17,
+    70,
+    75,
+    187,
+    195,
+    208,
+    211,
+    212
+  ],
+  "sourcePdf": "baseline.pdf",
+  "outputPdf": "R8_STAGING_MERGED_PROMOTION_REVIEW.pdf"
+}

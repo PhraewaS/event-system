@@ -1,0 +1,38 @@
+{
+  "recordedAt": "2026-12-16T20:25:53.222698+07:00",
+  "docsFormalApproval": {
+    "review": 6371672455,
+    "head": "cf1e7d0e2a373346c7e31bc1e86d10dc33852ac8",
+    "scope": "AI-assisted docs and automated fixture evidence",
+    "notPersonalHumanReportSignature": true
+  },
+  "uiEvidence": {
+    "method": "AUTOMATED_PLAYWRIGHT_BROWSER_TEST",
+    "operator": "Codex assisting guluJa",
+    "humanAttestation": false,
+    "productionOrFullIndependentUat": false,
+    "case1TwoImagesHaveSameSha256": "fd4f769dd7befc00ff65f4d4f04c1a24433b7653e02d1980e5ee391155e1a295",
+    "duplicateImageMeaning": "Same signed-out UI state after401 and late response; HTTP trail distinguishes steps; not two independent case executions"
+  },
+  "personalWholeReportSignoffs": {
+    "PhraewaS": null,
+    "guluJa": null
+  },
+  "video": {
+    "source": "H3248728",
+    "isFinalF": false,
+    "freshYouTubeAccessConfirmed": false,
+    "jointPresentationOrRejectedFootageFullyAccepted": false,
+    "peerObservationScope": "12sampledlocalframes/screen-share/two videoconference presenter panes; not a new direct YouTube access/full rubric acceptance"
+  },
+  "mainPromotion": {
+    "state": "DRAFT_PREPARATION",
+    "actualMainMerge": false,
+    "newDeployment": false
+  },
+  "issue118": "OPEN",
+  "issue127": "OPEN",
+  "courseSubmissionReceipt": null,
+  "teacherGrade": null,
+  "priorContractApprovalGapNotBackdated": true
+}

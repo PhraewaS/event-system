@@ -1,0 +1,42 @@
+{
+  "id": 6371672455,
+  "node_id": "PRR_kwDOVb1VNM8AAAABe8gBhw",
+  "user": {
+    "login": "guluJa",
+    "id": 282222277,
+    "node_id": "U_kgDOENJexQ",
+    "avatar_url": "https://avatars.githubusercontent.com/u/282222277?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/guluJa",
+    "html_url": "https://github.com/guluJa",
+    "followers_url": "https://api.github.com/users/guluJa/followers",
+    "following_url": "https://api.github.com/users/guluJa/following{/other_user}",
+    "gists_url": "https://api.github.com/users/guluJa/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/guluJa/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/guluJa/subscriptions",
+    "organizations_url": "https://api.github.com/users/guluJa/orgs",
+    "repos_url": "https://api.github.com/users/guluJa/repos",
+    "events_url": "https://api.github.com/users/guluJa/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/guluJa/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "body": "ตรวจ PR #128 หัว `cf1e7d0e2a373346c7e31bc1e86d10dc33852ac8` สำหรับรวมเอกสาร/หลักฐานเข้าสู่ sprint3-staging แล้ว รับในขอบเขตที่บันทึกต่อไปนี้ ไม่พบ blocking finding ที่ต้องแก้ก่อนรับเอกสารชุดนี้\n\n- PDF R8 SHA256 `f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6` มี212หน้า/A4ครบ ตรวจข้อความทุกหน้า renderภาพรวมทั้งหมดและเปิดหน้าสำคัญขนาดอ่านจริง;403internal/246externallinks ไม่พบ internal target เสีย SRS/SDS/Contracts/AC/STS และmatrix23requirementsอยู่ในPDF สถานะ17/195/212แยกจากประวัติ211ชัด\n- ZIP CRC/20memberhashesและ12clientGitinputsตรงF `f52be2d56d1ab7183d803b6ce979472cdd8741f7`\n- ลอง2กรณีด้วย AUTOMATED_PLAYWRIGHT_BROWSER_TEST บน builtF+localmock: private401ออกจากLoading/มีexpiryและlateidentityไม่คืนบัญชี;logoutอีกแท็บหนึ่งครั้งล้างprivateUIโดยไม่refresh/expiryผิดเหตุ มีJSON/ภาพ3ภาพพร้อมHTTPtrailใน [peer-review-20261216](https://github.com/PhraewaS/event-system/tree/cf1e7d0e2a373346c7e31bc1e86d10dc33852ac8/docs/final-demo/peer-review-20261216)\n- เครื่องมือควบคุมUIเริ่มไม่ได้จากWindows1920 จึงใช้automatedtestแทนและคงhumanAttestation=false ไม่สร้างผลว่าผู้ใช้/สมาชิกลองด้วยมือ ผลนี้ไม่ใช่production/backend/persistence/independentUATใหม่\n- อ่านเฟรมจากคลิปlocalที่ผู้ใช้แนบ เห็นscreen shareกับpresenterสองช่องvideoconference;คลิปเป็นHเดิม ไม่รับรองว่าเป็นFหรือว่า narration403เป็นภาพHTTPrejection FreshYouTubeaccessรอบนี้ตรวจไม่ได้ คงข้อจำกัดในรายงาน;ไม่มีข้อเสนอให้ถ่ายหรือแก้คลิปจากreviewนี้\n- Merge simulationจากmainF conflict-free และเปลี่ยนเฉพาะdocs/README ไม่มีapplication/test/deploy/configdelta ผลนี้ไม่ใช่actualmainintegration\n- [CI49801905876](https://github.com/PhraewaS/event-system/actions/runs/49801905876) ของหัวcf1e7d0 SUCCESS ทั้ง test-and-docker/build-and-test โดย CI ของdocsbranchที่ใช้productจากstagingเดิมแยกจากactualmainF CI49345398367 ไม่เอาผลสองรุ่นมาปะปน\n\nApprove สำหรับขอบเขตเอกสารและหลักฐานที่ตรวจด้วยผู้ช่วยตามคำมอบหมาย ไม่ใช่humanwhole-reportsignatureหรือการรับรองFinalDoD/คลิปทุกเกณฑ์/การส่งLEB2ครบ ผู้รับผิดชอบยังต้องบันทึกการยอมรับตามscopeจริง และอัปเดตPDFจากผลintegrationที่เกิดขึ้นภายหลัง ไม่เปลี่ยนpendingในsnapshotเดิมเป็นPASSย้อนหลัง\n\nตามคำสั่งล่าสุดของผู้ใช้รอบนี้: **ยังไม่merge** ไม่เข้าmain ไม่deploy และไม่ปิดIssue #118/#127 จึงยังไม่มีstagingpostmergeCIให้ตรวจ ผลหลังmergeจะบันทึกได้เมื่อได้รับอนุมัติและเกิดmergeจริง",
+  "state": "APPROVED",
+  "html_url": "https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6371672455",
+  "pull_request_url": "https://api.github.com/repos/PhraewaS/event-system/pulls/128",
+  "author_association": "COLLABORATOR",
+  "is_copilot_code_review": false,
+  "copilot_code_review_effort": null,
+  "_links": {
+    "html": {
+      "href": "https://github.com/PhraewaS/event-system/pull/128#pullrequestreview-6371672455"
+    },
+    "pull_request": {
+      "href": "https://api.github.com/repos/PhraewaS/event-system/pulls/128"
+    }
+  },
+  "submitted_at": "2026-12-16T13:01:02Z",
+  "commit_id": "cf1e7d0e2a373346c7e31bc1e86d10dc33852ac8"
+}
