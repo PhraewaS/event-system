@@ -1,0 +1,40 @@
+{
+  "pages": 212,
+  "sha256": "f9056fcc53074a1eddb7b57974bffb81d5c8297f4a08780eb00e7b970f4518e6",
+  "sizes": [
+    [
+      595.0,
+      841.9
+    ]
+  ],
+  "textPages": 212,
+  "selectedFullSizePages": [
+    1,
+    2,
+    10,
+    11,
+    17,
+    18,
+    70,
+    75,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    203,
+    208,
+    209,
+    210,
+    211,
+    212
+  ],
+  "allPagesContactRendered": 212,
+  "badInternalLinkTargets": [],
+  "internalLinks": 403,
+  "externalLinks": 246
+}
